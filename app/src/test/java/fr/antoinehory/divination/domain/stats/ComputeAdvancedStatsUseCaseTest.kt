@@ -15,6 +15,8 @@ import fr.antoinehory.divination.domain.divination.tarot.TarotElement
 import fr.antoinehory.divination.domain.divination.tarot.TarotMajorArcana
 import fr.antoinehory.divination.domain.divination.tarot.TarotRank
 import fr.antoinehory.divination.domain.divination.tarot.TarotSuit
+import fr.antoinehory.divination.domain.divination.yijing.YiJingLineSymbol
+import fr.antoinehory.divination.domain.divination.yijing.YiJingTrigram
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Test
@@ -232,5 +234,75 @@ class ComputeAdvancedStatsUseCaseTest {
         val elementAxes = requireNotNull(summary.globalStats.elementRadar?.axes?.associateBy { it.key })
         assertEquals(2f, elementAxes[RuneElement.FIRE.name]?.value)
         assertEquals(1f, elementAxes[RuneElement.WATER.name]?.value)
+    }
+
+    @Test
+    fun yijingStats_computesTrigramsYinYangStabilityMutantHistogramAndGlobalElements() {
+        // Reading 1: #11 Tai -> lower QIAN (111 = 7,9,7), upper KUN (000 = 8,6,8) -> 2 mutants, 3 Yang, 3 Yin
+        val reading1 = DivinationReadingEntity(
+            id = 30L,
+            systemType = DivinationSystem.YIJING.name,
+            spreadId = "THREE_COINS",
+            allowReversals = true,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                listOf(
+                    DrawnItemRecord(YiJingLineSymbol.LINE_7.id, 0, isReversed = false),
+                    DrawnItemRecord(YiJingLineSymbol.LINE_9.id, 1, isReversed = true),
+                    DrawnItemRecord(YiJingLineSymbol.LINE_7.id, 2, isReversed = false),
+                    DrawnItemRecord(YiJingLineSymbol.LINE_8.id, 3, isReversed = false),
+                    DrawnItemRecord(YiJingLineSymbol.LINE_6.id, 4, isReversed = true),
+                    DrawnItemRecord(YiJingLineSymbol.LINE_8.id, 5, isReversed = false)
+                )
+            ),
+            dominantGroup = "HEX_11",
+            fluidityLevel = FluidityLevel.BALANCED.name,
+            seedHex = "CC33",
+            timestamp = dateAt(1)
+        )
+        // Reading 2: #1 Qian -> lower QIAN, upper QIAN (7,7,7,7,7,7) -> 0 mutants, 6 Yang, 0 Yin
+        val reading2 = DivinationReadingEntity(
+            id = 31L,
+            systemType = DivinationSystem.YIJING.name,
+            spreadId = "YARROW_STALKS",
+            allowReversals = true,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                (0..5).map { DrawnItemRecord(YiJingLineSymbol.LINE_7.id, it, isReversed = false) }
+            ),
+            dominantGroup = "HEX_01",
+            fluidityLevel = FluidityLevel.FLOWING.name,
+            seedHex = "DD44",
+            timestamp = dateAt(0)
+        )
+
+        val summary = useCase(
+            allLogs = listOf(
+                LaunchLog(30, GameType.YIJING, "THREE_COINS:HEX_11->HEX_11:797868", dateAt(1)),
+                LaunchLog(31, GameType.YIJING, "YARROW_STALKS:HEX_01->HEX_01:777777", dateAt(0))
+            ),
+            allReadings = listOf(reading1, reading2),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+
+        val yj = requireNotNull(summary.yijingStats)
+        assertEquals(9, yj.yinYangBar.segments.first { it.key == "YANG" }.count)
+        assertEquals(3, yj.yinYangBar.segments.first { it.key == "YIN" }.count)
+        assertEquals(10, yj.stabilityBar.segments.first { it.key == "STABLE" }.count)
+        assertEquals(2, yj.stabilityBar.segments.first { it.key == "MUTANT" }.count)
+        assertEquals(1, yj.mutantCountHistogram.bins.first { it.label == "0" }.count)
+        assertEquals(1, yj.mutantCountHistogram.bins.first { it.label == "2" }.count)
+        assertEquals(2, yj.mutationTrend.points.size)
+
+        val trigramAxes = yj.trigramRadar.axes.associateBy { it.key }
+        assertEquals(3f, trigramAxes[YiJingTrigram.QIAN.name]?.value)
+        assertEquals(1f, trigramAxes[YiJingTrigram.KUN.name]?.value)
+
+        // Global element radar: QIAN (AIR) x3, KUN (EARTH) x1
+        val elementAxes = requireNotNull(summary.globalStats.elementRadar?.axes?.associateBy { it.key })
+        assertEquals(3f, elementAxes[RuneElement.AIR.name]?.value)
+        assertEquals(1f, elementAxes[RuneElement.EARTH.name]?.value)
+        assertEquals(2, summary.globalStats.categoryMixBar.segments.first { it.key == "DIVINATION" }.count)
     }
 }

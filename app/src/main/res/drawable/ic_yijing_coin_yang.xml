@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Outer coin rim -->
+    <path
+        android:fillColor="#251146"
+        android:pathData="M24,4 A20,20 0 1,1 23.99,4 Z"
+        android:strokeColor="#FFC947"
+        android:strokeWidth="2.5" />
+    <!-- Inner engraved ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,8 A16,16 0 1,1 23.99,8 Z"
+        android:strokeColor="#FFC947"
+        android:strokeAlpha="0.45"
+        android:strokeWidth="1.2" />
+    <!-- Traditional square center hole -->
+    <path
+        android:fillColor="#1A0736"
+        android:pathData="M19,19 L29,19 L29,29 L19,29 Z"
+        android:strokeColor="#FFC947"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
+    <!-- 4 Yang cardinal marks (3 = Yang) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,11 L24,15 M24,33 L24,37 M11,24 L15,24 M33,24 L37,24"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+</vector>

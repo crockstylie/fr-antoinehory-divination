@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Outer coin rim -->
+    <path
+        android:fillColor="#1A0736"
+        android:pathData="M24,4 A20,20 0 1,1 23.99,4 Z"
+        android:strokeColor="#5CE1E6"
+        android:strokeWidth="2.5" />
+    <!-- Inner dashed Yin ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,9 A15,15 0 0,1 39,24 M24,39 A15,15 0 0,1 9,24"
+        android:strokeColor="#5CE1E6"
+        android:strokeAlpha="0.5"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+    <!-- Traditional square center hole -->
+    <path
+        android:fillColor="#0D031F"
+        android:pathData="M19,19 L29,19 L29,29 L19,29 Z"
+        android:strokeColor="#5CE1E6"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
+    <!-- 2 Yin broken line strokes -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18,13.5 L22.5,13.5 M25.5,13.5 L30,13.5 M18,34.5 L22.5,34.5 M25.5,34.5 L30,34.5"
+        android:strokeColor="#5CE1E6"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+</vector>

@@ -58,6 +58,7 @@ import androidx.compose.ui.window.DialogProperties
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.divination.tarot.TarotMinorCardCanvas
+import fr.antoinehory.divination.ui.divination.yijing.YiJingPolarityLinesCanvas
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumEmerald
@@ -163,7 +164,13 @@ fun OracleSymbolDetailDialog(
                             .border(2.dp, accentColor.copy(alpha = 0.65f), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        if (entry.tarotMinorSuit != null && entry.tarotMinorRank != null) {
+                        if (entry.yijingLines != null) {
+                            YiJingPolarityLinesCanvas(
+                                linesYang = entry.yijingLines,
+                                accentColor = accentColor,
+                                modifier = Modifier.size(width = 62.dp, height = 62.dp)
+                            )
+                        } else if (entry.tarotMinorSuit != null && entry.tarotMinorRank != null) {
                             TarotMinorCardCanvas(
                                 suit = entry.tarotMinorSuit,
                                 rank = entry.tarotMinorRank,
@@ -206,7 +213,7 @@ fun OracleSymbolDetailDialog(
                             isReversed = showReversed,
                             onSelectReversed = { showReversed = it }
                         )
-                    } else {
+                    } else if (entry.yijingLines == null) {
                         Surface(
                             shape = RoundedCornerShape(50),
                             color = OrakniumSurfaceElevated,
@@ -278,21 +285,21 @@ fun OracleSymbolDetailDialog(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    // Upright meaning card
+                    // Upright / Judgment meaning card
                     MeaningSectionCard(
-                        title = stringResource(id = R.string.codex_upright_section),
+                        title = stringResource(id = entry.uprightTitleOverrideRes ?: R.string.codex_upright_section),
                         body = stringResource(id = entry.uprightRes),
                         accent = OrakniumGold,
                         isHighlighted = !showReversed
                     )
 
-                    // Reversed / Symmetric meaning card
+                    // Reversed / Symmetric / Lines meaning card
                     entry.reversedRes?.let { reversedResId ->
                         Spacer(modifier = Modifier.height(10.dp))
-                        val sectionTitle = if (entry.canBeReversed) {
-                            stringResource(id = R.string.codex_reversed_section)
-                        } else {
-                            stringResource(id = R.string.codex_symmetric_section)
+                        val sectionTitle = when {
+                            entry.secondaryTitleOverrideRes != null -> stringResource(id = entry.secondaryTitleOverrideRes)
+                            entry.canBeReversed -> stringResource(id = R.string.codex_reversed_section)
+                            else -> stringResource(id = R.string.codex_symmetric_section)
                         }
                         MeaningSectionCard(
                             title = sectionTitle,

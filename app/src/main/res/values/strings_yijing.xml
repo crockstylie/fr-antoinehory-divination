@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu & Screen Header -->
+    <string name="yijing_screen_title">Yi Jing</string>
+    <string name="menu_button_yijing">Yi Jing (I Ching)</string>
+    <string name="menu_subtitle_yijing">64 Hexagrams • Book of Changes</string>
+
+    <!-- Method Selection & Options -->
+    <string name="yijing_choose_method_title">Choose Your Casting Method</string>
+    <string name="yijing_choose_method_subtitle">Cast 6 lines from bottom to top to reveal the hexagram and its changing lines.</string>
+    <string name="yijing_method_coins_title">Three Coins</string>
+    <string name="yijing_method_coins_level">Symmetric • 1/8 · 3/8 · 3/8 · 1/8</string>
+    <string name="yijing_method_coins_desc">Balanced probabilities across Old Yin (6), Young Yang (7), Young Yin (8), and Old Yang (9).</string>
+    <string name="yijing_method_yarrow_title">49 Yarrow Stalks</string>
+    <string name="yijing_method_yarrow_level">Traditional • 1/16 · 5/16 · 7/16 · 3/16</string>
+    <string name="yijing_method_yarrow_desc">Authentic asymmetric stalk odds favoring Old Yang (18.75%) over Old Yin (6.25%).</string>
+    <string name="yijing_speed_title">Casting Pace</string>
+    <string name="yijing_speed_step">Step by Step (6 casts)</string>
+    <string name="yijing_speed_step_desc">Cast each line one by one with Tap or Shake</string>
+    <string name="yijing_speed_lightning">Lightning Draw</string>
+    <string name="yijing_speed_lightning_desc">Automated sequential reveal across all 6 lines</string>
+    <string name="yijing_start_draw_button">Begin the Consultation</string>
+
+    <!-- Intention Guidance (UX-5) -->
+    <string name="yijing_intention_coins">Formulate a clear, open question about a dynamic or choice. Cast the 3 coins calmly from the bottom line up, observing how the situation builds.</string>
+    <string name="yijing_intention_yarrow">Take a quiet breath and focus on the deeper flow of change. Each yarrow stalk division builds the hexagram from your inner foundation (lines 1–3) to outer manifestation (4–6).</string>
+
+    <!-- Interactive Line Casting -->
+    <string name="yijing_drawing_progress_fmt">Line %1$d / 6</string>
+    <string name="yijing_drawing_line_prompt_fmt">Line %1$d • %2$s</string>
+    <string name="yijing_drawing_tap_instruction">Tap the arena to cast the next line</string>
+    <string name="yijing_drawing_shake_instruction">Shake your device or tap to cast the next line</string>
+    <string name="yijing_drawing_lightning_progress">Dividing lines sequentially…</string>
+    <string name="yijing_lower_trigram_revealed_fmt">Lower trigram: %1$s %2$s</string>
+    <string name="yijing_line_6_label">6 • Old Yin (Mutant × → Yang)</string>
+    <string name="yijing_line_7_label">7 • Young Yang (Stable)</string>
+    <string name="yijing_line_8_label">8 • Young Yin (Stable)</string>
+    <string name="yijing_line_9_label">9 • Old Yang (Mutant ○ → Yin)</string>
+    <string name="yijing_coins_cast_fmt">Coins: %1$d + %2$d + %3$d = %4$d</string>
+    <string name="yijing_yarrow_cast_fmt">Stalk remainders: %1$d · %2$d · %3$d → %4$d</string>
+
+    <!-- Line Slots (Bottom to Top) -->
+    <string name="yijing_slot_line_1_title">Line 1 — Foundation</string>
+    <string name="yijing_slot_line_1_desc">The hidden root and initial impulse of the situation.</string>
+    <string name="yijing_slot_line_2_title">Line 2 — Inner Center</string>
+    <string name="yijing_slot_line_2_desc">Your inner stance, steady resonance, and immediate support.</string>
+    <string name="yijing_slot_line_3_title">Line 3 — Threshold</string>
+    <string name="yijing_slot_line_3_desc">The transition point between inner preparation and outer action.</string>
+    <string name="yijing_slot_line_4_title">Line 4 — Entry into the World</string>
+    <string name="yijing_slot_line_4_desc">The first contact with outer circumstances and allies.</string>
+    <string name="yijing_slot_line_5_title">Line 5 — Sovereign Seat</string>
+    <string name="yijing_slot_line_5_desc">The guiding authority, clarity, and central direction.</string>
+    <string name="yijing_slot_line_6_title">Line 6 — Culmination</string>
+    <string name="yijing_slot_line_6_desc">The peak of the cycle where excess or transcendence appears.</string>
+
+    <!-- Reading Complete & Synthesis -->
+    <string name="yijing_reading_complete_title">Yi Jing Reading</string>
+    <string name="yijing_new_reading_button">New Consultation</string>
+    <string name="yijing_recent_readings_title">Recent Yi Jing Readings</string>
+    <string name="yijing_initial_hex_label">Present Situation</string>
+    <string name="yijing_mutated_hex_label">Perspective (Mutated)</string>
+    <string name="yijing_no_mutation_badge">No changing lines • Stable</string>
+    <string name="yijing_hidden_figures_title">Hidden Figures (Nuclear &amp; Opposite)</string>
+    <string name="yijing_nuclear_hex_label">Nuclear Hexagram</string>
+    <string name="yijing_nuclear_hex_desc">Core hidden spring (lines 2–3–4 / 3–4–5)</string>
+    <string name="yijing_opposite_hex_label">Opposite Hexagram</string>
+    <string name="yijing_opposite_hex_desc">Complementary Yin ↔ Yang polarity</string>
+    <string name="yijing_synthesis_section_title">3-Part Synthesis</string>
+    <string name="yijing_synthesis_climate_label">1. Current Climate</string>
+    <string name="yijing_synthesis_tipping_label">2. Tipping Point &amp; Hidden Spring</string>
+    <string name="yijing_synthesis_perspective_label">3. Perspective &amp; Counsel</string>
+    <string name="yijing_details_section_title">Line-by-Line Structure (1 → 6)</string>
+    <string name="yijing_mutant_count_fmt">%1$d changing line(s)</string>
+    <string name="yijing_trigram_dialogue_fmt">Inner %1$s (%2$s) rising toward Outer %3$s (%4$s).</string>
+    <string name="yijing_focus_line_badge">Key Line</string>
+    <string name="yijing_inspect_hex_desc">Inspect #%1$d %2$s in Codex</string>
+
+    <!-- Mutant Rules -->
+    <string name="yijing_rule_0">No changing lines: the situation is anchored. Focus on the Judgment and Great Image of the initial hexagram.</string>
+    <string name="yijing_rule_1_fmt">1 changing line (Line %1$s): the message centers on this line while framing the initial context and perspective.</string>
+    <string name="yijing_rule_2_fmt">2 changing lines (Lines %1$s): read both mutations, giving primary weight to the upper changing line.</string>
+    <string name="yijing_rule_3_fmt">3 changing lines (pivot Line %1$s): balance equally the Judgment of the initial hexagram and the perspective hexagram.</string>
+    <string name="yijing_rule_4_fmt">4 changing lines (stable Lines %1$s): transformation dominates; focus on the two stable lines of the perspective hexagram.</string>
+    <string name="yijing_rule_5_fmt">5 changing lines (stable Line %1$s): near-total shift; concentrate on the single stable line in the perspective hexagram.</string>
+    <string name="yijing_rule_6_qian">6 changing Yang lines (Qian): \"Seeing a flight of dragons without a head — good fortune.\" Pure creative renewal without ego.</string>
+    <string name="yijing_rule_6_kun">6 changing Yin lines (Kun): \"Lasting perseverance brings advantage.\" Boundless receptivity completes its cycle.</string>
+    <string name="yijing_rule_6_other">All 6 lines change: total transformation. Read primarily the Judgment of the perspective hexagram.</string>
+
+    <!-- Narratives -->
+    <string name="yijing_narrative_yang_dominant">Strong Yang momentum (%1$d/6): favor initiative, clear structure, and avoid forcing outcomes.</string>
+    <string name="yijing_narrative_yin_dominant">Deep Yin receptivity (%1$d/6): listen, consolidate, and let timing ripen naturally.</string>
+    <string name="yijing_narrative_stillness">Complete stillness (0 mutations): cultivate patience and depth within the current phase.</string>
+    <string name="yijing_narrative_major_mutation">Major transition (%1$d/6 mutations): release outdated habits to welcome the emerging cycle.</string>
+    <string name="yijing_narrative_balanced_flow">Balanced Yin/Yang flow (%1$d Yang / %2$d Yin): adjust steadily through the changing lines.</string>
+
+    <!-- Codex & Lore -->
+    <string name="codex_yijing_title">Yi Jing Codex (Ba Gua &amp; 64 Hexagrams)</string>
+    <string name="codex_yijing_cat_trigrams">8 Trigrams</string>
+    <string name="codex_yijing_cat_qian">☰ Qian</string>
+    <string name="codex_yijing_cat_kun">☷ Kun</string>
+    <string name="codex_yijing_cat_zhen">☳ Zhen</string>
+    <string name="codex_yijing_cat_kan">☵ Kan</string>
+    <string name="codex_yijing_cat_gen">☶ Gen</string>
+    <string name="codex_yijing_cat_xun">☴ Xun</string>
+    <string name="codex_yijing_cat_li">☲ Li</string>
+    <string name="codex_yijing_cat_dui">☱ Dui</string>
+    <string name="codex_yijing_judgment_section">Judgment &amp; Great Image</string>
+    <string name="codex_yijing_lines_section">The 6 Lines (Bottom to Top)</string>
+    <string name="codex_yijing_lore_history">Originating in Zhou dynasty China (11th–8th century BCE) and enriched by Confucian and Taoist commentaries, the Yi Jing (Book of Changes) models the ceaseless interplay of Yin and Yang across 8 Trigrams (Ba Gua) and 64 King Wen Hexagrams.</string>
+    <string name="codex_yijing_lore_usage">1. Hold a clear, open question in mind.\n2. Choose between the Three Coins method (symmetric odds) or 49 Yarrow Stalks (traditional odds), and Step-by-Step or Lightning pace.\n3. Cast 6 lines from bottom to top via Tap or Shake.\n4. Read the Present Hexagram, any changing lines (6 or 9), the Perspective Hexagram, and Hidden Figures.</string>
+    <string name="codex_yijing_lore_rules">Lines 6 (Old Yin) and 9 (Old Yang) are mutant lines that transform into their opposite polarity to form the Perspective Hexagram. Classical reading rules weigh the Judgment or specific lines according to the exact count of mutant lines (0–6), complemented by the Nuclear Hexagram (lines 2–3–4 / 3–4–5).</string>
+    <string name="codex_yijing_lore_tips">Do not re-cast the same question immediately. Sit with the imagery of the upper and lower trigrams and apply the counsel to one concrete step today.</string>
+
+    <!-- Stats Labels (UX-4) -->
+    <string name="stats_yijing_trigram_radar_title">Ba Gua Trigram Balance</string>
+    <string name="stats_yijing_yinyang_title">Yin vs Yang Lines</string>
+    <string name="stats_yijing_yang_short">Yang</string>
+    <string name="stats_yijing_yin_short">Yin</string>
+    <string name="stats_yijing_stability_title">Stable vs Changing Lines</string>
+    <string name="stats_yijing_stable_short">Stable (7/8)</string>
+    <string name="stats_yijing_mutant_short">Mutant (6/9)</string>
+    <string name="stats_yijing_mutants_hist_title">Changing Lines per Reading (0–6)</string>
+    <string name="stats_yijing_top_hexagrams_title">Most Drawn Hexagrams</string>
+    <string name="stats_yijing_mutation_trend_title">Mutation Intensity Trend</string>
+
+    <!-- 8 Trigrams -->
+    <string name="yijing_trigram_qian_name">Qian (乾)</string>
+    <string name="yijing_trigram_qian_image">Heaven</string>
+    <string name="yijing_trigram_qian_quality">Creative power, pure drive, clarity, initiative</string>
+
+    <string name="yijing_trigram_kun_name">Kun (坤)</string>
+    <string name="yijing_trigram_kun_image">Earth</string>
+    <string name="yijing_trigram_kun_quality">Receptivity, nurturing support, patience, devotion</string>
+
+    <string name="yijing_trigram_zhen_name">Zhen (震)</string>
+    <string name="yijing_trigram_zhen_image">Thunder</string>
+    <string name="yijing_trigram_zhen_quality">Awakening shock, decisive impulse, movement</string>
+
+    <string name="yijing_trigram_kan_name">Kan (坎)</string>
+    <string name="yijing_trigram_kan_image">Water / Abyss</string>
+    <string name="yijing_trigram_kan_quality">Depth, danger crossed with sincerity, fluidity</string>
+
+    <string name="yijing_trigram_gen_name">Gen (艮)</string>
+    <string name="yijing_trigram_gen_image">Mountain</string>
+    <string name="yijing_trigram_gen_quality">Stillness, rightful boundary, meditation</string>
+
+    <string name="yijing_trigram_xun_name">Xun (巽)</string>
+    <string name="yijing_trigram_xun_image">Wind / Wood</string>
+    <string name="yijing_trigram_xun_quality">Gentle persistence, subtle penetration, adaptability</string>
+
+    <string name="yijing_trigram_li_name">Li (離)</string>
+    <string name="yijing_trigram_li_image">Fire</string>
+    <string name="yijing_trigram_li_quality">Clarity, radiance, discernment, connection</string>
+
+    <string name="yijing_trigram_dui_name">Dui (兌)</string>
+    <string name="yijing_trigram_dui_image">Lake / Mist</string>
+    <string name="yijing_trigram_dui_quality">Joy, open exchange, encouragement, reflection</string>
+
+    <!-- 64 King Wen Hexagrams -->
+    <string name="yijing_hex_01_name">The Creative</string>
+    <string name="yijing_hex_01_trigrams">Heaven / Heaven</string>
+    <string name="yijing_hex_01_theme">Pure Yang energy · Sovereign initiative</string>
+    <string name="yijing_hex_01_judgment">Sublime success through perseverance. Like Heaven in ceaseless motion, align strength with integrity.</string>
+    <string name="yijing_hex_01_lines">1. Hidden dragon: wait. 2. Dragon in field: seek counsel. 3. Vigilance day and night. 4. Testing the leap. 5. Flying dragon: peak influence. 6. Overreaching dragon: beware pride.</string>
+
+    <string name="yijing_hex_02_name">The Receptive</string>
+    <string name="yijing_hex_02_trigrams">Earth / Earth</string>
+    <string name="yijing_hex_02_theme">Fertile welcome · Patient support</string>
+    <string name="yijing_hex_02_judgment">Success by following rather than forcing. Carry all things with broad generosity and steady devotion.</string>
+    <string name="yijing_hex_02_lines">1. Frost underfoot: sense early signs. 2. Straight and spacious without effort. 3. Hidden beauty kept modest. 4. Tied sack: quiet discretion. 5. Yellow lower garment: inner nobility. 6. Dragons clash: release excess.</string>
+
+    <string name="yijing_hex_03_name">Difficulty at the Beginning</string>
+    <string name="yijing_hex_03_trigrams">Thunder / Water</string>
+    <string name="yijing_hex_03_theme">Laborious birth · Seek helpers</string>
+    <string name="yijing_hex_03_judgment">Great potential amid initial chaos. Do not rush ahead alone; organize carefully and appoint wise allies.</string>
+    <string name="yijing_hex_03_lines">1. Hesitation at the gate: stay rooted. 2. Delays clear in time. 3. Do not chase blindly without guide. 4. Union brings clarity. 5. Small graces build trust. 6. Tears of impasse: reassess.</string>
+
+    <string name="yijing_hex_04_name">Youthful Folly</string>
+    <string name="yijing_hex_04_trigrams">Water / Mountain</string>
+    <string name="yijing_hex_04_theme">Learning · Humble inquiry</string>
+    <string name="yijing_hex_04_judgment">The spring flows beneath the mountain. Approach the teacher with sincere humility, not repetitive doubt.</string>
+    <string name="yijing_hex_04_lines">1. Clear boundaries teach discipline. 2. Patience with beginners. 3. Avoid chasing illusions. 4. Bound in narrow thinking: open up. 5. Childlike candor brings fortune. 6. Guard rather than punish.</string>
+
+    <string name="yijing_hex_05_name">Waiting</string>
+    <string name="yijing_hex_05_trigrams">Heaven / Water</string>
+    <string name="yijing_hex_05_theme">Confident patience · Nourish strength</string>
+    <string name="yijing_hex_05_judgment">Clouds gather in the sky before rain. Wait with calm trust and inner cheer before crossing the great water.</string>
+    <string name="yijing_hex_05_lines">1. Wait at a safe distance. 2. Stay calm amid small gossip. 3. Caution near the mud. 4. Waiting in danger: listen deeply. 5. Nourish joy in stillness. 6. Unexpected guests bring help.</string>
+
+    <string name="yijing_hex_06_name">Conflict</string>
+    <string name="yijing_hex_06_trigrams">Water / Heaven</string>
+    <string name="yijing_hex_06_theme">Friction · Seek mediation</string>
+    <string name="yijing_hex_06_judgment">Truth meets resistance. Stop halfway, seek an impartial mediator, and avoid pushing conflict to the bitter end.</string>
+    <string name="yijing_hex_06_lines">1. Let small disputes fade. 2. Retreat when outmatched. 3. Hold to proven virtue. 4. Step back to inner peace. 5. Fair arbitration brings fortune. 6. Empty victory does not last.</string>
+
+    <string name="yijing_hex_07_name">The Army</string>
+    <string name="yijing_hex_07_trigrams">Water / Earth</string>
+    <string name="yijing_hex_07_theme">Collective discipline · Just leadership</string>
+    <string name="yijing_hex_07_judgment">Channel scattered energy under experienced, ethical leadership. Order and morale secure rightful action.</string>
+    <string name="yijing_hex_07_lines">1. Set out in clear order. 2. Trusted at the center. 3. Divided command brings setback. 4. Strategic retreat preserves force. 5. Delegate only to the capable. 6. Reward merit without favoritism.</string>
+
+    <string name="yijing_hex_08_name">Holding Together</string>
+    <string name="yijing_hex_08_trigrams">Earth / Water</string>
+    <string name="yijing_hex_08_theme">Sincere alliance · Shared center</string>
+    <string name="yijing_hex_08_judgment">Water flows smoothly over Earth. Unite around an authentic center early, without hesitation.</string>
+    <string name="yijing_hex_08_lines">1. Sincerity draws loyal bonds. 2. Hold together from within. 3. Choose company with discernment. 4. Support worthy leadership openly. 5. Let the hesitant come freely. 6. Latecomers miss the union.</string>
+
+    <string name="yijing_hex_09_name">Taming Power of the Small</string>
+    <string name="yijing_hex_09_trigrams">Heaven / Wind</string>
+    <string name="yijing_hex_09_theme">Dense clouds, no rain yet · Gentle steps</string>
+    <string name="yijing_hex_09_judgment">Refine small details through gentle persuasion. Progress comes modestly while major breakthroughs ripen.</string>
+    <string name="yijing_hex_09_lines">1. Return quietly to your path. 2. Let yourself be guided back. 3. Friction close to home: pause. 4. Sincerity dissolves fear. 5. Shared wealth in loyalty. 6. Rain falls: stop and consolidate.</string>
+
+    <string name="yijing_hex_10_name">Treading (Conduct)</string>
+    <string name="yijing_hex_10_trigrams">Lake / Heaven</string>
+    <string name="yijing_hex_10_theme">Tact &amp; courtesy · Careful footing</string>
+    <string name="yijing_hex_10_judgment">Treading on the tiger\'s tail without being bitten. Good humor, courtesy, and clear discernment keep you safe.</string>
+    <string name="yijing_hex_10_lines">1. Simple conduct, free of blame. 2. Walk the quiet middle path. 3. Do not overrate raw force. 4. Caution yields success. 5. Firm steps, stay aware of risk. 6. Look back at your trail with grace.</string>
+
+    <string name="yijing_hex_11_name">Peace</string>
+    <string name="yijing_hex_11_trigrams">Heaven / Earth</string>
+    <string name="yijing_hex_11_theme">Fluid harmony · Heaven meets Earth</string>
+    <string name="yijing_hex_11_judgment">The small departs, the great approaches. Open exchange between inner and outer worlds brings fertile prosperity.</string>
+    <string name="yijing_hex_11_lines">1. Pulling grass brings allies along. 2. Bear imperfections with broad heart. 3. Every plain has a slope: stay grounded. 4. Sincere simplicity unites. 5. Modest union brings blessing. 6. Walls crumble: accept transition.</string>
+
+    <string name="yijing_hex_12_name">Standstill (Stagnation)</string>
+    <string name="yijing_hex_12_trigrams">Earth / Heaven</string>
+    <string name="yijing_hex_12_theme">Blocked exchange · Wise withdrawal</string>
+    <string name="yijing_hex_12_judgment">Heaven and Earth drift apart. Preserve inner integrity, decline unworthy compromise, and wait for the turn.</string>
+    <string name="yijing_hex_12_lines">1. Withdraw with trustworthy peers. 2. Endure with quiet dignity. 3. Recognize inner shame early. 4. Clarity of purpose returns. 5. Stay vigilant even as standstill ends. 6. Stagnation overturns into joy.</string>
+
+    <string name="yijing_hex_13_name">Fellowship with People</string>
+    <string name="yijing_hex_13_trigrams">Fire / Heaven</string>
+    <string name="yijing_hex_13_theme">Open brotherhood · Shared vision</string>
+    <string name="yijing_hex_13_judgment">Fire shines beneath Heaven. Build broad, transparent cooperation in the open rather than closed factions.</string>
+    <string name="yijing_hex_13_lines">1. Meet openly at the gate. 2. Cliques breed narrowness. 3. Lay down hidden mistrust. 4. Yield before climbing walls. 5. Laughter after trials. 6. Quiet accord at the outskirts.</string>
+
+    <string name="yijing_hex_14_name">Possession in Great Measure</string>
+    <string name="yijing_hex_14_trigrams">Heaven / Fire</string>
+    <string name="yijing_hex_14_theme">Luminous abundance · Humble stewardship</string>
+    <string name="yijing_hex_14_judgment">The sun blazes high in Heaven. Great means flourish when guided by clarity, generosity, and restraint.</string>
+    <string name="yijing_hex_14_lines">1. Keep clear of harmful excess. 2. Sturdy wagon bears great loads. 3. Offer resources to the common good. 4. Avoid boastful display. 5. Trustworthy dignity wins hearts. 6. Blessed by Heaven\'s harmony.</string>
+
+    <string name="yijing_hex_15_name">Modesty</string>
+    <string name="yijing_hex_15_trigrams">Mountain / Earth</string>
+    <string name="yijing_hex_15_theme">Quiet strength · Leveling excess</string>
+    <string name="yijing_hex_15_judgment">A mountain concealed within the earth. Modesty reduces what is too full, fills what is lacking, and brings things to completion.</string>
+    <string name="yijing_hex_15_lines">1. Humble beginnings cross safely. 2. Modesty rings out naturally. 3. Merit carried lightly lasts. 4. Active humility in all dealings. 5. Lead gently with allies. 6. Discipline starts within.</string>
+
+    <string name="yijing_hex_16_name">Enthusiasm</string>
+    <string name="yijing_hex_16_trigrams">Earth / Thunder</string>
+    <string name="yijing_hex_16_theme">Collective momentum · Prepared inspiration</string>
+    <string name="yijing_hex_16_judgment">Thunder bursts forth from Earth, awakening harmony. Channel shared enthusiasm into well-prepared action.</string>
+    <string name="yijing_hex_16_lines">1. Loud boasting undermines joy. 2. Firm as rock: perceive the moment. 3. Do not stare upward in inaction. 4. Inspiration gathers sincere friends. 5. Chronic strain: pace yourself. 6. Wake from blind euphoria.</string>
+
+    <string name="yijing_hex_17_name">Following</string>
+    <string name="yijing_hex_17_trigrams">Thunder / Lake</string>
+    <string name="yijing_hex_17_theme">Rightful adaptation · Rhythm of the hour</string>
+    <string name="yijing_hex_17_judgment">Thunder rests within the Lake. Adapt willingly to what is true in the moment, and rest when evening falls.</string>
+    <string name="yijing_hex_17_lines">1. Step outside familiar circles. 2. Choose maturity over fleeting charm. 3. Commit to the higher path. 4. Guard against flattering dependency. 5. Sincere trust in the good. 6. Steadfast devotion wins harmony.</string>
+
+    <string name="yijing_hex_18_name">Work on What Has Been Spoiled</string>
+    <string name="yijing_hex_18_trigrams">Wind / Mountain</string>
+    <string name="yijing_hex_18_theme">Repair &amp; renewal · Clear stagnancy</string>
+    <string name="yijing_hex_18_judgment">Wind blows low against the Mountain. Face past neglect directly, reflect three days before and after, and restore vitality.</string>
+    <string name="yijing_hex_18_lines">1. Repair legacy patterns gently. 2. Firm care without harshness. 3. Better slight excess than neglect. 4. Indulgence worsens decay. 5. Renew through praise and clarity. 6. Serve a higher inner calling.</string>
+
+    <string name="yijing_hex_19_name">Approach</string>
+    <string name="yijing_hex_19_trigrams">Lake / Earth</string>
+    <string name="yijing_hex_19_theme">Generous advance · Forethought</string>
+    <string name="yijing_hex_19_judgment">Rising spring tide of goodwill. Advance with teaching and warmth, while staying mindful of future turns.</string>
+    <string name="yijing_hex_19_lines">1. Shared step brings fortune. 2. Steadfast advance together. 3. Beware complacency in comfort. 4. Sincere closeness, no blame. 5. Wise discernment in leadership. 6. Magnanimous approach brings peace.</string>
+
+    <string name="yijing_hex_20_name">Contemplation</string>
+    <string name="yijing_hex_20_trigrams">Earth / Wind</string>
+    <string name="yijing_hex_20_theme">High perspective · Silent example</string>
+    <string name="yijing_hex_20_judgment">Wind sweeps across the Earth. Pause to observe the whole pattern clearly before acting; lead by quiet example.</string>
+    <string name="yijing_hex_20_lines">1. Childlike view sees only surface. 2. Peeking from a narrow crack limits truth. 3. Contemplate your own path. 4. Observe the spirit of the whole. 5. Examine your influence honestly. 6. Contemplate life with detachment.</string>
+
+    <string name="yijing_hex_21_name">Biting Through</string>
+    <string name="yijing_hex_21_trigrams">Thunder / Fire</string>
+    <string name="yijing_hex_21_theme">Clear obstacle · Decisive clarity</string>
+    <string name="yijing_hex_21_judgment">Thunder and lightning clear the air. Bite cleanly through a lingering blockage with fair, decisive action.</string>
+    <string name="yijing_hex_21_lines">1. Early correction prevents worse. 2. Firmness cuts deep. 3. Minor friction in old habits. 4. Bite through hard resistance with persistence. 5. Hold true to the golden mean. 6. Listen before stubbornness locks in.</string>
+
+    <string name="yijing_hex_22_name">Grace</string>
+    <string name="yijing_hex_22_trigrams">Fire / Mountain</string>
+    <string name="yijing_hex_22_theme">Refined form · Substance over ornament</string>
+    <string name="yijing_hex_22_judgment">Fire illuminates the Mountain. Cultivate beauty and clarity in small matters, without letting polish replace truth.</string>
+    <string name="yijing_hex_22_lines">1. Walk modestly on solid feet. 2. Adorn only what has substance. 3. Quiet dignity endures. 4. Simplicity outshines show. 5. Sincere gift outweighs pomp. 6. Pure white grace needs no ornament.</string>
+
+    <string name="yijing_hex_23_name">Splitting Apart</string>
+    <string name="yijing_hex_23_trigrams">Mountain / Earth</string>
+    <string name="yijing_hex_23_theme">Erosion of the old · Preserve the seed</string>
+    <string name="yijing_hex_23_judgment">Wait quietly while worn structures peel away. Do not force a failing form; protect the core seed for renewal.</string>
+    <string name="yijing_hex_23_lines">1. Erosion starts at the base. 2. Guard against quiet undermining. 3. Break cleanly from decaying ties. 4. Loss reaches close: stay calm. 5. Gentle order guides renewal. 6. The ripe fruit is not eaten; it becomes seed.</string>
+
+    <string name="yijing_hex_24_name">Return (Turning Point)</string>
+    <string name="yijing_hex_24_trigrams">Thunder / Earth</string>
+    <string name="yijing_hex_24_theme">Light returns · Gentle new cycle</string>
+    <string name="yijing_hex_24_judgment">After winter\'s depth, one Yang line returns below. Nurture the fragile spark without rushing.</string>
+    <string name="yijing_hex_24_lines">1. Swift return from small straying. 2. Quiet return beside good counsel. 3. Repeated wavering brings tension. 4. Walk alone back to truth. 5. Noble self-examination. 6. Missing the turning point costs time.</string>
+
+    <string name="yijing_hex_25_name">Innocence (The Unexpected)</string>
+    <string name="yijing_hex_25_trigrams">Thunder / Heaven</string>
+    <string name="yijing_hex_25_theme">Spontaneous integrity · Zero ulterior motive</string>
+    <string name="yijing_hex_25_judgment">Act with natural sincerity free from scheming. When motives are crooked, fortune turns away.</string>
+    <string name="yijing_hex_25_lines">1. Sincere impulse brings progress. 2. Plough without obsessing over harvest. 3. Unforeseen loss tests steadiness. 4. Hold steady to your nature. 5. Do not over-medicate natural healing. 6. Wait when timing does not support action.</string>
+
+    <string name="yijing_hex_26_name">Taming Power of the Great</string>
+    <string name="yijing_hex_26_trigrams">Heaven / Mountain</string>
+    <string name="yijing_hex_26_theme">Stored wisdom · Disciplined power</string>
+    <string name="yijing_hex_26_judgment">Heaven held inside the Mountain. Accumulate study, skill, and character before stepping onto the grand stage.</string>
+    <string name="yijing_hex_26_lines">1. Danger ahead: pause wisely. 2. Remove axle straps: wait. 3. Daily discipline prepares the way. 4. Curb wild impulse early. 5. Gentle mastery tames great force. 6. Heaven\'s highway opens wide.</string>
+
+    <string name="yijing_hex_27_name">Corners of the Mouth (Nourishment)</string>
+    <string name="yijing_hex_27_trigrams">Thunder / Mountain</string>
+    <string name="yijing_hex_27_theme">What you feed · Mindful speech &amp; care</string>
+    <string name="yijing_hex_27_judgment">Watch both what nourishes your body and mind, and what words or care you offer to others.</string>
+    <string name="yijing_hex_27_lines">1. Do not envy others\' gifts. 2. Seek true nourishment, not shortcuts. 3. Empty pursuits starve the spirit. 4. Tiger\'s focus brings blessing. 5. Rely on wise counsel for big steps. 6. Become a steady source of care.</string>
+
+    <string name="yijing_hex_28_name">Preponderance of the Great</string>
+    <string name="yijing_hex_28_trigrams">Lake / Wind</string>
+    <string name="yijing_hex_28_theme">Strained ridgepole · Bold passage</string>
+    <string name="yijing_hex_28_judgment">The central beam bends under extraordinary weight. Act swiftly and fearlessly to move through the crisis.</string>
+    <string name="yijing_hex_28_lines">1. Place white rushes beneath: care. 2. Unexpected new shoots sprout. 3. Unyielding rigidity breaks. 4. Strong support relieves strain. 5. Brief bloom without lasting roots. 6. Crossing deep water: commit wholly.</string>
+
+    <string name="yijing_hex_29_name">The Abysmal (Water)</string>
+    <string name="yijing_hex_29_trigrams">Water / Water</string>
+    <string name="yijing_hex_29_theme">Repeated depths · Flow with sincerity</string>
+    <string name="yijing_hex_29_judgment">Water fills every hollow before moving on. Keep heart true and habits steady through repeated challenges.</string>
+    <string name="yijing_hex_29_lines">1. Do not sink into repeated pitfalls. 2. Seek small gains in the gorge. 3. Pause before reckless leaps. 4. Simple sincerity builds bridges. 5. The abyss fills to the brim, no more. 6. Bound by fear: seek release.</string>
+
+    <string name="yijing_hex_30_name">The Clinging (Fire)</string>
+    <string name="yijing_hex_30_trigrams">Fire / Fire</string>
+    <string name="yijing_hex_30_theme">Radiant clarity · Anchor to truth</string>
+    <string name="yijing_hex_30_judgment">Double Fire shines twice. Like flame depending on its fuel, attach yourself to what is luminous, gentle, and enduring.</string>
+    <string name="yijing_hex_30_lines">1. Confusion at dawn: stay composed. 2. Golden clarity at the center. 3. Accept twilight calmly. 4. Sudden blaze burns out fast. 5. Honest grief clears the path. 6. Firm discernment brings order.</string>
+
+    <string name="yijing_hex_31_name">Influence (Wooing)</string>
+    <string name="yijing_hex_31_trigrams">Mountain / Lake</string>
+    <string name="yijing_hex_31_theme">Mutual resonance · Open heart</string>
+    <string name="yijing_hex_31_judgment">Lake rests atop Mountain in quiet joy. Keep the mind empty of prejudice to feel genuine attraction and harmony.</string>
+    <string name="yijing_hex_31_lines">1. Subtle stirring in the toes. 2. Wait calmly before rushing. 3. Do not chase fleeting whims. 4. Sincere resonance touches all. 5. Steady resolve at the spine. 6. Empty chatter lacks influence.</string>
+
+    <string name="yijing_hex_32_name">Duration</string>
+    <string name="yijing_hex_32_trigrams">Wind / Thunder</string>
+    <string name="yijing_hex_32_theme">Enduring rhythm · Steadfast direction</string>
+    <string name="yijing_hex_32_judgment">Wind and Thunder sustain each other in movement. Endure through living rhythm rather than rigid stagnation.</string>
+    <string name="yijing_hex_32_lines">1. Demanding instant results backfires. 2. Regrets vanish in moderation. 3. Fickle shifts bring embarrassment. 4. Effort in the wrong place yields nothing. 5. Faithful steadiness endures. 6. Restless agitation exhausts strength.</string>
+
+    <string name="yijing_hex_33_name">Retreat</string>
+    <string name="yijing_hex_33_trigrams">Mountain / Heaven</string>
+    <string name="yijing_hex_33_theme">Strategic withdrawal · Dignified distance</string>
+    <string name="yijing_hex_33_judgment">Retreat in time is strength, not defeat. Keep distance from encroaching chaos with dignity and calm.</string>
+    <string name="yijing_hex_33_lines">1. At the tail: lie low. 2. Hold fast like yellow oxhide. 3. Sever entanglements kindly. 4. Voluntary retreat brings freedom. 5. Friendly, composed withdrawal. 6. Cheerful detachment is spotless.</string>
+
+    <string name="yijing_hex_34_name">Power of the Great</string>
+    <string name="yijing_hex_34_trigrams">Heaven / Thunder</string>
+    <string name="yijing_hex_34_theme">Abundant force · Channel with ethics</string>
+    <string name="yijing_hex_34_judgment">Thunder rolls high in Heaven. True greatness never relies on brute force; align strength with rightful order.</string>
+    <string name="yijing_hex_34_lines">1. Power in the toes: wait. 2. Steadiness keeps fortune. 3. A ram entangles its horns by charging. 4. Obstacles open before calm strength. 5. Release stubbornness easily. 6. Neither forward nor back: reflect.</string>
+
+    <string name="yijing_hex_35_name">Progress</string>
+    <string name="yijing_hex_35_trigrams">Earth / Fire</string>
+    <string name="yijing_hex_35_theme">Dawn ascending · Recognized gifts</string>
+    <string name="yijing_hex_35_judgment">The sun rises clear over the Earth. Talents are welcomed and multiplied when shared with sincerity and poise.</string>
+    <string name="yijing_hex_35_lines">1. Advance calmly even if unrewarded yet. 2. Steady sincerity wins blessing. 3. Supported by collective trust. 4. Beware grasping like a hoarding squirrel. 5. Let go of gain/loss anxiety. 6. Correct inner flaws first.</string>
+
+    <string name="yijing_hex_36_name">Darkening of the Light</string>
+    <string name="yijing_hex_36_trigrams">Fire / Earth</string>
+    <string name="yijing_hex_36_theme">Veiled radiance · Quiet endurance</string>
+    <string name="yijing_hex_36_judgment">The sun sinks beneath the Earth. Shield your inner clarity behind tact and modesty when times are hostile.</string>
+    <string name="yijing_hex_36_lines">1. Lower wings and fast in silence. 2. Swift help rescues the wounded. 3. Clear disorder gradually. 4. Perceive the shadow and depart cleanly. 5. Hide wisdom beneath calm composure. 6. Darkness destroys itself at last.</string>
+
+    <string name="yijing_hex_37_name">The Family (The Clan)</string>
+    <string name="yijing_hex_37_trigrams">Fire / Wind</string>
+    <string name="yijing_hex_37_theme">Inner order · Words match deeds</string>
+    <string name="yijing_hex_37_judgment">Wind fans Fire from the hearth. Harmony begins in your inner circle when roles are clear and words align with deeds.</string>
+    <string name="yijing_hex_37_lines">1. Clear boundaries protect warmth. 2. Steady care at the hearth. 3. Firmness beats laxity. 4. Generous household flourishes. 5. Mutual love needs no fear. 6. Truth and dignity bring lasting order.</string>
+
+    <string name="yijing_hex_38_name">Opposition</string>
+    <string name="yijing_hex_38_trigrams">Lake / Fire</string>
+    <string name="yijing_hex_38_theme">Divergence · Find harmony in small things</string>
+    <string name="yijing_hex_38_judgment">Fire flares up while Lake flows down. In times of disagreement, seek common ground on modest, practical details.</string>
+    <string name="yijing_hex_38_lines">1. Do not chase what flees; it returns. 2. Meet informally in the lane. 3. Keep persisting despite friction. 4. Kindred spirit eases isolation. 5. Bite through misunderstanding. 6. Suspicion lifts into union.</string>
+
+    <string name="yijing_hex_39_name">Obstruction</string>
+    <string name="yijing_hex_39_trigrams">Water / Mountain</string>
+    <string name="yijing_hex_39_theme">Blocked pass · Turn inward &amp; seek counsel</string>
+    <string name="yijing_hex_39_judgment">Abyss before a steep Mountain. Pause, examine your own stance, and turn toward trusted allies in the south-west.</string>
+    <string name="yijing_hex_39_lines">1. Going meets barrier; waiting brings praise. 2. Loyal effort through hardship. 3. Return to support home base. 4. Gather allies before advancing. 5. Friends arrive in the crisis. 6. Return to serve the wise.</string>
+
+    <string name="yijing_hex_40_name">Deliverance</string>
+    <string name="yijing_hex_40_trigrams">Water / Thunder</string>
+    <string name="yijing_hex_40_theme">Storm breaks · Forgive &amp; act swiftly</string>
+    <string name="yijing_hex_40_judgment">Thunder and rain release pent-up tension. Pardoning minor faults and moving promptly restore simplicity.</string>
+    <string name="yijing_hex_40_lines">1. Quiet ease without blame. 2. Clear deceit with clean resolve. 3. Drop borrowed vanity. 4. Shed shallow company to draw true allies. 5. Inner liberation frees others. 6. Strike cleanly at the root obstacle.</string>
+
+    <string name="yijing_hex_41_name">Decrease</string>
+    <string name="yijing_hex_41_trigrams">Lake / Mountain</string>
+    <string name="yijing_hex_41_theme">Simplify · Essential devotion</string>
+    <string name="yijing_hex_41_judgment">Two simple bowls suffice when offered with sincere heart. Trim excess pride and clutter to nourish what matters.</string>
+    <string name="yijing_hex_41_lines">1. Help promptly, then step back. 2. Serve without losing integrity. 3. Three walking: find true focus. 4. Reduce flaws to welcome friends. 5. Generosity returns unasked. 6. Enrich others without depleting self.</string>
+
+    <string name="yijing_hex_42_name">Increase</string>
+    <string name="yijing_hex_42_trigrams">Thunder / Wind</string>
+    <string name="yijing_hex_42_theme">Generous expansion · Seize the tide</string>
+    <string name="yijing_hex_42_judgment">Wind and Thunder amplify one another. Share gains generously and commit boldly to worthy undertakings.</string>
+    <string name="yijing_hex_42_lines">1. Great ventures succeed now. 2. Unexpected support blesses patience. 3. Even setbacks serve sincerity. 4. Walk the middle path with clarity. 5. Kind heart asks no reward. 6. Selfish hoarding draws pushback.</string>
+
+    <string name="yijing_hex_43_name">Breakthrough (Resoluteness)</string>
+    <string name="yijing_hex_43_trigrams">Heaven / Lake</string>
+    <string name="yijing_hex_43_theme">Ripe truth · Clear resolution</string>
+    <string name="yijing_hex_43_judgment">Water rises high above Heaven, ready to burst. Speak truth openly and firmly, without resorting to brute aggression.</string>
+    <string name="yijing_hex_43_lines">1. Overeager steps stumble. 2. Stay watchful, calm at night. 3. Resolve inward conflict silently. 4. Listen humbly to guidance. 5. Uproot weeds gently and steadily. 6. Do not neglect the last trace.</string>
+
+    <string name="yijing_hex_44_name">Coming to Meet</string>
+    <string name="yijing_hex_44_trigrams">Wind / Heaven</string>
+    <string name="yijing_hex_44_theme">Sudden encounter · Healthy boundaries</string>
+    <string name="yijing_hex_44_judgment">Wind blows under Heaven, carrying unforeseen encounters. Stay discerning and set clear boundaries early.</string>
+    <string name="yijing_hex_44_lines">1. Restrain subtle drift early. 2. Contain excess quietly. 3. Guard against restless impulses. 4. Distant aloofness loses trust. 5. Wrap sweetness in humility. 6. Keep serene dignity.</string>
+
+    <string name="yijing_hex_45_name">Gathering Together (Massing)</string>
+    <string name="yijing_hex_45_trigrams">Earth / Lake</string>
+    <string name="yijing_hex_45_theme">Unified assembly · Prepare for surprises</string>
+    <string name="yijing_hex_45_judgment">Water gathers in a broad basin. Unite shared purpose around sincere leadership while preparing for unforeseen shifts.</string>
+    <string name="yijing_hex_45_lines">1. Reach out past hesitation. 2. Sincerity draws alignment. 3. Sighing passes when joining right peers. 4. Great good fortune without pride. 5. Patience wins over lingering doubt. 6. Honest emotion clears the air.</string>
+
+    <string name="yijing_hex_46_name">Pushing Upward</string>
+    <string name="yijing_hex_46_trigrams">Wind / Earth</string>
+    <string name="yijing_hex_46_theme">Organic growth · Step by step</string>
+    <string name="yijing_hex_46_judgment">Wood rises steadily from within Earth. Advance step by step with patience and seek mentors without fear.</string>
+    <string name="yijing_hex_46_lines">1. Confident rise welcomed from above. 2. Simple sincerity brings grace. 3. Effortless ascent through open ground. 4. Quiet service honors the summit. 5. Persevere step by step. 6. Rise with mindful awareness, not blindness.</string>
+
+    <string name="yijing_hex_47_name">Oppression (Exhaustion)</string>
+    <string name="yijing_hex_47_trigrams">Water / Lake</string>
+    <string name="yijing_hex_47_theme">Arid season · Quiet inner cheer</string>
+    <string name="yijing_hex_47_judgment">Lake drained beneath Water. Empty words persuade no one now; keep speech sparse and guard inner dignity.</string>
+    <string name="yijing_hex_47_lines">1. Leave gloomy stagnation behind. 2. Hold sincerity amid dry constraint. 3. Do not lean on thorns. 4. Help arrives slowly—persevere. 5. Quiet prayer brings slow relief. 6. Shed hesitation and move free.</string>
+
+    <string name="yijing_hex_48_name">The Well</string>
+    <string name="yijing_hex_48_trigrams">Wind / Water</string>
+    <string name="yijing_hex_48_theme">Living source · Tend the essentials</string>
+    <string name="yijing_hex_48_judgment">Towns change, yet the Well stays. Draw deeply from timeless wisdom and do not break the rope before reaching water.</string>
+    <string name="yijing_hex_48_lines">1. Muddy water draws no visitors. 2. Repair the cracked jug. 3. Clear water awaits recognition. 4. Line the well cleanly. 5. Pure cold spring nourishes all. 6. Keep the well uncovered for everyone.</string>
+
+    <string name="yijing_hex_49_name">Revolution (Molting)</string>
+    <string name="yijing_hex_49_trigrams">Fire / Lake</string>
+    <string name="yijing_hex_49_theme">Ripe metamorphosis · Own the change</string>
+    <string name="yijing_hex_49_judgment">Fire and Water reshape each other. Once the time is truly ripe, carry out deep renewal cleanly and win lasting trust.</string>
+    <string name="yijing_hex_49_lines">1. Do not act prematurely. 2. Wait for the full season, then transform. 3. Test plans thrice before moving. 4. Authentic mandate changes destiny. 5. The tiger changes coat clearly. 6. Noble inner renewal suffices now.</string>
+
+    <string name="yijing_hex_50_name">The Cauldron</string>
+    <string name="yijing_hex_50_trigrams">Wind / Fire</string>
+    <string name="yijing_hex_50_theme">Creative alchemy · Spiritual nourishment</string>
+    <string name="yijing_hex_50_judgment">Wood feeds Fire under the sacred vessel. Refine raw experience into wisdom, culture, and shared nourishment.</string>
+    <string name="yijing_hex_50_lines">1. Empty the old to welcome the new. 2. Rich substance stays protected. 3. Clean ears let the vessel be lifted. 4. Beware overloaded promises. 5. Golden handles hold steady truth. 6. Jade rings crown lasting success.</string>
+
+    <string name="yijing_hex_51_name">The Arousing (Thunder)</string>
+    <string name="yijing_hex_51_trigrams">Thunder / Thunder</string>
+    <string name="yijing_hex_51_theme">Sudden shock · Composed presence</string>
+    <string name="yijing_hex_51_judgment">Thunder claps twice! Shock rattles complacency, yet the composed spirit keeps hold of the sacred ladle without spilling a drop.</string>
+    <string name="yijing_hex_51_lines">1. Startle gives way to laughter. 2. Step back calmly from sudden loss. 3. Shock rouses decisive action. 4. Avoid getting bogged down. 5. Stay centered amid repeated waves. 6. Pause before reacting to distant noise.</string>
+
+    <string name="yijing_hex_52_name">Keeping Still (Mountain)</string>
+    <string name="yijing_hex_52_trigrams">Mountain / Mountain</string>
+    <string name="yijing_hex_52_theme">Inner silence · Rightful stillness</string>
+    <string name="yijing_hex_52_judgment">Stillness at the back dissolves ego noise. Know when to stop and when to move so spirit returns to its center.</string>
+    <string name="yijing_hex_52_lines">1. Still the toes before straying. 2. Calm restless calves. 3. Avoid forced, rigid suppression. 4. Keep the torso tranquil. 5. Measured speech spares regret. 6. Wholehearted stillness brings peace.</string>
+
+    <string name="yijing_hex_53_name">Development (Gradual Progress)</string>
+    <string name="yijing_hex_53_trigrams">Mountain / Wind</string>
+    <string name="yijing_hex_53_theme">Ordered unfolding · Patient roots</string>
+    <string name="yijing_hex_53_judgment">A tree grows slowly atop the Mountain. Step-by-step commitment and proper form build enduring harmony.</string>
+    <string name="yijing_hex_53_lines">1. Wild geese near shore: careful start. 2. Resting safely on solid rock. 3. Avoid over-aggressive push. 4. Find steady perch amid branches. 5. Patient loyalty blossoms at last. 6. High flight leaves luminous feathers.</string>
+
+    <string name="yijing_hex_54_name">The Marrying Maiden</string>
+    <string name="yijing_hex_54_trigrams">Lake / Thunder</string>
+    <string name="yijing_hex_54_theme">Secondary role · Clarify intent</string>
+    <string name="yijing_hex_54_judgment">Impulse ahead of structure risks imbalance. Clarify long-term terms and act humbly rather than forcing status.</string>
+    <string name="yijing_hex_54_lines">1. Quiet grace in modest footing. 2. Solitary clarity keeps faith. 3. Patience awaits proper standing. 4. Waiting yields a truer timing. 5. Inner worth outshines fine robes. 6. Empty forms lack substance.</string>
+
+    <string name="yijing_hex_55_name">Abundance (Fullness)</string>
+    <string name="yijing_hex_55_trigrams">Fire / Thunder</string>
+    <string name="yijing_hex_55_theme">High noon · Act without regret</string>
+    <string name="yijing_hex_55_judgment">Thunder and lightning at zenith. Shine like the midday sun without mourning future shadows; clarity and action peak now.</string>
+    <string name="yijing_hex_55_lines">1. Meet an equal partner briefly. 2. Trust truth even through eclipse. 3. Wait calmly when vision dims. 4. Clear away obstacles with allies. 5. Brilliance draws deserved honor. 6. Hoarding wealth isolates the home.</string>
+
+    <string name="yijing_hex_56_name">The Wanderer</string>
+    <string name="yijing_hex_56_trigrams">Mountain / Fire</string>
+    <string name="yijing_hex_56_theme">Passing traveler · Travel light &amp; tactful</string>
+    <string name="yijing_hex_56_judgment">Wildfire passes swiftly over the Mountain. On unfamiliar ground, stay humble, alert, and courteous without lingering in disputes.</string>
+    <string name="yijing_hex_56_lines">1. Petty fuss invites trouble. 2. Quiet lodging and loyal aid. 3. Harshness alienates hosts. 4. Guard gains with caution. 5. Gracious talent wins welcome. 6. Careless pride burns the nest.</string>
+
+    <string name="yijing_hex_57_name">The Gentle (The Penetrating Wind)</string>
+    <string name="yijing_hex_57_trigrams">Wind / Wind</string>
+    <string name="yijing_hex_57_theme">Patient persuasion · Steady breath</string>
+    <string name="yijing_hex_57_judgment">Wind follows wind continuously. Achieve lasting influence through gentle consistency and clear consultation.</string>
+    <string name="yijing_hex_57_lines">1. Replace hesitation with calm resolve. 2. Bring hidden doubts into daylight. 3. Overthinking paralyzes action. 4. Quiet tact achieves threefold gain. 5. Weigh before and after every change. 6. Lose clarity when probing too deep.</string>
+
+    <string name="yijing_hex_58_name">The Joyous (Lake)</string>
+    <string name="yijing_hex_58_trigrams">Lake / Lake</string>
+    <string name="yijing_hex_58_theme">Sincere joy · Mutual encouragement</string>
+    <string name="yijing_hex_58_judgment">Two lakes replenish each other. True joy is rooted within and thrives through honest friendship and shared learning.</string>
+    <string name="yijing_hex_58_lines">1. Contentment without dependence. 2. Sincere joy leaves no regret. 3. Pleasure chased externally disappoints. 4. Weigh joy calmly against principle. 5. Beware smooth flattery. 6. Drawn by fleeting distraction.</string>
+
+    <string name="yijing_hex_59_name">Dispersion (Dissolution)</string>
+    <string name="yijing_hex_59_trigrams">Water / Wind</string>
+    <string name="yijing_hex_59_theme">Melt rigidity · Reunite around essence</string>
+    <string name="yijing_hex_59_judgment">Wind skims over Water, breaking winter ice. Dissolve ego barriers and stale rigidity so shared purpose can flow again.</string>
+    <string name="yijing_hex_59_lines">1. Swift aid heals division early. 2. Seek steady inner refuge. 3. Let go of narrow self-interest. 4. Scatter small cliques for a greater union. 5. Clear vision rallies all. 6. Step clear of lingering hurt.</string>
+
+    <string name="yijing_hex_60_name">Limitation</string>
+    <string name="yijing_hex_60_trigrams">Lake / Water</string>
+    <string name="yijing_hex_60_theme">Healthy measure · Sustainable rhythm</string>
+    <string name="yijing_hex_60_judgment">Water held calmly within the Lake. Clear boundaries protect energy, yet overly harsh austerity cannot endure.</string>
+    <string name="yijing_hex_60_lines">1. Know when to remain inside. 2. Miss not the open door. 3. Lack of restraint brings sighs. 4. Natural economy brings calm. 5. Sweet, balanced measure wins trust. 6. Bitter rigidity fails.</string>
+
+    <string name="yijing_hex_61_name">Inner Truth</string>
+    <string name="yijing_hex_61_trigrams">Lake / Wind</string>
+    <string name="yijing_hex_61_theme">Sincere center · Unforced resonance</string>
+    <string name="yijing_hex_61_judgment">Wind blows over a tranquil Lake. Heartfelt sincerity moves even the most guarded situations without coercion.</string>
+    <string name="yijing_hex_61_lines">1. Calm preparation builds quiet trust. 2. A crane calls and its young answer. 3. Moods swing when anchored outside. 4. Let go of factional attachment. 5. Pure loyalty binds hearts. 6. Empty words cannot fly high.</string>
+
+    <string name="yijing_hex_62_name">Preponderance of the Small</string>
+    <string name="yijing_hex_62_trigrams">Mountain / Thunder</string>
+    <string name="yijing_hex_62_theme">Care for details · Humble flight</string>
+    <string name="yijing_hex_62_judgment">The flying bird should not soar too high; keep close to the nest. Honor modest details, economy, and humility.</string>
+    <string name="yijing_hex_62_lines">1. Avoid reckless early flight. 2. Respect boundaries and pass quietly. 3. Guard against careless exposure. 4. Meet obstacles with gentle patience. 5. Dense clouds wait for aid. 6. Overreaching misses the mark.</string>
+
+    <string name="yijing_hex_63_name">After Completion</string>
+    <string name="yijing_hex_63_trigrams">Water / Fire</string>
+    <string name="yijing_hex_63_theme">Harmony achieved · Guard against complacency</string>
+    <string name="yijing_hex_63_judgment">Every line stands in proper place. Because perfection begins to shift once reached, stay alert and maintain order early.</string>
+    <string name="yijing_hex_63_lines">1. Brake the wheels, wet the fox\'s tail: caution. 2. What is lost returns in due time. 3. Choose trustworthy partners for long tasks. 4. Watch daily for small leaks. 5. Sincere simplicity beats grand show. 6. Do not linger carelessly in deep water.</string>
+
+    <string name="yijing_hex_64_name">Before Completion</string>
+    <string name="yijing_hex_64_trigrams">Fire / Water</string>
+    <string name="yijing_hex_64_theme">Final threshold · Careful discernment</string>
+    <string name="yijing_hex_64_judgment">The young fox nearly crosses the ice. Victory stands just ahead—keep steady attention until the very last step.</string>
+    <string name="yijing_hex_64_lines">1. Wetting the tail: don\'t rush prematurely. 2. Hold the brakes with patience. 3. Gather strength before the crossing. 4. Steadfast resolve clears obstacles. 5. Truth radiates noble light. 6. Celebrate calmly without losing composure.</string>
+</resources>

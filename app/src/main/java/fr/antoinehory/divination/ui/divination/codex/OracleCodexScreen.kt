@@ -57,6 +57,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.divination.tarot.TarotMinorCardCanvas
+import fr.antoinehory.divination.ui.divination.yijing.YiJingPolarityLinesCanvas
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumGold
@@ -105,6 +106,8 @@ fun OracleCodexScreen(
                 item.literal.contains(normalizedQuery, ignoreCase = true) ||
                 item.keywords.contains(normalizedQuery, ignoreCase = true) ||
                 item.upright.contains(normalizedQuery, ignoreCase = true) ||
+                item.entry.order.toString() == normalizedQuery ||
+                "#${item.entry.order}" == normalizedQuery ||
                 (item.entry.phoneticBadge?.contains(normalizedQuery, ignoreCase = true) == true)
         }.map { it.entry }
     }
@@ -365,7 +368,13 @@ private fun CodexSymbolTile(
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        if (entry.tarotMinorSuit != null && entry.tarotMinorRank != null) {
+        if (entry.yijingLines != null) {
+            YiJingPolarityLinesCanvas(
+                linesYang = entry.yijingLines,
+                accentColor = OrakniumGold,
+                modifier = Modifier.size(width = 40.dp, height = 40.dp)
+            )
+        } else if (entry.tarotMinorSuit != null && entry.tarotMinorRank != null) {
             TarotMinorCardCanvas(
                 suit = entry.tarotMinorSuit,
                 rank = entry.tarotMinorRank,

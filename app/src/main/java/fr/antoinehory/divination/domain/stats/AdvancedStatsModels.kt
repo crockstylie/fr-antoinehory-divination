@@ -152,6 +152,15 @@ data class TarotAdvancedStats(
     val spreadFormatBar: List<HorizontalBarItem>
 )
 
+data class YiJingAdvancedStats(
+    val trigramRadar: RadarChartData,
+    val yinYangBar: StackedBarData,
+    val stabilityBar: StackedBarData,
+    val mutantCountHistogram: HistogramData,
+    val topHexagramsBar: List<HorizontalBarItem>,
+    val mutationTrend: TrendSeriesData
+)
+
 /**
  * Complete domain-level analytics output across global hub and individual modules.
  */
@@ -160,6 +169,7 @@ data class AdvancedStatsSummary(
     val globalStats: GlobalAdvancedStats,
     val runesStats: RunesAdvancedStats?,
     val tarotStats: TarotAdvancedStats? = null,
+    val yijingStats: YiJingAdvancedStats? = null,
     val magicBallStats: MagicBallAdvancedStats?,
     val coinFlipStats: CoinFlipAdvancedStats?,
     val rpsStats: RpsAdvancedStats?,

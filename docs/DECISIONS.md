@@ -128,3 +128,14 @@
   3. **Guidance d'Intention pendant la pioche (`Lot UX-5`)** : ajout de `intentionPromptResKey` à `SpreadDefinition` et du composant repliable `OracleIntentionGuidanceCard` intégré dans `InteractiveDrawTray` (Runes) et `TarotDrawTray` (Tarot), localisé dans les 5 langues et imposé comme standard pour `D2 → D9`.
 - **Conséquences** : Empreinte APK maîtrisée malgré 78 cartes localisées et inspectables dans le Codex, zéro migration Room supplémentaire, et expérience de pioche guidée adaptée à chaque art et tirage.
 
+---
+
+## ADR-019 : Module Yi Jing (64 Hexagrammes du Roi Wen), Probabilités Pièces/Achillée & Stockage `YiJingLineSymbol` (`Lot D2`)
+- **Date** : 2026-12-07
+- **Contexte** : Intégrer le Yi Jing complet (8 Trigrammes *Ba Gua* + 64 Hexagrammes du Roi Wen, méthodes 3 Pièces et 49 Baguettes d'Achillée, traits mutants `6/7/8/9`, hexagrammes muté/nucléaire/opposé) dans l'Oracle Engine sans ajouter de migration Room ni 64 fichiers XML de vecteurs.
+- **Décision** :
+  1. **Modélisation des tirages par 6 traits (`YiJingLineSymbol` `LINE_6..LINE_9`)** dans `domain/divination/yijing/` : permet de persister chaque consultation dans `divination_readings` (`systemType = "YIJING"`, 6 entrées ordonnées `slotIndex = 0..5`) et de recalculer de façon déterministe à la relecture l'hexagramme initial, l'hexagramme de perspective, le nucléaire (`2-3-4 / 3-4-5`), l'opposé et la règle classique `0..6` traits mutants sans migration Room.
+  2. **Probabilités authentiques & Entropie SHA-256** : `CastYiJingLineUseCase` implémente les cotes symétriques des 3 Pièces (`1/8, 3/8, 3/8, 1/8`) et asymétriques des 49 Baguettes d'Achillée (`1/16, 5/16, 7/16, 3/16`), pilotées par `EntropyCollector` en mode *Trait par trait* (`Tap`/`Shake`) ou *Tirage Éclair*.
+  3. **Rendu Canvas mis en cache & Codex 72 entrées** : `YiJingHexagramCanvas` (`drawWithCache`) trace dynamiquement les traits de bas en haut avec césure de trigramme et marqueurs mutants (`×`/`○`) ; `YiJingCodexProvider` expose les 8 Trigrammes + 64 Hexagrammes (avec recherche exacte par numéro Roi Wen) dans `OracleCodexScreen`.
+- **Conséquences** : Base Room stable en `version = 4`, zéro asset XML redondant pour les 64 figures, analytics complets (`Ba Gua` 8 axes, Yin/Yang, Stables/Mutants, histogramme `0..6`, évolution des mutations) et couverture de tests JVM complète.
+

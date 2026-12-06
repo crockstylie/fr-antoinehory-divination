@@ -71,6 +71,7 @@ class SettingsViewModel @Inject constructor(
                     when (target.gameType) {
                         GameType.RUNES -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.RUNES)
                         GameType.TAROT -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.TAROT)
+                        GameType.YIJING -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.YIJING)
                         else -> Unit
                     }
                 }

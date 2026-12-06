@@ -199,18 +199,18 @@ flowchart TB
 ### Lot D2 — Yi Jing (Livre des Mutations — 64 Hexagrammes)
 **Specs :** [`YIJING_HEXAGRAMMES_REFERENCE.md`](./docs/yijing/YIJING_HEXAGRAMMES_REFERENCE.md) • [`YIJING_TIRAGES_ET_SYNTHESE.md`](./docs/yijing/YIJING_TIRAGES_ET_SYNTHESE.md)
 
-- [ ] **D2.1 — Domaine Pur Kotlin (`domain/divination/yijing/`)** :
-  - `YiJingLine` (`6` Vieux Yin, `7` Jeune Yang, `8` Jeune Yin, `9` Vieux Yang), `Trigram` (8 *Ba Gua*), `Hexagram` (64 figures + table Roi Wen `8×8`).
+- [x] **D2.1 — Domaine Pur Kotlin (`domain/divination/yijing/`)** :
+  - `YiJingLineValue` (`6` Vieux Yin, `7` Jeune Yang, `8` Jeune Yin, `9` Vieux Yang), `YiJingTrigram` (8 *Ba Gua*), `YiJingHexagram` (64 figures + table Roi Wen `8×8`).
   - `CastYiJingLineUseCase` gérant les probabilités exactes **3 Pièces (`1/8, 3/8, 3/8, 1/8`)** et **Baguettes d'Achillée (`1/16, 5/16, 7/16, 3/16`)**.
   - Calcul déterministe de l'hexagramme initial, muté (perspective), **nucléaire** (`2-3-4 / 3-4-5`) et **opposé**, plus `InterpretYiJingReadingUseCase` (règle selon le nombre de traits mutants `0..6`).
-- [ ] **D2.2 — Assets & Localisation** :
-  - `YiJingHexagramCanvas` (`drawWithCache`, tracé animé de bas en haut + marqueurs mutants `×`/`○`), `ic_yijing_bagua.xml`, sapèques chinoises & tiges d'achillée.
-  - `strings_yijing.xml` (64 hexagrammes : nom, Jugement, Grande Image, lignes) dans les 5 locales.
-- [ ] **D2.3 — UI, Codex, Stats & Recette** :
-  - `GameType.YIJING`, persistance `divination_readings` (`systemType = "YIJING"`), `YiJingDrawScreen` (`Tap/Shake` trait par trait ou éclair).
+- [x] **D2.2 — Assets & Localisation** :
+  - `YiJingHexagramCanvas` (`drawWithCache`, tracé animé de bas en haut + marqueurs mutants `×`/`○`), `ic_yijing_bagua.xml`, sapèques chinoises (`ic_yijing_coin_yang/yin.xml`) & tiges d'achillée (`ic_yijing_stalks.xml`).
+  - `strings_yijing.xml` (8 trigrammes + 64 hexagrammes : nom, Jugement, Grande Image, 6 lignes) dans les 5 locales.
+- [x] **D2.3 — UI, Codex, Stats & Recette** :
+  - `GameType.YIJING`, persistance `divination_readings` (`systemType = "YIJING"`), `YiJingDrawScreen` (`Tap/Shake` trait par trait ou éclair) + guidance d'intention (`UX-5`).
   - **Codex & Lore (`UX-3`)** : explorateur des 8 Trigrammes & 64 Hexagrammes (recherche par numéro Roi Wen ou trigrammes sup./inf.), pop-up détaillé (Jugement, Grande Image, 6 traits) + guide *Histoire & Méthode (Pièces / Achillée)*.
-  - **Stats (`UX-4`)** : *Graphe Araignée* des 8 Trigrammes (*Ba Gua*), *Barre empilée* ratio Yang vs Yin & traits stables vs mutants (`6/9`), *Histogramme* du nombre de traits mutants par tirage (`0..6`), *Courbe* d'évolution.
-  - Tests `YiJingDomainTest` (validation des 64 index Roi Wen, nucléaires, probabilités), `YiJingDrawViewModelTest`, `lintDebug`, `assembleRelease`.
+  - **Stats (`UX-4`)** : *Graphe Araignée* des 8 Trigrammes (*Ba Gua*), *Barre empilée* ratio Yang vs Yin & traits stables vs mutants (`6/9`), *Histogramme* du nombre de traits mutants par tirage (`0..6`), *Courbe* d'intensité des mutations.
+  - Tests `YiJingDomainTest` (validation des 64 index Roi Wen, nucléaires, probabilités, règles `0..6`), `YiJingDrawViewModelTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `lintDebug`, `assembleRelease`.
 
 ---
 

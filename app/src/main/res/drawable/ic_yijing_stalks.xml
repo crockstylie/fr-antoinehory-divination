@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Left bundle of yarrow stalks -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M13,38 L19,10 M17,39 L22,9 M21,40 L25,10"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <!-- Right bundle of yarrow stalks -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M27,40 L31,10 M31,39 L35,11 M35,38 L38,13"
+        android:strokeColor="#5CE1E6"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <!-- Binding / division band -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M14,26 L36,26"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeAlpha="0.65"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+</vector>

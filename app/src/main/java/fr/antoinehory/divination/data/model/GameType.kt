@@ -18,7 +18,9 @@ enum class GameType {
     /** Represents the Viking Runes divination spread. */
     RUNES,
     /** Represents the Tarot de Marseille divination spread. */
-    TAROT
+    TAROT,
+    /** Represents the Yi Jing (Book of Changes) 64-hexagram divination. */
+    YIJING
 }
 
 /**
@@ -33,4 +35,5 @@ val GameType.displayNameResourceId: Int
         GameType.ROCK_PAPER_SCISSORS -> R.string.rps_screen_title
         GameType.RUNES -> R.string.runes_screen_title
         GameType.TAROT -> R.string.tarot_screen_title
+        GameType.YIJING -> R.string.yijing_screen_title
     }

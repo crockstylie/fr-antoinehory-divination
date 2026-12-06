@@ -20,6 +20,9 @@ import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.domain.divination.tarot.TarotCodexProvider
 import fr.antoinehory.divination.domain.divination.tarot.TarotRank
 import fr.antoinehory.divination.domain.divination.tarot.TarotSuit
+import fr.antoinehory.divination.domain.divination.yijing.YiJingCodexProvider
+import fr.antoinehory.divination.domain.divination.yijing.YiJingHexagram
+import fr.antoinehory.divination.domain.divination.yijing.YiJingTrigram
 import fr.antoinehory.divination.ui.divination.runes.drawableRes
 import fr.antoinehory.divination.ui.divination.runes.keywordsRes
 import fr.antoinehory.divination.ui.divination.runes.literalRes
@@ -32,6 +35,13 @@ import fr.antoinehory.divination.ui.divination.tarot.literalRes
 import fr.antoinehory.divination.ui.divination.tarot.nameRes
 import fr.antoinehory.divination.ui.divination.tarot.reversedRes
 import fr.antoinehory.divination.ui.divination.tarot.uprightRes
+import fr.antoinehory.divination.ui.divination.yijing.imageRes
+import fr.antoinehory.divination.ui.divination.yijing.judgmentRes
+import fr.antoinehory.divination.ui.divination.yijing.linesRes
+import fr.antoinehory.divination.ui.divination.yijing.nameRes
+import fr.antoinehory.divination.ui.divination.yijing.qualityRes
+import fr.antoinehory.divination.ui.divination.yijing.themeRes
+import fr.antoinehory.divination.ui.divination.yijing.trigramsRes
 
 @Immutable
 data class ResolvedOracleLore(
@@ -66,7 +76,10 @@ data class ResolvedCodexEntry(
     val canBeReversed: Boolean,
     val nameFormatArgs: List<Int> = emptyList(),
     val tarotMinorSuit: TarotSuit? = null,
-    val tarotMinorRank: TarotRank? = null
+    val tarotMinorRank: TarotRank? = null,
+    val yijingLines: List<Boolean>? = null,
+    @param:StringRes val uprightTitleOverrideRes: Int? = null,
+    @param:StringRes val secondaryTitleOverrideRes: Int? = null
 )
 
 @Immutable
@@ -117,6 +130,12 @@ fun OracleLoreInfo.resolveUiResources(): ResolvedOracleLore = when (system) {
         rulesSummaryRes = R.string.codex_tarot_lore_rules,
         tipsRes = R.string.codex_tarot_lore_tips
     )
+    DivinationSystem.YIJING -> ResolvedOracleLore(
+        historyRes = R.string.codex_yijing_lore_history,
+        usageGuideRes = R.string.codex_yijing_lore_usage,
+        rulesSummaryRes = R.string.codex_yijing_lore_rules,
+        tipsRes = R.string.codex_yijing_lore_tips
+    )
 }
 
 fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodexEntry? = when (system) {
@@ -138,11 +157,20 @@ fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodex
             categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.TAROT, domainEntry.categoryId)
         )
     }
+    DivinationSystem.YIJING -> {
+        val catalog = YiJingCodexProvider.buildCatalog()
+        val domainEntry = catalog.entries.firstOrNull { it.id == symbolId } ?: return null
+        domainEntry.resolveUiResources(
+            system = DivinationSystem.YIJING,
+            categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.YIJING, domainEntry.categoryId)
+        )
+    }
 }
 
 fun resolveCatalogTitleRes(system: DivinationSystem): Int = when (system) {
     DivinationSystem.RUNES -> R.string.codex_runes_title
     DivinationSystem.TAROT -> R.string.codex_tarot_title
+    DivinationSystem.YIJING -> R.string.codex_yijing_title
 }
 
 private fun OracleCodexCategory.resolveCategory(system: DivinationSystem): ResolvedCodexCategory =
@@ -165,6 +193,18 @@ private fun resolveCategoryLabelRes(system: DivinationSystem, categoryId: String
         TarotSuit.COUPES.name -> R.string.codex_tarot_cat_coupes
         TarotSuit.EPEES.name -> R.string.codex_tarot_cat_epees
         TarotSuit.DENIERS.name -> R.string.codex_tarot_cat_deniers
+        else -> R.string.codex_filter_all
+    }
+    DivinationSystem.YIJING -> when (categoryId) {
+        YiJingCodexProvider.CATEGORY_TRIGRAMS -> R.string.codex_yijing_cat_trigrams
+        YiJingTrigram.QIAN.name -> R.string.codex_yijing_cat_qian
+        YiJingTrigram.KUN.name -> R.string.codex_yijing_cat_kun
+        YiJingTrigram.ZHEN.name -> R.string.codex_yijing_cat_zhen
+        YiJingTrigram.KAN.name -> R.string.codex_yijing_cat_kan
+        YiJingTrigram.GEN.name -> R.string.codex_yijing_cat_gen
+        YiJingTrigram.XUN.name -> R.string.codex_yijing_cat_xun
+        YiJingTrigram.LI.name -> R.string.codex_yijing_cat_li
+        YiJingTrigram.DUI.name -> R.string.codex_yijing_cat_dui
         else -> R.string.codex_filter_all
     }
 }
@@ -232,6 +272,52 @@ private fun OracleCodexEntry.resolveUiResources(
                 nameFormatArgs = listOf(card.rank.nameRes, card.suit.nameRes),
                 tarotMinorSuit = card.suit,
                 tarotMinorRank = card.rank
+            )
+        }
+    }
+    DivinationSystem.YIJING -> {
+        if (id.startsWith("TRIGRAM_")) {
+            val trigram = YiJingTrigram.fromId(id.removePrefix("TRIGRAM_")) ?: return null
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = R.drawable.ic_yijing_bagua,
+                nameRes = trigram.nameRes,
+                literalRes = trigram.imageRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = resolveElementRes(elementKey),
+                polarityRes = null,
+                keywordsRes = trigram.qualityRes,
+                uprightRes = trigram.qualityRes,
+                reversedRes = null,
+                canBeReversed = false,
+                yijingLines = trigram.linesBinary,
+                uprightTitleOverrideRes = R.string.codex_yijing_judgment_section
+            )
+        } else {
+            val hex = YiJingHexagram.fromId(id) ?: return null
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = R.drawable.ic_yijing_bagua,
+                nameRes = hex.nameRes,
+                literalRes = hex.trigramsRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = resolveElementRes(elementKey),
+                polarityRes = null,
+                keywordsRes = hex.themeRes,
+                uprightRes = hex.judgmentRes,
+                reversedRes = hex.linesRes,
+                canBeReversed = false,
+                yijingLines = hex.linesBinary,
+                uprightTitleOverrideRes = R.string.codex_yijing_judgment_section,
+                secondaryTitleOverrideRes = R.string.codex_yijing_lines_section
             )
         }
     }

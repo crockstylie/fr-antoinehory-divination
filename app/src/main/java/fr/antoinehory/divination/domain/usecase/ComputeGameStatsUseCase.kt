@@ -76,7 +76,7 @@ class ComputeGameStatsUseCase @Inject constructor() {
                         )
                     )
                 }
-            } else if (gameType == GameType.RUNES || gameType == GameType.TAROT) {
+            } else if (gameType == GameType.RUNES || gameType == GameType.TAROT || gameType == GameType.YIJING) {
                 val spreadCounts = mutableMapOf<String, Int>()
                 logsForGameType.forEach { log ->
                     val spreadKey = log.result.substringBefore(':').trim().ifEmpty { log.result }

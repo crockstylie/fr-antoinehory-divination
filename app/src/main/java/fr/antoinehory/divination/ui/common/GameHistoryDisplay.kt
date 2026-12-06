@@ -35,6 +35,9 @@ import fr.antoinehory.divination.ui.divination.runes.titleRes
 import fr.antoinehory.divination.ui.divination.tarot.nameRes
 import fr.antoinehory.divination.ui.divination.tarot.parseTarotLaunchLogResult
 import fr.antoinehory.divination.ui.divination.tarot.titleRes
+import fr.antoinehory.divination.ui.divination.yijing.nameRes
+import fr.antoinehory.divination.ui.divination.yijing.parseYiJingLaunchLogResult
+import fr.antoinehory.divination.ui.divination.yijing.titleRes
 import fr.antoinehory.divination.ui.theme.OrakniumGold
 import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
 import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
@@ -113,6 +116,22 @@ fun defaultLogResultFormatter(): LogResultFormatter {
                         if (reversed) "$name ↓" else name
                     }
                     "$spreadTitle: $cardNames"
+                } else {
+                    logResult
+                }
+            }
+            GameType.YIJING -> {
+                val parsed = parseYiJingLaunchLogResult(logResult)
+                if (parsed.initialHexagram != null) {
+                    val methodLabel = parsed.method?.let { resources.getString(it.titleRes) }
+                    val initLabel = "#${parsed.initialHexagram.number} ${resources.getString(parsed.initialHexagram.nameRes)}"
+                    val hexPart = if (parsed.mutatedHexagram != null) {
+                        val mutLabel = "#${parsed.mutatedHexagram.number} ${resources.getString(parsed.mutatedHexagram.nameRes)}"
+                        "$initLabel → $mutLabel"
+                    } else {
+                        initLabel
+                    }
+                    if (methodLabel != null) "$methodLabel: $hexPart" else hexPart
                 } else {
                     logResult
                 }

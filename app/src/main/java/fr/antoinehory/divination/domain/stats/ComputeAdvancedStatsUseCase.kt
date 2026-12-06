@@ -11,6 +11,10 @@ import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneElement
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.domain.divination.tarot.TarotElement
+import fr.antoinehory.divination.domain.divination.yijing.YiJingHexagram
+import fr.antoinehory.divination.domain.divination.yijing.YiJingLineSymbol
+import fr.antoinehory.divination.domain.divination.yijing.YiJingLineValue
+import fr.antoinehory.divination.domain.divination.yijing.YiJingTrigram
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -71,6 +75,11 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             tarotReadings = filteredReadings.filter { it.systemType == DivinationSystem.TAROT.name }
         )
 
+        val yijingStats = computeYiJingStats(
+            yijingLogs = filteredLogs.filter { it.gameType == GameType.YIJING },
+            yijingReadings = filteredReadings.filter { it.systemType == DivinationSystem.YIJING.name }
+        )
+
         val magicBallStats = computeMagicBallStats(
             logs = filteredLogs.filter { it.gameType == GameType.MAGIC_EIGHT_BALL }
         )
@@ -93,6 +102,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             globalStats = globalStats,
             runesStats = runesStats,
             tarotStats = tarotStats,
+            yijingStats = yijingStats,
             magicBallStats = magicBallStats,
             coinFlipStats = coinFlipStats,
             rpsStats = rpsStats,
@@ -129,7 +139,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
         )
 
         val divinationCount = filteredLogs.count {
-            it.gameType == GameType.RUNES || it.gameType == GameType.TAROT
+            it.gameType == GameType.RUNES || it.gameType == GameType.TAROT || it.gameType == GameType.YIJING
         }
         val miniGameCount = filteredLogs.size - divinationCount
         val total = filteredLogs.size.coerceAtLeast(1)
@@ -156,7 +166,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
 
         // Hub Pole Radar: 4 axes (Oracles, Casting, Stars & Numbers, Mini-Games)
         val oraclesCount = filteredLogs.count {
-            it.gameType == GameType.RUNES || it.gameType == GameType.TAROT
+            it.gameType == GameType.RUNES || it.gameType == GameType.TAROT || it.gameType == GameType.YIJING
         }.toFloat()
         val castingCount = 0f
         val starsNumbersCount = 0f
@@ -275,6 +285,23 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                         }
                         elementCounts[mapped] = (elementCounts[mapped] ?: 0) + 1
                         totalSymbols++
+                    }
+                }
+                DivinationSystem.YIJING.name -> {
+                    val records = DrawnItemsJsonCodec.decode(entity.drawnItemsJson).sortedBy { it.slotIndex }
+                    val lines = records.mapNotNull { YiJingLineSymbol.fromId(it.symbolId)?.value }
+                    if (lines.size == 6) {
+                        val hex = YiJingHexagram.fromSixLines(lines.map { it.isYang })
+                        listOf(hex.lowerTrigram, hex.upperTrigram).forEach { trigram ->
+                            val mapped = when (trigram.elementKey) {
+                                "FIRE" -> RuneElement.FIRE
+                                "EARTH" -> RuneElement.EARTH
+                                "AIR" -> RuneElement.AIR
+                                else -> RuneElement.WATER
+                            }
+                            elementCounts[mapped] = (elementCounts[mapped] ?: 0) + 1
+                            totalSymbols++
+                        }
                     }
                 }
             }
@@ -560,6 +587,151 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             fluidityTrend = fluidityTrend,
             topCardsBar = topCardsBar,
             spreadFormatBar = spreadFormatBar
+        )
+    }
+
+    private fun computeYiJingStats(
+        yijingLogs: List<LaunchLog>,
+        yijingReadings: List<DivinationReadingEntity>
+    ): YiJingAdvancedStats? {
+        if (yijingLogs.isEmpty() && yijingReadings.isEmpty()) return null
+
+        val trigramCounts = YiJingTrigram.entries.associateWith { 0 }.toMutableMap()
+        val hexagramCounts = mutableMapOf<YiJingHexagram, Int>()
+        val mutantHistogramCounts = (0..6).associateWith { 0 }.toMutableMap()
+        var yangCount = 0
+        var yinCount = 0
+        var stableCount = 0
+        var mutantCount = 0
+        val mutationTrendPoints = mutableListOf<TrendPoint>()
+
+        fun recordLines(lines: List<YiJingLineValue>, pointKey: String, pointLabel: String) {
+            val hex = YiJingHexagram.fromSixLines(lines.map { it.isYang })
+            hexagramCounts[hex] = (hexagramCounts[hex] ?: 0) + 1
+            trigramCounts[hex.lowerTrigram] = (trigramCounts[hex.lowerTrigram] ?: 0) + 1
+            trigramCounts[hex.upperTrigram] = (trigramCounts[hex.upperTrigram] ?: 0) + 1
+
+            var mutantsInReading = 0
+            lines.forEach { line ->
+                if (line.isYang) yangCount++ else yinCount++
+                if (line.isMutant) {
+                    mutantCount++
+                    mutantsInReading++
+                } else {
+                    stableCount++
+                }
+            }
+            mutantHistogramCounts[mutantsInReading] = (mutantHistogramCounts[mutantsInReading] ?: 0) + 1
+            mutationTrendPoints.add(
+                TrendPoint(
+                    key = pointKey,
+                    label = pointLabel,
+                    value = mutantsInReading.toFloat()
+                )
+            )
+        }
+
+        if (yijingReadings.isNotEmpty()) {
+            yijingReadings.forEachIndexed { idx, entity ->
+                val records = DrawnItemsJsonCodec.decode(entity.drawnItemsJson).sortedBy { it.slotIndex }
+                val lines = records.mapNotNull { YiJingLineSymbol.fromId(it.symbolId)?.value }
+                if (lines.size == 6) {
+                    recordLines(
+                        lines = lines,
+                        pointKey = "yijing_reading_${entity.id}_$idx",
+                        pointLabel = "#${idx + 1}"
+                    )
+                }
+            }
+        } else {
+            yijingLogs.forEachIndexed { idx, log ->
+                val parts = log.result.split(':')
+                val digits = parts.getOrNull(2).orEmpty()
+                val lines = digits.mapNotNull { ch ->
+                    ch.digitToIntOrNull()?.let { YiJingLineValue.fromNumeric(it) }
+                }
+                if (lines.size == 6) {
+                    recordLines(
+                        lines = lines,
+                        pointKey = "yijing_log_${log.id}_$idx",
+                        pointLabel = "#${idx + 1}"
+                    )
+                } else {
+                    val hexId = parts.getOrNull(1)?.substringBefore("->")
+                    val hex = hexId?.let { YiJingHexagram.fromId(it) }
+                    if (hex != null) {
+                        hexagramCounts[hex] = (hexagramCounts[hex] ?: 0) + 1
+                        trigramCounts[hex.lowerTrigram] = (trigramCounts[hex.lowerTrigram] ?: 0) + 1
+                        trigramCounts[hex.upperTrigram] = (trigramCounts[hex.upperTrigram] ?: 0) + 1
+                    }
+                }
+            }
+        }
+
+        val maxTrigram = trigramCounts.values.maxOrNull()?.toFloat()?.coerceAtLeast(1f) ?: 1f
+        val trigramRadar = RadarChartData(
+            axes = YiJingTrigram.entries.map { trigram ->
+                RadarAxisValue(trigram.name, trigram.name, (trigramCounts[trigram] ?: 0).toFloat())
+            },
+            maxValue = maxTrigram
+        )
+
+        val totalPolarity = (yangCount + yinCount).coerceAtLeast(1)
+        val yinYangBar = StackedBarData(
+            listOf(
+                StackedBarSegment("YANG", "YANG", yangCount, (yangCount.toFloat() / totalPolarity) * 100f),
+                StackedBarSegment("YIN", "YIN", yinCount, (yinCount.toFloat() / totalPolarity) * 100f)
+            )
+        )
+
+        val totalStability = (stableCount + mutantCount).coerceAtLeast(1)
+        val stabilityBar = StackedBarData(
+            listOf(
+                StackedBarSegment("STABLE", "STABLE", stableCount, (stableCount.toFloat() / totalStability) * 100f),
+                StackedBarSegment("MUTANT", "MUTANT", mutantCount, (mutantCount.toFloat() / totalStability) * 100f)
+            )
+        )
+
+        val readingsCount = mutationTrendPoints.size
+        val meanMutants = if (readingsCount > 0) mutantCount.toFloat() / readingsCount.toFloat() else null
+        val mutantCountHistogram = HistogramData(
+            bins = (0..6).map { count ->
+                HistogramBin(
+                    key = "mut_$count",
+                    label = count.toString(),
+                    count = mutantHistogramCounts[count] ?: 0
+                )
+            },
+            mean = meanMutants
+        )
+
+        val totalHexes = hexagramCounts.values.sum().coerceAtLeast(1)
+        val topHexagramsBar = hexagramCounts.entries
+            .sortedWith(compareByDescending<Map.Entry<YiJingHexagram, Int>> { it.value }.thenBy { it.key.number })
+            .take(6)
+            .map { (hex, count) ->
+                HorizontalBarItem(
+                    key = hex.id,
+                    label = hex.id,
+                    count = count,
+                    percentage = (count.toFloat() / totalHexes) * 100f
+                )
+            }
+
+        val mutationTrend = TrendSeriesData(
+            points = mutationTrendPoints.takeLast(12),
+            minValue = 0f,
+            maxValue = 6f,
+            referenceLineValue = 1.5f
+        )
+
+        return YiJingAdvancedStats(
+            trigramRadar = trigramRadar,
+            yinYangBar = yinYangBar,
+            stabilityBar = stabilityBar,
+            mutantCountHistogram = mutantCountHistogram,
+            topHexagramsBar = topHexagramsBar,
+            mutationTrend = mutationTrend
         )
     }
 

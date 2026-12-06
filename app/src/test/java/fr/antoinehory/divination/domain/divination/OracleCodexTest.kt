@@ -8,6 +8,8 @@ import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneCodexProvider
 import fr.antoinehory.divination.domain.divination.tarot.TarotCodexProvider
 import fr.antoinehory.divination.domain.divination.tarot.TarotSuit
+import fr.antoinehory.divination.domain.divination.yijing.YiJingCodexProvider
+import fr.antoinehory.divination.domain.divination.yijing.YiJingTrigram
 import fr.antoinehory.divination.navigation.AppDestinations
 import fr.antoinehory.divination.viewmodels.OracleCodexViewModel
 import org.junit.Assert.assertEquals
@@ -123,5 +125,29 @@ class OracleCodexTest {
         assertEquals(14, useCaseCatalog.entries.count { it.categoryId == TarotSuit.COUPES.name })
         assertEquals(14, useCaseCatalog.entries.count { it.categoryId == TarotSuit.EPEES.name })
         assertEquals(14, useCaseCatalog.entries.count { it.categoryId == TarotSuit.DENIERS.name })
+    }
+
+    @Test
+    fun yijingCodexProvider_andUseCase_returnComplete72EntryCatalog() {
+        val directCatalog = YiJingCodexProvider.buildCatalog()
+        val useCaseCatalog = GetOracleCodexCatalogUseCase().invoke(DivinationSystem.YIJING)
+
+        assertEquals(directCatalog, useCaseCatalog)
+        assertEquals(DivinationSystem.YIJING, useCaseCatalog.system)
+        assertEquals("codex_yijing_title", useCaseCatalog.titleResKey)
+        assertEquals(9, useCaseCatalog.categories.size)
+        assertEquals(
+            listOf(YiJingCodexProvider.CATEGORY_TRIGRAMS) + YiJingTrigram.entries.map { it.name },
+            useCaseCatalog.categories.map { it.id }
+        )
+        assertEquals(72, useCaseCatalog.entries.size)
+        assertEquals(8, useCaseCatalog.entries.count { it.categoryId == YiJingCodexProvider.CATEGORY_TRIGRAMS })
+        YiJingTrigram.entries.forEach { trigram ->
+            assertEquals(8, useCaseCatalog.entries.count { it.categoryId == trigram.name })
+        }
+        assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.tipsResKey.isNotBlank())
     }
 }

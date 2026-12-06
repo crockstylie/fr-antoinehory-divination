@@ -17,6 +17,9 @@ import fr.antoinehory.divination.domain.divination.runes.RuneSpreadType
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.domain.divination.tarot.TarotElement
 import fr.antoinehory.divination.domain.divination.tarot.TarotSpreadType
+import fr.antoinehory.divination.domain.divination.yijing.YiJingHexagram
+import fr.antoinehory.divination.domain.divination.yijing.YiJingSpreadType
+import fr.antoinehory.divination.domain.divination.yijing.YiJingTrigram
 import fr.antoinehory.divination.domain.stats.AdvancedStatsSummary
 import fr.antoinehory.divination.domain.stats.ComputeAdvancedStatsUseCase
 import fr.antoinehory.divination.domain.stats.HorizontalBarItem
@@ -31,6 +34,8 @@ import fr.antoinehory.divination.ui.divination.runes.runeAettLabelRes
 import fr.antoinehory.divination.ui.divination.runes.titleRes
 import fr.antoinehory.divination.ui.divination.tarot.localizedName
 import fr.antoinehory.divination.ui.divination.tarot.titleRes
+import fr.antoinehory.divination.ui.divination.yijing.nameRes as yiJingNameRes
+import fr.antoinehory.divination.ui.divination.yijing.titleRes as yiJingTitleRes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -334,10 +339,38 @@ class GameStatsViewModel internal constructor(
             )
         }
 
+        val localizedYiJing = raw.yijingStats?.let { yj ->
+            yj.copy(
+                trigramRadar = yj.trigramRadar.localize { key ->
+                    YiJingTrigram.fromId(key)?.let { stringProvider.getString(it.yiJingNameRes) } ?: key
+                },
+                yinYangBar = yj.yinYangBar.localize { key ->
+                    when (key) {
+                        "YANG" -> stringProvider.getString(R.string.stats_yijing_yang_short)
+                        "YIN" -> stringProvider.getString(R.string.stats_yijing_yin_short)
+                        else -> key
+                    }
+                },
+                stabilityBar = yj.stabilityBar.localize { key ->
+                    when (key) {
+                        "STABLE" -> stringProvider.getString(R.string.stats_yijing_stable_short)
+                        "MUTANT" -> stringProvider.getString(R.string.stats_yijing_mutant_short)
+                        else -> key
+                    }
+                },
+                topHexagramsBar = yj.topHexagramsBar.localize { key ->
+                    YiJingHexagram.fromId(key)?.let {
+                        "#${it.number} ${stringProvider.getString(it.yiJingNameRes)}"
+                    } ?: key
+                }
+            )
+        }
+
         return raw.copy(
             globalStats = localizedGlobal,
             runesStats = localizedRunes,
             tarotStats = localizedTarot,
+            yijingStats = localizedYiJing,
             magicBallStats = localizedMagicBall,
             coinFlipStats = localizedCoinFlip,
             rpsStats = localizedRps
@@ -391,6 +424,14 @@ class GameStatsViewModel internal constructor(
                 val spread = TarotSpreadType.fromId(resultKey)
                 if (spread != null) {
                     stringProvider.getString(spread.titleRes)
+                } else {
+                    resultKey
+                }
+            }
+            GameType.YIJING -> {
+                val spread = YiJingSpreadType.fromId(resultKey)
+                if (spread != null) {
+                    stringProvider.getString(spread.yiJingTitleRes)
                 } else {
                     resultKey
                 }

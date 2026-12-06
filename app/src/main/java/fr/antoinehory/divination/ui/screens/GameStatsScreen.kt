@@ -55,6 +55,7 @@ import fr.antoinehory.divination.domain.stats.RpsAdvancedStats
 import fr.antoinehory.divination.domain.stats.RunesAdvancedStats
 import fr.antoinehory.divination.domain.stats.StatsTimeFilter
 import fr.antoinehory.divination.domain.stats.TarotAdvancedStats
+import fr.antoinehory.divination.domain.stats.YiJingAdvancedStats
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
 import fr.antoinehory.divination.ui.common.FullGameHistoryList
@@ -566,6 +567,7 @@ private fun SpecificGameAdvancedChartsSection(
         when (gameType) {
             GameType.RUNES -> summary.runesStats?.let { RunesChartsBlock(it) }
             GameType.TAROT -> summary.tarotStats?.let { TarotChartsBlock(it) }
+            GameType.YIJING -> summary.yijingStats?.let { YiJingChartsBlock(it) }
             GameType.MAGIC_EIGHT_BALL -> summary.magicBallStats?.let { MagicBallChartsBlock(it) }
             GameType.COIN_FLIP -> summary.coinFlipStats?.let { CoinFlipChartsBlock(it) }
             GameType.ROCK_PAPER_SCISSORS -> summary.rpsStats?.let { RpsChartsBlock(it) }
@@ -613,6 +615,42 @@ private fun TarotChartsBlock(stats: TarotAdvancedStats) {
                         else -> "1"
                     }
                 }
+            )
+        }
+    }
+}
+
+@Composable
+private fun YiJingChartsBlock(stats: YiJingAdvancedStats) {
+    ChartCard(title = stringResource(id = R.string.stats_yijing_yinyang_title)) {
+        MysticStackedBarChart(
+            data = stats.yinYangBar,
+            segmentColors = listOf(OrakniumGold, OrakniumCyan)
+        )
+    }
+    ChartCard(title = stringResource(id = R.string.stats_yijing_stability_title)) {
+        MysticStackedBarChart(
+            data = stats.stabilityBar,
+            segmentColors = listOf(OrakniumEmerald, OrakniumGold)
+        )
+    }
+    ChartCard(title = stringResource(id = R.string.stats_yijing_trigram_radar_title)) {
+        MysticRadarChart(data = stats.trigramRadar, accentColor = OrakniumEmerald)
+    }
+    ChartCard(title = stringResource(id = R.string.stats_yijing_mutants_hist_title)) {
+        MysticHistogramChart(data = stats.mutantCountHistogram, accentColor = OrakniumGold)
+    }
+    if (stats.topHexagramsBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_yijing_top_hexagrams_title)) {
+            MysticHorizontalBarChart(items = stats.topHexagramsBar, accentColor = OrakniumGold)
+        }
+    }
+    if (stats.mutationTrend.points.size >= 2) {
+        ChartCard(title = stringResource(id = R.string.stats_yijing_mutation_trend_title)) {
+            MysticTrendLineChart(
+                data = stats.mutationTrend,
+                accentColor = OrakniumCyan,
+                valueFormatter = { v -> v.toInt().toString() }
             )
         }
     }

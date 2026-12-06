@@ -85,6 +85,7 @@ import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.MysticIconBadge
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
+import fr.antoinehory.divination.ui.theme.OrakniumEmerald
 import fr.antoinehory.divination.ui.theme.OrakniumGold
 import fr.antoinehory.divination.ui.theme.OrakniumSurface
 import fr.antoinehory.divination.ui.theme.OrakniumSurfaceElevated
@@ -127,6 +128,7 @@ fun MenuScreen(
     onNavigateToDiceRoll: () -> Unit,
     onNavigateToRunes: () -> Unit = {},
     onNavigateToTarot: () -> Unit = {},
+    onNavigateToYiJing: () -> Unit = {},
     onNavigateToHub: (HubDestination) -> Unit = {},
     menuViewModel: MenuViewModel = hiltViewModel()
 ) {
@@ -147,6 +149,7 @@ fun MenuScreen(
         onNavigateToDiceRoll = onNavigateToDiceRoll,
         onNavigateToRunes = onNavigateToRunes,
         onNavigateToTarot = onNavigateToTarot,
+        onNavigateToYiJing = onNavigateToYiJing,
         onNavigateToHub = onNavigateToHub
     )
 }
@@ -163,6 +166,7 @@ private fun MenuScreenContent(
     onNavigateToDiceRoll: () -> Unit,
     onNavigateToRunes: () -> Unit,
     onNavigateToTarot: () -> Unit,
+    onNavigateToYiJing: () -> Unit,
     onNavigateToHub: (HubDestination) -> Unit
 ) {
     var selectedCategory by rememberSaveable { mutableStateOf(MenuCategory.ALL) }
@@ -189,6 +193,16 @@ private fun MenuScreenContent(
             drawableRes = R.drawable.ic_tarot_menu,
             tintDrawableWithAccent = true,
             onOpen = onNavigateToTarot
+        ),
+        MenuModuleSpec(
+            gameType = GameType.YIJING,
+            category = MenuCategory.ORACLES,
+            title = stringResource(id = R.string.menu_button_yijing),
+            subtitle = stringResource(id = R.string.menu_subtitle_yijing),
+            accentColor = OrakniumEmerald,
+            drawableRes = R.drawable.ic_yijing_bagua,
+            tintDrawableWithAccent = true,
+            onOpen = onNavigateToYiJing
         ),
         MenuModuleSpec(
             gameType = GameType.MAGIC_EIGHT_BALL,
@@ -695,6 +709,7 @@ fun MenuScreenPreviewPortrait() {
             onNavigateToDiceRoll = {},
             onNavigateToRunes = {},
             onNavigateToTarot = {},
+            onNavigateToYiJing = {},
             onNavigateToHub = {}
         )
     }
@@ -715,6 +730,7 @@ fun MenuScreenPreviewLandscape() {
             onNavigateToDiceRoll = {},
             onNavigateToRunes = {},
             onNavigateToTarot = {},
+            onNavigateToYiJing = {},
             onNavigateToHub = {}
         )
     }

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Time Filters -->
+    <string name="stats_filter_7d">7T</string>
+    <string name="stats_filter_30d">30T</string>
+    <string name="stats_filter_all">Alle</string>
+
+    <!-- Global KPIs & Charts -->
+    <string name="stats_kpi_sessions">Sitzungen</string>
+    <string name="stats_kpi_streak">Serie</string>
+    <string name="stats_kpi_streak_days_fmt">%1$d T</string>
+    <string name="stats_kpi_favorite">Favorit</string>
+    <string name="stats_kpi_peak_hour">Spitzenzeit</string>
+    <string name="stats_kpi_peak_hour_fmt">%1$02d:00</string>
+    <string name="stats_global_activity_title">Aktivitätstrend</string>
+    <string name="stats_global_category_mix_title">Orakel vs Minispiele</string>
+    <string name="stats_category_divination">Weissagung</string>
+    <string name="stats_category_mini_games">Minispiele</string>
+    <string name="stats_global_poles_radar_title">Bereichsaffinität</string>
+    <string name="stats_pole_oracles">Orakel</string>
+    <string name="stats_pole_casting">Würfe</string>
+    <string name="stats_pole_stars_numbers">Sterne/Zahl</string>
+    <string name="stats_pole_mini_games">Minispiele</string>
+    <string name="stats_global_elements_radar_title">Element-Balance</string>
+    <string name="stats_global_tap_bar_hint">Tippe auf einen Balken für Detailstatistiken</string>
+
+    <!-- Runes Advanced Charts -->
+    <string name="stats_runes_aett_radar_title">Ættir-Balance</string>
+    <string name="stats_runes_orientation_title">Aufrecht vs Umgekehrt</string>
+    <string name="stats_runes_upright_short">Aufrecht</string>
+    <string name="stats_runes_reversed_short">Umgekehrt</string>
+    <string name="stats_runes_fluidity_trend_title">Fluss-Trend</string>
+    <string name="stats_runes_top_symbols_title">Häufigste Runen</string>
+    <string name="stats_runes_spreads_title">Legeformate</string>
+
+    <!-- Magic 8-Ball Advanced Charts -->
+    <string name="stats_magic_polarity_title">Antwort-Polarität</string>
+    <string name="stats_magic_polarity_positive">Positiv</string>
+    <string name="stats_magic_polarity_hazy">Unklar</string>
+    <string name="stats_magic_polarity_negative">Negativ</string>
+    <string name="stats_magic_positivity_trend_title">Positive Rate (%)</string>
+    <string name="stats_magic_top_answers_title">Häufigste Antworten</string>
+
+    <!-- Coin Flip Advanced Charts -->
+    <string name="stats_coin_ratio_title">Kopf vs Zahl</string>
+    <string name="stats_coin_convergence_title">Kopf-Konvergenz (50% Ref.)</string>
+    <string name="stats_coin_streaks_title">Serienlängen</string>
+    <string name="stats_coin_longest_streak_fmt">Längste Serie: %1$d</string>
+
+    <!-- Rock Paper Scissors Advanced Charts -->
+    <string name="stats_rps_radar_title">Zug-Balance</string>
+    <string name="stats_rps_trend_title">Stein-Anteil (%)</string>
+    <string name="stats_rps_distribution_title">Zug-Verteilung</string>
+
+    <!-- Dice Roll Advanced Charts -->
+    <string name="stats_dice_kpi_min">Min</string>
+    <string name="stats_dice_kpi_mean">Schnitt</string>
+    <string name="stats_dice_kpi_median">Median</string>
+    <string name="stats_dice_kpi_max">Max</string>
+    <string name="stats_dice_histogram_title">Summenverteilung</string>
+    <string name="stats_dice_sum_trend_title">Letzte Würfelsummen</string>
+    <string name="stats_dice_top_sets_title">Meistgespielte Sets</string>
+    <string name="stats_dice_types_title">Gewürfelte Würfeltypen</string>
+</resources>

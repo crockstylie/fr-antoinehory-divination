@@ -10,6 +10,8 @@ import fr.antoinehory.divination.data.model.DiceType
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.di.AppDispatchers
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
+import fr.antoinehory.divination.domain.stats.ComputeAdvancedStatsUseCase
+import fr.antoinehory.divination.domain.stats.StatsTimeFilter
 import fr.antoinehory.divination.domain.usecase.ComputeGameStatsUseCase
 import fr.antoinehory.divination.fakes.FakeDiceSetDao
 import fr.antoinehory.divination.fakes.FakeDivinationReadingRepository
@@ -20,6 +22,8 @@ import fr.antoinehory.divination.fakes.MainDispatcherRule
 import fr.antoinehory.divination.navigation.AppDestinations
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -125,20 +129,26 @@ class ManagementAndStatsViewModelsTest {
             )
         )
 
+        val readingRepo = FakeDivinationReadingRepository()
         val globalVm = GameStatsViewModel(
             stringProvider = FakeStringProvider(),
             launchLogRepository = repo,
+            divinationReadingRepository = readingRepo,
             computeGameStatsUseCase = ComputeGameStatsUseCase(),
+            computeAdvancedStatsUseCase = ComputeAdvancedStatsUseCase(),
             savedStateHandle = SavedStateHandle()
         )
         assertEquals("Global Statistics", globalVm.statsData.value?.title)
         assertEquals(2, globalVm.statsData.value?.totalPlays)
         assertEquals(2, globalVm.globalGameSharesData.value.size)
+        assertEquals(2, globalVm.advancedStats.value?.globalStats?.totalSessions)
 
         val specificVm = GameStatsViewModel(
             stringProvider = FakeStringProvider(),
             launchLogRepository = repo,
+            divinationReadingRepository = readingRepo,
             computeGameStatsUseCase = ComputeGameStatsUseCase(),
+            computeAdvancedStatsUseCase = ComputeAdvancedStatsUseCase(),
             savedStateHandle = SavedStateHandle(mapOf(AppDestinations.STATS_GAME_TYPE_ARG to GameType.COIN_FLIP.name))
         )
         assertEquals("Coin Flip Stats", specificVm.statsData.value?.title)
@@ -155,13 +165,18 @@ class ManagementAndStatsViewModelsTest {
         val runesVm = GameStatsViewModel(
             stringProvider = FakeStringProvider(),
             launchLogRepository = runeRepo,
+            divinationReadingRepository = readingRepo,
             computeGameStatsUseCase = ComputeGameStatsUseCase(),
+            computeAdvancedStatsUseCase = ComputeAdvancedStatsUseCase(),
             savedStateHandle = SavedStateHandle(mapOf(AppDestinations.STATS_GAME_TYPE_ARG to GameType.RUNES.name))
         )
         assertEquals("Viking Runes Stats", runesVm.statsData.value?.title)
         assertEquals(2, runesVm.statsData.value?.totalPlays)
         val runeDisplayTitles = runesVm.statsData.value?.statItems?.map { it.displayResult }?.toSet()
         assertEquals(setOf("Daily Rune", "The Three Norns"), runeDisplayTitles)
+        assertEquals(StatsTimeFilter.ALL, runesVm.timeFilter.value)
+        runesVm.selectTimeFilter(StatsTimeFilter.SEVEN_DAYS)
+        assertEquals(StatsTimeFilter.SEVEN_DAYS, runesVm.timeFilter.value)
     }
 
     @Test
@@ -213,5 +228,97 @@ class ManagementAndStatsViewModelsTest {
         vm.onClearSelectedStatsClicked()
         vm.onConfirmClearSelectedStats()
         assertTrue(repo.currentLogs.isEmpty())
+    }
+
+    @Test
+    fun menuViewModel_tracksLastUsedModuleAndPinnedTiles() = runTest {
+        val prefs = FakeUserPreferencesRepository()
+        val vm = MenuViewModel(prefs)
+
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        val job1 = backgroundScope.launch(dispatcher) { vm.lastUsedGameType.collect {} }
+        val job2 = backgroundScope.launch(dispatcher) { vm.pinnedGameTypes.collect {} }
+
+        assertEquals(null, vm.lastUsedGameType.value)
+        assertTrue(vm.pinnedGameTypes.value.isEmpty())
+
+        vm.onModuleOpened(GameType.DICE_ROLL)
+        assertEquals(GameType.DICE_ROLL, vm.lastUsedGameType.value)
+
+        vm.onTogglePin(GameType.RUNES)
+        vm.onTogglePin(GameType.DICE_ROLL)
+        assertEquals(setOf(GameType.RUNES, GameType.DICE_ROLL), vm.pinnedGameTypes.value)
+
+        vm.onTogglePin(GameType.RUNES)
+        assertEquals(setOf(GameType.DICE_ROLL), vm.pinnedGameTypes.value)
+
+        job1.cancel()
+        job2.cancel()
+    }
+
+    @Test
+    fun diceSetViewModel_activateDiceSetUpdatesActiveIdImmediately() = runTest {
+        val first = DiceSet(id = 1L, name = "A", diceConfigs = listOf(DiceConfig(diceType = DiceType.D6, count = 1)))
+        val second = DiceSet(id = 2L, name = "B", diceConfigs = listOf(DiceConfig(diceType = DiceType.D20, count = 1)))
+        val prefs = FakeUserPreferencesRepository(initialActiveDiceSetId = 1L)
+        val dao = FakeDiceSetDao(listOf(first, second))
+        val vm = DiceSetViewModel(prefs, dao)
+
+        val job = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            vm.activeDiceSetId.collect {}
+        }
+        assertEquals(1L, vm.activeDiceSetId.value)
+
+        vm.activateDiceSet(second)
+        assertEquals(2L, vm.activeDiceSetId.value)
+        assertEquals(2L, prefs.activeDiceSetIdFlow.first())
+
+        job.cancel()
+    }
+
+    @Test
+    fun createEditDiceSetViewModel_visualGridIncrementDecrementDirectSetAndPresets() = runTest {
+        val dispatcher = mainDispatcherRule.testDispatcher
+        val dispatchers = AppDispatchers(dispatcher, dispatcher, dispatcher)
+        val dao = FakeDiceSetDao()
+        val vm = CreateEditDiceSetViewModel(
+            stringProvider = FakeStringProvider(),
+            diceSetDao = dao,
+            savedStateHandle = SavedStateHandle(),
+            dispatchers = dispatchers
+        )
+
+        assertTrue(vm.incrementDiceType(DiceType.D20))
+        assertTrue(vm.incrementDiceType(DiceType.D6))
+        assertTrue(vm.incrementDiceType(DiceType.D6))
+        assertEquals(
+            listOf(DiceType.D6 to 2, DiceType.D20 to 1),
+            vm.diceConfigs.value.map { it.diceType to it.count }
+        )
+
+        assertTrue(vm.decrementDiceType(DiceType.D20))
+        assertEquals(
+            listOf(DiceType.D6 to 2),
+            vm.diceConfigs.value.map { it.diceType to it.count }
+        )
+
+        assertTrue(vm.setDiceCountForType(DiceType.D8, 4))
+        assertEquals(
+            listOf(DiceType.D6 to 2, DiceType.D8 to 4),
+            vm.diceConfigs.value.map { it.diceType to it.count }
+        )
+
+        assertFalse(vm.setDiceCountForType(DiceType.D10, MAX_TOTAL_DICE_IN_SET))
+        assertEquals(
+            listOf(DiceType.D6 to 2, DiceType.D8 to 4),
+            vm.diceConfigs.value.map { it.diceType to it.count }
+        )
+
+        vm.applyPreset(listOf(DiceConfig(diceType = DiceType.D6, count = 5)))
+        assertEquals(listOf(DiceType.D6 to 5), vm.diceConfigs.value.map { it.diceType to it.count })
+
+        vm.saveDiceSet()
+        assertEquals(1, dao.currentSets.size)
+        assertEquals(listOf(DiceType.D6 to 5), dao.currentSets.first().diceConfigs.map { it.diceType to it.count })
     }
 }

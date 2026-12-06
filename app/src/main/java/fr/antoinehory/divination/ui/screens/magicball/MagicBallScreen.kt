@@ -15,7 +15,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Vibration
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,7 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -43,7 +46,6 @@ import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
 import fr.antoinehory.divination.ui.common.AppScaffold
-import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
 import fr.antoinehory.divination.ui.common.EntropyBadgeChip
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
 import fr.antoinehory.divination.ui.common.GameHistoryDisplay
@@ -67,8 +69,7 @@ fun MagicBallScreen(
     onNavigateBack: () -> Unit,
     interactionViewModel: InteractionDetectViewModel = hiltViewModel(),
     magicBallViewModel: MagicBallViewModel = hiltViewModel(),
-    onNavigateToStats: (GameType) -> Unit,
-    onNavigateToInfo: () -> Unit,
+    onNavigateToStats: (GameType) -> Unit
 ) {
     val uiState by magicBallViewModel.uiState.collectAsStateWithLifecycle()
     val interactionPrefs by interactionViewModel.interactionPreferences.collectAsStateWithLifecycle()
@@ -124,13 +125,14 @@ fun MagicBallScreen(
         title = stringResource(id = R.string.magic_ball_screen_title),
         canNavigateBack = true,
         onNavigateBack = onNavigateBack,
-        bottomBar = {
-            BottomAppNavigationBar(
-                onSettingsClick = {},
-                onStatsClick = { onNavigateToStats(GameType.MAGIC_EIGHT_BALL) },
-                onInfoClick = onNavigateToInfo,
-                showSettingsButton = false
-            )
+        actions = {
+            IconButton(onClick = { onNavigateToStats(GameType.MAGIC_EIGHT_BALL) }) {
+                Icon(
+                    imageVector = Icons.Outlined.Insights,
+                    contentDescription = stringResource(id = R.string.game_stats_icon_description),
+                    tint = OrakniumGold
+                )
+            }
         }
     ) { paddingValues ->
         Column(

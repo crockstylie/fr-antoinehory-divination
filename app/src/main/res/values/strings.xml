@@ -210,4 +210,55 @@
     <string name="menu_subtitle_coin_flip">Heads or Tails</string>
     <string name="menu_subtitle_rps">Rock, Paper, Scissors</string>
     <string name="menu_subtitle_dice_roll">D2 to D20 • Custom sets</string>
+
+    <!-- Hub UX-1 -->
+    <string name="menu_quick_access_daily_label">Daily Oracle</string>
+    <string name="menu_quick_access_resume_label">Resume</string>
+    <string name="menu_quick_access_daily_subtitle">Draw your rune of the day</string>
+    <string name="menu_search_placeholder">Search an oracle or game…</string>
+    <string name="menu_search_toggle_desc">Search modules</string>
+    <string name="menu_search_clear_desc">Clear search</string>
+    <string name="menu_search_no_results">No module matches your search.</string>
+    <string name="menu_category_all">All</string>
+    <string name="menu_category_oracles">Oracles &amp; Cards</string>
+    <string name="menu_category_casting">Casting &amp; Lots</string>
+    <string name="menu_category_stars_numbers">Stars &amp; Numbers</string>
+    <string name="menu_category_mini_games">Mini-Games</string>
+    <string name="menu_pinned_badge_desc">Pinned</string>
+
+    <!-- Bottom Navigation UX-2.1 -->
+    <string name="bottom_nav_oracle">Oracle</string>
+
+    <!-- Dice UX-2.2 / UX-2.3 / UX-2.4 -->
+    <string name="dice_pick_set_prompt">Choose a dice set</string>
+    <string name="dice_quick_picker_title">Select Dice Set</string>
+    <string name="dice_quick_picker_manage_button">Manage or create a set</string>
+    <string name="dice_quick_picker_empty">No dice sets yet. Create your first set!</string>
+    <string name="dice_manage_sets_desc">Manage dice sets</string>
+    <string name="dice_set_active_badge">Active</string>
+    <string name="dice_set_more_actions_desc">More actions</string>
+    <string name="dice_set_action_edit">Edit</string>
+    <string name="dice_set_action_duplicate">Duplicate</string>
+    <string name="dice_set_action_delete">Delete</string>
+    <string name="dice_editor_presets_label">Quick Presets</string>
+    <string name="dice_preset_classic_2d6">Classic 2d6</string>
+    <string name="dice_preset_d20_adventurer">D20 Adventurer</string>
+    <string name="dice_preset_dnd_full">Full D&amp;D Set</string>
+    <string name="dice_preset_yahtzee_5d6">Yahtzee 5d6</string>
+    <string name="dice_editor_summary_empty">0 dice selected</string>
+    <string name="dice_editor_summary_fmt">%1$d dice • Sum: %2$d–%3$d</string>
+    <string name="dice_editor_summary_single_fmt">1 die • Sum: 1–%1$d</string>
+    <string name="dice_editor_polyhedra_label">Select Polyhedra</string>
+    <string name="dice_editor_count_dialog_title">Quantity for %1$s</string>
+    <string name="dice_editor_save_button">Save Set</string>
+    <string name="dice_editor_tap_count_hint">Tap a number to type directly</string>
+
+    <!-- Settings UX-2.5 -->
+    <string name="settings_section_gestures">1. Gestures &amp; Feedback</string>
+    <string name="settings_interaction_tap_desc">Tap anywhere on the arena to draw or roll.</string>
+    <string name="settings_interaction_shake_desc">Physically shake your device to trigger.</string>
+    <string name="settings_section_profiles">2. Personal Profiles</string>
+    <string name="settings_profiles_coming_soon_badge">Soon</string>
+    <string name="settings_profiles_coming_soon_desc">Birth charts &amp; numerology profiles will be stored 100% locally here.</string>
+    <string name="settings_section_data">3. Data &amp; History</string>
 </resources>

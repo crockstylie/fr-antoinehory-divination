@@ -231,5 +231,56 @@
     <string name="menu_subtitle_coin_flip">Kopf oder Zahl</string>
     <string name="menu_subtitle_rps">Schere, Stein, Papier</string>
     <string name="menu_subtitle_dice_roll">W2 bis W20 • Eigene Sets</string>
+
+    <!-- Hub UX-1 -->
+    <string name="menu_quick_access_daily_label">Tagesorakel</string>
+    <string name="menu_quick_access_resume_label">Fortsetzen</string>
+    <string name="menu_quick_access_daily_subtitle">Ziehe deine Rune des Tages</string>
+    <string name="menu_search_placeholder">Orakel oder Spiel suchen…</string>
+    <string name="menu_search_toggle_desc">Module durchsuchen</string>
+    <string name="menu_search_clear_desc">Suche löschen</string>
+    <string name="menu_search_no_results">Kein Modul entspricht deiner Suche.</string>
+    <string name="menu_category_all">Alle</string>
+    <string name="menu_category_oracles">Orakel &amp; Karten</string>
+    <string name="menu_category_casting">Würfe &amp; Lose</string>
+    <string name="menu_category_stars_numbers">Sterne &amp; Zahlen</string>
+    <string name="menu_category_mini_games">Minispiele</string>
+    <string name="menu_pinned_badge_desc">Angeheftet</string>
+
+    <!-- Navigation UX-2.1 -->
+    <string name="bottom_nav_oracle">Orakel</string>
+
+    <!-- Würfel UX-2.2 / UX-2.3 / UX-2.4 -->
+    <string name="dice_pick_set_prompt">Würfelset wählen</string>
+    <string name="dice_quick_picker_title">Würfelset auswählen</string>
+    <string name="dice_quick_picker_manage_button">Set verwalten oder erstellen</string>
+    <string name="dice_quick_picker_empty">Noch keine Würfelsets. Erstelle dein erstes Set!</string>
+    <string name="dice_manage_sets_desc">Würfelsets verwalten</string>
+    <string name="dice_set_active_badge">Aktiv</string>
+    <string name="dice_set_more_actions_desc">Weitere Aktionen</string>
+    <string name="dice_set_action_edit">Bearbeiten</string>
+    <string name="dice_set_action_duplicate">Duplizieren</string>
+    <string name="dice_set_action_delete">Löschen</string>
+    <string name="dice_editor_presets_label">Schnellvorlagen</string>
+    <string name="dice_preset_classic_2d6">Klassisch 2W6</string>
+    <string name="dice_preset_d20_adventurer">W20 Abenteurer</string>
+    <string name="dice_preset_dnd_full">Komplettes D&amp;D-Set</string>
+    <string name="dice_preset_yahtzee_5d6">Kniffel 5W6</string>
+    <string name="dice_editor_summary_empty">0 Würfel ausgewählt</string>
+    <string name="dice_editor_summary_fmt">%1$d Würfel • Summe: %2$d–%3$d</string>
+    <string name="dice_editor_summary_single_fmt">1 Würfel • Summe: 1–%1$d</string>
+    <string name="dice_editor_polyhedra_label">Polyeder auswählen</string>
+    <string name="dice_editor_count_dialog_title">Anzahl für %1$s</string>
+    <string name="dice_editor_save_button">Set speichern</string>
+    <string name="dice_editor_tap_count_hint">Zahl antippen, um direkt einzugeben</string>
+
+    <!-- Einstellungen UX-2.5 -->
+    <string name="settings_section_gestures">1. Gesten &amp; Feedback</string>
+    <string name="settings_interaction_tap_desc">Tippe auf die Arena, um zu ziehen oder zu würfeln.</string>
+    <string name="settings_interaction_shake_desc">Schüttle dein Gerät zum Auslösen.</string>
+    <string name="settings_section_profiles">2. Persönliche Profile</string>
+    <string name="settings_profiles_coming_soon_badge">Bald</string>
+    <string name="settings_profiles_coming_soon_desc">Geburtshoroskop- &amp; Numerologie-Profile werden hier zu 100 % lokal gespeichert.</string>
+    <string name="settings_section_data">3. Daten &amp; Verlauf</string>
 </resources>
 

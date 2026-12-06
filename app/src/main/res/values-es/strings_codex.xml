@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Generic Codex & Lore UI -->
+    <string name="codex_open_desc">Abrir el Códice de símbolos</string>
+    <string name="codex_lore_sheet_desc">Historia y guía de uso</string>
+    <string name="codex_lore_card_title">Historia y uso</string>
+    <string name="codex_lore_history_label">Orígenes y tradición</string>
+    <string name="codex_lore_usage_label">Cómo tirar en Oraknium</string>
+    <string name="codex_lore_rules_label">Reglas del motor</string>
+    <string name="codex_lore_tips_label">Consejos de lectura</string>
+    <string name="codex_lore_explore_codex_cta">Explorar todos los símbolos (Códice)</string>
+    <string name="codex_search_placeholder">Buscar símbolo, palabra clave o sentido…</string>
+    <string name="codex_filter_all">Todos</string>
+    <string name="codex_empty_results">Ningún símbolo coincide con tu filtro.</string>
+    <string name="codex_orientation_upright">Derecha</string>
+    <string name="codex_orientation_reversed">Invertida (Sombra)</string>
+    <string name="codex_orientation_symmetric_note">Símbolo simétrico (no invertible)</string>
+    <string name="codex_upright_section">Significado al derecho</string>
+    <string name="codex_reversed_section">Significado invertido / Sombra</string>
+    <string name="codex_symmetric_section">Nota de equilibrio y atención</string>
+    <string name="codex_literal_section">Sentido literal y tradicional</string>
+    <string name="codex_inspect_symbol_desc">Inspeccionar %1$s en el Códice</string>
+    <string name="codex_close_button">Cerrar</string>
+
+    <!-- Elements & Polarities -->
+    <string name="oracle_element_fire">Fuego</string>
+    <string name="oracle_element_earth">Tierra</string>
+    <string name="oracle_element_air">Aire</string>
+    <string name="oracle_element_water">Agua</string>
+    <string name="oracle_polarity_constructive">Constructiva</string>
+    <string name="oracle_polarity_challenge">Catalizador / Desafío</string>
+    <string name="oracle_polarity_mystery">Pausa / Misterio</string>
+
+    <!-- Elder Futhark Codex & Lore -->
+    <string name="codex_runes_title">Códice Futhark Antiguo</string>
+    <string name="codex_runes_cat_freyr">Ætt de Freyr</string>
+    <string name="codex_runes_cat_heimdall">Ætt de Heimdall</string>
+    <string name="codex_runes_cat_tyr">Ætt de Týr</string>
+    <string name="codex_runes_lore_history">Documentado entre los siglos II y VIII en tierras germánicas y nórdicas, el Futhark Antiguo es el alfabeto rúnico más antiguo. Sus 24 runas se dividen en tres familias de ocho (Ættir) consagradas a Freyr, Heimdall y Týr, usadas tanto para escribir como para la contemplación simbólica.</string>
+    <string name="codex_runes_lore_usage">1. Elige la tirada (1, 3, 5 o 7 runas) y activa si deseas runas invertidas (Merkstave).\n2. Mantén tu pregunta clara en mente.\n3. Toca una piedra en la bandeja o agita el dispositivo para sacar cada runa.\n4. Consulta la síntesis global y toca cualquier símbolo o la insignia SHA-256 para profundizar.</string>
+    <string name="codex_runes_lore_rules">La extracción se realiza sin reemplazo entre las 24 runas mediante entropía de sensores + SHA-256. Quince runas asimétricas pueden salir invertidas, mientras que 9 simétricas (Gebo, Hagalaz, Nauthiz, Isa, Jera, Eihwaz, Sowilo, Ingwaz, Dagaz) permanecen derechas. La lectura combina posición, Ætt dominante, fluidez y sinergias.</string>
+    <string name="codex_runes_lore_tips">Formula preguntas abiertas en lugar de rígidas. Una runa invertida señala un bloqueo interno, una demora o un ajuste necesario, nunca mala suerte inevitable.</string>
+</resources>

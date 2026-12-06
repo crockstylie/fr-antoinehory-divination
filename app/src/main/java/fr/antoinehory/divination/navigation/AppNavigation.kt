@@ -7,7 +7,16 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import fr.antoinehory.divination.data.model.GameType
-import fr.antoinehory.divination.ui.screens.*
+import fr.antoinehory.divination.domain.divination.model.DivinationSystem
+import fr.antoinehory.divination.ui.common.HubDestination
+import fr.antoinehory.divination.ui.divination.codex.OracleCodexScreen
+import fr.antoinehory.divination.ui.screens.CreateEditDiceSetScreen
+import fr.antoinehory.divination.ui.screens.DiceRollScreen
+import fr.antoinehory.divination.ui.screens.DiceSetManagementScreen
+import fr.antoinehory.divination.ui.screens.GameStatsScreen
+import fr.antoinehory.divination.ui.screens.InfoScreen
+import fr.antoinehory.divination.ui.screens.MenuScreen
+import fr.antoinehory.divination.ui.screens.SettingsScreen
 import fr.antoinehory.divination.ui.screens.coinflip.CoinFlipScreen
 import fr.antoinehory.divination.ui.screens.magicball.MagicBallScreen
 import fr.antoinehory.divination.ui.screens.rps.RockPaperScissorsScreen
@@ -53,12 +62,37 @@ object AppDestinations {
     const val CREATE_EDIT_DICE_SET_BASE_ROUTE = "create_edit_dice_set"
     /** Navigation argument key for the dice set ID when navigating to the create/edit screen. */
     const val DICE_SET_ID_ARG = "diceSetId"
-    /**
-     * Route template for creating or editing a dice set, allowing an optional dice set ID argument.
+    /** Route template for creating or editing a dice set, allowing an optional dice set ID argument.
      * If [DICE_SET_ID_ARG] is provided, it's for editing an existing set. Otherwise, it's for creating a new one.
      * Example: "create_edit_dice_set?diceSetId=123"
      */
     const val CREATE_EDIT_DICE_SET_ROUTE = "$CREATE_EDIT_DICE_SET_BASE_ROUTE?$DICE_SET_ID_ARG={$DICE_SET_ID_ARG}"
+
+    /** Base route for the universal symbol Codex screen. */
+    const val ORACLE_CODEX_BASE_ROUTE = "oracle_codex"
+    /** Navigation argument key identifying the [DivinationSystem] displayed in the Codex. */
+    const val ORACLE_CODEX_SYSTEM_ARG = "system"
+    /** Route template for the universal Codex screen (e.g., "oracle_codex?system=RUNES"). */
+    const val ORACLE_CODEX_ROUTE = "$ORACLE_CODEX_BASE_ROUTE?$ORACLE_CODEX_SYSTEM_ARG={$ORACLE_CODEX_SYSTEM_ARG}"
+}
+
+private fun navigateToHubDestination(
+    navController: NavHostController,
+    destination: HubDestination
+) {
+    val targetRoute = when (destination) {
+        HubDestination.ORACLE -> AppDestinations.MENU_ROUTE
+        HubDestination.STATS -> AppDestinations.STATS_BASE_ROUTE
+        HubDestination.SETTINGS -> AppDestinations.SETTINGS_ROUTE
+        HubDestination.INFO -> AppDestinations.INFO_ROUTE
+    }
+    navController.navigate(targetRoute) {
+        popUpTo(AppDestinations.MENU_ROUTE) {
+            saveState = true
+        }
+        launchSingleTop = true
+        restoreState = true
+    }
 }
 
 /**
@@ -70,6 +104,10 @@ object AppDestinations {
  */
 @Composable
 fun AppNavigation(navController: NavHostController) {
+    val onNavigateToHub: (HubDestination) -> Unit = { destination ->
+        navigateToHubDestination(navController, destination)
+    }
+
     NavHost(
         navController = navController,
         startDestination = AppDestinations.MENU_ROUTE
@@ -81,9 +119,7 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateToRockPaperScissors = { navController.navigate(AppDestinations.ROCK_PAPER_SCISSORS_ROUTE) },
                 onNavigateToDiceRoll = { navController.navigate(AppDestinations.DICE_ROLL_ROUTE) },
                 onNavigateToRunes = { navController.navigate(AppDestinations.RUNES_ROUTE) },
-                onNavigateToInfo = { navController.navigate(AppDestinations.INFO_ROUTE) },
-                onNavigateToSettings = { navController.navigate(AppDestinations.SETTINGS_ROUTE) },
-                onNavigateToStats = { navController.navigate(AppDestinations.STATS_BASE_ROUTE) }
+                onNavigateToHub = onNavigateToHub
             )
         }
         composable(AppDestinations.MAGIC_BALL_ROUTE) {
@@ -91,8 +127,7 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
                     navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
-                },
-                onNavigateToInfo = { navController.navigate(AppDestinations.INFO_ROUTE) }
+                }
             )
         }
         composable(AppDestinations.COIN_FLIP_ROUTE) {
@@ -100,8 +135,7 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
                     navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
-                },
-                onNavigateToInfo = { navController.navigate(AppDestinations.INFO_ROUTE) }
+                }
             )
         }
         composable(AppDestinations.ROCK_PAPER_SCISSORS_ROUTE) {
@@ -109,8 +143,7 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
                     navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
-                },
-                onNavigateToInfo = { navController.navigate(AppDestinations.INFO_ROUTE) }
+                }
             )
         }
         composable(AppDestinations.DICE_ROLL_ROUTE) {
@@ -119,8 +152,7 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateToStats = { gameType ->
                     navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
                 },
-                onNavigateToDiceSetManagement = { navController.navigate(AppDestinations.DICE_SET_MANAGEMENT_ROUTE) },
-                onNavigateToInfo = { navController.navigate(AppDestinations.INFO_ROUTE) }
+                onNavigateToDiceSetManagement = { navController.navigate(AppDestinations.DICE_SET_MANAGEMENT_ROUTE) }
             )
         }
         composable(AppDestinations.RUNES_ROUTE) {
@@ -129,14 +161,30 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateToStats = { gameType ->
                     navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
                 },
-                onNavigateToInfo = { navController.navigate(AppDestinations.INFO_ROUTE) }
+                onNavigateToCodex = {
+                    navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.RUNES.name}")
+                }
+            )
+        }
+        composable(
+            route = AppDestinations.ORACLE_CODEX_ROUTE,
+            arguments = listOf(
+                navArgument(AppDestinations.ORACLE_CODEX_SYSTEM_ARG) {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = DivinationSystem.RUNES.name
+                }
+            )
+        ) {
+            OracleCodexScreen(
+                onNavigateBack = { navController.popBackStack() }
             )
         }
         composable(AppDestinations.DICE_SET_MANAGEMENT_ROUTE) {
             DiceSetManagementScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToCreateSet = {
-                    navController.navigate(AppDestinations.CREATE_EDIT_DICE_SET_BASE_ROUTE) // Navigate without ID for creation
+                    navController.navigate(AppDestinations.CREATE_EDIT_DICE_SET_BASE_ROUTE)
                 },
                 onLaunchSet = { _ ->
                     if (!navController.popBackStack(AppDestinations.DICE_ROLL_ROUTE, inclusive = false)) {
@@ -153,31 +201,45 @@ fun AppNavigation(navController: NavHostController) {
             arguments = listOf(
                 navArgument(AppDestinations.STATS_GAME_TYPE_ARG) {
                     type = NavType.StringType
-                    nullable = true // Game type is optional for general statistics
+                    nullable = true
                     defaultValue = null
                 }
             )
         ) { navBackStackEntry ->
             val gameTypeString = navBackStackEntry.arguments?.getString(AppDestinations.STATS_GAME_TYPE_ARG)
-            val specificGameType = try { gameTypeString?.let { GameType.valueOf(it) } } catch (e: IllegalArgumentException) { null }
+            val specificGameType = try {
+                gameTypeString?.let { GameType.valueOf(it) }
+            } catch (_: IllegalArgumentException) {
+                null
+            }
             GameStatsScreen(
                 onNavigateBack = { navController.popBackStack() },
-                specificGameType = specificGameType
+                specificGameType = specificGameType,
+                onNavigateToHub = onNavigateToHub,
+                onOpenGameStats = { gameType ->
+                    navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
+                }
             )
         }
         composable(AppDestinations.INFO_ROUTE) {
-            InfoScreen(onNavigateBack = { navController.popBackStack() })
+            InfoScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateToHub = onNavigateToHub
+            )
         }
         composable(AppDestinations.SETTINGS_ROUTE) {
-            SettingsScreen(onNavigateBack = { navController.popBackStack() })
+            SettingsScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateToHub = onNavigateToHub
+            )
         }
 
         composable(
             route = AppDestinations.CREATE_EDIT_DICE_SET_ROUTE,
             arguments = listOf(
                 navArgument(AppDestinations.DICE_SET_ID_ARG) {
-                    type = NavType.StringType // ID is passed as string, can be converted to Long later if needed
-                    nullable = true // ID is optional; null for creation, present for editing
+                    type = NavType.StringType
+                    nullable = true
                     defaultValue = null
                 }
             )
@@ -185,7 +247,7 @@ fun AppNavigation(navController: NavHostController) {
             val diceSetId = navBackStackEntry.arguments?.getString(AppDestinations.DICE_SET_ID_ARG)
             CreateEditDiceSetScreen(
                 onNavigateBack = { navController.popBackStack() },
-                diceSetId = diceSetId // Pass the string ID, screen will handle conversion/logic
+                diceSetId = diceSetId
             )
         }
     }

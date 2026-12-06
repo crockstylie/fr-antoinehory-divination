@@ -15,6 +15,9 @@ import fr.antoinehory.divination.fakes.FakeLaunchLogRepository
 import fr.antoinehory.divination.fakes.FakeStringProvider
 import fr.antoinehory.divination.fakes.FakeUserPreferencesRepository
 import fr.antoinehory.divination.fakes.MainDispatcherRule
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -153,5 +156,50 @@ class GameViewModelsTest {
         vm.clearRoll()
         assertTrue(vm.diceResults.value.isEmpty())
         assertNull(vm.totalRollValue.value)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun diceRollViewModel_selectActiveDiceSetSwitchesActiveSetAndResetsResults() = runTest {
+        val repo = FakeLaunchLogRepository()
+        val firstSet = DiceSet(
+            id = 1L,
+            name = "Starter",
+            diceConfigs = listOf(DiceConfig(diceType = DiceType.D6, count = 1))
+        )
+        val secondSet = DiceSet(
+            id = 2L,
+            name = "Critique",
+            diceConfigs = listOf(DiceConfig(diceType = DiceType.D20, count = 1))
+        )
+        val prefs = FakeUserPreferencesRepository(initialActiveDiceSetId = 1L)
+        val dao = FakeDiceSetDao(listOf(firstSet, secondSet))
+        val vm = DiceRollViewModel(
+            stringProvider = FakeStringProvider(),
+            launchLogRepository = repo,
+            userPreferencesRepository = prefs,
+            diceSetDao = dao,
+            rollDiceSetUseCase = RollDiceSetUseCase(),
+            entropyCollector = FallbackEntropyCollector(),
+            rollAnimationDelayMs = 0L,
+            randomOverride = null
+        )
+
+        val job = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            vm.allDiceSets.collect {}
+        }
+
+        assertEquals(firstSet, vm.activeDiceSet.value)
+        assertEquals(setOf(firstSet, secondSet), vm.allDiceSets.value.toSet())
+
+        vm.performRoll(EntropyTrigger(touchX = 10f, touchY = 20f, pressDurationMs = 15L))
+        assertEquals(1, vm.diceResults.value.size)
+
+        vm.selectActiveDiceSet(2L)
+        assertEquals(secondSet, vm.activeDiceSet.value)
+        assertTrue(vm.diceResults.value.isEmpty())
+        assertNull(vm.totalRollValue.value)
+
+        job.cancel()
     }
 }

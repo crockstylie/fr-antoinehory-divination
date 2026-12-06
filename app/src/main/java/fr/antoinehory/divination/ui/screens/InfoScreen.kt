@@ -49,6 +49,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.ui.common.AppScaffold
+import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
+import fr.antoinehory.divination.ui.common.HubDestination
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
 import fr.antoinehory.divination.ui.theme.OrakniumGold
@@ -62,14 +64,23 @@ import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun InfoScreen(onNavigateBack: () -> Unit) {
+fun InfoScreen(
+    onNavigateBack: () -> Unit,
+    onNavigateToHub: (HubDestination) -> Unit = {}
+) {
     val context = LocalContext.current
     val versionInfo = remember(context) { readAppVersion(context) }
 
     AppScaffold(
         title = stringResource(R.string.informations),
-        canNavigateBack = true,
-        onNavigateBack = onNavigateBack
+        canNavigateBack = false,
+        onNavigateBack = onNavigateBack,
+        bottomBar = {
+            BottomAppNavigationBar(
+                currentDestination = HubDestination.INFO,
+                onNavigateToHub = onNavigateToHub
+            )
+        }
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -381,7 +392,7 @@ private fun openUriWithFallback(context: Context, primary: String, fallback: Str
 @Composable
 fun InfoScreenPreview() {
     DivinationAppTheme {
-        InfoScreen {}
+        InfoScreen(onNavigateBack = {})
     }
 }
 
@@ -389,6 +400,6 @@ fun InfoScreenPreview() {
 @Composable
 fun InfoScreenPreviewLandscape() {
     DivinationAppTheme {
-        InfoScreen {}
+        InfoScreen(onNavigateBack = {})
     }
 }

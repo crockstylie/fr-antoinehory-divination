@@ -96,3 +96,24 @@
   2. Ajouter la table générique `divination_readings` (Room `version = 4`, `MIGRATION_3_4`, index sur `(systemType, timestamp)`) et `GameType.RUNES`. Utiliser un codec JSON pur Kotlin sans réflexion ni dépendance `org.json` (`DrawnItemsJsonCodec`) afin d'être 100 % R8-safe et directement testable sur JVM.
   3. Réutiliser `ui/divination/` (`SpreadSelectorPanel`, `InteractiveDrawTray`, `SpreadBoardLayout`, `ReadingDetailAndSynthesisSection`) avec support complet Tap/Shake (`LifecycleResumeEffect`), disposition adaptative 2 panneaux sur grand écran/paysage et localisation dans les 5 langues via `strings_runes.xml`.
 - **Conséquences** : Le futur module Tarot réutilisera directement `divination_readings` (`systemType = "TAROT"`), le moteur de pioche et les composants UI partagés sans nouvelle migration Room.
+
+## ADR-016 : Refonte UX/UI Phase A — Hub Modulaire, Navigation Basse Hub-Only & Ergonomie Dés
+- **Date** : 2026-12-06
+- **Contexte** : Avant l'ajout de 9 nouveaux arts divinatoires (`D1–D9`), la liste verticale simple du menu, la présence de la barre inférieure sur les écrans de jeu/tirage et les confirmations bloquantes dans la gestion/création des sets de dés créaient de la friction et encombraient l'arène de jeu.
+- **Décision** :
+  1. **Hub `MenuScreen` (`Lot UX-1`)** : Introduire [`MenuViewModel`](app/src/main/java/fr/antoinehory/divination/viewmodels/MenuViewModel.kt) avec persistance DataStore (`last_used_game_type`, `pinned_game_types`), carte *Accès Rapide* contextuelle, recherche instantanée, `FilterChip` par catégorie et grille adaptative `LazyVerticalGrid` (`2/3/4` colonnes) avec tuiles épinglables.
+  2. **Navigation Basse Hub-Only (`UX-2.1`)** : Réserver `BottomAppNavigationBar` (`NavigationBar` Material 3 avec `HubDestination`) exclusivement aux 4 écrans racines (`MenuScreen`, `GameStatsScreen` global, `SettingsScreen`, `InfoScreen`) ; les écrans de jeu/divination déplacent les raccourcis contextuels (`Insights`, `Tune`) dans la `TopAppBar`.
+  3. **Ergonomie Dés (`UX-2.2` – `UX-2.4`)** : Ajouter un sélecteur rapide `ModalBottomSheet` à activation en 1 tap sur `DiceRollScreen`, simplifier `DiceSetManagementScreen` (tap carte = activation immédiate, actions secondaires dans un menu `⋮`), et refondre `CreateEditDiceSetScreen` autour d'une grille visuelle directe des 8 polyèdres (`D2` à `D20`, dont `D3`) avec presets rapides, badge résumé dynamique (`somme min–max`) et dialogue de saisie numérique directe.
+  4. **Paramètres (`UX-2.5`)** : Structurer `SettingsScreen` en 3 sections (*Gestes & Retours*, *Profils Personnels*, *Données & Historique*).
+- **Conséquences** : Arènes de jeu et de divination maximisées, changement et création de sets de dés sans friction, et Hub prêt pour accueillir les lots `UX-3`, `UX-4` et `D1–D9`.
+
+---
+
+## ADR-017 : Socles Transverses Phase B — Codex Universel (`UX-3`) & Analytics Canvas (`UX-4`)
+- **Date** : 2026-12-06
+- **Contexte** : Chaque art divinatoire (`Runes` puis `D1–D9`) requiert un guide *Histoire & Utilisation*, un explorateur de symboles avec pop-up détaillé (endroit/renversé), ainsi que des visualisations analytiques riches (radars, courbes, histogrammes, barres) dans `GameStatsScreen`. Dupliquer ces écrans ou graphiques par module ralentirait les lots `D1–D9`.
+- **Décision** :
+  1. **Codex Universel (`Lot UX-3`)** : Introduire des modèles pur Kotlin dans [`domain/divination/codex/`](app/src/main/java/fr/antoinehory/divination/domain/divination/codex/OracleCodexModels.kt) (`OracleCodexCatalog`, `OracleCodexEntry`, `OracleLoreInfo`) servis par [`GetOracleCodexCatalogUseCase`](app/src/main/java/fr/antoinehory/divination/domain/divination/codex/GetOracleCodexCatalogUseCase.kt) et consommés par un écran unique [`OracleCodexScreen`](app/src/main/java/fr/antoinehory/divination/ui/divination/codex/OracleCodexScreen.kt), un pop-up [`OracleSymbolDetailDialog`](app/src/main/java/fr/antoinehory/divination/ui/divination/codex/OracleSymbolDetailDialog.kt) (avec rotation 180° animée) et une feuille [`OracleLoreSheet`](app/src/main/java/fr/antoinehory/divination/ui/divination/codex/OracleLoreSheet.kt).
+  2. **Kit Graphique & Moteur Analytics (`Lot UX-4`)** : Introduire [`ComputeAdvancedStatsUseCase`](app/src/main/java/fr/antoinehory/divination/domain/stats/ComputeAdvancedStatsUseCase.kt) en Kotlin pur (lecture conjointe `launch_logs` + `divination_readings`, filtres temporels `7j/30j/Tout`, zéro `android.*`) et un kit Canvas 60 fps dans [`MysticAdvancedCharts.kt`](app/src/main/java/fr/antoinehory/divination/ui/common/charts/MysticAdvancedCharts.kt) (`MysticRadarChart`, `MysticTrendLineChart`, `MysticHistogramChart`, `MysticStackedBarChart`, `MysticHorizontalBarChart`).
+- **Conséquences** : Les lots `D1–D9` n'ont plus qu'à enregistrer leur catalogue Codex et leurs agrégateurs de domaine sans réécrire d'écran encyclopédique ni de moteur graphique.
+

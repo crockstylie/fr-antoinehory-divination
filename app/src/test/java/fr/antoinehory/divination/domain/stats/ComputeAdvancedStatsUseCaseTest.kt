@@ -1,0 +1,184 @@
+package fr.antoinehory.divination.domain.stats
+
+import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
+import fr.antoinehory.divination.data.database.entity.DrawnItemRecord
+import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
+import fr.antoinehory.divination.data.database.entity.LaunchLog
+import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.domain.divination.model.DivinationSystem
+import fr.antoinehory.divination.domain.divination.model.FluidityLevel
+import fr.antoinehory.divination.domain.divination.runes.Rune
+import fr.antoinehory.divination.domain.divination.runes.RuneAett
+import fr.antoinehory.divination.domain.divination.runes.RuneElement
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Test
+import java.time.LocalDateTime
+import java.time.ZoneOffset
+import java.util.Date
+
+class ComputeAdvancedStatsUseCaseTest {
+
+    private val useCase = ComputeAdvancedStatsUseCase()
+    private val utcZone = ZoneOffset.UTC
+    private val nowMillis = LocalDateTime.of(2026, 6, 15, 18, 0).toInstant(utcZone).toEpochMilli()
+
+    private fun dateAt(daysAgo: Long, hour: Int = 14): Date {
+        val millis = LocalDateTime.of(2026, 6, 15, hour, 0)
+            .minusDays(daysAgo)
+            .toInstant(utcZone)
+            .toEpochMilli()
+        return Date(millis)
+    }
+
+    @Test
+    fun globalStats_computesStreakPeakHourFavoriteAndTimeWindow() {
+        val logs = listOf(
+            LaunchLog(1, GameType.COIN_FLIP, "HEADS", dateAt(daysAgo = 0, hour = 20)),
+            LaunchLog(2, GameType.COIN_FLIP, "TAILS", dateAt(daysAgo = 1, hour = 20)),
+            LaunchLog(3, GameType.RUNES, "DAILY_ONE:FEHU+", dateAt(daysAgo = 2, hour = 10)),
+            // Older than 7 days, within 30 days
+            LaunchLog(4, GameType.DICE_ROLL, "Rolled 2d6. Total: 7.\nDetails: 3/6, 4/6", dateAt(daysAgo = 15, hour = 20))
+        )
+
+        val summary7d = useCase(
+            allLogs = logs,
+            allReadings = emptyList(),
+            timeFilter = StatsTimeFilter.SEVEN_DAYS,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+        assertEquals(3, summary7d.globalStats.totalSessions)
+        assertEquals(3, summary7d.globalStats.currentDayStreak)
+        assertEquals(GameType.COIN_FLIP, summary7d.globalStats.favoriteGameType)
+        assertEquals(20, summary7d.globalStats.peakHourBucket)
+        assertEquals(7, summary7d.globalStats.dailyActivityTrend.points.size)
+
+        val summaryAll = useCase(
+            allLogs = logs,
+            allReadings = emptyList(),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+        assertEquals(4, summaryAll.globalStats.totalSessions)
+        assertNotNull(summaryAll.diceRollStats)
+    }
+
+    @Test
+    fun runesStats_computesAettOrientationElementsAndTopRunesFromReadings() {
+        val reading1 = DivinationReadingEntity(
+            id = 1L,
+            systemType = DivinationSystem.RUNES.name,
+            spreadId = "NORNS_THREE",
+            allowReversals = true,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                listOf(
+                    DrawnItemRecord(Rune.FEHU.id, 0, isReversed = false),
+                    DrawnItemRecord(Rune.FEHU.id, 1, isReversed = true),
+                    DrawnItemRecord(Rune.TIWAZ.id, 2, isReversed = false)
+                )
+            ),
+            dominantGroup = RuneAett.FREYR.name,
+            fluidityLevel = FluidityLevel.FLOWING.name,
+            seedHex = "AA11",
+            timestamp = dateAt(1)
+        )
+        val reading2 = DivinationReadingEntity(
+            id = 2L,
+            systemType = DivinationSystem.RUNES.name,
+            spreadId = "DAILY_ONE",
+            allowReversals = true,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                listOf(DrawnItemRecord(Rune.HAGALAZ.id, 0, isReversed = false))
+            ),
+            dominantGroup = RuneAett.HEIMDALL.name,
+            fluidityLevel = FluidityLevel.CHALLENGING.name,
+            seedHex = "BB22",
+            timestamp = dateAt(0)
+        )
+
+        val summary = useCase(
+            allLogs = listOf(LaunchLog(1, GameType.RUNES, "DAILY_ONE:HAGALAZ+", dateAt(0))),
+            allReadings = listOf(reading1, reading2),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+
+        val runes = requireNotNull(summary.runesStats)
+        // 3 upright (FEHU, TIWAZ, HAGALAZ), 1 reversed (FEHU) -> 75% / 25%
+        assertEquals(3, runes.orientationBar.segments.first { it.key == "UPRIGHT" }.count)
+        assertEquals(1, runes.orientationBar.segments.first { it.key == "REVERSED" }.count)
+        assertEquals(Rune.FEHU.id, runes.topRunesBar.first().key)
+        assertEquals(2, runes.topRunesBar.first().count)
+        assertEquals(2, runes.fluidityTrend.points.size)
+
+        val elementAxes = requireNotNull(summary.globalStats.elementRadar?.axes?.associateBy { it.key })
+        // FEHU (FIRE) x2, TIWAZ (AIR) x1, HAGALAZ (WATER) x1
+        assertEquals(2f, elementAxes[RuneElement.FIRE.name]?.value)
+        assertEquals(1f, elementAxes[RuneElement.AIR.name]?.value)
+        assertEquals(1f, elementAxes[RuneElement.WATER.name]?.value)
+    }
+
+    @Test
+    fun miniGamesStats_computesMagicBallCoinFlipRpsAndDiceRollAnalytics() {
+        val logs = listOf(
+            // Magic 8-Ball: 2 positive (0, 5), 1 hazy (12), 1 negative (17)
+            LaunchLog(1, GameType.MAGIC_EIGHT_BALL, "0", dateAt(0, 10)),
+            LaunchLog(2, GameType.MAGIC_EIGHT_BALL, "5", dateAt(0, 11)),
+            LaunchLog(3, GameType.MAGIC_EIGHT_BALL, "12", dateAt(0, 12)),
+            LaunchLog(4, GameType.MAGIC_EIGHT_BALL, "17", dateAt(0, 13)),
+            // Coin Flip: H, H, H, T, H -> streaks: 3, 1, 1 -> longest = 3
+            LaunchLog(5, GameType.COIN_FLIP, "HEADS", dateAt(0, 10)),
+            LaunchLog(6, GameType.COIN_FLIP, "HEADS", dateAt(0, 11)),
+            LaunchLog(7, GameType.COIN_FLIP, "HEADS", dateAt(0, 12)),
+            LaunchLog(8, GameType.COIN_FLIP, "TAILS", dateAt(0, 13)),
+            LaunchLog(9, GameType.COIN_FLIP, "HEADS", dateAt(0, 14)),
+            // RPS
+            LaunchLog(10, GameType.ROCK_PAPER_SCISSORS, "ROCK", dateAt(0, 10)),
+            LaunchLog(11, GameType.ROCK_PAPER_SCISSORS, "PAPER", dateAt(0, 11)),
+            LaunchLog(12, GameType.ROCK_PAPER_SCISSORS, "SCISSORS", dateAt(0, 12)),
+            // Dice Roll: sums 4, 8, 12 -> min 4, max 12, mean 8.0, median 8.0
+            LaunchLog(13, GameType.DICE_ROLL, "Rolled Adventurer. Total: 4.\nDetails: 2/6, 2/20", dateAt(0, 10)),
+            LaunchLog(14, GameType.DICE_ROLL, "Rolled Adventurer. Total: 8.\nDetails: 4/6, 4/20", dateAt(0, 11)),
+            LaunchLog(15, GameType.DICE_ROLL, "Rolled Boss. Total: 12.\nDetails: 6/6, 6/6", dateAt(0, 12))
+        )
+
+        val summary = useCase(
+            allLogs = logs,
+            allReadings = emptyList(),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+
+        val mb = requireNotNull(summary.magicBallStats)
+        assertEquals(2, mb.polarityBar.segments.first { it.key == "POSITIVE" }.count)
+        assertEquals(1, mb.polarityBar.segments.first { it.key == "HAZY" }.count)
+        assertEquals(1, mb.polarityBar.segments.first { it.key == "NEGATIVE" }.count)
+        assertEquals(50f, mb.positivityTrend.points.last().value, 0.01f)
+
+        val cf = requireNotNull(summary.coinFlipStats)
+        assertEquals(3, cf.longestStreak)
+        assertEquals(80f, cf.convergenceTrend.points.last().value, 0.01f)
+        assertEquals(2, cf.streakHistogram.bins.first { it.label == "1" }.count)
+        assertEquals(1, cf.streakHistogram.bins.first { it.label == "3" }.count)
+
+        val rps = requireNotNull(summary.rpsStats)
+        assertEquals(3, rps.moveRadar.axes.size)
+
+        val dice = requireNotNull(summary.diceRollStats)
+        assertEquals(4, dice.minSum)
+        assertEquals(12, dice.maxSum)
+        assertEquals(8.0f, dice.meanSum, 0.01f)
+        assertEquals(8.0f, dice.medianSum, 0.01f)
+        assertEquals("Adventurer", dice.topSetsBar.first().key)
+        assertEquals("D6", dice.diceTypesBar.first().key)
+        assertEquals(4, dice.diceTypesBar.first().count)
+    }
+}

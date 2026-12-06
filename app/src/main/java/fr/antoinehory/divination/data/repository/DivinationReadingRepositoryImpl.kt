@@ -45,6 +45,10 @@ class DivinationReadingRepositoryImpl @Inject constructor(
         return divinationReadingDao.getAllReadingsBySystem(system.name)
     }
 
+    override fun getAllReadingsAllSystems(): Flow<List<DivinationReadingEntity>> {
+        return divinationReadingDao.getAllReadings()
+    }
+
     override suspend fun getReadingById(id: Long): DivinationReadingEntity? {
         return divinationReadingDao.getReadingById(id)
     }

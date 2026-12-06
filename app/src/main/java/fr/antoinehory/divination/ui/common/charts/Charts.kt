@@ -3,6 +3,7 @@ package fr.antoinehory.divination.ui.common.charts
 import android.graphics.Paint as AndroidPaint
 import android.graphics.Typeface as AndroidTypeface
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -127,7 +129,11 @@ fun GameResultPieChart(
  * Rounded golden gradient bar chart visualizing global distribution across mini-games.
  */
 @Composable
-fun GlobalDistributionChart(chartEntries: List<GameGlobalShareEntry>, modifier: Modifier = Modifier) {
+fun GlobalDistributionChart(
+    chartEntries: List<GameGlobalShareEntry>,
+    modifier: Modifier = Modifier,
+    onBarClick: ((fr.antoinehory.divination.data.model.GameType) -> Unit)? = null
+) {
     if (chartEntries.isEmpty()) return
 
     val density = LocalDensity.current
@@ -160,10 +166,28 @@ fun GlobalDistributionChart(chartEntries: List<GameGlobalShareEntry>, modifier: 
     val cornerRadiusPx = with(density) { 10.dp.toPx() }
     val textBounds = remember { android.graphics.Rect() }
 
+    val tapModifier = if (onBarClick != null) {
+        Modifier.pointerInput(chartEntries, onBarClick) {
+            detectTapGestures { tapOffset ->
+                val numBars = chartEntries.size
+                if (numBars == 0) return@detectTapGestures
+                val totalSpacing = spacingBetweenBars * (numBars - 1).coerceAtLeast(0)
+                val barWidth = (size.width - totalSpacing) / numBars
+                if (barWidth <= 0f) return@detectTapGestures
+                val slotWidth = barWidth + spacingBetweenBars
+                val tappedIndex = (tapOffset.x / slotWidth).toInt().coerceIn(0, numBars - 1)
+                onBarClick(chartEntries[tappedIndex].gameType)
+            }
+        }
+    } else {
+        Modifier
+    }
+
     Canvas(
         modifier = modifier
             .fillMaxWidth()
             .height(210.dp)
+            .then(tapModifier)
     ) {
         val canvasWidth = size.width
         val canvasHeight = size.height

@@ -58,6 +58,11 @@ class FakeDivinationReadingRepository(
                 .sortedByDescending { it.timestamp }
         }
 
+    override fun getAllReadingsAllSystems(): Flow<List<DivinationReadingEntity>> =
+        readingsFlow.map { list ->
+            list.sortedByDescending { it.timestamp }
+        }
+
     override suspend fun getReadingById(id: Long): DivinationReadingEntity? =
         readingsFlow.value.firstOrNull { it.id == id }
 

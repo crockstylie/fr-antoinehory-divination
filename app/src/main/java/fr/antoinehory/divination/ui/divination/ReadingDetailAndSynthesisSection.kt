@@ -13,8 +13,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -68,7 +71,8 @@ fun ReadingDetailAndSynthesisSection(
     onSelectSlot: (Int) -> Unit,
     entropySnapshot: EntropySnapshot?,
     onEntropyBadgeClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onInspectRune: ((Rune, Boolean) -> Unit)? = null
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -93,7 +97,10 @@ fun ReadingDetailAndSynthesisSection(
             SlotInterpretationCard(
                 interpretation = interpretation,
                 isSelected = slotIndex == selectedSlotIndex,
-                onClick = { onSelectSlot(slotIndex) }
+                onClick = { onSelectSlot(slotIndex) },
+                onInspectClick = onInspectRune?.let { callback ->
+                    { callback(interpretation.drawnSymbol.symbol, interpretation.drawnSymbol.isReversed) }
+                }
             )
         }
     }
@@ -241,7 +248,8 @@ private fun ReadingSynthesisCard(
 private fun SlotInterpretationCard(
     interpretation: SymbolSlotInterpretation<Rune>,
     isSelected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onInspectClick: (() -> Unit)? = null
 ) {
     val drawn = interpretation.drawnSymbol
     val rune = drawn.symbol
@@ -295,7 +303,10 @@ private fun SlotInterpretationCard(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Icon(
                 painter = painterResource(id = rune.drawableRes),
                 contentDescription = stringResource(id = rune.nameRes),
@@ -307,7 +318,7 @@ private fun SlotInterpretationCard(
                     }
             )
             Spacer(modifier = Modifier.width(12.dp))
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(id = rune.nameRes),
                     style = MaterialTheme.typography.titleLarge,
@@ -319,6 +330,18 @@ private fun SlotInterpretationCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = OrakniumTextSecondary
                 )
+            }
+            if (onInspectClick != null) {
+                IconButton(onClick = onInspectClick) {
+                    Icon(
+                        imageVector = Icons.Outlined.AutoStories,
+                        contentDescription = stringResource(
+                            id = R.string.codex_inspect_symbol_desc,
+                            stringResource(id = rune.nameRes)
+                        ),
+                        tint = accent
+                    )
+                }
             }
         }
 

@@ -1,5 +1,6 @@
 package fr.antoinehory.divination.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -43,14 +45,17 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.InteractionMode
 import fr.antoinehory.divination.data.model.displayNameResourceId
 import fr.antoinehory.divination.ui.common.AppScaffold
+import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
+import fr.antoinehory.divination.ui.common.HubDestination
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
+import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumGold
 import fr.antoinehory.divination.ui.theme.OrakniumSurfaceElevated
 import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
@@ -60,12 +65,13 @@ import fr.antoinehory.divination.viewmodels.InteractionDetectViewModel
 import fr.antoinehory.divination.viewmodels.SettingsViewModel
 
 /**
- * Composable screen for application settings.
+ * Composable screen for application settings, organized into clear sections (UX-2.5).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     onNavigateBack: () -> Unit,
+    onNavigateToHub: (HubDestination) -> Unit = {},
     interactionViewModel: InteractionDetectViewModel = hiltViewModel(),
     settingsViewModel: SettingsViewModel = hiltViewModel()
 ) {
@@ -123,8 +129,14 @@ fun SettingsScreen(
 
     AppScaffold(
         title = stringResource(id = R.string.settings_screen_title),
-        canNavigateBack = true,
-        onNavigateBack = onNavigateBack
+        canNavigateBack = false,
+        onNavigateBack = onNavigateBack,
+        bottomBar = {
+            BottomAppNavigationBar(
+                currentDestination = HubDestination.SETTINGS,
+                onNavigateToHub = onNavigateToHub
+            )
+        }
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -135,29 +147,39 @@ fun SettingsScreen(
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            // 1. Gestures & Feedback
             MysticCard(
                 modifier = Modifier.fillMaxWidth(),
                 cornerRadius = 20.dp,
                 contentPadding = PaddingValues(18.dp)
             ) {
                 Text(
-                    stringResource(id = R.string.settings_interaction_mode_title),
-                    style = MaterialTheme.typography.titleLarge,
+                    text = stringResource(id = R.string.settings_section_gestures),
+                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = OrakniumGold,
-                    modifier = Modifier.padding(bottom = 12.dp)
+                    modifier = Modifier.padding(bottom = 10.dp)
                 )
                 val interactionOptions = listOf(
-                    InteractionMode.TAP to stringResource(R.string.settings_interaction_mode_tap),
-                    InteractionMode.SHAKE to stringResource(R.string.settings_interaction_mode_shake)
+                    Triple(
+                        InteractionMode.TAP,
+                        stringResource(R.string.settings_interaction_mode_tap),
+                        stringResource(R.string.settings_interaction_tap_desc)
+                    ),
+                    Triple(
+                        InteractionMode.SHAKE,
+                        stringResource(R.string.settings_interaction_mode_shake),
+                        stringResource(R.string.settings_interaction_shake_desc)
+                    )
                 )
-                interactionOptions.forEach { (mode, label) ->
+                interactionOptions.forEach { (mode, label, description) ->
                     val isEnabled = when (mode) {
                         InteractionMode.SHAKE -> isShakeAvailable
                         InteractionMode.TAP -> true
                     }
                     SettingRadioItem(
                         title = label,
+                        subtitle = description,
                         selected = interactionPrefs.activeInteractionMode == mode,
                         onClick = {
                             if (isEnabled) {
@@ -177,17 +199,58 @@ fun SettingsScreen(
                 }
             }
 
+            // 2. Personal Profiles (Astrology & Numerology ready)
+            MysticCard(
+                modifier = Modifier.fillMaxWidth(),
+                cornerRadius = 20.dp,
+                borderColor = OrakniumCyan.copy(alpha = 0.3f),
+                contentPadding = PaddingValues(18.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.settings_section_profiles),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = OrakniumGold
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = OrakniumCyan.copy(alpha = 0.14f),
+                        border = BorderStroke(1.dp, OrakniumCyan.copy(alpha = 0.45f))
+                    ) {
+                        Text(
+                            text = stringResource(id = R.string.settings_profiles_coming_soon_badge),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = OrakniumCyan,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = stringResource(id = R.string.settings_profiles_coming_soon_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = OrakniumTextSecondary
+                )
+            }
+
+            // 3. Data & History
             MysticCard(
                 modifier = Modifier.fillMaxWidth(),
                 cornerRadius = 20.dp,
                 contentPadding = PaddingValues(18.dp)
             ) {
                 Text(
-                    stringResource(id = R.string.settings_data_management_title),
-                    style = MaterialTheme.typography.titleLarge,
+                    stringResource(id = R.string.settings_section_data),
+                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = OrakniumGold,
-                    modifier = Modifier.padding(bottom = 8.dp)
+                    modifier = Modifier.padding(bottom = 6.dp)
                 )
 
                 Text(
@@ -264,6 +327,7 @@ fun SettingRadioItem(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
     enabled: Boolean = true
 ) {
     Row(
@@ -289,12 +353,20 @@ fun SettingRadioItem(
             modifier = Modifier.size(22.dp)
         )
         Spacer(Modifier.width(14.dp))
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodyLarge,
-            color = if (enabled) OrakniumTextPrimary else OrakniumTextSecondary.copy(alpha = 0.4f),
-            modifier = Modifier.weight(1f)
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (enabled) OrakniumTextPrimary else OrakniumTextSecondary.copy(alpha = 0.4f)
+            )
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (enabled) OrakniumTextSecondary else OrakniumTextSecondary.copy(alpha = 0.35f)
+                )
+            }
+        }
     }
 }
 

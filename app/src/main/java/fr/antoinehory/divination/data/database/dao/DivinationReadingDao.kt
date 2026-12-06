@@ -22,6 +22,9 @@ interface DivinationReadingDao {
     @Query("SELECT * FROM divination_readings WHERE systemType = :systemType ORDER BY timestamp DESC")
     fun getAllReadingsBySystem(systemType: String): Flow<List<DivinationReadingEntity>>
 
+    @Query("SELECT * FROM divination_readings ORDER BY timestamp DESC")
+    fun getAllReadings(): Flow<List<DivinationReadingEntity>>
+
     @Query("SELECT * FROM divination_readings WHERE id = :id")
     suspend fun getReadingById(id: Long): DivinationReadingEntity?
 

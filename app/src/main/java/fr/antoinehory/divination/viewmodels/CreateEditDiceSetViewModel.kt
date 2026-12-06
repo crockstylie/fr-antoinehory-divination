@@ -265,6 +265,68 @@ class CreateEditDiceSetViewModel @Inject constructor(
         }
     }
 
+    fun setDiceCountForType(diceType: DiceType, count: Int): Boolean {
+        if (count <= 0) {
+            _diceConfigs.update { currentList ->
+                currentList.filterNot { it.diceType == diceType }
+            }
+            return true
+        }
+        if (count > MAX_DICE_COUNT_VM) {
+            viewModelScope.launch {
+                _uiEvents.send(UiEvent.ShowToast(R.string.error_max_dice_count_exceeded, listOf(MAX_DICE_COUNT_VM)))
+            }
+            return false
+        }
+        val currentList = _diceConfigs.value
+        val otherTotal = currentList.filter { it.diceType != diceType }.sumOf { it.count }
+        if (otherTotal + count > MAX_TOTAL_DICE_IN_SET) {
+            viewModelScope.launch {
+                _uiEvents.send(UiEvent.ShowToast(R.string.error_max_dice_count_exceeded, listOf(MAX_TOTAL_DICE_IN_SET)))
+            }
+            return false
+        }
+
+        val updatedList = currentList.toMutableList()
+        val existingIdx = updatedList.indexOfFirst { it.diceType == diceType }
+        if (existingIdx >= 0) {
+            updatedList[existingIdx] = updatedList[existingIdx].copy(count = count)
+        } else {
+            updatedList.add(DiceConfig(diceType = diceType, count = count))
+        }
+        _diceConfigs.value = updatedList.sortedBy { it.diceType.ordinal }
+        if (_saveError.value == R.string.error_no_dice_configs || _saveError.value == R.string.error_max_dice_count_exceeded) {
+            _saveError.value = null
+        }
+        return true
+    }
+
+    fun incrementDiceType(diceType: DiceType): Boolean {
+        val currentCount = _diceConfigs.value.firstOrNull { it.diceType == diceType }?.count ?: 0
+        return setDiceCountForType(diceType, currentCount + 1)
+    }
+
+    fun decrementDiceType(diceType: DiceType): Boolean {
+        val currentCount = _diceConfigs.value.firstOrNull { it.diceType == diceType }?.count ?: 0
+        if (currentCount <= 0) return false
+        return setDiceCountForType(diceType, currentCount - 1)
+    }
+
+    fun applyPreset(configs: List<DiceConfig>) {
+        val cleaned = configs.filter { it.count > 0 }
+        val total = cleaned.sumOf { it.count }
+        if (total > MAX_TOTAL_DICE_IN_SET) {
+            viewModelScope.launch {
+                _uiEvents.send(UiEvent.ShowToast(R.string.error_max_dice_count_exceeded, listOf(MAX_TOTAL_DICE_IN_SET)))
+            }
+            return
+        }
+        _diceConfigs.value = cleaned.sortedBy { it.diceType.ordinal }
+        if (_saveError.value == R.string.error_no_dice_configs || _saveError.value == R.string.error_max_dice_count_exceeded) {
+            _saveError.value = null
+        }
+    }
+
     fun saveDiceSet() {
         if (_isLoading.value) return
 

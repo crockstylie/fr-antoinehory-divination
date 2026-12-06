@@ -1,0 +1,98 @@
+package fr.antoinehory.divination.domain.divination
+
+import androidx.lifecycle.SavedStateHandle
+import fr.antoinehory.divination.domain.divination.codex.GetOracleCodexCatalogUseCase
+import fr.antoinehory.divination.domain.divination.model.DivinationSystem
+import fr.antoinehory.divination.domain.divination.runes.Rune
+import fr.antoinehory.divination.domain.divination.runes.RuneAett
+import fr.antoinehory.divination.domain.divination.runes.RuneCodexProvider
+import fr.antoinehory.divination.navigation.AppDestinations
+import fr.antoinehory.divination.viewmodels.OracleCodexViewModel
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class OracleCodexTest {
+
+    @Test
+    fun runeCodexProvider_buildsComplete24RuneCatalog() {
+        val catalog = RuneCodexProvider.buildCatalog()
+
+        assertEquals(DivinationSystem.RUNES, catalog.system)
+        assertEquals("codex_runes_title", catalog.titleResKey)
+        assertEquals(3, catalog.categories.size)
+        assertEquals(
+            listOf(RuneAett.FREYR.name, RuneAett.HEIMDALL.name, RuneAett.TYR.name),
+            catalog.categories.map { it.id }
+        )
+
+        assertEquals(24, catalog.entries.size)
+        assertEquals((1..24).toList(), catalog.entries.map { it.order })
+        assertEquals(15, catalog.entries.count { it.canBeReversed })
+        assertEquals(9, catalog.entries.count { !it.canBeReversed })
+
+        catalog.entries.forEach { entry ->
+            assertTrue(entry.nameResKey.isNotBlank())
+            assertTrue(entry.literalResKey.isNotBlank())
+            assertTrue(entry.keywordsResKey.isNotBlank())
+            assertTrue(entry.uprightResKey.isNotBlank())
+            assertFalse(entry.reversedResKey.isNullOrBlank())
+            assertFalse(entry.glyphBadge.isNullOrBlank())
+            assertFalse(entry.phoneticBadge.isNullOrBlank())
+            assertFalse(entry.elementKey.isNullOrBlank())
+            assertFalse(entry.polarityKey.isNullOrBlank())
+        }
+
+        assertTrue(catalog.lore.historyResKey.isNotBlank())
+        assertTrue(catalog.lore.usageGuideResKey.isNotBlank())
+        assertTrue(catalog.lore.rulesSummaryResKey.isNotBlank())
+        assertTrue(catalog.lore.tipsResKey.isNotBlank())
+    }
+
+    @Test
+    fun getOracleCodexCatalogUseCase_returnsRunesCatalog() {
+        val useCase = GetOracleCodexCatalogUseCase()
+        val catalog = useCase(DivinationSystem.RUNES)
+        assertEquals(24, catalog.entries.size)
+        assertEquals(Rune.FEHU.id, catalog.entries.first().id)
+        assertEquals(Rune.OTHALA.id, catalog.entries.last().id)
+    }
+
+    @Test
+    fun oracleCodexViewModel_updatesSearchFiltersLoreAndSelection() {
+        val viewModel = OracleCodexViewModel(
+            savedStateHandle = SavedStateHandle(
+                mapOf(AppDestinations.ORACLE_CODEX_SYSTEM_ARG to DivinationSystem.RUNES.name)
+            ),
+            getOracleCodexCatalogUseCase = GetOracleCodexCatalogUseCase()
+        )
+
+        val initial = viewModel.uiState.value
+        assertEquals(DivinationSystem.RUNES, initial.catalog.system)
+        assertEquals(24, initial.catalog.entries.size)
+        assertNull(initial.selectedCategoryId)
+        assertNull(initial.selectedEntryId)
+        assertFalse(initial.isLoreExpanded)
+
+        viewModel.onSearchQueryChange("Fehu")
+        assertEquals("Fehu", viewModel.uiState.value.searchQuery)
+
+        viewModel.onSelectCategory(RuneAett.TYR.name)
+        assertEquals(RuneAett.TYR.name, viewModel.uiState.value.selectedCategoryId)
+
+        // Tapping the same category again clears the filter
+        viewModel.onSelectCategory(RuneAett.TYR.name)
+        assertNull(viewModel.uiState.value.selectedCategoryId)
+
+        viewModel.onToggleLoreExpanded()
+        assertTrue(viewModel.uiState.value.isLoreExpanded)
+
+        viewModel.onOpenEntry(Rune.ANSUZ.id)
+        assertEquals(Rune.ANSUZ.id, viewModel.uiState.value.selectedEntryId)
+
+        viewModel.onDismissEntry()
+        assertNull(viewModel.uiState.value.selectedEntryId)
+    }
+}

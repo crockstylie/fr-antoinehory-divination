@@ -19,6 +19,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -41,7 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -52,16 +55,21 @@ import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
+import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.divination.runes.Rune
+import fr.antoinehory.divination.domain.divination.runes.RuneCodexProvider
 import fr.antoinehory.divination.domain.divination.runes.RuneSpreadType
 import fr.antoinehory.divination.ui.common.AppScaffold
-import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.divination.InteractiveDrawTray
 import fr.antoinehory.divination.ui.divination.ReadingDetailAndSynthesisSection
 import fr.antoinehory.divination.ui.divination.SpreadBoardLayout
 import fr.antoinehory.divination.ui.divination.SpreadSelectorPanel
+import fr.antoinehory.divination.ui.divination.codex.OracleLoreSheet
+import fr.antoinehory.divination.ui.divination.codex.OracleSymbolDetailDialog
+import fr.antoinehory.divination.ui.divination.codex.resolveCodexEntry
+import fr.antoinehory.divination.ui.divination.codex.resolveUiResources
 import fr.antoinehory.divination.ui.divination.runes.descriptionRes
 import fr.antoinehory.divination.ui.divination.runes.levelRes
 import fr.antoinehory.divination.ui.divination.runes.nameRes
@@ -82,7 +90,7 @@ import fr.antoinehory.divination.viewmodels.RuneDrawViewModel
 fun RuneDrawScreen(
     onNavigateBack: () -> Unit,
     onNavigateToStats: (GameType) -> Unit,
-    onNavigateToInfo: () -> Unit,
+    onNavigateToCodex: () -> Unit = {},
     interactionViewModel: InteractionDetectViewModel = hiltViewModel(),
     runeDrawViewModel: RuneDrawViewModel = hiltViewModel()
 ) {
@@ -90,6 +98,8 @@ fun RuneDrawScreen(
     val interactionPrefs by interactionViewModel.interactionPreferences.collectAsStateWithLifecycle()
     val isShakeAvailable by interactionViewModel.isShakeAvailable.collectAsStateWithLifecycle()
     var showEntropyDialog by remember { mutableStateOf(false) }
+    var showLoreSheet by remember { mutableStateOf(false) }
+    var inspectedRuneState by remember { mutableStateOf<Pair<Rune, Boolean>?>(null) }
 
     val isDrawingPhase = uiState.phase is RuneDrawPhase.DrawingOneByOne
     val isShakeModeActive =
@@ -126,6 +136,27 @@ fun RuneDrawScreen(
         }
     }
 
+    if (showLoreSheet) {
+        val lore = remember { RuneCodexProvider.buildCatalog().lore.resolveUiResources() }
+        OracleLoreSheet(
+            title = stringResource(id = R.string.runes_screen_title),
+            lore = lore,
+            onDismiss = { showLoreSheet = false },
+            onOpenCodex = onNavigateToCodex
+        )
+    }
+
+    inspectedRuneState?.let { (rune, isReversed) ->
+        val entry = remember(rune) { resolveCodexEntry(DivinationSystem.RUNES, rune.id) }
+        if (entry != null) {
+            OracleSymbolDetailDialog(
+                entry = entry,
+                initialReversed = isReversed,
+                onDismiss = { inspectedRuneState = null }
+            )
+        }
+    }
+
     AppScaffold(
         title = stringResource(id = R.string.runes_screen_title),
         canNavigateBack = true,
@@ -140,14 +171,27 @@ fun RuneDrawScreen(
                     )
                 }
             }
-        },
-        bottomBar = {
-            BottomAppNavigationBar(
-                onSettingsClick = {},
-                onStatsClick = { onNavigateToStats(GameType.RUNES) },
-                onInfoClick = onNavigateToInfo,
-                showSettingsButton = false
-            )
+            IconButton(onClick = onNavigateToCodex) {
+                Icon(
+                    imageVector = Icons.Outlined.AutoStories,
+                    contentDescription = stringResource(id = R.string.codex_open_desc),
+                    tint = OrakniumGold
+                )
+            }
+            IconButton(onClick = { showLoreSheet = true }) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Outlined.HelpOutline,
+                    contentDescription = stringResource(id = R.string.codex_lore_sheet_desc),
+                    tint = OrakniumGold
+                )
+            }
+            IconButton(onClick = { onNavigateToStats(GameType.RUNES) }) {
+                Icon(
+                    imageVector = Icons.Outlined.Insights,
+                    contentDescription = stringResource(id = R.string.game_stats_icon_description),
+                    tint = OrakniumGold
+                )
+            }
         }
     ) { paddingValues ->
         BoxWithConstraints(
@@ -291,7 +335,10 @@ fun RuneDrawScreen(
                                     selectedSlotIndex = phase.selectedSlotIndex,
                                     onSelectSlot = runeDrawViewModel::selectSlot,
                                     entropySnapshot = uiState.lastEntropySnapshot,
-                                    onEntropyBadgeClick = { showEntropyDialog = true }
+                                    onEntropyBadgeClick = { showEntropyDialog = true },
+                                    onInspectRune = { rune, isReversed ->
+                                        inspectedRuneState = rune to isReversed
+                                    }
                                 )
                             }
                         }
@@ -321,7 +368,10 @@ fun RuneDrawScreen(
                                 selectedSlotIndex = phase.selectedSlotIndex,
                                 onSelectSlot = runeDrawViewModel::selectSlot,
                                 entropySnapshot = uiState.lastEntropySnapshot,
-                                onEntropyBadgeClick = { showEntropyDialog = true }
+                                onEntropyBadgeClick = { showEntropyDialog = true },
+                                onInspectRune = { rune, isReversed ->
+                                    inspectedRuneState = rune to isReversed
+                                }
                             )
                             Button(
                                 onClick = runeDrawViewModel::resetToSpreadSelection,

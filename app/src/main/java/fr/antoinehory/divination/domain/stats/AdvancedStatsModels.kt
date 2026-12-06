@@ -1,0 +1,157 @@
+package fr.antoinehory.divination.domain.stats
+
+import fr.antoinehory.divination.data.model.GameType
+
+/**
+ * Temporal filter applied to analytics computations.
+ */
+enum class StatsTimeFilter(val daysWindow: Long?) {
+    SEVEN_DAYS(7L),
+    THIRTY_DAYS(30L),
+    ALL(null)
+}
+
+/**
+ * Single axis entry for a polygonal radar chart (`3..12` axes).
+ */
+data class RadarAxisValue(
+    val key: String,
+    val label: String,
+    val value: Float,
+    val secondaryValue: Float? = null
+)
+
+/**
+ * Modular chart payload for `MysticRadarChart`.
+ */
+data class RadarChartData(
+    val axes: List<RadarAxisValue>,
+    val maxValue: Float = 1f
+)
+
+/**
+ * Single point along a trend line series.
+ */
+data class TrendPoint(
+    val key: String,
+    val label: String,
+    val value: Float
+)
+
+/**
+ * Modular chart payload for `MysticTrendLineChart`.
+ */
+data class TrendSeriesData(
+    val points: List<TrendPoint>,
+    val minValue: Float = 0f,
+    val maxValue: Float = 1f,
+    val referenceLineValue: Float? = null
+)
+
+/**
+ * Single bin in a histogram, with optional theoretical expected count overlay.
+ */
+data class HistogramBin(
+    val key: String,
+    val label: String,
+    val count: Int,
+    val theoreticalCount: Float? = null
+)
+
+/**
+ * Modular chart payload for `MysticHistogramChart`.
+ */
+data class HistogramData(
+    val bins: List<HistogramBin>,
+    val mean: Float? = null,
+    val median: Float? = null
+)
+
+/**
+ * Single segment in a horizontal ratio stacked bar.
+ */
+data class StackedBarSegment(
+    val key: String,
+    val label: String,
+    val count: Int,
+    val percentage: Float
+)
+
+/**
+ * Modular chart payload for `MysticStackedBarChart`.
+ */
+data class StackedBarData(
+    val segments: List<StackedBarSegment>
+)
+
+/**
+ * Ranked item for `MysticHorizontalBarChart`.
+ */
+data class HorizontalBarItem(
+    val key: String,
+    val label: String,
+    val count: Int,
+    val percentage: Float
+)
+
+data class GlobalAdvancedStats(
+    val totalSessions: Int,
+    val currentDayStreak: Int,
+    val favoriteGameType: GameType?,
+    val peakHourBucket: Int?,
+    val dailyActivityTrend: TrendSeriesData,
+    val categoryMixBar: StackedBarData,
+    val hubPoleRadar: RadarChartData,
+    val elementRadar: RadarChartData?
+)
+
+data class RunesAdvancedStats(
+    val aettRadar: RadarChartData,
+    val orientationBar: StackedBarData,
+    val fluidityTrend: TrendSeriesData,
+    val topRunesBar: List<HorizontalBarItem>,
+    val spreadFormatBar: List<HorizontalBarItem>
+)
+
+data class MagicBallAdvancedStats(
+    val polarityBar: StackedBarData,
+    val positivityTrend: TrendSeriesData,
+    val topAnswersBar: List<HorizontalBarItem>
+)
+
+data class CoinFlipAdvancedStats(
+    val headsTailsBar: StackedBarData,
+    val convergenceTrend: TrendSeriesData,
+    val streakHistogram: HistogramData,
+    val longestStreak: Int
+)
+
+data class RpsAdvancedStats(
+    val moveRadar: RadarChartData,
+    val recentTrend: TrendSeriesData,
+    val moveDistributionBar: List<HorizontalBarItem>
+)
+
+data class DiceRollAdvancedStats(
+    val minSum: Int,
+    val maxSum: Int,
+    val meanSum: Float,
+    val medianSum: Float,
+    val sumHistogram: HistogramData,
+    val sumTrend: TrendSeriesData,
+    val topSetsBar: List<HorizontalBarItem>,
+    val diceTypesBar: List<HorizontalBarItem>
+)
+
+/**
+ * Complete domain-level analytics output across global hub and individual modules.
+ */
+data class AdvancedStatsSummary(
+    val timeFilter: StatsTimeFilter,
+    val globalStats: GlobalAdvancedStats,
+    val runesStats: RunesAdvancedStats?,
+    val magicBallStats: MagicBallAdvancedStats?,
+    val coinFlipStats: CoinFlipAdvancedStats?,
+    val rpsStats: RpsAdvancedStats?,
+    val diceRollStats: DiceRollAdvancedStats?
+)

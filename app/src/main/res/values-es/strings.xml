@@ -231,4 +231,55 @@
     <string name="menu_subtitle_coin_flip">Cara o Cruz</string>
     <string name="menu_subtitle_rps">Piedra, Papel o Tijera</string>
     <string name="menu_subtitle_dice_roll">D2 a D20 • Conjuntos propios</string>
+
+    <!-- Hub UX-1 -->
+    <string name="menu_quick_access_daily_label">Oráculo del día</string>
+    <string name="menu_quick_access_resume_label">Reanudar</string>
+    <string name="menu_quick_access_daily_subtitle">Saca tu runa del día</string>
+    <string name="menu_search_placeholder">Buscar un oráculo o juego…</string>
+    <string name="menu_search_toggle_desc">Buscar módulos</string>
+    <string name="menu_search_clear_desc">Borrar búsqueda</string>
+    <string name="menu_search_no_results">Ningún módulo coincide con tu búsqueda.</string>
+    <string name="menu_category_all">Todos</string>
+    <string name="menu_category_oracles">Oráculos y Cartas</string>
+    <string name="menu_category_casting">Tiradas y Suertes</string>
+    <string name="menu_category_stars_numbers">Astros y Números</string>
+    <string name="menu_category_mini_games">Minijuegos</string>
+    <string name="menu_pinned_badge_desc">Fijado</string>
+
+    <!-- Navegación inferior UX-2.1 -->
+    <string name="bottom_nav_oracle">Oráculo</string>
+
+    <!-- Dados UX-2.2 / UX-2.3 / UX-2.4 -->
+    <string name="dice_pick_set_prompt">Elegir conjunto de dados</string>
+    <string name="dice_quick_picker_title">Seleccionar conjunto</string>
+    <string name="dice_quick_picker_manage_button">Gestionar o crear un conjunto</string>
+    <string name="dice_quick_picker_empty">Aún no hay conjuntos. ¡Crea el primero!</string>
+    <string name="dice_manage_sets_desc">Gestionar conjuntos de dados</string>
+    <string name="dice_set_active_badge">Activo</string>
+    <string name="dice_set_more_actions_desc">Más acciones</string>
+    <string name="dice_set_action_edit">Editar</string>
+    <string name="dice_set_action_duplicate">Duplicar</string>
+    <string name="dice_set_action_delete">Eliminar</string>
+    <string name="dice_editor_presets_label">Plantillas rápidas</string>
+    <string name="dice_preset_classic_2d6">Clásico 2d6</string>
+    <string name="dice_preset_d20_adventurer">D20 Aventurero</string>
+    <string name="dice_preset_dnd_full">Set D&amp;D Completo</string>
+    <string name="dice_preset_yahtzee_5d6">Yahtzee 5d6</string>
+    <string name="dice_editor_summary_empty">0 dados seleccionados</string>
+    <string name="dice_editor_summary_fmt">%1$d dados • Suma: %2$d–%3$d</string>
+    <string name="dice_editor_summary_single_fmt">1 dado • Suma: 1–%1$d</string>
+    <string name="dice_editor_polyhedra_label">Seleccionar poliedros</string>
+    <string name="dice_editor_count_dialog_title">Cantidad para %1$s</string>
+    <string name="dice_editor_save_button">Guardar conjunto</string>
+    <string name="dice_editor_tap_count_hint">Toca un número para escribir</string>
+
+    <!-- Ajustes UX-2.5 -->
+    <string name="settings_section_gestures">1. Gestos y Respuesta</string>
+    <string name="settings_interaction_tap_desc">Toca la arena para lanzar o sacar.</string>
+    <string name="settings_interaction_shake_desc">Agita tu dispositivo para activar.</string>
+    <string name="settings_section_profiles">2. Perfiles Personales</string>
+    <string name="settings_profiles_coming_soon_badge">Pronto</string>
+    <string name="settings_profiles_coming_soon_desc">Los perfiles natales y de numerología se guardarán 100 % localmente aquí.</string>
+    <string name="settings_section_data">3. Datos e Historial</string>
 </resources>

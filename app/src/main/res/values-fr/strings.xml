@@ -211,4 +211,55 @@
     <string name="menu_subtitle_coin_flip">Pile ou Face</string>
     <string name="menu_subtitle_rps">Pierre, Feuille, Ciseaux</string>
     <string name="menu_subtitle_dice_roll">D2 à D20 • Sets personnalisés</string>
+
+    <!-- Hub UX-1 -->
+    <string name="menu_quick_access_daily_label">Tirage du jour</string>
+    <string name="menu_quick_access_resume_label">Reprendre</string>
+    <string name="menu_quick_access_daily_subtitle">Tirez votre rune du jour</string>
+    <string name="menu_search_placeholder">Rechercher un oracle ou un jeu…</string>
+    <string name="menu_search_toggle_desc">Rechercher un module</string>
+    <string name="menu_search_clear_desc">Effacer la recherche</string>
+    <string name="menu_search_no_results">Aucun module ne correspond à votre recherche.</string>
+    <string name="menu_category_all">Tous</string>
+    <string name="menu_category_oracles">Oracles &amp; Cartes</string>
+    <string name="menu_category_casting">Jets &amp; Sorts</string>
+    <string name="menu_category_stars_numbers">Astres &amp; Nombres</string>
+    <string name="menu_category_mini_games">Mini-Jeux</string>
+    <string name="menu_pinned_badge_desc">Épinglé</string>
+
+    <!-- Navigation Basse UX-2.1 -->
+    <string name="bottom_nav_oracle">Oracle</string>
+
+    <!-- Dés UX-2.2 / UX-2.3 / UX-2.4 -->
+    <string name="dice_pick_set_prompt">Choisir un set de dés</string>
+    <string name="dice_quick_picker_title">Choisir un set de dés</string>
+    <string name="dice_quick_picker_manage_button">Gérer ou créer un set</string>
+    <string name="dice_quick_picker_empty">Aucun set de dés. Créez votre premier set !</string>
+    <string name="dice_manage_sets_desc">Gérer les sets de dés</string>
+    <string name="dice_set_active_badge">Actif</string>
+    <string name="dice_set_more_actions_desc">Plus d\'actions</string>
+    <string name="dice_set_action_edit">Modifier</string>
+    <string name="dice_set_action_duplicate">Dupliquer</string>
+    <string name="dice_set_action_delete">Supprimer</string>
+    <string name="dice_editor_presets_label">Modèles rapides</string>
+    <string name="dice_preset_classic_2d6">Classique 2d6</string>
+    <string name="dice_preset_d20_adventurer">D20 Aventurier</string>
+    <string name="dice_preset_dnd_full">Set D&amp;D Complet</string>
+    <string name="dice_preset_yahtzee_5d6">Yahtzee 5d6</string>
+    <string name="dice_editor_summary_empty">0 dé sélectionné</string>
+    <string name="dice_editor_summary_fmt">%1$d dés • Somme : %2$d–%3$d</string>
+    <string name="dice_editor_summary_single_fmt">1 dé • Somme : 1–%1$d</string>
+    <string name="dice_editor_polyhedra_label">Choisissez vos dés</string>
+    <string name="dice_editor_count_dialog_title">Quantité pour %1$s</string>
+    <string name="dice_editor_save_button">Enregistrer le set</string>
+    <string name="dice_editor_tap_count_hint">Touchez un chiffre pour saisir directement</string>
+
+    <!-- Paramètres UX-2.5 -->
+    <string name="settings_section_gestures">1. Gestes &amp; Retours</string>
+    <string name="settings_interaction_tap_desc">Touchez l\'arène pour lancer ou piocher.</string>
+    <string name="settings_interaction_shake_desc">Secouez votre appareil pour déclencher.</string>
+    <string name="settings_section_profiles">2. Profils Personnels</string>
+    <string name="settings_profiles_coming_soon_badge">Bientôt</string>
+    <string name="settings_profiles_coming_soon_desc">Vos profils de naissance pour l\'Astrologie et la Numérologie seront stockés 100 % localement ici.</string>
+    <string name="settings_section_data">3. Données &amp; Historique</string>
 </resources>

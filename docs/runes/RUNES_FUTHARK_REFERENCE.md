@@ -5,6 +5,13 @@
 
 ---
 
+## Histoire & Utilisation (Contenu Codex In-App)
+
+- **Origines & Histoire** : L'Ancien Futhark (*Elder Futhark*, env. IIe–VIIIe siècles) est le plus ancien alphabet runique germanique et scandinave, composé de 24 signes regroupés en trois familles (*Ættir*). Gravées sur bois, pierre ou os, les runes servaient à la fois à l'écriture, aux inscriptions rituelles et au tirage divinatoire (*hlaut*, décrit dès Tacite au Ier siècle).
+- **Utilisation dans Oraknium** : Formulez une question ouverte, choisissez un tirage (`1, 3, 5` ou `7` runes) et activez ou non les runes renversées (*Merkstave*). Secouez l'appareil ou touchez l'arène pour puiser vos runes sans remise, puis consultez chaque pierre et la synthèse par *Ættir* et fluidité.
+
+---
+
 ## 1. Principes Généraux de l'Ancien Futhark
 
 - **Nombre de runes historiques** : **24 runes**, réparties en **3 familles (*Ættir*) de 8 runes** chacune :

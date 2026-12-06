@@ -1,136 +1,332 @@
-# ROADMAP.md — Module Divination Modulaire & Tirage de Runes Vikings (Oraknium)
+# ROADMAP.md — Oracle Engine Modulaire, Refonte UX/UI & Nouveaux Arts Divinatoires (Oraknium)
 
-> Plan d'architecture et d'exécution incrémentale pour intégrer le **tirage de runes Vikings (Ancien Futhark)** dans **Oraknium** tout en posant un **socle modulaire réutilisable** pour les futurs systèmes divinatoires (**Tarot**, oracles, Yi Jing, etc.).
->
-> **Sources de vérité associées :**
-> - [`docs/runes/RUNES_FUTHARK_REFERENCE.md`](./docs/runes/RUNES_FUTHARK_REFERENCE.md) — Référentiel complet des 24 runes (endroit, renversée, mots-clés, géométrie XML)
-> - [`docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md`](./docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md) — Tirages (1, 3, 5, 7 runes), emplacements et algorithme de synthèse
-> - [`AGENTS.md`](./AGENTS.md) & [`docs/CODING_STANDARDS.md`](./docs/CODING_STANDARDS.md) — Garde-fous Clean MVVM, Kotlin pur, Room non-destructif & R8
+> Plan directeur produit et technique d'**Oraknium** (`fr.antoinehory.divination`) à partir de la `v2.7.0`.
+> Chaque module divinatoire respecte les garde-fous de [`AGENTS.md`](./AGENTS.md) et [`docs/CODING_STANDARDS.md`](./docs/CODING_STANDARDS.md) : **100 % hors-ligne**, **domaine pur Kotlin** (zéro import `android.*`), **entropie hybride matérielle + SHA-256**, **5 locales maintenues** (`EN, FR, ES, DE, PT`) et **Room non-destructif**.
 
 ---
 
-## 1. Vision Architecturale Modulaire ("Oracle Engine")
+## 1. Index des Sources de Vérité par Système Divinatoire
 
-L'objectif est d'éviter un écran monolithique spécifique aux runes qui devrait être dupliqué lors de l'ajout du **Tarot**. On sépare donc :
-1. **Un socle générique de divination par tirage (`SpreadBasedDivination`)** : gestion des decks, définition de tirages à $N$ emplacements, pioche séquentielle sans remise avec entropie SHA-256, retournement endroit/renversé, lecture par emplacement et synthèse globale.
-2. **Des modules métiers spécialisés** : `runes` aujourd'hui, `tarot` demain, qui n'apportent que leur catalogue de symboles/arcanes, leurs tirages, leurs assets XML/Canvas et leurs règles d'interprétation/synthèse.
+| Lot | Système Divinatoire | Référentiel (Symboles & Assets) | Tirages / Calculs & Synthèse |
+| :---: | :--- | :--- | :--- |
+| **Livré (`v2.7.0`)** | **Runes Vikings (Ancien Futhark)** | [`RUNES_FUTHARK_REFERENCE.md`](./docs/runes/RUNES_FUTHARK_REFERENCE.md) | [`RUNES_TIRAGES_ET_SYNTHESE.md`](./docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md) |
+| **D1** | **Tarot de Marseille (78 lames)** | [`TAROT_MARSEILLE_REFERENCE.md`](./docs/tarot/TAROT_MARSEILLE_REFERENCE.md) | [`TAROT_TIRAGES_ET_SYNTHESE.md`](./docs/tarot/TAROT_TIRAGES_ET_SYNTHESE.md) |
+| **D2** | **Yi Jing (64 hexagrammes)** | [`YIJING_HEXAGRAMMES_REFERENCE.md`](./docs/yijing/YIJING_HEXAGRAMMES_REFERENCE.md) | [`YIJING_TIRAGES_ET_SYNTHESE.md`](./docs/yijing/YIJING_TIRAGES_ET_SYNTHESE.md) |
+| **D3** | **Lithomancie (13/18 pierres)** | [`LITHOMANCIE_PIERRES_REFERENCE.md`](./docs/lithomancy/LITHOMANCIE_PIERRES_REFERENCE.md) | [`LITHOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/lithomancy/LITHOMANCIE_TIRAGES_ET_SYNTHESE.md) |
+| **D4** | **Astragalomancie (Osselets)** | [`ASTRAGALOMANCIE_REFERENCE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_REFERENCE.md) | [`ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md) |
+| **D5** | **Astrologie Complète** | [`ASTROLOGIE_REFERENTIEL.md`](./docs/astrology/ASTROLOGIE_REFERENTIEL.md) | [`ASTROLOGIE_CALCULS_ET_SYNTHESE.md`](./docs/astrology/ASTROLOGIE_CALCULS_ET_SYNTHESE.md) |
+| **D6** | **Numérologie Pythagoricienne** | [`NUMEROLOGIE_REFERENCE.md`](./docs/numerology/NUMEROLOGIE_REFERENCE.md) | [`NUMEROLOGIE_CALCULS_ET_SYNTHESE.md`](./docs/numerology/NUMEROLOGIE_CALCULS_ET_SYNTHESE.md) |
+| **D7** | **Charm Casting (Magpie Oracle)** | [`CHARM_CASTING_REFERENCE.md`](./docs/charm_casting/CHARM_CASTING_REFERENCE.md) | [`CHARM_CASTING_TIRAGES_ET_SYNTHESE.md`](./docs/charm_casting/CHARM_CASTING_TIRAGES_ET_SYNTHESE.md) |
+| **D8** | **Bâtonnets Taoïstes (Kau Cim)** | [`KAU_CIM_REFERENCE.md`](./docs/kau_cim/KAU_CIM_REFERENCE.md) | [`KAU_CIM_TIRAGES_ET_SYNTHESE.md`](./docs/kau_cim/KAU_CIM_TIRAGES_ET_SYNTHESE.md) |
+| **D9** | **Conchyomancie (Cauris)** | [`CONCHYOMANCIE_REFERENCE.md`](./docs/conchyomancy/CONCHYOMANCIE_REFERENCE.md) | [`CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/conchyomancy/CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md) |
+
+---
+
+## 2. Socle Acquis (`v2.7.0`) — Runes Vikings & Oracle Engine v1
+
+Les 6 jalons initiaux du socle **Oracle Engine** et des **Runes Vikings** sont intégralement livrés en `v2.7.0` :
+- [x] **J1** : Socle pur Kotlin (`domain/divination/` : `DivinationSystem`, `OracleSymbol`, `SpreadDefinition`, `DrawnSymbol`, `ReadingSynthesis`, `DrawOracleSymbolUseCase`) + module `domain/divination/runes/` (`Rune` 24 runes, `RuneSpreadType` 1/3/5/7, `InterpretRuneReadingUseCase`).
+- [x] **J2** : 24 VectorDrawables + `ic_rune_stone_back.xml` + `strings_runes.xml` (5 locales).
+- [x] **J3** : Room `v4` (`MIGRATION_3_4`, table générique `divination_readings`, `DrawnItemsJsonCodec`, `GameType.RUNES`).
+- [x] **J4–J5** : Briques UI réutilisables `ui/divination/` (`SpreadSelectorPanel`, `InteractiveDrawTray`, `SpreadBoardLayout`, `ReadingDetailAndSynthesisSection`), `RuneDrawViewModel` et `RuneDrawScreen`.
+- [x] **J6** : Suite JVM + instrumentée + Lint + R8 Release validés.
+
+---
+
+## 3. Évolution Architecturale — Oracle Engine v2 & Socles Transverses
+
+Pour accueillir les 9 nouveaux arts, le Codex encyclopédique et les statistiques avancées sans dupliquer d'écrans ni multiplier les migrations Room, le socle `domain/divination/` et `ui/` s'étend autour de **5 moteurs de tirage** et **2 socles transverses réutilisables** :
 
 ```mermaid
 flowchart TB
-    subgraph Domain["domain/divination/ (Kotlin Pur — Zéro android.*)"]
-        Core["Contrats Génériques\nOracleSymbol · SpreadDefinition · SpreadSlot\nDrawnSymbol<T> · DivinationReading<T> · ReadingSynthesizer<T>"]
-        Engine["Moteur de Pioche\nDrawFromDeckUseCase (SHA-256 + sans remise)"]
-        RunesDomain["Module Runes\nRune (24) · RuneAett · RuneSpreadType (1/3/5/7)\nInterpretRuneReadingUseCase"]
-        TarotFuture["Futur Module Tarot\nTarotCard (22/78) · TarotSpreadType\nInterpretTarotReadingUseCase"]
-        Core --> Engine
-        Core --> RunesDomain
-        Core -.-> TarotFuture
-    end
+    Core["Oracle Engine Core (domain/divination/ + Entropy SHA-256 + divination_readings)"]
+    M1["1. Spread Engine (Pioche sans remise)\nRunes · Tarot de Marseille · Coquillages 3"]
+    M2["2. Line Casting Engine (Construction par traits)\nYi Jing (6 traits 6/7/8/9, mutation)"]
+    M3["3. Spatial Mat Engine (Lancer sur tapis 2D)\nLithomancie · Charm Casting · Conchyomancie 16"]
+    M4["4. Cleromancy & Tube Engine (Jets pondérés / Rituel)\nAstragalomancie · Kau Cim (+ Jiaobei) · Obi 4"]
+    M5["5. Deterministic Chart Engine (Calculs & Profils)\nAstrologie Complète · Numérologie"]
 
-    subgraph Data["data/ (Room v4 + DataStore)"]
-        Logs["launch_logs (GameType.RUNES, futur TAROT)"]
-        Readings["divination_readings (Table générique par systemType)"]
-    end
+    Codex["Socle Transverse A : Codex & Lore Engine\nOracleCodexScreen · OracleSymbolDetailDialog · OracleLoreSheet"]
+    Charts["Socle Transverse B : Analytics & Chart Engine\nComputeAdvancedStatsUseCase · Radar · Courbes · Histogrammes · Barres"]
 
-    subgraph UI["ui/divination/ & ui/screens/runes/ (Compose M3)"]
-        SharedUI["Composants Partagés\nSpreadPicker · InteractiveDrawTray\nSpreadBoardLayout · ReadingResultPanel"]
-        RunesUI["RuneDrawScreen + RuneDrawViewModel"]
-        TarotUI["Futur TarotDrawScreen + TarotDrawViewModel"]
-        SharedUI --> RunesUI
-        SharedUI -.-> TarotUI
-    end
-
-    Domain --> UI
-    Data --> UI
+    Core --> M1 & M2 & M3 & M4 & M5
+    Core -.-> Codex
+    Core -.-> Charts
 ```
 
-### Contrats Clés du Socle Modulaire (`domain/divination/model/`)
-
-- **`DivinationSystem`** : `RUNES` *(v2.7)*, puis `TAROT`, etc.
-- **`OracleSymbol`** *(interface)* :
-  - `id: String` (ex. `"FEHU"`, futur `"TAROT_00_FOOL"`)
-  - `order: Int`
-  - `canBeReversed: Boolean`
-  - `groupKey: String` (Ætt pour les runes ; Arcane Majeur / Coupe / Épée… pour le Tarot)
-- **`SpreadSlot`** :
-  - `index: Int` (0..N-1)
-  - `role: SlotCategory` (`CONTEXT_OR_PRESENT`, `PAST_OR_ROOT`, `OBSTACLE_OR_CAUTION`, `RESOURCE_OR_ADVICE`, `OUTCOME_OR_SYNTHESIS`)
-  - `titleResKey: String` / `descriptionResKey: String`
-- **`SpreadDefinition`** :
-  - `id: String`, `symbolCount: Int`, `layoutType: SpreadLayoutType` (`SINGLE`, `LINE_3`, `CROSS_5`, `ODIN_6_PLUS_1`, futur `CELTIC_CROSS_10`), `slots: List<SpreadSlot>`
-- **`DrawnSymbol<T : OracleSymbol>`** :
-  - `symbol: T`, `slot: SpreadSlot`, `isReversed: Boolean`, `drawOrder: Int`, `entropySnapshot: EntropySnapshot`
-- **`SymbolSlotInterpretation<T>`** & **`ReadingSynthesis`** :
-  - Sépare proprement les clés/données pures du domaine de la résolution localisée via `StringProvider`.
+- **Persistance Profils (Prérequis D5 & D6)** : Ajout d'une table Room `user_profiles` (`MIGRATION_4_5` unique) stockant localement les profils de naissance (`displayName`, `birthDateIso`, `birthTimeIso?`, `cityName`, `latitude`, `longitude`, `timeZoneId`, `fullBirthName`), partagée entre **Astrologie** et **Numérologie**.
+- **Contrat Modulaire Codex (`domain/divination/codex/`)** : Chaque art divinatoire fournit un `OracleCodexCatalog` décrivant son texte **Histoire & Utilisation** et la liste de ses `OracleCodexEntry` (prévisualisation vectorielle/Canvas, groupe/élément, mots-clés, sens endroit, sens renversé/ombre, conseil). Un **unique écran générique `OracleCodexScreen`** et un **unique pop-up `OracleSymbolDetailDialog`** servent les 10 systèmes sans duplication de code.
+- **Contrat Modulaire Analytics (`domain/stats/` + `ui/common/charts/`)** : Extension de [`Charts.kt`](./app/src/main/java/fr/antoinehory/divination/ui/common/charts/Charts.kt) avec des composants Compose Canvas réutilisables (60 fps, `drawWithCache`, zéro allocation en draw) alimentés par des modèles purs Kotlin agnostiques du jeu (`RadarChartData`, `TrendSeriesData`, `HistogramData`, `StackedBarData`).
 
 ---
 
-## 2. Jalons de Développement (Phases J1 → J6)
+## 4. Lots Transverses d'Amélioration UX / UI (À Prioriser avant ou avec D1)
 
-### Jalon 1 — Socle Modulaire Pur Kotlin (`domain/divination/`)
-**Objectif** : Mettre en place les abstractions réutilisables et le moteur de pioche/interprétation runique 100 % testable sur JVM.
-- [x] Créer `domain/divination/model/` : `DivinationSystem`, `OracleSymbol`, `SpreadSlot`, `SlotCategory`, `SpreadLayoutType`, `SpreadDefinition`, `DrawnSymbol`, `ReadingSynthesis`.
-- [x] Créer `domain/divination/usecase/DrawOracleSymbolUseCase.kt` :
-  - Pioche **sans remise** dans le pool restant (`availableDeck`) à l'aide de `EntropySeedGenerator` (à chaque pioche unitaire !).
-  - Tirage d'orientation (`isReversed`) uniquement si `allowReversals && symbol.canBeReversed`.
-- [x] Créer le module `domain/divination/runes/` :
-  - `Rune.kt` (enum des 24 runes de l'Ancien Futhark avec `RuneAett`, `RunePolarity`, `canBeReversed`, clés de ressources).
-  - `RuneSpreadType.kt` (`DAILY_ONE`, `NORNS_THREE`, `CROSS_FIVE`, `ODIN_SEVEN`) implémentant `SpreadDefinition`.
-  - `InterpretRuneReadingUseCase.kt` :
-    - Calcule l'interprétation de chaque rune selon `(isReversed × slot.role)`.
-    - Calcule la synthèse globale (Ætt dominant, fluidité, synergies entre paires de runes, conseil final).
-- [x] **Critère d'acceptation J1** : Suite de tests JVM (`RuneDomainTest.kt`) vérifiant les 24 runes, la non-inversibilité des 9 symétriques, l'absence de doublons lors d'une pioche complète, et le déterminisme des synthèses — 0 import `android.*`.
+### Lot UX-1 — Refonte du Menu Principal (`MenuScreen`) pour 14+ Modules
+**Problème actuel :** `MenuScreen` empile une seule colonne verticale de `ArcaneGameCard` pleine largeur. Avec 14 entrées (4 mini-jeux + 10 arts divinatoires), la liste devient trop longue, peu hiérarchisée et oblige à scroller sans repère.
+**Inspirations :** *Labyrinthos*, *Moonly*, *Co-Star*, *Apple Arcade* (navigation par pôles thématiques, grille aérée et raccourci contextuel).
 
-### Jalon 2 — Assets Vectoriels XML & Localisation (5 Locales)
-**Objectif** : Produire des visuels VectorDrawable fidèles au screenshot de référence et préparer les ressources textuelles dans les 5 langues conservées (`values/`, `values-fr/`, `values-es/`, `values-de/`, `values-pt/`).
-- [x] Créer les **24 drawables vectoriels** `app/src/main/res/drawable/ic_rune_01_fehu.xml` … `ic_rune_24_othala.xml` (viewport `64×64`, tracés géométriques fidèles au screenshot, `strokeLineCap="round"`, teintables).
-- [x] Créer `ic_rune_stone_back.xml` (pierre runique face cachée avec motif gravé Mystic Arcana pour la pioche) et un visuel carte/icône pour `MenuScreen`.
-- [x] Créer un fichier dédié `strings_runes.xml` dans chacun des 5 répertoires (`values/`, `values-fr/`, `values-es/`, `values-de/`, `values-pt/`) pour garder la base modulaire (et faciliter le futur `strings_tarot.xml`) :
-  - Noms, sons, sens littéraux, 3 mots-clés du visuel, descriptions *Endroit* / *Renversée*, modificateurs de position, textes de synthèse, noms/descriptions des 4 tirages.
-- [x] **Critère d'acceptation J2** : `./gradlew :app:lintDebug` avec 0 erreur `MissingTranslation` et rendu inspecté sur Compose `@Preview` pour les 24 glyphes.
-
-### Jalon 3 — Persistance Room `v3 → v4` & Statistiques
-**Objectif** : Historiser à la fois la statistique globale (compatibilité `GameStatsScreen`) et le détail complet des tirages divinatoires de façon non-destructive.
-- [x] Ajouter `RUNES` à `GameType` (et mettre à jour `displayNameResourceId` + `GameStatsViewModel` / `GameHistoryDisplay`).
-- [x] Créer l'entité générique `DivinationReadingEntity` (table `divination_readings`) :
-  - `id`, `systemType` (`"RUNES"`), `spreadId`, `allowReversals`, `drawnItemsJson` (liste ordonnée `{symbolId, slotIndex, isReversed}`), `dominantGroup`, `fluidityLevel`, `seedHex`, `timestamp`.
-  - Avantage : **zéro nouvelle migration Room nécessaire pour le Tarot**, qui réutilisera exactement la même table avec `systemType = "TAROT"` !
-- [x] Ajouter `MIGRATION_3_4` dans `AppDatabase.kt` (création de `divination_readings` + index sur `(systemType, timestamp)`), incrémenter `version = 4`, exporter `app/schemas/.../4.json`.
-- [x] Mettre à jour `AppDatabaseInstrumentedTest.kt` pour tester `MIGRATION_3_4` et `1 -> 2 -> 3 -> 4`.
-- [x] **Critère d'acceptation J3** : Tests instrumentés Room + tests unitaires `ComputeGameStatsUseCase` verts.
-
-### Jalon 4 — Composants UI Réutilisables (`ui/divination/`) & Animation de Pioche
-**Objectif** : Construire les briques visuelles partagées du moteur de tirage dans le style **Mystic Arcana** à 60 fps (`graphicsLayer`, `drawWithCache`, zéro allocation en recomposition).
-- [x] `SpreadSelectorPanel` : cartes de choix du tirage avec mini-aperçu géométrique des positions (1, 3, 5 en croix, 7 en 6+1) et toggle *Runes renversées*.
-- [x] `InteractiveDrawTray` :
-  - Grille/éventail de 24 pierres runiques face cachée (les pierres déjà piochées disparaissent ou restent grisées/scellées).
-  - Support complet **`TAP` et `SHAKE`** via `InteractionDetectViewModel` + `LifecycleResumeEffect` :
-    - En mode `TAP` : l'utilisateur touche la pierre de son choix parmi les 24.
-    - En mode `SHAKE` : secouer le téléphone extrait la prochaine pierre du sac avec capture d'entropie accéléromètre/gyroscope (et possibilité de tapoter aussi si besoin).
-  - Animation de retournement (`rotationY` 0° → 180°, `graphicsLayer`) et vol/placement vers l'emplacement actif (`1/N`).
-- [x] `SpreadBoardLayout` : disposition adaptative portrait/paysage/tablette des runes révélées (avec rotation `180f` si `isReversed` + badge d'orientation). Sélectionner une rune sur le plateau fait défiler ou met en focus son interprétation.
-- [x] `ReadingDetailAndSynthesisSection` :
-  - Liste/cartes par emplacement (`Emplacement + Sens + Signification complète`).
-  - Carte dédiée **Synthèse du Tirage** (Fil conducteur, Synergies/Point clé, Conseil final).
-  - Pastille interactive `SHA-256 #XXXXXX` ouvrant `EntropyTraceDialog`.
-
-### Jalon 5 — Écran Runes, ViewModel, Navigation & Intégration Menu
-**Objectif** : Assembler l'expérience complète et l'exposer depuis le Hub principal.
-- [x] Créer `RuneDrawViewModel` (`@HiltViewModel`, sans `Context`, avec `StringProvider`, `AppDispatchers`, `DrawOracleSymbolUseCase`, `InterpretRuneReadingUseCase`, `LaunchLogRepository`, `DivinationReadingRepository`).
-- [x] Créer `RuneDrawScreen` (machine à états claire : `ChoosingSpread` → `DrawingOneByOne` → `ReadingComplete` + accès à l'historique récent des tirages).
-- [x] Ajouter la route `AppDestinations.RUNES_ROUTE` dans `AppNavigation.kt` et une 5e `ArcaneGameCard` dans `MenuScreen.kt` (icône runique dorée/cyan, sous-titre *"Ancien Futhark • 1 à 7 runes"*).
-- [x] **Critère d'acceptation J5** : Tests unitaires `RuneDrawViewModelTest` (machine à états complète, pioche une à une jusqu'au tirage complet, persistance log + reading) + vérification UI portrait/paysage et Edge-to-Edge.
-
-### Jalon 6 — Recette Globale, R8 Release & Documentation
-- [x] Vérifier les tests unitaires (`./gradlew :app:testDebugUnitTest`), Lint (`./gradlew :app:lintDebug`) et le build Release R8 (`./gradlew :app:assembleRelease`) pour s'assurer qu'aucune classe/enum sérialisée de `divination/` n'est strippée par R8.
-- [x] Mettre à jour `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (nouvel ADR), `CHANGELOG.md` et `PLAY_STORE.md` (v2.7.0).
+- [x] **UX-1.1 — Bandeau « Tirage du Jour / Reprendre »** : en haut du Hub, une carte compacte *Accès Rapide* (dernier module utilisé ou suggestion quotidienne type *Rune du Jour* / *Lame du Jour* / *Météo Astrale*) + champ de recherche rapide activable en 1 tap.
+- [x] **UX-1.2 — Filtrage par Catégories (`FilterChip` horizontaux)** :
+  - `Tous` (défaut)
+  - `Oracles & Cartes` *(Runes, Tarot de Marseille, Yi Jing, Kau Cim)*
+  - `Jets & Sorts` *(Lithomancie, Charm Casting, Astragalomancie, Conchyomancie)*
+  - `Astres & Nombres` *(Astrologie, Numérologie)*
+  - `Mini-Jeux` *(Magic 8-Ball, Coin Flip, Rock Paper Scissors, Dice Roll)*
+- [x] **UX-1.3 — Grille Adaptative Compacte (`LazyVerticalGrid`)** :
+  - `2 colonnes` en portrait mobile (`3–4 colonnes` sur tablette / paysage via `WindowSizeClass`).
+  - Cartes carrées/rectangulaires **Mystic Arcana** (`MysticGridTile`) avec badge icône centré ou aligné, titre court, sous-titre `1 ligne` (ex. *78 lames • 5 tirages*) et indicateur discret favori/épinglé (appui long pour épingler en tête).
 
 ---
 
-## 3. Comment le Futur Module "Tarot" s'emboîtera dans cette Architecture
+### Lot UX-2 — Refonte Navigation Basse & Ergonomie des Dés (`BottomAppNavigationBar` + Dice Flow)
+**Problèmes actuels constatés :**
+1. **Menu du bas trop présent :** `BottomAppNavigationBar` apparaît sur *tous* les écrans de jeu (`MagicBallScreen`, `CoinFlipScreen`, `RockPaperScissorsScreen`, `DiceRollScreen`, `RuneDrawScreen`), réduisant la hauteur de l'arène de jeu/tirage et doublonnant la navigation arrière.
+2. **Settings des dés confusants :**
+   - Sur `DiceRollScreen`, l'icône engrenage `"Settings"` de `BottomAppNavigationBar` redirige vers `DiceSetManagementScreen` au lieu des paramètres généraux — contre-intuitif.
+   - Changer de set demande trop d'étapes avec une boîte de dialogue de confirmation bloquante (*« Activer ce set ? »*).
+   - `CreateEditDiceSetScreen` impose un formulaire caché (*« Ajouter un dé » → dropdown → champ numérique → « Confirmer »*) puis une liste séparée en dessous pour ajuster les quantités.
 
-Grâce à ce découpage, l'ajout ultérieur du **Tarot** nécessitera uniquement :
-1. **`domain/divination/tarot/`** : `TarotCard` (22 Arcanes Majeurs puis 56 Mineurs) implémentant `OracleSymbol`, `TarotSpreadType` (1 carte, 3 cartes Passé/Présent/Futur, Tirage en Croix 5 cartes, Croix Celtique 10 cartes) implémentant `SpreadDefinition`, et `InterpretTarotReadingUseCase`.
-2. **Assets & Strings** : `ic_tarot_*.xml` + `strings_tarot.xml` (5 locales).
-3. **Zéro modification Room** : `GameType.TAROT` + réutilisation directe de `divination_readings` (`systemType = "TAROT"`).
-4. **Réutilisation UI > 70 %** : `SpreadSelectorPanel`, `InteractiveDrawTray` (adapté en éventail de cartes face cachée), `SpreadBoardLayout`, `ReadingDetailAndSynthesisSection` et `EntropyTraceDialog`.
+**Cible UX inspirée des meilleures apps Material 3 / Tabletop (*D&D Beyond*, *Fabulous*, *Google Clock*) :**
+
+- [x] **UX-2.1 — Navigation Basse Réservée au Hub Racine** :
+  - Supprimer `BottomAppNavigationBar` de **tous** les écrans de jeu et de divination (`MagicBallScreen`, `CoinFlipScreen`, `RockPaperScissorsScreen`, `DiceRollScreen`, `RuneDrawScreen` et futurs modules).
+  - La conserver **uniquement** sur les destinations racines du Hub (`MenuScreen`, `GameStatsScreen`, `SettingsScreen`, `InfoScreen`) sous forme d'une `NavigationBar` Material 3 épurée avec état actif visuellement souligné (Or `#FFC947` + pilule translucide).
+  - Sur les écrans de jeu/divination, placer uniquement dans la `TopAppBar` : bouton Retour à gauche, et **1 à 2 icônes contextuelles discrètes à droite** (`Insights` = Stats de ce jeu, `Tune` ou `HelpOutline` si pertinent).
+- [x] **UX-2.2 — Sélecteur Rapide de Set de Dés directement sur `DiceRollScreen`** :
+  - Remplacer le titre tronqué + icône Settings détournée par un **bouton/pilule cliquable explicite** dans l'en-tête ou juste au-dessus des dés : `🎲 <Nom du Set Actif>  ▾` (ex. `Aventure Quotidienne • 1d20 + 2d6 ▾`).
+  - Un tap ouvre un **`ModalBottomSheet` (`DiceSetQuickPickerSheet`)** listant les sets favoris et récents : **1 tap active immédiatement le set** et ferme la feuille (zéro modal de confirmation inutile), avec un bouton clair en bas *« Gérer ou créer un set »* vers `DiceSetManagementScreen`.
+- [x] **UX-2.3 — Simplification de `DiceSetManagementScreen`** :
+  - Tap sur une carte = active le set et revient directement au lancer.
+  - Favori (cœur) accessible en 1 tap ; actions secondaires (*Éditer, Dupliquer, Supprimer*) regroupées proprement dans un menu `⋮` (`DropdownMenu`) ou glissement pour alléger visuellement chaque carte.
+- [x] **UX-2.4 — Éditeur Visuel Direct dans `CreateEditDiceSetScreen`** :
+  - Remplacer le sous-formulaire caché + dropdown par une **grille directe des polyèdres (`D2, D3, D4, D6, D8, D10, D12, D20`)** chacun doté d'un compteur visuel **`−  [count]  +`** (avec tap sur le nombre pour saisie clavier directe jusqu'à `1000` et icône miniature du dé).
+  - Ajouter une rangée de **Modèles Rapides (Presets)** en 1 tap lors de la création (*Classique 2d6*, *D20 Aventurier*, *Set D&D Complet*, *Yahtzee 5d6*).
+  - Afficher en haut un **badge résumé dynamique** (*ex. `3 dés • Somme possible : 3–28`*) et un bouton *Enregistrer* clair en bas / TopAppBar.
+- [x] **UX-2.5 — Clarification de `SettingsScreen`** :
+  - Regrouper les réglages par sections lisibles : **1. Gestes & Retours** (`Tap` / `Shake`, futur *Haptique / Son*), **2. Profils Personnels** (pour Astrologie/Numérologie), **3. Données & Historique** (purge par jeu ou globale).
+
+---
+
+### Lot UX-3 — Codex Universel des Assets, Pop-up de Signification & Guides « Histoire & Utilisation »
+**Objectif :** Offrir pour **chaque** art divinatoire (dès maintenant pour les **Runes Vikings**, puis automatiquement hérité par **D1 → D9**) une page d'exploration encyclopédique interactive et pédagogique sans dupliquer d'UI.
+
+- [x] **UX-3.1 — Modèles Génériques Codex & Lore (`domain/divination/codex/`)** :
+  - `OracleLoreInfo` : histoire synthétique (origines, tradition) + mode d'emploi pas-à-pas dans Oraknium (`historyResKey`, `usageGuideResKey`, `tipsResKey`).
+  - `OracleCodexEntry` : identifiant, nom, sous-titre (ex. *Ætt de Freyr*, *Arcane Majeur VIII*, *Élément Feu*), `canBeReversed`, mots-clés, texte endroit, texte renversé/ombre, domaines thématiques et clé visuelle (`iconRes` ou `CanvasRenderer`).
+  - `OracleCodexRegistry` : registre Hilt injectant les catalogues par `DivinationSystem` (démarrage immédiat avec les **24 Runes de l'Ancien Futhark** — en promouvant l'aperçu interne `AllRunesGlyphsPreview` vers un vrai catalogue joueur).
+- [x] **UX-3.2 — Écran Modulaire `OracleCodexScreen` (`ui/divination/codex/`)** :
+  - Accessible depuis la `TopAppBar` de chaque écran divinatoire (`Icons.Outlined.AutoStories` / *"Codex"*) ou un accès rapide depuis le Hub.
+  - En-tête dépliable **"Histoire & Utilisation"** (`OracleLoreCard`) résumant l'histoire de l'art divinatoire et comment effectuer un tirage dans Oraknium.
+  - Barre de recherche instantanée + `FilterChip` dynamiques par groupe/famille (ex. *Tous / Freyr / Heimdall / Týr* pour les Runes ; *Majeurs / Bâtons / Coupes / Épées / Deniers* pour le Tarot…).
+  - Grille adaptative `LazyVerticalGrid` (`3` à `5` colonnes selon `WindowSizeClass`) affichant chaque asset avec son glyphe/illustration et son nom court.
+- [x] **UX-3.3 — Pop-up Détaillé au Clic (`OracleSymbolDetailDialog`)** :
+  - Au tap sur n'importe quel asset de la grille (ou depuis un tirage terminé), ouverture d'un dialogue **Mystic Arcana** (`Dialog` / `AlertDialog` stylisé) présentant :
+    - L'asset agrandi dans un médaillon doré/améthyste,
+    - Un interrupteur **Endroit / Renversée** (si `canBeReversed == true`) pivotant/inversant visuellement l'asset en direct (`graphicsLayer { rotationZ = 180f }`),
+    - Badges de catégorie/élément/polarité, puces mots-clés, signification complète *Endroit*, signification *Renversée / Ombre* et conseil pratique.
+- [x] **UX-3.4 — Feuille Contextuelle `OracleLoreSheet` (`?`)** :
+  - Bouton `?` discret dans la `TopAppBar` de chaque écran divinatoire ouvrant un `ModalBottomSheet` avec **Histoire**, **Comment tirer**, **Règles du moteur** et un lien direct **« Explorer tous les symboles (Codex) »**.
+
+---
+
+### Lot UX-4 — Bibliothèque de Graphiques Modulaires & Statistiques Avancées (Runes, Mini-Jeux Existants, Synthèse Globale & Nouveaux Arts)
+**Objectif :** Transformer [`GameStatsScreen.kt`](./app/src/main/java/fr/antoinehory/divination/ui/screens/GameStatsScreen.kt) et [`Charts.kt`](./app/src/main/java/fr/antoinehory/divination/ui/common/charts/Charts.kt) en véritable tableau de bord analytique réutilisable, pur Kotlin côté calcul et 60 fps côté Canvas.
+
+- [x] **UX-4.1 — Kit de Composants Graphiques Réutilisables (`ui/common/charts/`)** :
+  - **`MysticRadarChart` (Graphe Araignée)** : `N` axes (`3..12`), toile polygonale dorée avec cercles/polygones de graduation, polygone de valeurs rempli en dégradé translucide + bordure néon, labels auto-positionnés et points sélectionnables au tap (comparaison optionnelle 2 séries, ex. *Profil A vs Profil B* ou *Actuel vs Théorique*).
+  - **`MysticTrendLineChart` (Courbe)** : courbe lissée (Bézier cubique / polyligne) avec aire dégradée sous la courbe, grille horizontale discrète, axes configurables (`7j / 30j / Tout`), multi-courbes optionnel et bulle d'inspection au tap sur un point.
+  - **`MysticHistogramChart` (Histogramme)** : barres jointives par classes/intervalles avec étiquettes de fréquence, ligne de moyenne/médiane et courbe/marqueurs de **référence théorique** superposables (idéal pour Dés & Astragalomancie).
+  - **`MysticStackedBarChart` & `MysticHorizontalBarChart` (Barres)** : barres de ratio animées (ex. `Endroit 68% | Renversée 32%`) et barres horizontales classées pour Top-N symboles/réponses.
+- [x] **UX-4.2 — Moteur d'Agrégation Pur Kotlin (`domain/stats/ComputeAdvancedStatsUseCase.kt`)** :
+  - Extension de `GameStatsViewModel` pour lire conjointement `launch_logs` **et** `divination_readings` (via `DrawnItemsJsonCodec` et filtres temporels `7j / 30j / Tout`), testable à 100 % sur JVM sans `android.*`.
+- [x] **UX-4.3 — Enrichissement de la Synthèse Globale (`GameStatsScreen` global)** :
+  - **Bandeau KPIs** : Total sessions, Série de jours consécutifs (*Streak*), Art/Jeu favori, Heure/moment le plus actif.
+  - **Courbe d'Activité (`MysticTrendLineChart`)** : volume de tirages/lancers par jour sur les 7 ou 30 derniers jours.
+  - **Barres de Répartition (`MysticStackedBarChart`)** : proportion *Mini-Jeux vs Arts Divinatoires* + ratio d'interaction *Tap vs Shake*.
+  - **Graphe Araignée Global (`MysticRadarChart`)** : empreinte d'affinité par pôle (*Oracles & Cartes, Jets & Sorts, Astres & Nombres, Mini-Jeux*) et équilibre élémentaire agrégé (*Feu / Eau / Air / Terre*) sur l'ensemble des tirages divinatoires enregistrés.
+  - **Barres Globales (`GlobalDistributionChart` amélioré)** : tap sur une barre ouvre directement les stats détaillées du module concerné.
+- [x] **UX-4.4 — Stats Enrichies pour les Runes Vikings (existant)** :
+  - **Graphe Araignée** : équilibre des **3 Ættir** (`Freyr`, `Heimdall`, `Týr`) + axes de polarité.
+  - **Histogramme / Barres horizontales** : Top Runes les plus fréquentes sur vos tirages.
+  - **Barre empilée** : ratio **Endroit vs Renversée (*Merkstave*)**.
+  - **Courbe de Tendance** : évolution de l'indice de **Fluidité** (`Fluide / Équilibré / Exigeant`) sur les derniers tirages + donut/barres des formats (`1 / 3 / 5 / 7 runes`).
+- [x] **UX-4.5 — Stats Enrichies pour les 4 Mini-Jeux Existants** :
+  - **Magic 8-Ball** : *Barre empilée* des polarités (`Positif / Hésitant / Négatif`), *Courbe* du taux de réponses positives dans le temps, *Barres horizontales* des réponses les plus fréquentes.
+  - **Coin Flip** : *Courbe de convergence* du ratio Pile/Face vers `50 %` au fil des lancers, *Histogramme* des longueurs de séries consécutives (*plus longue série Pile/Face*), *Barre empilée* globale.
+  - **Rock Paper Scissors** : *Graphe Araignée* (`Pierre / Feuille / Ciseaux`), *Courbe* des tirages récents, *Barres horizontales* de répartition.
+  - **Dice Roll** : *Histogramme* de distribution des sommes obtenues (comparé à la moyenne théorique du set), *KPIs* (`Min, Moyenne, Max, Médiane`), *Courbe* d'évolution des sommes récentes, *Barres horizontales* des *Dice Sets* et types de dés (`D2..D20`) les plus joués.
+
+---
+
+## 5. Lots de Développement des Nouveaux Tirages (D1 → D9)
+
+> Chaque lot suit le standard de recette Oraknium : **Tests unitaires JVM 100 % Kotlin pur** + **5 locales (`strings_*.xml`)** + **Lint 0 `MissingTranslation`** + **Build Release R8**.
+
+---
+
+### Lot D1 — Tarot de Marseille (78 Lames)
+**Specs :** [`TAROT_MARSEILLE_REFERENCE.md`](./docs/tarot/TAROT_MARSEILLE_REFERENCE.md) • [`TAROT_TIRAGES_ET_SYNTHESE.md`](./docs/tarot/TAROT_TIRAGES_ET_SYNTHESE.md)
+
+- [ ] **D1.1 — Domaine Pur Kotlin (`domain/divination/tarot/`)** :
+  - `TarotSuit` (`MAJOR`, `BATONS`, `COUPES`, `EPEES`, `DENIERS`), `TarotRank` (`AS`..`ROI`), `TarotCard` (22 Majeurs avec numéros historiques `Justice=8`, `Force=11`, `Arcane XIII`, `Le Mat` + 56 Mineurs).
+  - `TarotSpreadType` (`DAILY_ONE`, `THREE_LINE` [Chrono/Analytique], `CROSS_FIVE`, `CELTIC_CROSS_10`, `ASTRO_WHEEL_12`).
+  - Calcul théosophique automatique de la **5e lame de Synthèse** (mode 22 Majeurs du Tirage en Croix) et **Lame Résultante** globale.
+  - `InterpretTarotReadingUseCase` (ratio Majeurs/Mineurs, élément dominant, fluidité, paires archétypales, conseil final).
+- [ ] **D1.2 — Assets & Localisation** :
+  - `ic_tarot_card_back.xml`, 22 `ic_tarot_maj_*.xml`, 4 emblèmes `ic_tarot_suit_*.xml` + composant `TarotMinorCardCanvas` (`drawWithCache` pour les 56 mineurs), `ic_tarot_menu.xml`.
+  - `strings_tarot.xml` dans les 5 locales.
+- [ ] **D1.3 — UI, Codex, Stats & Recette** :
+  - `GameType.TAROT`, persistance `divination_readings` (`systemType = "TAROT"` — zéro migration Room !).
+  - Réutilisation de `ui/divination/` + layout dédié Croix Celtique 10 & Roue Astrologique 12, support `Tap/Shake` + `SHA-256`.
+  - **Codex & Lore (`UX-3`)** : catalogue filtrable des 78 lames (*Majeurs / Bâtons / Coupes / Épées / Deniers*), pop-up avec bascule *Endroit/Renversée* et fiche *Histoire & Utilisation*.
+  - **Stats (`UX-4`)** : *Graphe Araignée* des 4 Enseignes/Éléments, *Barre empilée* Majeurs vs Mineurs & Endroit vs Renversé, *Histogramme* Top lames tirées, *Courbe* de fluidité.
+  - Tests `TarotDomainTest`, `TarotDrawViewModelTest`, `lintDebug`, `assembleRelease`.
+
+---
+
+### Lot D2 — Yi Jing (Livre des Mutations — 64 Hexagrammes)
+**Specs :** [`YIJING_HEXAGRAMMES_REFERENCE.md`](./docs/yijing/YIJING_HEXAGRAMMES_REFERENCE.md) • [`YIJING_TIRAGES_ET_SYNTHESE.md`](./docs/yijing/YIJING_TIRAGES_ET_SYNTHESE.md)
+
+- [ ] **D2.1 — Domaine Pur Kotlin (`domain/divination/yijing/`)** :
+  - `YiJingLine` (`6` Vieux Yin, `7` Jeune Yang, `8` Jeune Yin, `9` Vieux Yang), `Trigram` (8 *Ba Gua*), `Hexagram` (64 figures + table Roi Wen `8×8`).
+  - `CastYiJingLineUseCase` gérant les probabilités exactes **3 Pièces (`1/8, 3/8, 3/8, 1/8`)** et **Baguettes d'Achillée (`1/16, 5/16, 7/16, 3/16`)**.
+  - Calcul déterministe de l'hexagramme initial, muté (perspective), **nucléaire** (`2-3-4 / 3-4-5`) et **opposé**, plus `InterpretYiJingReadingUseCase` (règle selon le nombre de traits mutants `0..6`).
+- [ ] **D2.2 — Assets & Localisation** :
+  - `YiJingHexagramCanvas` (`drawWithCache`, tracé animé de bas en haut + marqueurs mutants `×`/`○`), `ic_yijing_bagua.xml`, sapèques chinoises & tiges d'achillée.
+  - `strings_yijing.xml` (64 hexagrammes : nom, Jugement, Grande Image, lignes) dans les 5 locales.
+- [ ] **D2.3 — UI, Codex, Stats & Recette** :
+  - `GameType.YIJING`, persistance `divination_readings` (`systemType = "YIJING"`), `YiJingDrawScreen` (`Tap/Shake` trait par trait ou éclair).
+  - **Codex & Lore (`UX-3`)** : explorateur des 8 Trigrammes & 64 Hexagrammes (recherche par numéro Roi Wen ou trigrammes sup./inf.), pop-up détaillé (Jugement, Grande Image, 6 traits) + guide *Histoire & Méthode (Pièces / Achillée)*.
+  - **Stats (`UX-4`)** : *Graphe Araignée* des 8 Trigrammes (*Ba Gua*), *Barre empilée* ratio Yang vs Yin & traits stables vs mutants (`6/9`), *Histogramme* du nombre de traits mutants par tirage (`0..6`), *Courbe* d'évolution.
+  - Tests `YiJingDomainTest` (validation des 64 index Roi Wen, nucléaires, probabilités), `YiJingDrawViewModelTest`, `lintDebug`, `assembleRelease`.
+
+---
+
+### Lot D3 — Lithomancie (Pierres & Cristaux)
+**Specs :** [`LITHOMANCIE_PIERRES_REFERENCE.md`](./docs/lithomancy/LITHOMANCIE_PIERRES_REFERENCE.md) • [`LITHOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/lithomancy/LITHOMANCIE_TIRAGES_ET_SYNTHESE.md)
+
+- [ ] **D3.1 — Domaine Pur Kotlin (`domain/divination/lithomancy/`)** :
+  - `LithomancyStone` (13 pierres traditionnelles Doreen Valiente + 5 optionnelles), couleurs et éléments.
+  - `CastObjectsOnMatUseCase` générique (réutilisable pour D7 et D9 !) : projection spatiale `(x, y)` par `EntropySeedGenerator`, calcul des zones (*Cœur, Cercle actif, Périphérie, Hors-cercle*) et détection de **clusters** ($d < 0.28$).
+  - `InterpretLithomancyUseCase` (pierre pivot, clusters dont *Nouvelles*, dominante élémentaire pondérée).
+- [ ] **D3.2 — Assets & Localisation** :
+  - `OrakniumStoneCanvas` (galets/cabochons polygonaux organiques avec reflets minéraux), `LithomancyMatCanvas` (3 cercles concentriques + boussole éléments), `ic_lithomancy_menu.xml`.
+  - `strings_lithomancy.xml` dans les 5 locales.
+- [ ] **D3.3 — UI, Codex, Stats & Recette** :
+  - Modes *Jet sur tapis (13 pierres)*, *Pioche au sac (3 pierres)*, *Pierre du jour*, *Oui/Non*.
+  - `GameType.LITHOMANCY`, sauvegarde des coordonnées dans `drawnItemsJson` pour relecture fidèle du tapis.
+  - **Codex & Lore (`UX-3`)** : vitrine des 13 + 5 pierres (filtre *Planétaires / Thématiques / Extension*), pop-up minéral (astre, élément, lumière/ombre) + guide *Histoire & Lecture sur Tapis*.
+  - **Stats (`UX-4`)** : *Graphe Araignée* des 4 Éléments & Zones du tapis (*Cœur / Actif / Périphérie / Hors-cercle*), *Histogramme* des pierres pivots les plus fréquentes, *Barre* fréquence des clusters.
+  - Tests JVM + `lintDebug`.
+
+---
+
+### Lot D4 — Astragalomancie (Osselets Antiques)
+**Specs :** [`ASTRAGALOMANCIE_REFERENCE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_REFERENCE.md) • [`ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md)
+
+- [ ] **D4.1 — Domaine Pur Kotlin (`domain/divination/astragalomancy/`)** :
+  - `AstragalFace` (`CHIOS_1`, `HYPTIOS_3`, `PRANES_4`, `KOOS_6`) avec distribution pondérée réaliste (`10/40/40/10 %`) ou équiprobable (`25 %`).
+  - Tables complètes **Oracle de Boura (35 combinaisons à 4 osselets)**, **Asie Mineure (56 combinaisons à 5 osselets)** et **24 Lettres grecques**.
+  - `InterpretAstragalomancyUseCase` (lookup tuple trié, nom mythologique, degré d'augure, conseil).
+- [ ] **D4.2 — Assets & Localisation** :
+  - 4 VectorDrawables anatomiques d'osselet (`ic_astragal_face_1/3/4/6.xml`), `AstragalTableCanvas` (marbre gravé + rebond), `ic_astragalomancy_menu.xml`.
+  - `strings_astragalomancy.xml` dans les 5 locales.
+- [ ] **D4.3 — UI, Codex, Stats & Recette** :
+  - `GameType.ASTRAGALOMANCY`, `AstragalomancyScreen` (`Tap/Shake` + `SHA-256`).
+  - **Codex & Lore (`UX-3`)** : catalogue complet des 4 faces d'osselet, des 35 coups de Boura, des 56 oracles d'Asie Mineure et des 24 lettres grecques avec pop-up de sentence & mythologie + guide *Histoire & Probabilités antiques*.
+  - **Stats (`UX-4`)** : *Histogramme comparatif* des faces obtenues (`1, 3, 4, 6`) **Observé vs Théorique (`10/40/40/10 %`)**, *Courbe* du degré d'augure, *Barres horizontales* des combinaisons/divinités les plus fréquentes.
+  - Tests JVM vérifiant l'exhaustivité exacte des 35 et 56 combinaisons, `lintDebug`.
+
+---
+
+### Lot D5 — Astrologie Complète (Thème Natal, Transits & Synastrie Hors-Ligne)
+**Specs :** [`ASTROLOGIE_REFERENTIEL.md`](./docs/astrology/ASTROLOGIE_REFERENTIEL.md) • [`ASTROLOGIE_CALCULS_ET_SYNTHESE.md`](./docs/astrology/ASTROLOGIE_CALCULS_ET_SYNTHESE.md)
+
+- [ ] **D5.1 — Socle Données Profils (`MIGRATION_4_5` Room)** :
+  - Ajouter `UserAstroProfileEntity` (table `user_profiles`) dans `AppDatabase` (`version = 5`, `MIGRATION_4_5` non-destructive + tests instrumentés `AppDatabaseInstrumentedTest`).
+  - Embarquer un gazetteer compact hors-ligne (`assets/cities_offline.bin`, ~1,5 Mo) pour auto-complétion ville → `(lat, lon, ZoneId)`.
+- [ ] **D5.2 — Moteur Astronomique Pur Kotlin (`domain/divination/astrology/`)** :
+  - Intégrer `cosinekitty:astronomy` (MIT, 0 réseau) ou module VSOP87/Meeus pur Kotlin pour longitudes géocentriques (`Soleil`..`Pluton`, détection rétrograde, Nœud Nord/Sud, Lilith, Chiron).
+  - `CalculateHousesUseCase` (Temps Sidéral Local, obliquité vraie, cuspides **Placidus** avec repli polaire, **Whole Sign**, **Equal**, **Porphyry**).
+  - `ComputeAspectsUseCase` (aspects majeurs + mineurs configurables, applicatif/séparatif) et `InterpretAstrologyChartUseCase` (Big Three, éléments/modes, Grand Trigone / T-Carré / Stellium / Yod).
+- [ ] **D5.3 — Assets, UI, Codex, Stats & Recette** :
+  - `NatalChartWheelCanvas` (`360°` interactive anti-collision, bi-roue pour Transits & Synastrie), 26+ glyphes VectorDrawable (`ic_astro_sign_*`, `ic_astro_planet_*`), `strings_astrology.xml` (5 locales).
+  - 4 modes : *Thème Natal*, *Transits du jour*, *Synastrie*, *Dés Astrologiques (entropie SHA-256)*.
+  - **Codex & Lore (`UX-3`)** : encyclopédie interactive des **12 Signes, 10+ Planètes, 12 Maisons & Aspects** (pop-up avec glyphe, maître, élément, mode, signification) + guide *Histoire & Lecture d'un Thème*.
+  - **Stats (`UX-4`)** : *Graphe Araignée* des **4 Éléments** & **3 Modes** (*Cardinal / Fixe / Mutable*) comparant natal vs transits, *Barres empilées* Hémisphères (`Nord/Sud`, `Est/Ouest`) et Aspects (*Harmoniques vs Dynamiques*).
+  - Tests astronomiques JVM validés contre des thèmes de référence historiques (ex. équinoxes, cartes connues), `GameType.ASTROLOGY`, `lintDebug`, R8.
+
+---
+
+### Lot D6 — Numérologie Pythagoricienne
+**Specs :** [`NUMEROLOGIE_REFERENCE.md`](./docs/numerology/NUMEROLOGIE_REFERENCE.md) • [`NUMEROLOGIE_CALCULS_ET_SYNTHESE.md`](./docs/numerology/NUMEROLOGIE_CALCULS_ET_SYNTHESE.md)
+
+- [ ] **D6.1 — Domaine Pur Kotlin (`domain/divination/numerology/`)** :
+  - `PythagoreanTable`, normalisation Unicode NFD sans accents, réduction théosophique préservant `11/2`, `22/4`, `33/6` et dettes karmiques `13, 14, 16, 19`.
+  - `CalculateNumerologyProfileUseCase` : Chemin de vie, Expression, Intime, Réalisation, Actif, Héréditaire, Maturité, Année/Mois/Jour personnels, 4 Réalisations/Défis, **Grille d'Inclusion (1–9)** et **Flèches de Pythagore**.
+  - `InterpretNumerologyProfileUseCase` (synthèse croisée + compatibilité 2 profils + vibration de mot/projet + Nombre Guide du jour SHA-256).
+- [ ] **D6.2 — Assets, UI, Codex, Stats & Recette** :
+  - Réutilisation directe de `user_profiles` (D5).
+  - `InclusionGridCard` (carré `3×3` interactif) & `NumerologyMandalaCanvas`, `ic_numerology_menu.xml`, `strings_numerology.xml` (5 locales).
+  - **Codex & Lore (`UX-3`)** : galerie des **9 Nombres + 3 Maîtres Nombres (`11, 22, 33`) + 4 Dettes Karmiques (`13, 14, 16, 19`)** avec pop-up forces/défis/mots-clés + guide *Histoire pythagoricienne & Méthodes de calcul*.
+  - **Stats (`UX-4`)** : *Graphe Araignée* & *Histogramme* de la **Grille d'Inclusion (`1..9`)** du profil actif (avec seuil d'équilibre), *Courbe* de vibration des 12 mois de l'Année Personnelle.
+  - `GameType.NUMEROLOGY`, tests JVM complets sur cas réels connus, `lintDebug`, R8.
+
+---
+
+### Lot D7 — Charm Casting (Magpie Oracle)
+**Specs :** [`CHARM_CASTING_REFERENCE.md`](./docs/charm_casting/CHARM_CASTING_REFERENCE.md) • [`CHARM_CASTING_TIRAGES_ET_SYNTHESE.md`](./docs/charm_casting/CHARM_CASTING_TIRAGES_ET_SYNTHESE.md)
+
+- [ ] **D7.1 — Domaine Pur Kotlin (`domain/divination/charms/`)** :
+  - `CharmSymbol` (26 breloques équilibrées + `SIGNIFIER_RING` + directionnalité & face cachée).
+  - Réutilisation de `CastObjectsOnMatUseCase` (introduit en D3) avec angle d'orientation `0..360°`, chevauchements (`above/below`) et 4 tapis (`SELF_CONCENTRIC`, `TIMELINE_BANDS`, `LIFE_QUADRANTS`, `ZODIAC_WHEEL_12`).
+  - `InterpretCharmCastUseCase` (proximité Significateur, clusters, influence de superposition, cônes directionnels `±30°`).
+- [ ] **D7.2 — Assets, UI, Codex, Stats & Recette** :
+  - 26 VectorDrawables `ic_charm_*.xml`, `CharmCastingMatCanvas` (4 tapis interactifs avec zoom/sélection), `strings_charm_casting.xml` (5 locales).
+  - **Codex & Lore (`UX-3`)** : grille des 26 breloques (filtre par catégorie & directionnalité), pop-up avec bascule *Face Visible / Face Cachée* + guide *Histoire du Magpie Oracle & Lecture spatiale*.
+  - **Stats (`UX-4`)** : *Graphe Araignée* des **Domaines de Vie** / Zones de chute, *Histogramme* des charmes les plus proches du Significateur, *Barre empilée* Face Visible vs Cachée.
+  - `GameType.CHARM_CASTING`, support `Tap/Shake` + `SHA-256`, tests JVM + `lintDebug`.
+
+---
+
+### Lot D8 — Bâtonnets Taoïstes (Kau Cim / Qiu Qian + Jiaobei)
+**Specs :** [`KAU_CIM_REFERENCE.md`](./docs/kau_cim/KAU_CIM_REFERENCE.md) • [`KAU_CIM_TIRAGES_ET_SYNTHESE.md`](./docs/kau_cim/KAU_CIM_TIRAGES_ET_SYNTHESE.md)
+
+- [ ] **D8.1 — Domaine Pur Kotlin (`domain/divination/kaucim/`)** :
+  - `KauCimLot` (`1..100` lots), `KauCimFortuneGrade` (`SHANG_SHANG` .. `XIA_XIA`), `JiaobeiResult` (`SHENG_JIAO`, `XIAO_JIAO`, `YIN_JIAO`).
+  - `DrawKauCimStickUseCase` & `ThrowJiaobeiUseCase` (machine à états rituelle 2 temps avec écartement des bâtonnets refusés en session).
+  - `InterpretKauCimUseCase` (sceau de fortune + poème + allusion + grille thématique *Jieqian* ciblée).
+- [ ] **D8.2 — Assets, UI, Codex, Stats & Recette** :
+  - `QiantongCanvas` (tube de bambou secouable animé), `ic_kau_cim_jiaobei_yang/yin.xml`, `QianshiPaperCard`, `ic_kau_cim_menu.xml`.
+  - `strings_kau_cim.xml` (corpus complet des 100 poèmes & grilles *Jieqian* dans les 5 locales).
+  - **Codex & Lore (`UX-3`)** : recueil consultable des **100 Bâtonnets *Qianshi*** (filtre par niveau de fortune *Shang-Shang → Xia-Xia* ou recherche par numéro) avec pop-up poème + *Jieqian*, + guide *Histoire des temples taoïstes & Rituel Jiaobei*.
+  - **Stats (`UX-4`)** : *Histogramme* des **5 Niveaux de Fortune** tirés, *Barre empilée* du taux de validation **Jiaobei** (*Sheng / Xiao / Yin Jiao*), *Courbe* d'évolution de la fortune.
+  - `GameType.KAU_CIM`, `KauCimDrawScreen` (`Tap/Shake` + `SHA-256`), tests JVM + `lintDebug`.
+
+---
+
+### Lot D9 — Conchyomancie (Cauris & Coquillages)
+**Specs :** [`CONCHYOMANCIE_REFERENCE.md`](./docs/conchyomancy/CONCHYOMANCIE_REFERENCE.md) • [`CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/conchyomancy/CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md)
+
+- [ ] **D9.1 — Domaine Pur Kotlin (`domain/divination/conchyomancy/`)** :
+  - `ObiFigure` (5 figures à 4 cauris + règle de confirmation sur *Alafia* / *Etawa*), `OduSign` (16 *Odu* du *Merindinlogun* + *Opira*, mode simple & double 256 chemins), `ShellSymbol` (tirage intuitif 3 coquillages).
+  - Réutilisation de `CastObjectsOnMatUseCase` (D3/D7) sur la natte *Ate* pour le lancer à 16 cauris (détection *Iré* vs *Osogbo* et *Dedans vs Dehors*).
+  - `InterpretConchyomancyUseCase`.
+- [ ] **D9.2 — Assets, UI, Codex, Stats & Recette** :
+  - `ic_cowrie_open.xml`, `ic_cowrie_closed.xml`, `CowrieMatCanvas`, 6 VectorDrawables coquillages intuitifs, `ic_conchyomancy_menu.xml`.
+  - `strings_conchyomancy.xml` (5 locales).
+  - **Codex & Lore (`UX-3`)** : encyclopédie des **5 figures *Obi***, **16+1 *Odu* du *Merindinlogun*** et **6 Coquillages intuitifs** avec pop-up détaillé + guide *Histoire des cauris & Systèmes divinatoires*.
+  - **Stats (`UX-4`)** : *Histogramme* des **16 Odu** / **5 figures Obi**, *Barres empilées* **Iré vs Osogbo** et **Cauris Ouverts vs Fermés**, *Courbe* de tendance *Oui / Nuancé / Non*.
+  - `GameType.CONCHYOMANCY`, `ConchyomancyScreen` (`Tap/Shake` + `SHA-256`), tests JVM + `lintDebug`, R8 Release.
+
+---
+
+## 6. Ordre d'Exécution Recommandé
+
+1. **Phase A — Fondation UX/UI (`Lot UX-1` + `Lot UX-2`)** : assainir le menu principal, la navigation basse et l'ergonomie des dés *avant* d'ajouter de nouveaux écrans pour éviter de propager la dette UX.
+2. **Phase B — Socles Transverses Immédiats (`Lot UX-3` + `Lot UX-4`)** : livrer le **Codex + Pop-ups + Guide Histoire/Utilisation** sur les **Runes Vikings** et déployer la **bibliothèque de graphiques (`Barres, Courbes, Araignée, Histogrammes`) + Stats avancées** sur les Runes, les 4 mini-jeux existants et la Synthèse Globale. Chaque lot `D1–D9` n'aura plus qu'à brancher ses données dessus.
+3. **Phase C — Socles Textuels & Visuels (`Lot D1 Tarot` → `Lot D2 Yi Jing`)** : les deux grands classiques les plus attendus, qui réutilisent directement l'architecture `divination_readings`, `UX-3` et `UX-4` sans migration Room.
+4. **Phase D — Socle Spatial 2D (`Lot D3 Lithomancie` → `Lot D7 Charm Casting` → `Lot D9 Conchyomancie`)** : création du moteur partagé `CastObjectsOnMatUseCase` en D3, amorti immédiatement sur D7 et D9.
+5. **Phase E — Rituels & Cléromancie (`Lot D4 Astragalomancie` → `Lot D8 Kau Cim`)** : mécaniques de lancer pondéré / rituel en 2 temps.
+6. **Phase F — Moteurs Analytiques & Profils (`Lot D5 Astrologie` → `Lot D6 Numérologie`)** : introduction unique de `MIGRATION_4_5` (`user_profiles`), amortie entre les deux modules.

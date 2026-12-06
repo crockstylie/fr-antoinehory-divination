@@ -50,6 +50,13 @@ class DiceSetViewModel @Inject constructor(
             initialValue = emptyList()
         )
 
+    val activeDiceSetId: StateFlow<Long?> = userPreferencesRepository.activeDiceSetIdFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = null
+        )
+
     init {
         viewModelScope.launch {
             val activeSetId = userPreferencesRepository.activeDiceSetIdFlow.firstOrNull()
@@ -112,6 +119,14 @@ class DiceSetViewModel @Inject constructor(
 
     fun cancelSetActiveConfirmation() {
         _diceSetToSetActiveConfirm.value = null
+    }
+
+    fun activateDiceSet(diceSet: DiceSet) {
+        if (diceSet.id != 0L) {
+            viewModelScope.launch {
+                userPreferencesRepository.setActiveDiceSetId(diceSet.id)
+            }
+        }
     }
 
     fun confirmSetActiveDiceSet(diceSetToActivate: DiceSet) {

@@ -1,0 +1,16 @@
+package fr.antoinehory.divination.domain.divination.codex
+
+import fr.antoinehory.divination.domain.divination.model.DivinationSystem
+import fr.antoinehory.divination.domain.divination.runes.RuneCodexProvider
+import javax.inject.Inject
+
+/**
+ * Pure Kotlin use case returning the encyclopedic [OracleCodexCatalog] for a [DivinationSystem].
+ * New divination systems (D1–D9) register their catalog builders here cleanly.
+ */
+class GetOracleCodexCatalogUseCase @Inject constructor() {
+
+    operator fun invoke(system: DivinationSystem): OracleCodexCatalog = when (system) {
+        DivinationSystem.RUNES -> RuneCodexProvider.buildCatalog()
+    }
+}

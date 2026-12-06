@@ -109,6 +109,13 @@ class DiceRollViewModel internal constructor(
     private val _activeDiceSet = MutableStateFlow<DiceSet?>(null)
     val activeDiceSet: StateFlow<DiceSet?> = _activeDiceSet.asStateFlow()
 
+    val allDiceSets: StateFlow<List<DiceSet>> = diceSetDao.getAllDiceSets()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
+
     private val _diceResults = MutableStateFlow<List<IndividualDiceRollResult>>(emptyList())
     val diceResults: StateFlow<List<IndividualDiceRollResult>> = _diceResults.asStateFlow()
 
@@ -217,6 +224,13 @@ class DiceRollViewModel internal constructor(
             launchLogRepository.insertLog(GameType.DICE_ROLL, logSummary)
 
             _isRolling.value = false
+        }
+    }
+
+    fun selectActiveDiceSet(diceSetId: Long) {
+        if (_isRolling.value || diceSetId <= 0L || _activeDiceSet.value?.id == diceSetId) return
+        viewModelScope.launch {
+            userPreferencesRepository.setActiveDiceSetId(diceSetId)
         }
     }
 

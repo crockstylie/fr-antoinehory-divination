@@ -21,6 +21,8 @@ interface DivinationReadingRepository {
 
     fun getAllReadings(system: DivinationSystem): Flow<List<DivinationReadingEntity>>
 
+    fun getAllReadingsAllSystems(): Flow<List<DivinationReadingEntity>>
+
     suspend fun getReadingById(id: Long): DivinationReadingEntity?
 
     suspend fun deleteReadingsBySystem(system: DivinationSystem)

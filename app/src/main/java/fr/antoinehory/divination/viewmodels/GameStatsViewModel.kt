@@ -8,17 +8,31 @@ import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.displayNameResourceId
+import fr.antoinehory.divination.data.repository.DivinationReadingRepository
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
+import fr.antoinehory.divination.domain.divination.runes.Rune
+import fr.antoinehory.divination.domain.divination.runes.RuneAett
+import fr.antoinehory.divination.domain.divination.runes.RuneElement
 import fr.antoinehory.divination.domain.divination.runes.RuneSpreadType
+import fr.antoinehory.divination.domain.stats.AdvancedStatsSummary
+import fr.antoinehory.divination.domain.stats.ComputeAdvancedStatsUseCase
+import fr.antoinehory.divination.domain.stats.HorizontalBarItem
+import fr.antoinehory.divination.domain.stats.RadarChartData
+import fr.antoinehory.divination.domain.stats.StackedBarData
+import fr.antoinehory.divination.domain.stats.StatsTimeFilter
 import fr.antoinehory.divination.domain.usecase.ComputeGameStatsUseCase
 import fr.antoinehory.divination.navigation.AppDestinations
 import fr.antoinehory.divination.ui.common.StringProvider
+import fr.antoinehory.divination.ui.divination.runes.nameRes
+import fr.antoinehory.divination.ui.divination.runes.runeAettLabelRes
 import fr.antoinehory.divination.ui.divination.runes.titleRes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import java.time.ZoneId
 import javax.inject.Inject
 
 /**
@@ -53,19 +67,46 @@ data class GameGlobalShareEntry(
 )
 
 /**
- * ViewModel responsible for loading, processing, and providing game statistics.
+ * ViewModel responsible for loading, filtering, localizing, and providing both basic and
+ * advanced analytics across all mini-games and divination modules.
  */
 @HiltViewModel
-class GameStatsViewModel @Inject constructor(
+class GameStatsViewModel internal constructor(
     private val stringProvider: StringProvider,
     private val launchLogRepository: LaunchLogRepository,
+    private val divinationReadingRepository: DivinationReadingRepository,
     private val computeGameStatsUseCase: ComputeGameStatsUseCase,
-    savedStateHandle: SavedStateHandle
+    private val computeAdvancedStatsUseCase: ComputeAdvancedStatsUseCase,
+    savedStateHandle: SavedStateHandle,
+    private val nowProvider: () -> Long,
+    private val zoneId: ZoneId
 ) : ViewModel() {
+
+    @Inject
+    constructor(
+        stringProvider: StringProvider,
+        launchLogRepository: LaunchLogRepository,
+        divinationReadingRepository: DivinationReadingRepository,
+        computeGameStatsUseCase: ComputeGameStatsUseCase,
+        computeAdvancedStatsUseCase: ComputeAdvancedStatsUseCase,
+        savedStateHandle: SavedStateHandle
+    ) : this(
+        stringProvider = stringProvider,
+        launchLogRepository = launchLogRepository,
+        divinationReadingRepository = divinationReadingRepository,
+        computeGameStatsUseCase = computeGameStatsUseCase,
+        computeAdvancedStatsUseCase = computeAdvancedStatsUseCase,
+        savedStateHandle = savedStateHandle,
+        nowProvider = { System.currentTimeMillis() },
+        zoneId = ZoneId.systemDefault()
+    )
 
     private val specificGameType: GameType? = savedStateHandle
         .get<String>(AppDestinations.STATS_GAME_TYPE_ARG)
         ?.let { runCatching { GameType.valueOf(it) }.getOrNull() }
+
+    private val _timeFilter = MutableStateFlow(StatsTimeFilter.ALL)
+    val timeFilter: StateFlow<StatsTimeFilter> = _timeFilter.asStateFlow()
 
     private val _statsData = MutableStateFlow<GameStatsData?>(null)
     val statsData: StateFlow<GameStatsData?> = _statsData.asStateFlow()
@@ -76,8 +117,15 @@ class GameStatsViewModel @Inject constructor(
     private val _fullHistoryLogs = MutableStateFlow<List<LaunchLog>>(emptyList())
     val fullHistoryLogs: StateFlow<List<LaunchLog>> = _fullHistoryLogs.asStateFlow()
 
+    private val _advancedStats = MutableStateFlow<AdvancedStatsSummary?>(null)
+    val advancedStats: StateFlow<AdvancedStatsSummary?> = _advancedStats.asStateFlow()
+
     init {
         loadStats()
+    }
+
+    fun selectTimeFilter(filter: StatsTimeFilter) {
+        _timeFilter.value = filter
     }
 
     private fun loadStats() {
@@ -92,9 +140,25 @@ class GameStatsViewModel @Inject constructor(
             }
             val unknownSetLabel = stringProvider.getString(R.string.stats_unknown_dice_set)
 
-            launchLogRepository.getAllLogs().collectLatest { allLogs ->
+            combine(
+                launchLogRepository.getAllLogs(),
+                divinationReadingRepository.getAllReadingsAllSystems(),
+                _timeFilter
+            ) { allLogs, allReadings, activeFilter ->
+                Triple(allLogs, allReadings, activeFilter)
+            }.collectLatest { (allLogs, allReadings, activeFilter) ->
+                val nowMillis = nowProvider()
+                val cutoffMillis = activeFilter.daysWindow?.let { days ->
+                    nowMillis - (days * MILLIS_PER_DAY)
+                }
+                val filteredLogs = if (cutoffMillis != null) {
+                    allLogs.filter { it.timestamp.time >= cutoffMillis }
+                } else {
+                    allLogs
+                }
+
                 val computed = computeGameStatsUseCase(
-                    allLogs = allLogs,
+                    allLogs = filteredLogs,
                     specificGameType = specificGameType,
                     unknownDiceSetLabel = unknownSetLabel
                 )
@@ -127,9 +191,127 @@ class GameStatsViewModel @Inject constructor(
                 }
 
                 _fullHistoryLogs.value = computed.fullHistoryLogs
+
+                val rawAdvanced = computeAdvancedStatsUseCase(
+                    allLogs = allLogs,
+                    allReadings = allReadings,
+                    timeFilter = activeFilter,
+                    unknownDiceSetLabel = unknownSetLabel,
+                    nowMillis = nowMillis,
+                    zoneId = zoneId
+                )
+                _advancedStats.value = localizeAdvancedStats(rawAdvanced)
             }
         }
     }
+
+    private fun localizeAdvancedStats(raw: AdvancedStatsSummary): AdvancedStatsSummary {
+        val localizedGlobal = raw.globalStats.copy(
+            categoryMixBar = raw.globalStats.categoryMixBar.localize { key ->
+                when (key) {
+                    "DIVINATION" -> stringProvider.getString(R.string.stats_category_divination)
+                    "MINI_GAMES" -> stringProvider.getString(R.string.stats_category_mini_games)
+                    else -> key
+                }
+            },
+            hubPoleRadar = raw.globalStats.hubPoleRadar.localize { key ->
+                when (key) {
+                    "ORACLES" -> stringProvider.getString(R.string.stats_pole_oracles)
+                    "CASTING" -> stringProvider.getString(R.string.stats_pole_casting)
+                    "STARS_NUMBERS" -> stringProvider.getString(R.string.stats_pole_stars_numbers)
+                    "MINI_GAMES" -> stringProvider.getString(R.string.stats_pole_mini_games)
+                    else -> key
+                }
+            },
+            elementRadar = raw.globalStats.elementRadar?.localize { key ->
+                when (key) {
+                    RuneElement.FIRE.name -> stringProvider.getString(R.string.oracle_element_fire)
+                    RuneElement.EARTH.name -> stringProvider.getString(R.string.oracle_element_earth)
+                    RuneElement.AIR.name -> stringProvider.getString(R.string.oracle_element_air)
+                    RuneElement.WATER.name -> stringProvider.getString(R.string.oracle_element_water)
+                    else -> key
+                }
+            }
+        )
+
+        val localizedRunes = raw.runesStats?.let { r ->
+            r.copy(
+                aettRadar = r.aettRadar.localize { key ->
+                    when (key) {
+                        RuneAett.FREYR.name -> stringProvider.getString(runeAettLabelRes(key))
+                        RuneAett.HEIMDALL.name -> stringProvider.getString(runeAettLabelRes(key))
+                        RuneAett.TYR.name -> stringProvider.getString(runeAettLabelRes(key))
+                        else -> key
+                    }
+                },
+                orientationBar = r.orientationBar.localize { key ->
+                    when (key) {
+                        "UPRIGHT" -> stringProvider.getString(R.string.stats_runes_upright_short)
+                        "REVERSED" -> stringProvider.getString(R.string.stats_runes_reversed_short)
+                        else -> key
+                    }
+                },
+                topRunesBar = r.topRunesBar.localize { key ->
+                    Rune.fromId(key)?.let { stringProvider.getString(it.nameRes) } ?: key
+                },
+                spreadFormatBar = r.spreadFormatBar.localize { key ->
+                    RuneSpreadType.fromId(key)?.let { stringProvider.getString(it.titleRes) } ?: key
+                }
+            )
+        }
+
+        val localizedMagicBall = raw.magicBallStats?.let { mb ->
+            mb.copy(
+                polarityBar = mb.polarityBar.localize { key ->
+                    when (key) {
+                        "POSITIVE" -> stringProvider.getString(R.string.stats_magic_polarity_positive)
+                        "HAZY" -> stringProvider.getString(R.string.stats_magic_polarity_hazy)
+                        "NEGATIVE" -> stringProvider.getString(R.string.stats_magic_polarity_negative)
+                        else -> key
+                    }
+                },
+                topAnswersBar = mb.topAnswersBar.localize { key ->
+                    getDisplayStringForResult(GameType.MAGIC_EIGHT_BALL, key)
+                }
+            )
+        }
+
+        val localizedCoinFlip = raw.coinFlipStats?.let { cf ->
+            cf.copy(
+                headsTailsBar = cf.headsTailsBar.localize { key ->
+                    getDisplayStringForResult(GameType.COIN_FLIP, key)
+                }
+            )
+        }
+
+        val localizedRps = raw.rpsStats?.let { rps ->
+            rps.copy(
+                moveRadar = rps.moveRadar.localize { key ->
+                    getDisplayStringForResult(GameType.ROCK_PAPER_SCISSORS, key)
+                },
+                moveDistributionBar = rps.moveDistributionBar.localize { key ->
+                    getDisplayStringForResult(GameType.ROCK_PAPER_SCISSORS, key)
+                }
+            )
+        }
+
+        return raw.copy(
+            globalStats = localizedGlobal,
+            runesStats = localizedRunes,
+            magicBallStats = localizedMagicBall,
+            coinFlipStats = localizedCoinFlip,
+            rpsStats = localizedRps
+        )
+    }
+
+    private fun StackedBarData.localize(mapper: (String) -> String): StackedBarData =
+        copy(segments = segments.map { it.copy(label = mapper(it.key)) })
+
+    private fun RadarChartData.localize(mapper: (String) -> String): RadarChartData =
+        copy(axes = axes.map { it.copy(label = mapper(it.key)) })
+
+    private fun List<HorizontalBarItem>.localize(mapper: (String) -> String): List<HorizontalBarItem> =
+        map { it.copy(label = mapper(it.key)) }
 
     private fun getDisplayStringForResult(gameType: GameType, resultKey: String): String {
         return when (gameType) {
@@ -166,5 +348,9 @@ class GameStatsViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    companion object {
+        private const val MILLIS_PER_DAY = 86_400_000L
     }
 }

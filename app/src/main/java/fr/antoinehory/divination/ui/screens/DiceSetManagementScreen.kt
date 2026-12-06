@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -21,7 +22,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,7 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.DiceConfig
@@ -46,7 +46,8 @@ import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
 import fr.antoinehory.divination.viewmodels.DiceSetViewModel
 
 /**
- * Composable screen for managing user-created dice sets.
+ * Composable screen for managing user-created dice sets with 1-tap activation,
+ * 1-tap duplication, and delete confirmation (Lot UX-2.3).
  */
 @Composable
 fun DiceSetManagementScreen(
@@ -57,9 +58,9 @@ fun DiceSetManagementScreen(
     diceSetViewModel: DiceSetViewModel = hiltViewModel()
 ) {
     val diceSets by diceSetViewModel.allDiceSets.collectAsStateWithLifecycle()
+    val activeDiceSetId by diceSetViewModel.activeDiceSetId.collectAsStateWithLifecycle()
     val diceSetToDeleteConfirm by diceSetViewModel.diceSetToDeleteConfirm.collectAsStateWithLifecycle()
-    val diceSetToCopyConfirm by diceSetViewModel.diceSetToCopyConfirm.collectAsStateWithLifecycle()
-    val diceSetToSetActiveConfirm by diceSetViewModel.diceSetToSetActiveConfirm.collectAsStateWithLifecycle()
+    val listState = rememberLazyListState()
 
     AppScaffold(
         title = stringResource(id = R.string.dice_set_management_screen_title),
@@ -95,6 +96,7 @@ fun DiceSetManagementScreen(
         } else {
             val layoutDirection = LocalLayoutDirection.current
             LazyColumn(
+                state = listState,
                 modifier = Modifier
                     .fillMaxSize()
                     .consumeWindowInsets(paddingValues),
@@ -112,11 +114,15 @@ fun DiceSetManagementScreen(
                 ) { diceSet ->
                     DiceSetItemCard(
                         diceSet = diceSet,
-                        onLaunch = { diceSetViewModel.requestSetActiveConfirmation(diceSet) },
+                        isActive = diceSet.id == activeDiceSetId,
+                        onLaunch = {
+                            diceSetViewModel.activateDiceSet(diceSet)
+                            onLaunchSet(diceSet)
+                        },
                         onToggleFavorite = { diceSetViewModel.toggleFavoriteStatus(diceSet) },
                         onEdit = { onNavigateToEditSet(diceSet.id.toString()) },
                         onDelete = { diceSetViewModel.requestDeleteConfirmation(diceSet) },
-                        onCopy = { diceSetViewModel.requestCopyConfirmation(diceSet) }
+                        onCopy = { diceSetViewModel.confirmAndCopyDiceSet(diceSet) }
                     )
                 }
             }
@@ -136,60 +142,6 @@ fun DiceSetManagementScreen(
                 dismissButton = {
                     TextButton(onClick = { diceSetViewModel.cancelDeleteConfirmation() }) {
                         Text(stringResource(R.string.cancel), color = OrakniumGold)
-                    }
-                }
-            )
-        }
-
-        diceSetToCopyConfirm?.let { setToBeCopied ->
-            val diceConfigsString = remember(setToBeCopied.diceConfigs) {
-                setToBeCopied.diceConfigs.joinToString(", ") { "${it.count}x ${it.diceType.displayName}" }
-            }
-            AlertDialog(
-                onDismissRequest = { diceSetViewModel.cancelCopyConfirmation() },
-                containerColor = OrakniumSurfaceElevated,
-                title = { Text(stringResource(R.string.copy_dice_set_confirmation_title), color = OrakniumGold) },
-                text = { Text(stringResource(R.string.copy_dice_set_confirmation_message, setToBeCopied.name, diceConfigsString), color = OrakniumTextPrimary) },
-                confirmButton = {
-                    TextButton(onClick = { diceSetViewModel.confirmAndCopyDiceSet(setToBeCopied) }) {
-                        Text(stringResource(R.string.confirm_copy), color = OrakniumGold, fontWeight = FontWeight.Bold)
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { diceSetViewModel.cancelCopyConfirmation() }) {
-                        Text(stringResource(R.string.cancel), color = OrakniumTextSecondary)
-                    }
-                }
-            )
-        }
-
-        diceSetToSetActiveConfirm?.let { setToBeActivated ->
-            AlertDialog(
-                onDismissRequest = { diceSetViewModel.cancelSetActiveConfirmation() },
-                containerColor = OrakniumSurfaceElevated,
-                title = { Text(stringResource(R.string.set_active_dice_set_confirmation_title), color = OrakniumGold) },
-                text = {
-                    Text(
-                        stringResource(
-                            R.string.set_active_dice_set_confirmation_message,
-                            setToBeActivated.name
-                        ),
-                        color = OrakniumTextPrimary
-                    )
-                },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            diceSetViewModel.confirmSetActiveDiceSet(setToBeActivated)
-                            onLaunchSet(setToBeActivated)
-                        }
-                    ) {
-                        Text(stringResource(R.string.confirm_set_active), color = OrakniumGold, fontWeight = FontWeight.Bold)
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { diceSetViewModel.cancelSetActiveConfirmation() }) {
-                        Text(stringResource(R.string.cancel), color = OrakniumTextSecondary)
                     }
                 }
             )
@@ -234,12 +186,13 @@ fun DiceSetManagementScreenPreview() {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
                 contentPadding = PaddingValues(bottom = 80.dp)
             ) {
                 items(previewSets, key = { it.id }, contentType = { "dice_set" }) { diceSet ->
                     DiceSetItemCard(
                         diceSet = diceSet,
+                        isActive = diceSet.id == 1L,
                         onLaunch = { },
                         onToggleFavorite = { },
                         onEdit = { },

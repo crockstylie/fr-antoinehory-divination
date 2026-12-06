@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Lemniscate crown -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18,26 C18,20 28,20 32,26 C36,32 46,32 46,26 C46,20 36,20 32,26 C28,32 18,32 18,26 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+    <!-- Lion mane & serene strength -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,42 C44,42 50,52 50,64 C50,76 42,84 32,84 C22,84 14,76 14,64 C14,52 20,42 32,42 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.6" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M25,58 A2,2 0 1,1 24.99,58 Z M39,58 A2,2 0 1,1 38.99,58 Z M26,72 C29,76 35,76 38,72"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+</vector>

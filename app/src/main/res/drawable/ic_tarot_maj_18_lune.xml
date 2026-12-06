@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Radiant crescent moon -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,18 A16,16 0 1,1 31.99,18 Z M35,21 A12,12 0 1,0 35,45"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+    <!-- Twin distant towers & watery reflection -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M12,60 L22,60 L22,86 L12,86 Z M42,60 L52,60 L52,86 L42,86 Z M12,54 L17,48 L22,54 M42,54 L47,48 L52,54 M26,88 C30,84 34,92 38,88"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+</vector>

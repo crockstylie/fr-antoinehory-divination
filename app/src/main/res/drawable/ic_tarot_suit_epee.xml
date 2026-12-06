@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Blade -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,8 L37,16 L36,42 L28,42 L27,16 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3" />
+    <!-- Fuller & hilt -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,16 L32,54 M19,42 C24,45 40,45 45,42 M28,54 L36,54"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+</vector>

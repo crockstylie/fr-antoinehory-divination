@@ -9,6 +9,8 @@ import fr.antoinehory.divination.domain.divination.model.FluidityLevel
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneElement
+import fr.antoinehory.divination.domain.divination.tarot.TarotCard
+import fr.antoinehory.divination.domain.divination.tarot.TarotElement
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -64,6 +66,11 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             runeReadings = filteredReadings.filter { it.systemType == DivinationSystem.RUNES.name }
         )
 
+        val tarotStats = computeTarotStats(
+            tarotLogs = filteredLogs.filter { it.gameType == GameType.TAROT },
+            tarotReadings = filteredReadings.filter { it.systemType == DivinationSystem.TAROT.name }
+        )
+
         val magicBallStats = computeMagicBallStats(
             logs = filteredLogs.filter { it.gameType == GameType.MAGIC_EIGHT_BALL }
         )
@@ -85,6 +92,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             timeFilter = timeFilter,
             globalStats = globalStats,
             runesStats = runesStats,
+            tarotStats = tarotStats,
             magicBallStats = magicBallStats,
             coinFlipStats = coinFlipStats,
             rpsStats = rpsStats,
@@ -120,7 +128,9 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             zoneId = zoneId
         )
 
-        val divinationCount = filteredLogs.count { it.gameType == GameType.RUNES }
+        val divinationCount = filteredLogs.count {
+            it.gameType == GameType.RUNES || it.gameType == GameType.TAROT
+        }
         val miniGameCount = filteredLogs.size - divinationCount
         val total = filteredLogs.size.coerceAtLeast(1)
         val categoryMixBar = if (filteredLogs.isEmpty()) {
@@ -145,7 +155,9 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
         }
 
         // Hub Pole Radar: 4 axes (Oracles, Casting, Stars & Numbers, Mini-Games)
-        val oraclesCount = filteredLogs.count { it.gameType == GameType.RUNES }.toFloat()
+        val oraclesCount = filteredLogs.count {
+            it.gameType == GameType.RUNES || it.gameType == GameType.TAROT
+        }.toFloat()
         val castingCount = 0f
         val starsNumbersCount = 0f
         val miniGamesCount = miniGameCount.toFloat()
@@ -242,15 +254,32 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             RuneElement.AIR to 0,
             RuneElement.WATER to 0
         )
-        var totalRunes = 0
-        readings.filter { it.systemType == DivinationSystem.RUNES.name }.forEach { entity ->
-            DrawnItemsJsonCodec.decode(entity.drawnItemsJson).forEach { record ->
-                val rune = Rune.fromId(record.symbolId) ?: return@forEach
-                elementCounts[rune.element] = (elementCounts[rune.element] ?: 0) + 1
-                totalRunes++
+        var totalSymbols = 0
+        readings.forEach { entity ->
+            when (entity.systemType) {
+                DivinationSystem.RUNES.name -> {
+                    DrawnItemsJsonCodec.decode(entity.drawnItemsJson).forEach { record ->
+                        val rune = Rune.fromId(record.symbolId) ?: return@forEach
+                        elementCounts[rune.element] = (elementCounts[rune.element] ?: 0) + 1
+                        totalSymbols++
+                    }
+                }
+                DivinationSystem.TAROT.name -> {
+                    DrawnItemsJsonCodec.decode(entity.drawnItemsJson).forEach { record ->
+                        val card = TarotCard.fromId(record.symbolId) ?: return@forEach
+                        val mapped = when (card.element) {
+                            TarotElement.FIRE -> RuneElement.FIRE
+                            TarotElement.EARTH -> RuneElement.EARTH
+                            TarotElement.AIR -> RuneElement.AIR
+                            TarotElement.WATER -> RuneElement.WATER
+                        }
+                        elementCounts[mapped] = (elementCounts[mapped] ?: 0) + 1
+                        totalSymbols++
+                    }
+                }
             }
         }
-        if (totalRunes == 0) return null
+        if (totalSymbols == 0) return null
         val maxVal = elementCounts.values.maxOrNull()?.toFloat()?.coerceAtLeast(1f) ?: 1f
         return RadarChartData(
             axes = listOf(
@@ -393,6 +422,143 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             orientationBar = orientationBar,
             fluidityTrend = fluidityTrend,
             topRunesBar = topRunesBar,
+            spreadFormatBar = spreadFormatBar
+        )
+    }
+
+    private fun computeTarotStats(
+        tarotLogs: List<LaunchLog>,
+        tarotReadings: List<DivinationReadingEntity>
+    ): TarotAdvancedStats? {
+        if (tarotLogs.isEmpty() && tarotReadings.isEmpty()) return null
+
+        val elementCounts = mutableMapOf(
+            TarotElement.FIRE to 0,
+            TarotElement.AIR to 0,
+            TarotElement.WATER to 0,
+            TarotElement.EARTH to 0
+        )
+        val cardCounts = mutableMapOf<TarotCard, Int>()
+        var majorCount = 0
+        var minorCount = 0
+        var uprightCount = 0
+        var reversedCount = 0
+        val spreadCounts = mutableMapOf<String, Int>()
+        val fluidityPoints = mutableListOf<TrendPoint>()
+
+        if (tarotReadings.isNotEmpty()) {
+            tarotReadings.forEachIndexed { idx, entity ->
+                spreadCounts[entity.spreadId] = (spreadCounts[entity.spreadId] ?: 0) + 1
+                val fluidityScore = when (entity.fluidityLevel) {
+                    FluidityLevel.FLOWING.name -> 3f
+                    FluidityLevel.BALANCED.name -> 2f
+                    FluidityLevel.CHALLENGING.name -> 1f
+                    else -> 2f
+                }
+                fluidityPoints.add(
+                    TrendPoint(
+                        key = "tarot_reading_${entity.id}_$idx",
+                        label = "#${idx + 1}",
+                        value = fluidityScore
+                    )
+                )
+                DrawnItemsJsonCodec.decode(entity.drawnItemsJson).forEach { item ->
+                    val card = TarotCard.fromId(item.symbolId) ?: return@forEach
+                    elementCounts[card.element] = (elementCounts[card.element] ?: 0) + 1
+                    cardCounts[card] = (cardCounts[card] ?: 0) + 1
+                    if (card.isMajor) majorCount++ else minorCount++
+                    if (item.isReversed) reversedCount++ else uprightCount++
+                }
+            }
+        } else {
+            tarotLogs.forEach { log ->
+                val spreadPart = log.result.substringBefore(':').trim()
+                if (spreadPart.isNotEmpty()) {
+                    spreadCounts[spreadPart] = (spreadCounts[spreadPart] ?: 0) + 1
+                }
+                val tokens = log.result.substringAfter(':', "").split(',')
+                tokens.forEach { rawToken ->
+                    val token = rawToken.trim()
+                    if (token.isEmpty()) return@forEach
+                    val isRev = token.endsWith("-")
+                    val id = token.removeSuffix("+").removeSuffix("-")
+                    val card = TarotCard.fromId(id) ?: return@forEach
+                    elementCounts[card.element] = (elementCounts[card.element] ?: 0) + 1
+                    cardCounts[card] = (cardCounts[card] ?: 0) + 1
+                    if (card.isMajor) majorCount++ else minorCount++
+                    if (isRev) reversedCount++ else uprightCount++
+                }
+            }
+        }
+
+        val maxElement = elementCounts.values.maxOrNull()?.toFloat()?.coerceAtLeast(1f) ?: 1f
+        val suitElementRadar = RadarChartData(
+            axes = listOf(
+                TarotElement.FIRE,
+                TarotElement.AIR,
+                TarotElement.WATER,
+                TarotElement.EARTH
+            ).map { element ->
+                RadarAxisValue(element.name, element.name, (elementCounts[element] ?: 0).toFloat())
+            },
+            maxValue = maxElement
+        )
+
+        val totalMajMin = (majorCount + minorCount).coerceAtLeast(1)
+        val majorMinorBar = StackedBarData(
+            listOf(
+                StackedBarSegment("MAJOR", "MAJOR", majorCount, (majorCount.toFloat() / totalMajMin) * 100f),
+                StackedBarSegment("MINOR", "MINOR", minorCount, (minorCount.toFloat() / totalMajMin) * 100f)
+            )
+        )
+
+        val totalOrientation = (uprightCount + reversedCount).coerceAtLeast(1)
+        val orientationBar = StackedBarData(
+            listOf(
+                StackedBarSegment("UPRIGHT", "UPRIGHT", uprightCount, (uprightCount.toFloat() / totalOrientation) * 100f),
+                StackedBarSegment("REVERSED", "REVERSED", reversedCount, (reversedCount.toFloat() / totalOrientation) * 100f)
+            )
+        )
+
+        val totalDrawnCards = cardCounts.values.sum().coerceAtLeast(1)
+        val topCardsBar = cardCounts.entries
+            .sortedWith(compareByDescending<Map.Entry<TarotCard, Int>> { it.value }.thenBy { it.key.order })
+            .take(6)
+            .map { (card, count) ->
+                HorizontalBarItem(
+                    key = card.id,
+                    label = card.id,
+                    count = count,
+                    percentage = (count.toFloat() / totalDrawnCards) * 100f
+                )
+            }
+
+        val totalSpreads = spreadCounts.values.sum().coerceAtLeast(1)
+        val spreadFormatBar = spreadCounts.entries
+            .sortedByDescending { it.value }
+            .map { (spreadId, count) ->
+                HorizontalBarItem(
+                    key = spreadId,
+                    label = spreadId,
+                    count = count,
+                    percentage = (count.toFloat() / totalSpreads) * 100f
+                )
+            }
+
+        val recentFluidity = fluidityPoints.takeLast(12)
+        val fluidityTrend = TrendSeriesData(
+            points = recentFluidity,
+            minValue = 1f,
+            maxValue = 3f,
+            referenceLineValue = 2f
+        )
+
+        return TarotAdvancedStats(
+            suitElementRadar = suitElementRadar,
+            majorMinorBar = majorMinorBar,
+            orientationBar = orientationBar,
+            fluidityTrend = fluidityTrend,
+            topCardsBar = topCardsBar,
             spreadFormatBar = spreadFormatBar
         )
     }

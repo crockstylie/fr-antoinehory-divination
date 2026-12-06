@@ -14,6 +14,9 @@ import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneElement
 import fr.antoinehory.divination.domain.divination.runes.RuneSpreadType
+import fr.antoinehory.divination.domain.divination.tarot.TarotCard
+import fr.antoinehory.divination.domain.divination.tarot.TarotElement
+import fr.antoinehory.divination.domain.divination.tarot.TarotSpreadType
 import fr.antoinehory.divination.domain.stats.AdvancedStatsSummary
 import fr.antoinehory.divination.domain.stats.ComputeAdvancedStatsUseCase
 import fr.antoinehory.divination.domain.stats.HorizontalBarItem
@@ -26,6 +29,8 @@ import fr.antoinehory.divination.ui.common.StringProvider
 import fr.antoinehory.divination.ui.divination.runes.nameRes
 import fr.antoinehory.divination.ui.divination.runes.runeAettLabelRes
 import fr.antoinehory.divination.ui.divination.runes.titleRes
+import fr.antoinehory.divination.ui.divination.tarot.localizedName
+import fr.antoinehory.divination.ui.divination.tarot.titleRes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -260,6 +265,40 @@ class GameStatsViewModel internal constructor(
             )
         }
 
+        val localizedTarot = raw.tarotStats?.let { t ->
+            t.copy(
+                suitElementRadar = t.suitElementRadar.localize { key ->
+                    when (key) {
+                        TarotElement.FIRE.name -> stringProvider.getString(R.string.oracle_element_fire)
+                        TarotElement.AIR.name -> stringProvider.getString(R.string.oracle_element_air)
+                        TarotElement.WATER.name -> stringProvider.getString(R.string.oracle_element_water)
+                        TarotElement.EARTH.name -> stringProvider.getString(R.string.oracle_element_earth)
+                        else -> key
+                    }
+                },
+                majorMinorBar = t.majorMinorBar.localize { key ->
+                    when (key) {
+                        "MAJOR" -> stringProvider.getString(R.string.stats_tarot_major_short)
+                        "MINOR" -> stringProvider.getString(R.string.stats_tarot_minor_short)
+                        else -> key
+                    }
+                },
+                orientationBar = t.orientationBar.localize { key ->
+                    when (key) {
+                        "UPRIGHT" -> stringProvider.getString(R.string.stats_runes_upright_short)
+                        "REVERSED" -> stringProvider.getString(R.string.stats_runes_reversed_short)
+                        else -> key
+                    }
+                },
+                topCardsBar = t.topCardsBar.localize { key ->
+                    TarotCard.fromId(key)?.localizedName(stringProvider) ?: key
+                },
+                spreadFormatBar = t.spreadFormatBar.localize { key ->
+                    TarotSpreadType.fromId(key)?.let { stringProvider.getString(it.titleRes) } ?: key
+                }
+            )
+        }
+
         val localizedMagicBall = raw.magicBallStats?.let { mb ->
             mb.copy(
                 polarityBar = mb.polarityBar.localize { key ->
@@ -298,6 +337,7 @@ class GameStatsViewModel internal constructor(
         return raw.copy(
             globalStats = localizedGlobal,
             runesStats = localizedRunes,
+            tarotStats = localizedTarot,
             magicBallStats = localizedMagicBall,
             coinFlipStats = localizedCoinFlip,
             rpsStats = localizedRps
@@ -341,6 +381,14 @@ class GameStatsViewModel internal constructor(
             }
             GameType.RUNES -> {
                 val spread = RuneSpreadType.fromId(resultKey)
+                if (spread != null) {
+                    stringProvider.getString(spread.titleRes)
+                } else {
+                    resultKey
+                }
+            }
+            GameType.TAROT -> {
+                val spread = TarotSpreadType.fromId(resultKey)
                 if (spread != null) {
                     stringProvider.getString(spread.titleRes)
                 } else {

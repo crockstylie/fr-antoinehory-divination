@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Gallows wooden frame -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M12,24 L52,24 M16,24 L16,92 M48,24 L48,92 M32,24 L32,42"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+    <!-- Inverted figure & crossed leg -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,42 L40,42 M32,42 L32,68 M24,52 L32,42 M32,58 L40,68"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+    <!-- Radiant halo at head -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,70 A7,7 0 1,1 31.99,70 Z M22,86 L25,83 M42,86 L39,83 M32,89 L32,93"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+</vector>

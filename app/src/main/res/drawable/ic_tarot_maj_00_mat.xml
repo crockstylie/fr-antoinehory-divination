@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Radiant sun behind the wanderer -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M48,26 A6,6 0 1,1 47.99,26 Z M48,15 L48,18 M48,34 L48,37 M37,26 L40,26 M56,26 L59,26"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <!-- Wanderer staff & bundle over shoulder -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M15,82 L46,24 M19,38 L39,48 M12,42 C10,36 17,32 21,37 C21,42 15,45 12,42 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.8" />
+    <!-- Walking figure & cliff edge -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M30,36 A4.5,4.5 0 1,1 29.99,36 Z M30,45 L30,66 M30,66 L22,86 M30,66 L39,84 M14,90 L42,90 L52,98"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.8" />
+</vector>

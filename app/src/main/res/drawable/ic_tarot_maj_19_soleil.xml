@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Radiant sun disc -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,34 A14,14 0 1,1 31.99,34 Z M32,42 A6,6 0 1,1 31.99,42 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.6" />
+    <!-- Sun rays -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,18 L32,27 M32,69 L32,78 M8,48 L15,48 M49,48 L56,48 M15,31 L20,36 M44,60 L49,65 M49,31 L44,36 M20,60 L15,65"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+    <!-- Low garden wall -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M14,88 L50,88"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+</vector>

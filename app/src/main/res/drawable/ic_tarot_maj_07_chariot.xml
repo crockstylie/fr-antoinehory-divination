@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Canopy & pillars -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M14,26 C22,20 42,20 50,26 M16,26 L16,56 M48,26 L48,56"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+    <!-- Chariot box & crest -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M16,56 L48,56 L48,80 L16,80 Z M32,36 L32,50 M27,43 L37,43"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+    <!-- Two chariot wheels -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18,80 A8,8 0 1,1 17.99,80 Z M46,80 A8,8 0 1,1 45.99,80 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.6" />
+</vector>

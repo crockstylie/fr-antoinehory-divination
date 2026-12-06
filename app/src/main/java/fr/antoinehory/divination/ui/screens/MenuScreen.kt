@@ -126,6 +126,7 @@ fun MenuScreen(
     onNavigateToRockPaperScissors: () -> Unit,
     onNavigateToDiceRoll: () -> Unit,
     onNavigateToRunes: () -> Unit = {},
+    onNavigateToTarot: () -> Unit = {},
     onNavigateToHub: (HubDestination) -> Unit = {},
     menuViewModel: MenuViewModel = hiltViewModel()
 ) {
@@ -145,6 +146,7 @@ fun MenuScreen(
         onNavigateToRockPaperScissors = onNavigateToRockPaperScissors,
         onNavigateToDiceRoll = onNavigateToDiceRoll,
         onNavigateToRunes = onNavigateToRunes,
+        onNavigateToTarot = onNavigateToTarot,
         onNavigateToHub = onNavigateToHub
     )
 }
@@ -160,6 +162,7 @@ private fun MenuScreenContent(
     onNavigateToRockPaperScissors: () -> Unit,
     onNavigateToDiceRoll: () -> Unit,
     onNavigateToRunes: () -> Unit,
+    onNavigateToTarot: () -> Unit,
     onNavigateToHub: (HubDestination) -> Unit
 ) {
     var selectedCategory by rememberSaveable { mutableStateOf(MenuCategory.ALL) }
@@ -176,6 +179,16 @@ private fun MenuScreenContent(
             drawableRes = R.drawable.ic_rune_menu_emblem,
             tintDrawableWithAccent = true,
             onOpen = onNavigateToRunes
+        ),
+        MenuModuleSpec(
+            gameType = GameType.TAROT,
+            category = MenuCategory.ORACLES,
+            title = stringResource(id = R.string.menu_button_tarot),
+            subtitle = stringResource(id = R.string.menu_subtitle_tarot),
+            accentColor = OrakniumGold,
+            drawableRes = R.drawable.ic_tarot_menu,
+            tintDrawableWithAccent = true,
+            onOpen = onNavigateToTarot
         ),
         MenuModuleSpec(
             gameType = GameType.MAGIC_EIGHT_BALL,
@@ -681,6 +694,7 @@ fun MenuScreenPreviewPortrait() {
             onNavigateToRockPaperScissors = {},
             onNavigateToDiceRoll = {},
             onNavigateToRunes = {},
+            onNavigateToTarot = {},
             onNavigateToHub = {}
         )
     }
@@ -700,6 +714,7 @@ fun MenuScreenPreviewLandscape() {
             onNavigateToRockPaperScissors = {},
             onNavigateToDiceRoll = {},
             onNavigateToRunes = {},
+            onNavigateToTarot = {},
             onNavigateToHub = {}
         )
     }

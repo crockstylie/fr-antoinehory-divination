@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Upper amphora -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M14,24 L26,24 L28,42 L12,42 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+    <!-- Lower amphora -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M38,70 L50,70 L52,88 L36,88 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+    <!-- Flowing alchemical water stream -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,36 C36,42 28,60 40,70 M20,44 C30,50 24,66 36,76"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+</vector>

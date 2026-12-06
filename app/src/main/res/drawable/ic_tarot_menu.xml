@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Tilted background card -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M14,15 L36,9 L46,47 L24,53 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeAlpha="0.55"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+    <!-- Foreground Tarot card -->
+    <path
+        android:fillColor="#251146"
+        android:pathData="M24,10 L48,10 L48,54 L24,54 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3" />
+    <!-- Central 8-point mystic star -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M36,21 L36,43 M28,32 L44,32 M30.5,26.5 L41.5,37.5 M41.5,26.5 L30.5,37.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36,28.5 A3.5,3.5 0 1,1 35.99,28.5 Z" />
+</vector>

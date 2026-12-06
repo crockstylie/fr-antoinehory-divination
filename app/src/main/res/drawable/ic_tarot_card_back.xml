@@ -1,0 +1,45 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Outer double Mystic Arcana frame -->
+    <path
+        android:fillColor="#251146"
+        android:pathData="M5,5 L59,5 L59,107 L5,107 Z"
+        android:strokeColor="#FFC947"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M9,9 L55,9 L55,103 L9,103 Z"
+        android:strokeColor="#5CE1E6"
+        android:strokeAlpha="0.65"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.2" />
+    <!-- Top & bottom lunar crescents -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,20 C27,25 37,25 40,20 M24,92 C27,87 37,87 40,92"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <!-- Central diamond lattice -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,26 L50,56 L32,86 L14,56 Z"
+        android:strokeColor="#FFC947"
+        android:strokeAlpha="0.7"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+    <!-- 8-point central rosette -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,38 L32,74 M18,56 L46,56 M22,46 L42,66 M42,46 L22,66"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M32,51.5 A4.5,4.5 0 1,1 31.99,51.5 Z" />
+</vector>

@@ -6,5 +6,6 @@ package fr.antoinehory.divination.domain.divination.model
  * Pure Kotlin (zero `android.*` imports).
  */
 enum class DivinationSystem {
-    RUNES
+    RUNES,
+    TAROT
 }

@@ -143,6 +143,15 @@ data class DiceRollAdvancedStats(
     val diceTypesBar: List<HorizontalBarItem>
 )
 
+data class TarotAdvancedStats(
+    val suitElementRadar: RadarChartData,
+    val majorMinorBar: StackedBarData,
+    val orientationBar: StackedBarData,
+    val fluidityTrend: TrendSeriesData,
+    val topCardsBar: List<HorizontalBarItem>,
+    val spreadFormatBar: List<HorizontalBarItem>
+)
+
 /**
  * Complete domain-level analytics output across global hub and individual modules.
  */
@@ -150,6 +159,7 @@ data class AdvancedStatsSummary(
     val timeFilter: StatsTimeFilter,
     val globalStats: GlobalAdvancedStats,
     val runesStats: RunesAdvancedStats?,
+    val tarotStats: TarotAdvancedStats? = null,
     val magicBallStats: MagicBallAdvancedStats?,
     val coinFlipStats: CoinFlipAdvancedStats?,
     val rpsStats: RpsAdvancedStats?,

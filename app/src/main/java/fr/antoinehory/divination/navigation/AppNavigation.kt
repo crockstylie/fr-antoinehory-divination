@@ -21,6 +21,7 @@ import fr.antoinehory.divination.ui.screens.coinflip.CoinFlipScreen
 import fr.antoinehory.divination.ui.screens.magicball.MagicBallScreen
 import fr.antoinehory.divination.ui.screens.rps.RockPaperScissorsScreen
 import fr.antoinehory.divination.ui.screens.runes.RuneDrawScreen
+import fr.antoinehory.divination.ui.screens.tarot.TarotDrawScreen
 
 /**
  * Defines all navigation destinations and argument keys used in the application.
@@ -40,6 +41,8 @@ object AppDestinations {
     const val DICE_ROLL_ROUTE = "dice_roll"
     /** Route for the Viking Runes divination screen. */
     const val RUNES_ROUTE = "runes"
+    /** Route for the Tarot de Marseille divination screen. */
+    const val TAROT_ROUTE = "tarot"
     /** Route for the information screen. */
     const val INFO_ROUTE = "info"
     /** Route for the settings screen. */
@@ -119,6 +122,7 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateToRockPaperScissors = { navController.navigate(AppDestinations.ROCK_PAPER_SCISSORS_ROUTE) },
                 onNavigateToDiceRoll = { navController.navigate(AppDestinations.DICE_ROLL_ROUTE) },
                 onNavigateToRunes = { navController.navigate(AppDestinations.RUNES_ROUTE) },
+                onNavigateToTarot = { navController.navigate(AppDestinations.TAROT_ROUTE) },
                 onNavigateToHub = onNavigateToHub
             )
         }
@@ -163,6 +167,17 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.RUNES.name}")
+                }
+            )
+        }
+        composable(AppDestinations.TAROT_ROUTE) {
+            TarotDrawScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateToStats = { gameType ->
+                    navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
+                },
+                onNavigateToCodex = {
+                    navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.TAROT.name}")
                 }
             )
         }

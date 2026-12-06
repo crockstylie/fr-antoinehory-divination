@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Lemniscate brimmed hat -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18,26 C18,20 28,20 32,26 C36,32 46,32 46,26 C46,20 36,20 32,26 C28,32 18,32 18,26 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+    <!-- Magician wand & cup/coin/dagger above table -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18,40 L25,58 M46,42 L40,56 M14,66 L50,66 M18,66 L18,92 M46,66 L46,92 M32,66 L32,88"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+    <!-- Four elements on the table -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M23,58 A3,3 0 1,1 22.99,58 Z M30,54 L34,54 L33,60 L31,60 Z M40,52 L40,62"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+</vector>

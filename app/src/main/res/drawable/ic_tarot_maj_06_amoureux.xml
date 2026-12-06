@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Radiant angel sun & arrow -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,20 A7,7 0 1,1 31.99,20 Z M32,12 L32,16 M20,20 L23,22 M44,20 L41,22 M32,36 L32,64 M27,58 L32,64 L37,58"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+    <!-- Intertwined twin circles / hearts -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,72 A9,9 0 1,1 23.99,72 Z M40,72 A9,9 0 1,1 39.99,72 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.6" />
+</vector>

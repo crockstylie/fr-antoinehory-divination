@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Laurel oval wreath -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,24 C45,24 52,38 52,56 C52,74 45,88 32,88 C19,88 12,74 12,56 C12,38 19,24 32,24 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.8" />
+    <!-- Central cosmic dancer -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,38 A4,4 0 1,1 31.99,38 Z M24,52 L40,52 M32,46 L32,66 L26,76 M32,66 L38,76"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+    <!-- Four corner fixed signs -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M14,20 A2.5,2.5 0 1,1 13.99,20 Z M50,20 A2.5,2.5 0 1,1 49.99,20 Z M14,88 A2.5,2.5 0 1,1 13.99,88 Z M50,88 A2.5,2.5 0 1,1 49.99,88 Z" />
+</vector>

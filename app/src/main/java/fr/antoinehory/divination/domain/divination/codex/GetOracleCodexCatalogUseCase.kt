@@ -2,6 +2,7 @@ package fr.antoinehory.divination.domain.divination.codex
 
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.divination.runes.RuneCodexProvider
+import fr.antoinehory.divination.domain.divination.tarot.TarotCodexProvider
 import javax.inject.Inject
 
 /**
@@ -12,5 +13,6 @@ class GetOracleCodexCatalogUseCase @Inject constructor() {
 
     operator fun invoke(system: DivinationSystem): OracleCodexCatalog = when (system) {
         DivinationSystem.RUNES -> RuneCodexProvider.buildCatalog()
+        DivinationSystem.TAROT -> TarotCodexProvider.buildCatalog()
     }
 }

@@ -6,6 +6,8 @@ import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneCodexProvider
+import fr.antoinehory.divination.domain.divination.tarot.TarotCodexProvider
+import fr.antoinehory.divination.domain.divination.tarot.TarotSuit
 import fr.antoinehory.divination.navigation.AppDestinations
 import fr.antoinehory.divination.viewmodels.OracleCodexViewModel
 import org.junit.Assert.assertEquals
@@ -94,5 +96,32 @@ class OracleCodexTest {
 
         viewModel.onDismissEntry()
         assertNull(viewModel.uiState.value.selectedEntryId)
+    }
+
+    @Test
+    fun tarotCodexProvider_andUseCase_returnComplete78CardCatalog() {
+        val directCatalog = TarotCodexProvider.buildCatalog()
+        val useCaseCatalog = GetOracleCodexCatalogUseCase().invoke(DivinationSystem.TAROT)
+
+        assertEquals(directCatalog, useCaseCatalog)
+        assertEquals(DivinationSystem.TAROT, useCaseCatalog.system)
+        assertEquals("codex_tarot_title", useCaseCatalog.titleResKey)
+        assertEquals(5, useCaseCatalog.categories.size)
+        assertEquals(
+            listOf(
+                TarotSuit.MAJOR.name,
+                TarotSuit.BATONS.name,
+                TarotSuit.COUPES.name,
+                TarotSuit.EPEES.name,
+                TarotSuit.DENIERS.name
+            ),
+            useCaseCatalog.categories.map { it.id }
+        )
+        assertEquals(78, useCaseCatalog.entries.size)
+        assertEquals(22, useCaseCatalog.entries.count { it.categoryId == TarotSuit.MAJOR.name })
+        assertEquals(14, useCaseCatalog.entries.count { it.categoryId == TarotSuit.BATONS.name })
+        assertEquals(14, useCaseCatalog.entries.count { it.categoryId == TarotSuit.COUPES.name })
+        assertEquals(14, useCaseCatalog.entries.count { it.categoryId == TarotSuit.EPEES.name })
+        assertEquals(14, useCaseCatalog.entries.count { it.categoryId == TarotSuit.DENIERS.name })
     }
 }

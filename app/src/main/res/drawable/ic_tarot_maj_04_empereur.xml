@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Sovereign crown -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M19,32 L19,20 L26,26 L32,18 L38,26 L45,20 L45,32 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+    <!-- Cubic throne -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M16,50 L48,50 L48,88 L16,88 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+    <!-- Imperial orb & sceptre cross -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,62 A7,7 0 1,1 31.99,62 Z M32,54 L32,42 M27,46 L37,46"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+</vector>

@@ -76,7 +76,7 @@ class ComputeGameStatsUseCase @Inject constructor() {
                         )
                     )
                 }
-            } else if (gameType == GameType.RUNES) {
+            } else if (gameType == GameType.RUNES || gameType == GameType.TAROT) {
                 val spreadCounts = mutableMapOf<String, Int>()
                 logsForGameType.forEach { log ->
                     val spreadKey = log.result.substringBefore(':').trim().ifEmpty { log.result }
@@ -86,7 +86,7 @@ class ComputeGameStatsUseCase @Inject constructor() {
                     val percentage = if (totalForGame > 0) (count.toFloat() / totalForGame.toFloat()) * 100f else 0f
                     statEntries.add(
                         RawStatEntry(
-                            gameType = GameType.RUNES,
+                            gameType = gameType,
                             resultKey = spreadKey,
                             count = count,
                             percentage = percentage

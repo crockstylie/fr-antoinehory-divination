@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Outer coin circle -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,10 A22,22 0 1,1 31.99,10 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.2" />
+    <!-- Inner Marseille rosette -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,18 A14,14 0 1,1 31.99,18 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,18 L32,46 M18,32 L46,32 M22,22 L42,42 M42,22 L22,42"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+</vector>

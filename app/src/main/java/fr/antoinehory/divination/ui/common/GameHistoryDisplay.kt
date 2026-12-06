@@ -28,9 +28,13 @@ import androidx.compose.ui.unit.dp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.ui.divination.runes.nameRes
 import fr.antoinehory.divination.ui.divination.runes.parseRuneLaunchLogResult
 import fr.antoinehory.divination.ui.divination.runes.titleRes
+import fr.antoinehory.divination.ui.divination.tarot.nameRes
+import fr.antoinehory.divination.ui.divination.tarot.parseTarotLaunchLogResult
+import fr.antoinehory.divination.ui.divination.tarot.titleRes
 import fr.antoinehory.divination.ui.theme.OrakniumGold
 import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
 import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
@@ -89,6 +93,26 @@ fun defaultLogResultFormatter(): LogResultFormatter {
                         if (reversed) "$name ↓" else name
                     }
                     "$spreadTitle: $runeNames"
+                } else {
+                    logResult
+                }
+            }
+            GameType.TAROT -> {
+                val (spread, cards) = parseTarotLaunchLogResult(logResult)
+                if (spread != null && cards.isNotEmpty()) {
+                    val spreadTitle = resources.getString(spread.titleRes)
+                    val cardNames = cards.joinToString(", ") { (card, reversed) ->
+                        val name = when (card) {
+                            is TarotCard.Major -> resources.getString(card.arcana.nameRes)
+                            is TarotCard.Minor -> resources.getString(
+                                R.string.tarot_minor_card_name_fmt,
+                                resources.getString(card.rank.nameRes),
+                                resources.getString(card.suit.nameRes)
+                            )
+                        }
+                        if (reversed) "$name ↓" else name
+                    }
+                    "$spreadTitle: $cardNames"
                 } else {
                     logResult
                 }

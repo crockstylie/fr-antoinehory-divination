@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menú y Encabezado -->
+    <string name="tarot_screen_title">Tarot de Marsella</string>
+    <string name="menu_button_tarot">Tarot de Marsella</string>
+    <string name="menu_subtitle_tarot">78 Cartas • 1 a 12 cartas</string>
+
+    <!-- Selección de Tirada y Opciones -->
+    <string name="tarot_choose_spread_title">Elige tu tirada</string>
+    <string name="tarot_choose_spread_subtitle">Selecciona un método tradicional del Tarot de Marsella y el alcance de la baraja.</string>
+    <string name="tarot_deck_mode_title">Alcance de la baraja</string>
+    <string name="tarot_deck_mode_major_22">22 Arcanos Mayores</string>
+    <string name="tarot_deck_mode_major_22_desc">Preguntas de fondo y síntesis en Cruz calculada</string>
+    <string name="tarot_deck_mode_full_78">Baraja completa (78 cartas)</string>
+    <string name="tarot_deck_mode_full_78_desc">22 Mayores + 56 Arcanos Menores</string>
+    <string name="tarot_three_variant_title">Enfoque de 3 cartas</string>
+    <string name="tarot_three_variant_chrono">Cronológico (Pasado • Presente • Futuro)</string>
+    <string name="tarot_three_variant_analytical">Analítico (Situación • Obstáculo • Consejo)</string>
+    <string name="tarot_allow_reversals_title">Permitir cartas invertidas</string>
+    <string name="tarot_allow_reversals_subtitle">Las 78 cartas pueden salir invertidas para señalar bloqueos o matices internos.</string>
+    <string name="tarot_start_draw_button">Comenzar la tirada</string>
+
+    <!-- Extracción interactiva -->
+    <string name="tarot_drawing_progress_fmt">Carta %1$d / %2$d</string>
+    <string name="tarot_drawing_slot_prompt_fmt">Posición %1$d: %2$s</string>
+    <string name="tarot_drawing_tap_instruction">Toca una carta boca abajo en el abanico para sacarla</string>
+    <string name="tarot_drawing_shake_instruction">Agita el dispositivo o toca una carta para sacar</string>
+    <string name="tarot_drawing_auto_synthesis_note">La Síntesis (5.ª carta) se calculará por reducción teosófica tras 4 extracciones.</string>
+    <string name="tarot_reading_complete_title">Lectura del Tarot</string>
+    <string name="tarot_new_reading_button">Nueva tirada</string>
+    <string name="tarot_recent_readings_title">Tiradas de Tarot recientes</string>
+    <string name="tarot_details_section_title">Interpretación por posición</string>
+    <string name="tarot_synthesis_section_title">Síntesis global</string>
+    <string name="tarot_synthesis_thread_label">Hilo conductor</string>
+    <string name="tarot_synthesis_resultant_label">Arcano Resultante (Teosófico)</string>
+    <string name="tarot_synthesis_synergy_label">Sinergia de Arcanos</string>
+    <string name="tarot_synthesis_pattern_label">Patrón de Menores</string>
+    <string name="tarot_synthesis_focus_label">Punto de atención</string>
+    <string name="tarot_synthesis_advice_label">Consejo final</string>
+    <string name="tarot_resultant_calculated_badge">5.ª carta calculada</string>
+    <string name="tarot_resultant_resonance_fmt">%1$s (%2$s) — Resonancia mayor: ya aparece en tu tirada.</string>
+    <string name="tarot_resultant_occult_fmt">%1$s (%2$s) — Arcano oculto que unifica toda la tirada.</string>
+    <string name="tarot_major_ratio_fmt">%1$d Mayores / %2$d Menores (%3$d%% Mayores)</string>
+    <string name="tarot_orientation_upright">Derecha</string>
+    <string name="tarot_orientation_reversed">Invertida</string>
+    <string name="tarot_slot_header_fmt">%1$d • %2$s</string>
+    <string name="tarot_celtic_cross_section_1">Cruz central (1–6)</string>
+    <string name="tarot_celtic_cross_section_2">Columna vertical (7–10)</string>
+    <string name="tarot_astro_wheel_section">Las 12 Casas</string>
+
+    <!-- 5 Tiradas -->
+    <string name="tarot_spread_daily_title">Carta del Día</string>
+    <string name="tarot_spread_daily_level">Descubrimiento • 1 Carta</string>
+    <string name="tarot_spread_daily_desc">Ilumina la energía del día, una pregunta sencilla o la actitud ideal.</string>
+
+    <string name="tarot_spread_three_title">Tirada de 3 Cartas</string>
+    <string name="tarot_spread_three_level">Clásico • 3 Cartas</string>
+    <string name="tarot_spread_three_desc">Lee Pasado–Presente–Futuro o Situación–Obstáculo–Consejo.</string>
+
+    <string name="tarot_spread_cross_title">Cruz de Marsella</string>
+    <string name="tarot_spread_cross_level">Tradicional • 5 Cartas</string>
+    <string name="tarot_spread_cross_desc">Analiza A favor, En contra, El Juez, Resultado y Síntesis central.</string>
+
+    <string name="tarot_spread_celtic_title">Cruz Celta</string>
+    <string name="tarot_spread_celtic_level">Profundo • 10 Cartas</string>
+    <string name="tarot_spread_celtic_desc">Explora tensión actual, raíces, meta, actitud interna, entorno y desenlace.</string>
+
+    <string name="tarot_spread_astro_title">Rueda Astrológica</string>
+    <string name="tarot_spread_astro_level">Panorámico • 12 Cartas</string>
+    <string name="tarot_spread_astro_desc">Mapea las 12 Casas de la vida, desde la identidad hasta el mundo interior.</string>
+
+    <!-- Posiciones -->
+    <string name="tarot_slot_daily_title">Energía y Guía del día</string>
+    <string name="tarot_slot_daily_desc">El arquetipo central y la postura para encarnar hoy.</string>
+
+    <string name="tarot_slot_three_past_title">Pasado / Raíces</string>
+    <string name="tarot_slot_three_past_desc">Lo que preparó este momento y asentó sus bases.</string>
+    <string name="tarot_slot_three_present_title">Presente / Clave</string>
+    <string name="tarot_slot_three_present_desc">La dinámica activa que pide tu atención ahora.</string>
+    <string name="tarot_slot_three_future_title">Futuro / Dirección</string>
+    <string name="tarot_slot_three_future_desc">La trayectoria probable si continúa el impulso actual.</string>
+
+    <string name="tarot_slot_three_situation_title">Situación</string>
+    <string name="tarot_slot_three_situation_desc">El retrato más claro de dónde está el asunto ahora.</string>
+    <string name="tarot_slot_three_obstacle_title">Obstáculo / Desafío</string>
+    <string name="tarot_slot_three_obstacle_desc">La fricción o punto ciego a resolver primero.</string>
+    <string name="tarot_slot_three_advice_title">Consejo</string>
+    <string name="tarot_slot_three_advice_desc">La postura constructiva o acción recomendada.</string>
+
+    <string name="tarot_slot_cross_pro_title">A favor (Izquierda)</string>
+    <string name="tarot_slot_cross_pro_desc">Apoyos, fortalezas y energía favorable a tu pregunta.</string>
+    <string name="tarot_slot_cross_con_title">En contra (Derecha)</string>
+    <string name="tarot_slot_cross_con_desc">Resistencias, tensiones o límites que frenan el flujo.</string>
+    <string name="tarot_slot_cross_judge_title">El Juez / Consejo (Arriba)</string>
+    <string name="tarot_slot_cross_judge_desc">El eje rector que aclara la tensión entre A favor y En contra.</string>
+    <string name="tarot_slot_cross_outcome_title">Resultado (Abajo)</string>
+    <string name="tarot_slot_cross_outcome_desc">El desenlace concreto probable al integrar el consejo.</string>
+    <string name="tarot_slot_cross_synthesis_title">Síntesis (Centro)</string>
+    <string name="tarot_slot_cross_synthesis_desc">La esencia unificadora de la cruz (calculada en modo 22 Mayores).</string>
+
+    <string name="tarot_slot_celtic_1_title">1 • Situación presente</string>
+    <string name="tarot_slot_celtic_1_desc">El corazón del asunto en este instante.</string>
+    <string name="tarot_slot_celtic_2_title">2 • Desafío / Lo que cruza</string>
+    <string name="tarot_slot_celtic_2_desc">Lo que atraviesa, desafía o intensifica el presente.</string>
+    <string name="tarot_slot_celtic_3_title">3 • Fundamentos</string>
+    <string name="tarot_slot_celtic_3_desc">Raíces profundas e influencias subconscientes.</string>
+    <string name="tarot_slot_celtic_4_title">4 • Pasado reciente</string>
+    <string name="tarot_slot_celtic_4_desc">Acontecimientos recientes que quedan atrás.</string>
+    <string name="tarot_slot_celtic_5_title">5 • Meta consciente</string>
+    <string name="tarot_slot_celtic_5_desc">Tu aspiración más alta o mejor horizonte.</string>
+    <string name="tarot_slot_celtic_6_title">6 • Futuro próximo</string>
+    <string name="tarot_slot_celtic_6_desc">Lo que se acerca en el corto plazo.</string>
+    <string name="tarot_slot_celtic_7_title">7 • Actitud interior</string>
+    <string name="tarot_slot_celtic_7_desc">Cómo te percibes y afrontas la situación.</string>
+    <string name="tarot_slot_celtic_8_title">8 • Entorno exterior</string>
+    <string name="tarot_slot_celtic_8_desc">Personas, circunstancias e influencias externas.</string>
+    <string name="tarot_slot_celtic_9_title">9 • Esperanzas y temores</string>
+    <string name="tarot_slot_celtic_9_desc">Anhelos, expectativas o inquietudes internas.</string>
+    <string name="tarot_slot_celtic_10_title">10 • Resultado final</string>
+    <string name="tarot_slot_celtic_10_desc">La culminación de todos los hilos de la lectura.</string>
+
+    <string name="tarot_slot_astro_1_title">Casa I • Identidad</string>
+    <string name="tarot_slot_astro_1_desc">Expresión personal, vitalidad y postura ante la vida.</string>
+    <string name="tarot_slot_astro_2_title">Casa II • Recursos</string>
+    <string name="tarot_slot_astro_2_desc">Finanzas, seguridad material y valores propios.</string>
+    <string name="tarot_slot_astro_3_title">Casa III • Comunicación</string>
+    <string name="tarot_slot_astro_3_desc">Intercambios diarios, estudios y entorno cercano.</string>
+    <string name="tarot_slot_astro_4_title">Casa IV • Hogar y Raíces</string>
+    <string name="tarot_slot_astro_4_desc">Familia, vida privada y base emocional.</string>
+    <string name="tarot_slot_astro_5_title">Casa V • Creatividad y Gozo</string>
+    <string name="tarot_slot_astro_5_desc">Creación, romance, juego y expresión afectiva.</string>
+    <string name="tarot_slot_astro_6_title">Casa VI • Trabajo y Salud</string>
+    <string name="tarot_slot_astro_6_desc">Rutinas, oficio, disciplina práctica y bienestar.</string>
+    <string name="tarot_slot_astro_7_title">Casa VII • Alianzas</string>
+    <string name="tarot_slot_astro_7_desc">Pareja, asociaciones y vínculos espejo.</string>
+    <string name="tarot_slot_astro_8_title">Casa VIII • Transformación</string>
+    <string name="tarot_slot_astro_8_desc">Mutaciones profundas, bienes compartidos y verdades ocultas.</string>
+    <string name="tarot_slot_astro_9_title">Casa IX • Horizontes y Sabiduría</string>
+    <string name="tarot_slot_astro_9_desc">Conocimiento superior, viajes, filosofía y sentido.</string>
+    <string name="tarot_slot_astro_10_title">Casa X • Vocación y Destino</string>
+    <string name="tarot_slot_astro_10_desc">Carrera, proyección pública y ambición duradera.</string>
+    <string name="tarot_slot_astro_11_title">Casa XI • Proyectos y Comunidad</string>
+    <string name="tarot_slot_astro_11_desc">Amistades, ideales colectivos y planes de futuro.</string>
+    <string name="tarot_slot_astro_12_title">Casa XII • Santuario interior</string>
+    <string name="tarot_slot_astro_12_desc">Soledad, intuición, sueños y cierres silenciosos.</string>
+
+    <!-- Moduladores -->
+    <string name="tarot_mod_context_upright">En posición presente, esta carta expresa sus cualidades de forma clara y activa.</string>
+    <string name="tarot_mod_context_reversed">En posición presente, su giro invertido revela fricción, duda o un bloqueo interior.</string>
+    <string name="tarot_mod_past_upright">Como base o pasado, esta energía forjó los apoyos que sostienen el hoy.</string>
+    <string name="tarot_mod_past_reversed">Como raíz pasada, una tensión o demora sin resolver aún resuena de fondo.</string>
+    <string name="tarot_mod_obstacle_constructive_upright">En posición de desafío, evita el exceso, la prisa o apoyarte demasiado en esta fuerza positiva.</string>
+    <string name="tarot_mod_obstacle_challenge_or_reversed">En posición de desafío, señala con precisión el nudo o ilusión que conviene desatar primero.</string>
+    <string name="tarot_mod_resource_constructive_upright">Como apoyo o consejo, apóyate abiertamente en este impulso claro y constructivo.</string>
+    <string name="tarot_mod_resource_challenge_or_reversed">Como apoyo o consejo, la verdadera fuerza está en la templanza, la paciencia y un ajuste honesto.</string>
+    <string name="tarot_mod_outcome_upright">En el horizonte, esta carta augura un desarrollo coherente y constructivo.</string>
+    <string name="tarot_mod_outcome_reversed">En el horizonte, el avance pide recalibrar expectativas y despejar primero las demoras.</string>
+
+    <!-- Arquetipos de Síntesis -->
+    <string name="tarot_archetype_fire_flowing">Iniciativa Radiante e Impulso Audaz</string>
+    <string name="tarot_archetype_fire_balanced">Voluntad Dirigida y Llama Firme</string>
+    <string name="tarot_archetype_fire_challenging">Templar el Impulso bajo Presión</string>
+    <string name="tarot_archetype_water_flowing">Gracia Intuitiva y Flujo Emocional</string>
+    <string name="tarot_archetype_water_balanced">Escucha Profunda y Gestación Serena</string>
+    <string name="tarot_archetype_water_challenging">Navegar la Niebla Sensible</string>
+    <string name="tarot_archetype_air_flowing">Claridad Lúcida y Palabra Decisiva</string>
+    <string name="tarot_archetype_air_balanced">Discernimiento Medido y Elección</string>
+    <string name="tarot_archetype_air_challenging">Despejar la Tensión Mental</string>
+    <string name="tarot_archetype_earth_flowing">Cosecha Tangible y Maestría Sólida</string>
+    <string name="tarot_archetype_earth_balanced">Construcción Paciente y Arraigo</string>
+    <string name="tarot_archetype_earth_challenging">Reestructurar los Cimientos</string>
+    <string name="tarot_archetype_balanced_flowing">Alineación Armoniosa de Fuerzas</string>
+    <string name="tarot_archetype_balanced_balanced">Equilibrio entre Todos los Planos</string>
+    <string name="tarot_archetype_balanced_challenging">Punto de Inflexión antes de Renovar</string>
+
+    <!-- Narrativas de Síntesis -->
+    <string name="tarot_narrative_deep_flowing">Los Arcanos Mayores dominan con corriente abierta: esta tirada marca un verdadero punto de giro alineado.</string>
+    <string name="tarot_narrative_deep_balanced">Los Arcanos Mayores anclan una etapa de maduración profunda. Atiende al sentido de fondo al ritmo justo.</string>
+    <string name="tarot_narrative_deep_challenging">Fuerzas arquetípicas intensas encuentran resistencia interna. Haz pausa, disipa ilusiones y acompaña el cambio.</string>
+    <string name="tarot_narrative_concrete_flowing">Los Arcanos Menores destacan acciones cotidianas que fluyen con naturalidad hacia resultados tangibles.</string>
+    <string name="tarot_narrative_concrete_balanced">La tirada se centra en decisiones prácticas del día a día: constancia y claridad marcarán la diferencia.</string>
+    <string name="tarot_narrative_concrete_challenging">Fricciones cotidianas o dispersión invitan a simplificar prioridades antes de acelerar.</string>
+    <string name="tarot_narrative_balanced_stake_flowing">Visión arquetípica y pasos concretos se refuerzan mutuamente abriendo un camino despejado.</string>
+    <string name="tarot_narrative_balanced_stake_balanced">Propósito y práctica pesan por igual; mantén unidos el sentido profundo y el detalle diario.</string>
+    <string name="tarot_narrative_balanced_stake_challenging">La tensión entre intención y realidad diaria pide un reajuste sincero antes de comprometerte del todo.</string>
+
+    <!-- Sinergias y Patrones -->
+    <string name="tarot_synergy_bateleur_monde">Maestría de un Ciclo Completo (Le Bateleur + Le Monde): El inicio audaz culmina en plenitud.</string>
+    <string name="tarot_synergy_papesse_hermite">Sabiduría Interior Profunda (La Papesse + L\'Hermite): Estudio silencioso y prudencia revelan la verdad.</string>
+    <string name="tarot_synergy_justice_temperance">Conciliación Equilibrada (La Justice + Tempérance): Rectitud y templanza traen armonía duradera.</string>
+    <string name="tarot_synergy_maisondieu_etoile">Gracia Liberadora (La Maison-Dieu + L\'Étoile): Una ruptura súbita disipa la ilusión y restaura la esperanza.</string>
+    <string name="tarot_synergy_lune_soleil">Alba tras la Duda (La Lune + Le Soleil): La intuición nocturna emerge hacia una claridad indiscutible.</string>
+    <string name="tarot_synergy_roue_chariot">Aceleración Decisiva (La Roue de Fortune + Le Chariot): Un giro oportuno impulsa tu avance.</string>
+    <string name="tarot_synergy_pendu_xiii">Mutación Inevitable (Le Pendu + Arcane XIII): Soltar la forma antigua abre una auténtica renovación.</string>
+    <string name="tarot_pattern_multiple_aces">Varios Ases: Brotan múltiples comienzos y potencial creativo fresco.</string>
+    <string name="tarot_pattern_multiple_courts">Varias Figuras de Corte: Fuertes dinámicas humanas, relacionales o de liderazgo.</string>
+    <string name="tarot_pattern_mirror_ranks">Rangos en Espejo: Números repetidos reflejan una misma lección en varios ámbitos.</string>
+
+    <!-- 22 Arcanos Mayores -->
+    <string name="tarot_maj_le_bateleur_name">Le Bateleur (I)</string>
+    <string name="tarot_maj_le_bateleur_literal">El Mago — Oficio, herramientas y comienzo</string>
+    <string name="tarot_maj_le_bateleur_keywords">INICIATIVA • POTENCIAL • HABILIDAD</string>
+    <string name="tarot_maj_le_bateleur_upright">Nuevo comienzo, talentos disponibles, creatividad concreta y audacia para emprender.</string>
+    <string name="tarot_maj_le_bateleur_reversed">Dispersión, vacilación, duda personal, astucia vacía o falta de preparación.</string>
+
+    <string name="tarot_maj_la_papesse_name">La Papesse (II)</string>
+    <string name="tarot_maj_la_papesse_literal">La Papisa — Velo, libro y santuario</string>
+    <string name="tarot_maj_la_papesse_keywords">INTUICIÓN • SABIDURÍA • SECRETO</string>
+    <string name="tarot_maj_la_papesse_upright">Escucha interior, gestación silenciosa, saber profundo y paciencia.</string>
+    <string name="tarot_maj_la_papesse_reversed">Intuición ignorada, secreto que pesa, cierre emocional o aislamiento excesivo.</string>
+
+    <string name="tarot_maj_limperatrice_name">L\'Impératrice (III)</string>
+    <string name="tarot_maj_limperatrice_literal">La Emperatriz — Creatividad y palabra</string>
+    <string name="tarot_maj_limperatrice_keywords">CREATIVIDAD • FECUNDIDAD • EXPRESIÓN</string>
+    <string name="tarot_maj_limperatrice_upright">Floración de ideas, expresión fluida y abundancia intelectual o material.</string>
+    <string name="tarot_maj_limperatrice_reversed">Bloqueo creativo, nerviosismo, superficialidad o dificultad para concretar.</string>
+
+    <string name="tarot_maj_lempereur_name">L\'Empereur (IIII)</string>
+    <string name="tarot_maj_lempereur_literal">El Emperador — Trono, piedra y orden</string>
+    <string name="tarot_maj_lempereur_keywords">ESTABILIDAD • AUTORIDAD • ESTRUCTURA</string>
+    <string name="tarot_maj_lempereur_upright">Solidez, dominio material, organización fiable y liderazgo protector.</string>
+    <string name="tarot_maj_lempereur_reversed">Rigidez, control excesivo, autoritarismo o falta de arraigo.</string>
+
+    <string name="tarot_maj_le_pape_name">Le Pape (V)</string>
+    <string name="tarot_maj_le_pape_literal">El Sumo Sacerdote — Puente, llaves y consejo</string>
+    <string name="tarot_maj_le_pape_keywords">TRANSMISIÓN • ÉTICA • CONSEJO</string>
+    <string name="tarot_maj_le_pape_upright">Sabiduría compartida, mediación benévola, alianza leal y enseñanza.</string>
+    <string name="tarot_maj_le_pape_reversed">Dogmatismo, pasividad, consejo inadecuado o ruptura con normas rígidas.</string>
+
+    <string name="tarot_maj_lamoureux_name">L\'Amoureux (VI)</string>
+    <string name="tarot_maj_lamoureux_literal">Los Enamorados — Encrucijada del corazón</string>
+    <string name="tarot_maj_lamoureux_keywords">ELECCIÓN • UNIÓN • CORAZÓN</string>
+    <string name="tarot_maj_lamoureux_upright">Decisión de corazón, armonía relacional y compromiso sincero.</string>
+    <string name="tarot_maj_lamoureux_reversed">Indecisión prolongada, conflicto de valores o huida del compromiso.</string>
+
+    <string name="tarot_maj_le_chariot_name">Le Chariot (VII)</string>
+    <string name="tarot_maj_le_chariot_literal">El Carro — Avance triunfante</string>
+    <string name="tarot_maj_le_chariot_keywords">IMPULSO • VICTORIA • DOMINIO</string>
+    <string name="tarot_maj_le_chariot_upright">Avance rápido, triunfo por la voluntad y gobierno de fuerzas opuestas.</string>
+    <string name="tarot_maj_le_chariot_reversed">Dispersión, prisa excesiva, bloqueo en el camino o pérdida de rumbo.</string>
+
+    <string name="tarot_maj_la_justice_name">La Justice (VIII)</string>
+    <string name="tarot_maj_la_justice_literal">La Justicia — Balanza y espada recta</string>
+    <string name="tarot_maj_la_justice_keywords">EQUIDAD • VERDAD • RIGOR</string>
+    <string name="tarot_maj_la_justice_upright">Decisión justa, acuerdos claros, responsabilidad asumida y rectitud.</string>
+    <string name="tarot_maj_la_justice_reversed">Desequilibrio, juicio severo, injusticia sentida o negativa a decidir.</string>
+
+    <string name="tarot_maj_lhermite_name">L\'Hermite (VIIII)</string>
+    <string name="tarot_maj_lhermite_literal">El Ermitaño — Linterna y cayado</string>
+    <string name="tarot_maj_lhermite_keywords">RETIRO • PRUDENCIA • LUZ</string>
+    <string name="tarot_maj_lhermite_upright">Búsqueda de verdad, maduración serena y avance lento pero seguro.</string>
+    <string name="tarot_maj_lhermite_reversed">Aislamiento sufrido, terquedad, apego al pasado o rechazo de consejo.</string>
+
+    <string name="tarot_maj_la_roue_de_fortune_name">La Roue de Fortune (X)</string>
+    <string name="tarot_maj_la_roue_de_fortune_literal">La Rueda de la Fortuna — Giro cíclico</string>
+    <string name="tarot_maj_la_roue_de_fortune_keywords">GIRO • SUERTE • CICLO</string>
+    <string name="tarot_maj_la_roue_de_fortune_upright">Oportunidad nueva, desbloqueo cíclico y cambio favorable por aprovechar.</string>
+    <string name="tarot_maj_la_roue_de_fortune_reversed">Resistencia al cambio, estancamiento o sensación de dar vueltas en círculo.</string>
+
+    <string name="tarot_maj_la_force_name">La Force (XI)</string>
+    <string name="tarot_maj_la_force_literal">La Fuerza — Dominio sereno del león</string>
+    <string name="tarot_maj_la_force_keywords">CORAJE • DULZURA • VITALIDAD</string>
+    <string name="tarot_maj_la_force_upright">Poder tranquilo, dominio de impulsos, resistencia y confianza firme.</string>
+    <string name="tarot_maj_la_force_reversed">Ira, agotamiento, pérdida de temple o duda ante el esfuerzo.</string>
+
+    <string name="tarot_maj_le_pendu_name">Le Pendu (XII)</string>
+    <string name="tarot_maj_le_pendu_literal">El Colgado — Mirada invertida</string>
+    <string name="tarot_maj_le_pendu_keywords">SOLTAR • NUEVA MIRADA • PAUSA</string>
+    <string name="tarot_maj_le_pendu_upright">Pausa fértil, cambio liberador de perspectiva y entrega desinteresada.</string>
+    <string name="tarot_maj_le_pendu_reversed">Estancamiento estéril, sacrificio inútil o rechazo de la realidad.</string>
+
+    <string name="tarot_maj_arcane_xiii_name">L\'Arcane sans nom (XIII)</string>
+    <string name="tarot_maj_arcane_xiii_literal">Arcano XIII — El Arcano sin nombre</string>
+    <string name="tarot_maj_arcane_xiii_keywords">TRANSFORMACIÓN • LIBERACIÓN • RENOVACIÓN</string>
+    <string name="tarot_maj_arcane_xiii_upright">Fin limpio de un ciclo superado, poda radical que abre un espacio nuevo.</string>
+    <string name="tarot_maj_arcane_xiii_reversed">Miedo al cambio, apego al pasado o transición prolongada con dolor.</string>
+
+    <string name="tarot_maj_temperance_name">Tempérance (XIIII)</string>
+    <string name="tarot_maj_temperance_literal">La Templanza — Vasijas y alquimia</string>
+    <string name="tarot_maj_temperance_keywords">MODERACIÓN • SANACIÓN • FLUIDEZ</string>
+    <string name="tarot_maj_temperance_upright">Conciliación, alivio, diálogo fluido, paciencia y equilibrio recuperado.</string>
+    <string name="tarot_maj_temperance_reversed">Impaciencia, exceso, vaivén emocional o comunicación turbia.</string>
+
+    <string name="tarot_maj_le_diable_name">Le Diable (XV)</string>
+    <string name="tarot_maj_le_diable_literal">El Diablo — Antorcha, deseo y cadenas</string>
+    <string name="tarot_maj_le_diable_keywords">PASIÓN • MAGNETISMO • APEGO</string>
+    <string name="tarot_maj_le_diable_upright">Energía vital intensa, ambición, atracción magnética y deseo creador.</string>
+    <string name="tarot_maj_le_diable_reversed">Atadura, dependencia, tentación ciega o liberación de cadenas propias.</string>
+
+    <string name="tarot_maj_la_maison_dieu_name">La Maison-Dieu (XVI)</string>
+    <string name="tarot_maj_la_maison_dieu_literal">La Torre — Corona golpeada por el rayo</string>
+    <string name="tarot_maj_la_maison_dieu_keywords">REVELACIÓN • RUPTURA • DESPERTAR</string>
+    <string name="tarot_maj_la_maison_dieu_upright">Sacudida liberadora que rompe ilusiones, verdad súbita y reconstrucción sana.</string>
+    <string name="tarot_maj_la_maison_dieu_reversed">Crisis contenida, miedo al derrumbe o sacudida interna postergada.</string>
+
+    <string name="tarot_maj_letoile_name">L\'Étoile (XVII)</string>
+    <string name="tarot_maj_letoile_literal">La Estrella — Aguas bajo ocho astros</string>
+    <string name="tarot_maj_letoile_keywords">ESPERANZA • INSPIRACIÓN • GRACIA</string>
+    <string name="tarot_maj_letoile_upright">Serenidad profunda, autenticidad, protección suave y camino iluminado.</string>
+    <string name="tarot_maj_letoile_reversed">Desánimo pasajero, pérdida de fe o sensibilidad a flor de piel.</string>
+
+    <string name="tarot_maj_la_lune_name">La Lune (XVIII)</string>
+    <string name="tarot_maj_la_lune_literal">La Luna — Dos torres y aguas hondas</string>
+    <string name="tarot_maj_la_lune_keywords">INCONSCIENTE • SUEÑOS • SENSIBILIDAD</string>
+    <string name="tarot_maj_la_lune_upright">Intuición intensa, creatividad onírica y exploración profunda.</string>
+    <string name="tarot_maj_la_lune_reversed">Confusión, espejismos, ansiedad nocturna o velo que empieza a disiparse.</string>
+
+    <string name="tarot_maj_le_soleil_name">Le Soleil (XVIIII)</string>
+    <string name="tarot_maj_le_soleil_literal">El Sol — Calor radiante y luz compartida</string>
+    <string name="tarot_maj_le_soleil_keywords">ALEGRÍA • CLARIDAD • ÉXITO</string>
+    <string name="tarot_maj_le_soleil_upright">Resplandor, dicha compartida, éxito nítido, vitalidad y franqueza.</string>
+    <string name="tarot_maj_le_soleil_reversed">Éxito atenuado o retrasado, orgullo o búsqueda excesiva de aplauso.</string>
+
+    <string name="tarot_maj_le_jugement_name">Le Jugement (XX)</string>
+    <string name="tarot_maj_le_jugement_literal">El Juicio — Trompeta del despertar</string>
+    <string name="tarot_maj_le_jugement_keywords">RENACIMIENTO • LLAMADO • BALANCE</string>
+    <string name="tarot_maj_le_jugement_upright">Despertar decisivo, noticia liberadora, vocación clara y renovación.</string>
+    <string name="tarot_maj_le_jugement_reversed">Duda de uno mismo, culpa o vacilación ante el llamado al cambio.</string>
+
+    <string name="tarot_maj_le_monde_name">Le Monde (XXI)</string>
+    <string name="tarot_maj_le_monde_literal">El Mundo — Corona y cuatro emblemas</string>
+    <string name="tarot_maj_le_monde_keywords">PLENITUD • LOGRO • APERTURA</string>
+    <string name="tarot_maj_le_monde_upright">Culminación de un ciclo, logro global y armonía con tu entorno.</string>
+    <string name="tarot_maj_le_monde_reversed">Asunto inconcluso, demora en el tramo final o temor a abrirse.</string>
+
+    <string name="tarot_maj_le_mat_name">Le Mat</string>
+    <string name="tarot_maj_le_mat_literal">El Loco — Peregrino sin número</string>
+    <string name="tarot_maj_le_mat_keywords">LIBERTAD • AUDACIA • VIAJE</string>
+    <string name="tarot_maj_le_mat_upright">Salto espontáneo hacia lo desconocido, confianza instintiva y liberación.</string>
+    <string name="tarot_maj_le_mat_reversed">Deriva sin rumbo, imprudencia o huida de responsabilidades.</string>
+
+    <!-- 4 Palos Menores y 14 Rangos -->
+    <string name="tarot_minor_card_name_fmt">%1$s de %2$s</string>
+    <string name="tarot_suit_batons_name">Bastos</string>
+    <string name="tarot_suit_batons_literal">Fuego • Voluntad, acción, empresa e impulso creador</string>
+    <string name="tarot_suit_coupes_name">Copas</string>
+    <string name="tarot_suit_coupes_literal">Agua • Emociones, amor, intuición y vínculos</string>
+    <string name="tarot_suit_epees_name">Espadas</string>
+    <string name="tarot_suit_epees_literal">Aire • Mente, verdad, decisión firme y discernimiento</string>
+    <string name="tarot_suit_deniers_name">Oros</string>
+    <string name="tarot_suit_deniers_literal">Tierra • Materia, finanzas, oficio concreto y cosecha</string>
+
+    <string name="tarot_rank_as_name">As</string>
+    <string name="tarot_rank_as_keywords">SEMILLA • CHISPA • ORIGEN</string>
+    <string name="tarot_rank_as_upright">Impulso puro, don o oportunidad naciente en el ámbito de este palo.</string>
+    <string name="tarot_rank_as_reversed">Arranque demorado, ocasión perdida o energía aún contenida.</string>
+
+    <string name="tarot_rank_deux_name">Dos</string>
+    <string name="tarot_rank_deux_keywords">DUALIDAD • ELECCIÓN • GESTACIÓN</string>
+    <string name="tarot_rank_deux_upright">Asociación, gestación silenciosa o equilibrio entre dos polos.</string>
+    <string name="tarot_rank_deux_reversed">Indecisión, intercambio desigual o fricción latente.</string>
+
+    <string name="tarot_rank_trois_name">Tres</string>
+    <string name="tarot_rank_trois_keywords">EXPANSIÓN • SINERGIA • CREACIÓN</string>
+    <string name="tarot_rank_trois_upright">Primer crecimiento visible, colaboración fértil e impulso creador.</string>
+    <string name="tarot_rank_trois_reversed">Esfuerzo disperso, falta de coordinación o espera impaciente.</string>
+
+    <string name="tarot_rank_quatre_name">Cuatro</string>
+    <string name="tarot_rank_quatre_keywords">ESTABILIDAD • MARCO • ANCLA</string>
+    <string name="tarot_rank_quatre_upright">Base firme, marco concreto, reposo y consolidación de logros.</string>
+    <string name="tarot_rank_quatre_reversed">Estancamiento, rigidez o temor a salir de la zona cómoda.</string>
+
+    <string name="tarot_rank_cinq_name">Cinco</string>
+    <string name="tarot_rank_cinq_keywords">DESAFÍO • ADAPTACIÓN • GIRO</string>
+    <string name="tarot_rank_cinq_upright">Prueba dinámica que pide adaptación y replanteamiento constructivo.</string>
+    <string name="tarot_rank_cinq_reversed">Conflicto estéril, desánimo o resistencia al cambio.</string>
+
+    <string name="tarot_rank_six_name">Seis</string>
+    <string name="tarot_rank_six_keywords">ARMONÍA • FLUJO • APOYO</string>
+    <string name="tarot_rank_six_upright">Tránsito armonioso, equilibrio estético y apoyo mutuo.</string>
+    <string name="tarot_rank_six_reversed">Desacuerdo pasajero o desequilibrio entre dar y recibir.</string>
+
+    <string name="tarot_rank_sept_name">Siete</string>
+    <string name="tarot_rank_sept_keywords">PERSEVERANCIA • ENFOQUE • FIRMEZA</string>
+    <string name="tarot_rank_sept_upright">Maestría en acción, perseverancia y defensa serena de tu camino.</string>
+    <string name="tarot_rank_sept_reversed">Duda interna, dispersión o sensación de verse desbordado.</string>
+
+    <string name="tarot_rank_huit_name">Ocho</string>
+    <string name="tarot_rank_huit_keywords">PRECISIÓN • OFICIO • RITMO</string>
+    <string name="tarot_rank_huit_upright">Rigor disciplinado, perfeccionamiento y ejecución ágil.</string>
+    <string name="tarot_rank_huit_reversed">Parálisis perfeccionista, impaciencia o sobrecarga.</string>
+
+    <string name="tarot_rank_neuf_name">Nueve</string>
+    <string name="tarot_rank_neuf_keywords">MADURACIÓN • BALANCE • UMBRAL</string>
+    <string name="tarot_rank_neuf_upright">Maduración cercana al logro, balance interior y solidez propia.</string>
+    <string name="tarot_rank_neuf_reversed">Soledad pesada o cansancio justo antes de alcanzar la meta.</string>
+
+    <string name="tarot_rank_dix_name">Diez</string>
+    <string name="tarot_rank_dix_keywords">CULMINACIÓN • PLENITUD • CICLO</string>
+    <string name="tarot_rank_dix_upright">Plenitud del ciclo, realización total y apertura a una nueva etapa.</string>
+    <string name="tarot_rank_dix_reversed">Saturación, carga excesiva o cierre inconcluso.</string>
+
+    <string name="tarot_rank_valet_name">Sota</string>
+    <string name="tarot_rank_valet_keywords">APRENDIZ • MENSAJE • CHISPA</string>
+    <string name="tarot_rank_valet_upright">Curiosidad fresca, noticia oportuna y proyecto en estado de germen.</string>
+    <string name="tarot_rank_valet_reversed">Inmadurez, mensaje retrasado o entusiasmo sin método.</string>
+
+    <string name="tarot_rank_cavalier_name">Caballo</string>
+    <string name="tarot_rank_cavalier_keywords">BÚSQUEDA • MOVIMIENTO • EMPUJE</string>
+    <string name="tarot_rank_cavalier_upright">Búsqueda activa, avance veloz, iniciativa decidida y desplazamiento.</string>
+    <string name="tarot_rank_cavalier_reversed">Prisa impulsiva, inquietud sin rumbo o parón repentino.</string>
+
+    <string name="tarot_rank_reine_name">Reina</string>
+    <string name="tarot_rank_reine_keywords">RECEPTIVIDAD • CUIDADO • HONDO</string>
+    <string name="tarot_rank_reine_upright">Maestría receptiva, escucha atenta y cuidado sereno del palo.</string>
+    <string name="tarot_rank_reine_reversed">Susceptibilidad, coraza emocional o control sutil excesivo.</string>
+
+    <string name="tarot_rank_roi_name">Rey</string>
+    <string name="tarot_rank_roi_keywords">AUTORIDAD • MAESTRÍA • LIDERAZGO</string>
+    <string name="tarot_rank_roi_upright">Maestría lograda, autoridad justa, visión clara y realización sólida.</string>
+    <string name="tarot_rank_roi_reversed">Rigidez, orgullo autoritario o pérdida momentánea de control.</string>
+
+    <!-- Códice y Tradición -->
+    <string name="codex_tarot_title">Códice Tarot de Marsella</string>
+    <string name="codex_tarot_cat_major">Arcanos Mayores</string>
+    <string name="codex_tarot_cat_batons">Bastos</string>
+    <string name="codex_tarot_cat_coupes">Copas</string>
+    <string name="codex_tarot_cat_epees">Espadas</string>
+    <string name="codex_tarot_cat_deniers">Oros</string>
+    <string name="codex_tarot_lore_history">Nacido en el norte de Italia en el siglo XV y codificado en Francia desde el siglo XVII por maestros naipes de Lyon y Marsella (Jean Noblet, Nicolas Conver), el Tarot de Marsella reúne 78 cartas: 22 Arcanos Mayores alegóricos y 56 Menores en Bastos, Copas, Espadas y Oros.</string>
+    <string name="codex_tarot_lore_usage">1. Elige los 22 Arcanos Mayores solos (ideal para temas de fondo y síntesis calculada) o la baraja completa de 78 cartas.\n2. Selecciona una de las 5 tiradas (1, 3, 5, 10 o 12 cartas).\n3. Toca cartas del abanico o agita tu dispositivo para extraerlas.\n4. Toca cualquier carta o la insignia SHA-256 para consultar su lectura completa.</string>
+    <string name="codex_tarot_lore_rules">Extracción sin reemplazo mediante entropía de sensores + SHA-256. Sigue estrictamente la numeración marsellesa: VIII = La Justice, XI = La Force, XIII = L\'Arcane sans nom y Le Mat sin número (valor 22). En la Cruz de 5 con 22 Mayores, la 5.ª carta se calcula por reducción teosófica.</string>
+    <string name="codex_tarot_lore_tips">Lee los Mayores como giros profundos y los Menores como actos cotidianos. Observa las resonancias cuando el Arcano Resultante ya aparece entre las cartas extraídas.</string>
+
+    <!-- Estadísticas Tarot -->
+    <string name="stats_tarot_suit_radar_title">Equilibrio de Palos</string>
+    <string name="stats_tarot_major_minor_title">Mayores vs Menores</string>
+    <string name="stats_tarot_major_short">Mayores</string>
+    <string name="stats_tarot_minor_short">Menores</string>
+    <string name="stats_tarot_orientation_title">Derechas vs Invertidas</string>
+    <string name="stats_tarot_fluidity_trend_title">Tendencia de fluidez</string>
+    <string name="stats_tarot_top_cards_title">Cartas más extraídas</string>
+    <string name="stats_tarot_spreads_title">Formatos de tirada</string>
+</resources>

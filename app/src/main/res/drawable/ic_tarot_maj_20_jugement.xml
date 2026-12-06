@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Awakening angel trumpet -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,22 L34,42 L46,42 L40,22 Z M16,32 L26,32 M32,46 L32,58 M24,48 L20,56 M40,48 L44,56"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+    <!-- Rising figure arms raised -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,64 A4,4 0 1,1 31.99,64 Z M20,68 L32,76 L44,68 M32,76 L32,90 M18,90 L46,90"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+</vector>

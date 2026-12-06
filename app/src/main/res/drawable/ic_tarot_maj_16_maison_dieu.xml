@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Lightning flash striking crown -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M48,16 L34,30 L42,30 L28,44"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+    <!-- Tilted falling crown -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M14,34 L20,24 L26,30 L32,22 L34,34 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.2" />
+    <!-- Stone tower -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M20,44 L44,44 L46,90 L18,90 Z M28,58 L36,58 L36,70 L28,70 Z M19,76 L45,76"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+</vector>

@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Imperial crown -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18,34 L21,21 L27,28 L32,18 L37,28 L43,21 L46,34 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+    <!-- Winged shield -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M20,46 L44,46 L42,74 L32,86 L22,74 Z M12,48 L20,54 M52,48 L44,54"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+    <!-- Sceptre orb -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,54 A5,5 0 1,1 31.99,54 Z M32,64 L32,76 M28,70 L36,70"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+</vector>

@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Triple Hierophant cross -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,16 L32,66 M24,24 L40,24 M21,34 L43,34 M18,44 L46,44"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+    <!-- Crossed keys of wisdom -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M20,86 L44,68 M44,86 L20,68 M18,84 A4,4 0 1,1 17.99,84 Z M46,84 A4,4 0 1,1 45.99,84 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+</vector>

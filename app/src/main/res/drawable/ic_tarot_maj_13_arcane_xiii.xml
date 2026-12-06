@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Scythe handle & crescent blade -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M22,90 L44,24 M44,24 C28,18 14,26 12,42 C24,34 34,32 44,24 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.8" />
+    <!-- Horizon & emerging dawn rays -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M14,82 L50,82 M28,82 A8,8 0 0,1 44,82 M36,68 L36,72 M24,73 L27,75 M48,73 L45,75"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+</vector>

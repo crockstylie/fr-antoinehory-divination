@@ -68,8 +68,10 @@ class SettingsViewModel @Inject constructor(
                 }
                 is ClearStatsTarget.SpecificGame -> {
                     launchLogRepository.deleteLogsByGameType(target.gameType)
-                    if (target.gameType == GameType.RUNES) {
-                        divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.RUNES)
+                    when (target.gameType) {
+                        GameType.RUNES -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.RUNES)
+                        GameType.TAROT -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.TAROT)
+                        else -> Unit
                     }
                 }
             }

@@ -10,6 +10,11 @@ import fr.antoinehory.divination.domain.divination.model.FluidityLevel
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneElement
+import fr.antoinehory.divination.domain.divination.tarot.TarotCard
+import fr.antoinehory.divination.domain.divination.tarot.TarotElement
+import fr.antoinehory.divination.domain.divination.tarot.TarotMajorArcana
+import fr.antoinehory.divination.domain.divination.tarot.TarotRank
+import fr.antoinehory.divination.domain.divination.tarot.TarotSuit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Test
@@ -180,5 +185,52 @@ class ComputeAdvancedStatsUseCaseTest {
         assertEquals("Adventurer", dice.topSetsBar.first().key)
         assertEquals("D6", dice.diceTypesBar.first().key)
         assertEquals(4, dice.diceTypesBar.first().count)
+    }
+
+    @Test
+    fun tarotStats_computesSuitsMajorMinorOrientationTopCardsAndContributesToGlobalElements() {
+        val reading = DivinationReadingEntity(
+            id = 10L,
+            systemType = DivinationSystem.TAROT.name,
+            spreadId = "THREE_LINE",
+            allowReversals = true,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                listOf(
+                    DrawnItemRecord(TarotCard.Major(TarotMajorArcana.LE_SOLEIL).id, 0, isReversed = false),
+                    DrawnItemRecord(TarotCard.Minor(TarotSuit.BATONS, TarotRank.AS).id, 1, isReversed = false),
+                    DrawnItemRecord(TarotCard.Minor(TarotSuit.COUPES, TarotRank.REINE).id, 2, isReversed = true)
+                )
+            ),
+            dominantGroup = "FIRE",
+            fluidityLevel = FluidityLevel.FLOWING.name,
+            seedHex = "FF99",
+            timestamp = dateAt(0)
+        )
+
+        val summary = useCase(
+            allLogs = listOf(LaunchLog(20, GameType.TAROT, "THREE_LINE:LE_SOLEIL+,BATONS_AS+,COUPES_REINE-", dateAt(0))),
+            allReadings = listOf(reading),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+
+        val tarot = requireNotNull(summary.tarotStats)
+        assertEquals(1, tarot.majorMinorBar.segments.first { it.key == "MAJOR" }.count)
+        assertEquals(2, tarot.majorMinorBar.segments.first { it.key == "MINOR" }.count)
+        assertEquals(2, tarot.orientationBar.segments.first { it.key == "UPRIGHT" }.count)
+        assertEquals(1, tarot.orientationBar.segments.first { it.key == "REVERSED" }.count)
+        assertEquals("THREE_LINE", tarot.spreadFormatBar.first().key)
+        assertEquals(1, tarot.spreadFormatBar.first().count)
+
+        val suitAxes = tarot.suitElementRadar.axes.associateBy { it.key }
+        assertEquals(2f, suitAxes[TarotElement.FIRE.name]?.value)
+        assertEquals(1f, suitAxes[TarotElement.WATER.name]?.value)
+
+        // Global element radar: LE_SOLEIL (FIRE) + BATONS_AS (FIRE) = 2 FIRE, COUPES_REINE (WATER) = 1 WATER
+        val elementAxes = requireNotNull(summary.globalStats.elementRadar?.axes?.associateBy { it.key })
+        assertEquals(2f, elementAxes[RuneElement.FIRE.name]?.value)
+        assertEquals(1f, elementAxes[RuneElement.WATER.name]?.value)
     }
 }

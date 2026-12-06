@@ -188,6 +188,8 @@ fun SpreadBoardLayout(
                     )
                 }
             }
+            SpreadLayoutType.CELTIC_CROSS_10,
+            SpreadLayoutType.ASTRO_WHEEL_12 -> Unit
         }
     }
 }

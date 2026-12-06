@@ -54,6 +54,7 @@ import fr.antoinehory.divination.domain.stats.MagicBallAdvancedStats
 import fr.antoinehory.divination.domain.stats.RpsAdvancedStats
 import fr.antoinehory.divination.domain.stats.RunesAdvancedStats
 import fr.antoinehory.divination.domain.stats.StatsTimeFilter
+import fr.antoinehory.divination.domain.stats.TarotAdvancedStats
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
 import fr.antoinehory.divination.ui.common.FullGameHistoryList
@@ -564,10 +565,55 @@ private fun SpecificGameAdvancedChartsSection(
     ) {
         when (gameType) {
             GameType.RUNES -> summary.runesStats?.let { RunesChartsBlock(it) }
+            GameType.TAROT -> summary.tarotStats?.let { TarotChartsBlock(it) }
             GameType.MAGIC_EIGHT_BALL -> summary.magicBallStats?.let { MagicBallChartsBlock(it) }
             GameType.COIN_FLIP -> summary.coinFlipStats?.let { CoinFlipChartsBlock(it) }
             GameType.ROCK_PAPER_SCISSORS -> summary.rpsStats?.let { RpsChartsBlock(it) }
             GameType.DICE_ROLL -> summary.diceRollStats?.let { DiceRollChartsBlock(it) }
+        }
+    }
+}
+
+@Composable
+private fun TarotChartsBlock(stats: TarotAdvancedStats) {
+    ChartCard(title = stringResource(id = R.string.stats_tarot_major_minor_title)) {
+        MysticStackedBarChart(
+            data = stats.majorMinorBar,
+            segmentColors = listOf(OrakniumGold, OrakniumCyan)
+        )
+    }
+    ChartCard(title = stringResource(id = R.string.stats_tarot_orientation_title)) {
+        MysticStackedBarChart(
+            data = stats.orientationBar,
+            segmentColors = listOf(OrakniumGold, OrakniumCyan)
+        )
+    }
+    ChartCard(title = stringResource(id = R.string.stats_tarot_suit_radar_title)) {
+        MysticRadarChart(data = stats.suitElementRadar, accentColor = OrakniumGold)
+    }
+    if (stats.topCardsBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_tarot_top_cards_title)) {
+            MysticHorizontalBarChart(items = stats.topCardsBar, accentColor = OrakniumGold)
+        }
+    }
+    if (stats.spreadFormatBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_tarot_spreads_title)) {
+            MysticHorizontalBarChart(items = stats.spreadFormatBar, accentColor = OrakniumCyan)
+        }
+    }
+    if (stats.fluidityTrend.points.size >= 2) {
+        ChartCard(title = stringResource(id = R.string.stats_tarot_fluidity_trend_title)) {
+            MysticTrendLineChart(
+                data = stats.fluidityTrend,
+                accentColor = OrakniumEmerald,
+                valueFormatter = { v ->
+                    when {
+                        v >= 2.5f -> "3"
+                        v >= 1.5f -> "2"
+                        else -> "1"
+                    }
+                }
+            )
         }
     }
 }

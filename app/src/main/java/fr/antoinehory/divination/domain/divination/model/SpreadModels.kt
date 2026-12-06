@@ -19,7 +19,9 @@ enum class SpreadLayoutType {
     SINGLE,
     LINE_3,
     CROSS_5,
-    ODIN_6_PLUS_1
+    ODIN_6_PLUS_1,
+    CELTIC_CROSS_10,
+    ASTRO_WHEEL_12
 }
 
 /**

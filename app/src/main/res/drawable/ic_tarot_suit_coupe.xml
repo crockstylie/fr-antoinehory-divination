@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Chalice bowl -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18,14 L46,14 C46,30 39,37 32,37 C25,37 18,30 18,14 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+    <!-- Chalice stem & base -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,37 L32,52 M20,52 L44,52 M24,45 L40,45"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+    <!-- Inner water arc -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M23,21 C26,24 38,24 41,21"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+</vector>

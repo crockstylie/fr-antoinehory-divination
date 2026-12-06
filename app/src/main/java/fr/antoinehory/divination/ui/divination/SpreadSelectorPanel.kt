@@ -1,10 +1,12 @@
 package fr.antoinehory.divination.ui.divination
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -63,20 +65,26 @@ fun <T : SpreadDefinition> SpreadSelectorPanel(
     titleResolver: @Composable (T) -> String,
     levelResolver: @Composable (T) -> String,
     descriptionResolver: @Composable (T) -> String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    @StringRes chooseTitleRes: Int = R.string.runes_choose_spread_title,
+    @StringRes chooseSubtitleRes: Int = R.string.runes_choose_spread_subtitle,
+    @StringRes allowReversalsTitleRes: Int = R.string.runes_allow_reversals_title,
+    @StringRes allowReversalsSubtitleRes: Int = R.string.runes_allow_reversals_subtitle,
+    @StringRes startDrawButtonRes: Int = R.string.runes_start_draw_button,
+    extraOptionsContent: (@Composable ColumnScope.() -> Unit)? = null
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            text = stringResource(id = R.string.runes_choose_spread_title),
+            text = stringResource(id = chooseTitleRes),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
             color = OrakniumGold
         )
         Text(
-            text = stringResource(id = R.string.runes_choose_spread_subtitle),
+            text = stringResource(id = chooseSubtitleRes),
             style = MaterialTheme.typography.bodyMedium,
             color = OrakniumTextSecondary
         )
@@ -152,6 +160,8 @@ fun <T : SpreadDefinition> SpreadSelectorPanel(
             }
         }
 
+        extraOptionsContent?.invoke(this)
+
         MysticCard(
             modifier = Modifier.fillMaxWidth(),
             cornerRadius = 16.dp,
@@ -166,14 +176,14 @@ fun <T : SpreadDefinition> SpreadSelectorPanel(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(id = R.string.runes_allow_reversals_title),
+                        text = stringResource(id = allowReversalsTitleRes),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = OrakniumTextPrimary
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = stringResource(id = R.string.runes_allow_reversals_subtitle),
+                        text = stringResource(id = allowReversalsSubtitleRes),
                         style = MaterialTheme.typography.bodySmall,
                         color = OrakniumTextSecondary
                     )
@@ -206,7 +216,7 @@ fun <T : SpreadDefinition> SpreadSelectorPanel(
             )
         ) {
             Text(
-                text = stringResource(id = R.string.runes_start_draw_button),
+                text = stringResource(id = startDrawButtonRes),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -268,6 +278,46 @@ fun SpreadMiniDiagram(
                 drawSlot(w * 0.33f, h * 0.70f)
                 drawSlot(w * 0.67f, h * 0.70f)
                 drawSlot(w * 0.50f, h * 0.90f, highlight = true)
+            }
+            SpreadLayoutType.CELTIC_CROSS_10 -> {
+                val miniW = w * 0.13f
+                val miniH = h * 0.17f
+                val miniRadius = CornerRadius(miniW * 0.25f, miniW * 0.25f)
+                fun drawMini(cx: Float, cy: Float, highlight: Boolean = false) {
+                    drawRoundRect(
+                        color = if (highlight) OrakniumGold else accentColor,
+                        topLeft = Offset(cx - miniW / 2f, cy - miniH / 2f),
+                        size = Size(miniW, miniH),
+                        cornerRadius = miniRadius
+                    )
+                }
+                // Central cross (slots 1-6)
+                drawMini(w * 0.38f, h * 0.50f, highlight = true)
+                drawMini(w * 0.38f, h * 0.20f)
+                drawMini(w * 0.38f, h * 0.80f)
+                drawMini(w * 0.15f, h * 0.50f)
+                drawMini(w * 0.61f, h * 0.50f)
+                // Vertical staff (slots 7-10)
+                drawMini(w * 0.84f, h * 0.16f, highlight = true)
+                drawMini(w * 0.84f, h * 0.39f)
+                drawMini(w * 0.84f, h * 0.62f)
+                drawMini(w * 0.84f, h * 0.85f)
+            }
+            SpreadLayoutType.ASTRO_WHEEL_12 -> {
+                val cx = w / 2f
+                val cy = h / 2f
+                val ringRadius = w * 0.37f
+                val dotRadius = w * 0.055f
+                for (i in 0 until 12) {
+                    val angleRad = Math.toRadians((i * 30.0) - 90.0)
+                    val px = cx + (ringRadius * kotlin.math.cos(angleRad)).toFloat()
+                    val py = cy + (ringRadius * kotlin.math.sin(angleRad)).toFloat()
+                    drawCircle(
+                        color = if (i == 0 || i == 9) OrakniumGold else accentColor,
+                        radius = dotRadius,
+                        center = Offset(px, py)
+                    )
+                }
             }
         }
     }

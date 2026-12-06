@@ -57,6 +57,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.divination.tarot.TarotMinorCardCanvas
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumEmerald
@@ -89,7 +90,7 @@ fun OracleSymbolDetailDialog(
         label = "CodexSymbolRotation"
     )
     val accentColor = if (showReversed) OrakniumCyan else OrakniumGold
-    val name = stringResource(id = entry.nameRes)
+    val name = entry.resolveDisplayName()
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -162,16 +163,29 @@ fun OracleSymbolDetailDialog(
                             .border(2.dp, accentColor.copy(alpha = 0.65f), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            painter = painterResource(id = entry.drawableRes),
-                            contentDescription = name,
-                            tint = accentColor,
-                            modifier = Modifier
-                                .size(68.dp)
-                                .graphicsLayer {
-                                    rotationZ = rotationAngle
-                                }
-                        )
+                        if (entry.tarotMinorSuit != null && entry.tarotMinorRank != null) {
+                            TarotMinorCardCanvas(
+                                suit = entry.tarotMinorSuit,
+                                rank = entry.tarotMinorRank,
+                                accentColor = accentColor,
+                                modifier = Modifier
+                                    .size(width = 50.dp, height = 78.dp)
+                                    .graphicsLayer {
+                                        rotationZ = rotationAngle
+                                    }
+                            )
+                        } else {
+                            Icon(
+                                painter = painterResource(id = entry.drawableRes),
+                                contentDescription = name,
+                                tint = accentColor,
+                                modifier = Modifier
+                                    .size(68.dp)
+                                    .graphicsLayer {
+                                        rotationZ = rotationAngle
+                                    }
+                            )
+                        }
                     }
 
                     Spacer(modifier = Modifier.height(12.dp))

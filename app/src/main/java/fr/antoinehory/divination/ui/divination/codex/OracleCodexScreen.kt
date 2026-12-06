@@ -56,6 +56,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.ui.common.AppScaffold
+import fr.antoinehory.divination.ui.divination.tarot.TarotMinorCardCanvas
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumGold
@@ -83,7 +84,7 @@ fun OracleCodexScreen(
     val searchableEntries = resolvedCatalog.entries.map { entry ->
         SearchableCodexEntry(
             entry = entry,
-            name = stringResource(id = entry.nameRes),
+            name = entry.resolveDisplayName(),
             literal = stringResource(id = entry.literalRes),
             keywords = stringResource(id = entry.keywordsRes),
             upright = stringResource(id = entry.uprightRes)
@@ -324,7 +325,7 @@ private fun CodexSymbolTile(
     onClick: () -> Unit
 ) {
     val shape = RoundedCornerShape(16.dp)
-    val name = stringResource(id = entry.nameRes)
+    val name = entry.resolveDisplayName()
 
     Column(
         modifier = Modifier
@@ -364,12 +365,21 @@ private fun CodexSymbolTile(
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        Icon(
-            painter = painterResource(id = entry.drawableRes),
-            contentDescription = name,
-            tint = OrakniumGold,
-            modifier = Modifier.size(40.dp)
-        )
+        if (entry.tarotMinorSuit != null && entry.tarotMinorRank != null) {
+            TarotMinorCardCanvas(
+                suit = entry.tarotMinorSuit,
+                rank = entry.tarotMinorRank,
+                accentColor = OrakniumGold,
+                modifier = Modifier.size(width = 34.dp, height = 52.dp)
+            )
+        } else {
+            Icon(
+                painter = painterResource(id = entry.drawableRes),
+                contentDescription = name,
+                tint = OrakniumGold,
+                modifier = Modifier.size(40.dp)
+            )
+        }
 
         Spacer(modifier = Modifier.height(6.dp))
 

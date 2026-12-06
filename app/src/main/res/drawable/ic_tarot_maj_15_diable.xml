@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="112dp"
+    android:viewportWidth="64"
+    android:viewportHeight="112">
+    <!-- Horned crown & flame torch -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M20,20 C20,30 26,34 32,34 C38,34 44,30 44,20 M32,34 L32,64 M26,50 L38,50"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+    <!-- Torch flame & pedestal links -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M20,66 A6,6 0 1,1 19.99,66 Z M44,66 A6,6 0 1,1 43.99,66 Z M26,72 L38,72 M16,86 L48,86"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+</vector>

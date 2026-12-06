@@ -206,5 +206,11 @@
     <string name="stats_dice_set_usage_title">Uso de conjuntos de dados</string>
     <string name="stats_results_distribution_title">Distribución de resultados</string>
     <string name="stats_unknown_dice_set">Conjunto desconocido</string>
-
+    <string name="error_max_dice_count_exceeded">El número total de dados en el conjunto no puede superar %1$d.</string>
+    <string name="info_version_fmt">Versión %1$s (compilación %2$d)</string>
+    <string name="github_profile">Perfil de GitHub</string>
+    <string name="info_playstore_btn">Más apps de Crock</string>
+    <string name="info_rate_btn">Valorar esta app</string>
+    <string name="info_privacy_title">Privacidad</string>
+    <string name="info_privacy_body" formatted="false">Oraknium funciona 100 % sin conexión. Tus conjuntos de dados, estadísticas y preferencias permanecen almacenados localmente en tu dispositivo. No se recopilan, rastrean ni comparten datos personales con terceros.</string>
 </resources>

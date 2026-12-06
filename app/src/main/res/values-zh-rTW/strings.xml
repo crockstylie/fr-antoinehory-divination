@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">骰子組使用情況</string>
     <string name="stats_results_distribution_title">結果分佈</string>
     <string name="stats_unknown_dice_set">未知骰子組</string>
+    <string name="error_max_dice_count_exceeded">骰子組中的骰子總數不能超過 %1$d。</string>
+    <string name="info_version_fmt">版本 %1$s (建置 %2$d)</string>
+    <string name="github_profile">GitHub 個人檔案</string>
+    <string name="info_playstore_btn">Crock 的更多應用程式</string>
+    <string name="info_rate_btn">為此應用程式評分</string>
+    <string name="info_privacy_title">隱私權</string>
+    <string name="info_privacy_body">Oraknium 100% 離線運作。您的骰子組、統計資料與偏好設定皆儲存在本地裝置上。我們不會收集、追蹤或與第三方分享任何個人資料。</string>
 </resources>

@@ -193,4 +193,11 @@
     <string name="stats_dice_set_usage_title">Использование наборов костей</string>
     <string name="stats_results_distribution_title">Распределение результатов</string>
     <string name="stats_unknown_dice_set">Неизвестный набор</string>
+    <string name="error_max_dice_count_exceeded">Общее количество костей в наборе не может превышать %1$d.</string>
+    <string name="info_version_fmt">Версия %1$s (сборка %2$d)</string>
+    <string name="github_profile">Профиль GitHub</string>
+    <string name="info_playstore_btn">Другие приложения Crock</string>
+    <string name="info_rate_btn">Оценить приложение</string>
+    <string name="info_privacy_title">Конфиденциальность</string>
+    <string name="info_privacy_body">Oraknium работает на 100% автономно. Ваши наборы костей, статистика и настройки хранятся локально на вашем устройстве. Персональные данные не собираются, не отслеживаются и не передаются третьим лицам.</string>
 </resources>

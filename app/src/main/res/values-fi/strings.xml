@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">Noppasettien käyttö</string>
     <string name="stats_results_distribution_title">Tulosten jakauma</string>
     <string name="stats_unknown_dice_set">Tuntematon setti</string>
+    <string name="error_max_dice_count_exceeded">Noppien kokonaismäärä setissä ei voi ylittää %1$d.</string>
+    <string name="info_version_fmt">Versio %1$s (koontiversio %2$d)</string>
+    <string name="github_profile">GitHub-profiili</string>
+    <string name="info_playstore_btn">Lisää sovelluksia: Crock</string>
+    <string name="info_rate_btn">Arvostele tämä sovellus</string>
+    <string name="info_privacy_title">Tietosuoja</string>
+    <string name="info_privacy_body">Oraknium toimii 100 % offline-tilassa. Noppasettisi, tilastosi ja asetuksesi säilyvät paikallisesti laitteellasi. Henkilötietoja ei kerätä, seurata eikä jaeta kolmansille osapuolille.</string>
 </resources>

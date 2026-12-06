@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">Použitie sád kociek</string>
     <string name="stats_results_distribution_title">Rozdelenie výsledkov</string>
     <string name="stats_unknown_dice_set">Neznáma sada</string>
+    <string name="error_max_dice_count_exceeded">Celkový počet kociek v sade nesmie presiahnuť %1$d.</string>
+    <string name="info_version_fmt">Verzia %1$s (zostava %2$d)</string>
+    <string name="github_profile">Profil GitHub</string>
+    <string name="info_playstore_btn">Ďalšie aplikácie od Crock</string>
+    <string name="info_rate_btn">Ohodnotiť aplikáciu</string>
+    <string name="info_privacy_title">Súkromie</string>
+    <string name="info_privacy_body">Oraknium funguje 100 % offline. Vaše sady kociek, štatistiky a predvoľby zostávajú uložené lokálne vo vašom zariadení. Nezhromažďujú sa, nesledujú ani nezdieľajú žiadne osobné údaje s tretími stranami.</string>
 </resources>

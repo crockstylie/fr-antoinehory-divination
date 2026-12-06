@@ -44,6 +44,8 @@ fun MenuScreen(
     onNavigateToStats: () -> Unit
 ) {
     Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        contentWindowInsets = WindowInsets.safeDrawing,
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             BottomAppNavigationBar(
@@ -56,9 +58,10 @@ fun MenuScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues) // Apply padding from the Scaffold.
-                .verticalScroll(rememberScrollState()) // Allow content to be scrollable.
-                .padding(start = 16.dp, end = 16.dp, top = 16.dp), // Inner padding for the Column content.
+                .padding(paddingValues)
+                .consumeWindowInsets(paddingValues)
+                .verticalScroll(rememberScrollState())
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Main title header of the menu screen.

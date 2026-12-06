@@ -182,6 +182,7 @@
     <string name="error_set_name_empty">Set name cannot be empty.</string>
     <string name="error_no_dice_configs">Please add at least one dice configuration.</string>
     <string name="error_invalid_dice_count">Please enter a valid dice count (greater than 0).</string>
+    <string name="error_max_dice_count_exceeded">The total number of dice in the set cannot exceed %1$d.</string>
     <string name="error_no_dice_configs_suffix">(Error: Please add at least one.)</string>
     <string name="navigate_back_desc">Navigate back</string>
     <string name="increment_dice_count_desc">Increment dice count</string>
@@ -211,4 +212,10 @@
     <string name="stats_dice_set_usage_title">Dice Set Usage</string>
     <string name="stats_results_distribution_title">Results Distribution</string>
     <string name="stats_unknown_dice_set">Unknown Set</string>
+    <string name="info_version_fmt">Version %1$s (build %2$d)</string>
+    <string name="github_profile">GitHub Profile</string>
+    <string name="info_playstore_btn">More apps by Crock</string>
+    <string name="info_rate_btn">Rate this app</string>
+    <string name="info_privacy_title">Privacy</string>
+    <string name="info_privacy_body">Oraknium runs 100% offline. Your dice sets, statistics, and preferences remain stored locally on your device. No personal data is collected, tracked, or shared with third parties.</string>
 </resources>

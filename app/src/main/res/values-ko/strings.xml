@@ -206,4 +206,11 @@
     <string name="stats_dice_set_usage_title">주사위 세트 사용량</string>
     <string name="stats_results_distribution_title">결과 분포</string>
     <string name="stats_unknown_dice_set">알 수 없는 세트</string>
+    <string name="error_max_dice_count_exceeded">세트의 총 주사위 수는 %1$d개를 초과할 수 없습니다.</string>
+    <string name="info_version_fmt">버전 %1$s (빌드 %2$d)</string>
+    <string name="github_profile">GitHub 프로필</string>
+    <string name="info_playstore_btn">Crock의 다른 앱</string>
+    <string name="info_rate_btn">이 앱 평가하기</string>
+    <string name="info_privacy_title">개인정보 보호</string>
+    <string name="info_privacy_body">Oraknium은 100% 오프라인으로 작동합니다. 주사위 세트, 통계 및 환경설정은 기기에 로컬로 저장됩니다. 개인정보를 수집, 추적하거나 제3자와 공유하지 않습니다.</string>
 </resources>

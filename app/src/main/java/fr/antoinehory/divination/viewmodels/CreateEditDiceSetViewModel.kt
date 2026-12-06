@@ -1,20 +1,27 @@
 package fr.antoinehory.divination.viewmodels
 
-import android.app.Application
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import fr.antoinehory.divination.R
-import fr.antoinehory.divination.data.database.AppDatabase
 import fr.antoinehory.divination.data.database.dao.DiceSetDao
 import fr.antoinehory.divination.data.model.DiceConfig
 import fr.antoinehory.divination.data.model.DiceSet
 import fr.antoinehory.divination.data.model.DiceType
+import fr.antoinehory.divination.di.AppDispatchers
+import fr.antoinehory.divination.navigation.AppDestinations
+import fr.antoinehory.divination.ui.common.StringProvider
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.Dispatchers
+import javax.inject.Inject
 
 /**
  * Maximum count for a single type of dice in a configuration within the ViewModel.
@@ -24,40 +31,30 @@ const val MAX_DICE_COUNT_VM = 1000
 /**
  * Maximum total count of all dice within a single dice set.
  */
-const val MAX_TOTAL_DICE_IN_SET = 1000 // New constant for total dice limit
+const val MAX_TOTAL_DICE_IN_SET = 1000
 
 /**
  * Sealed interface for UI events that the ViewModel can send to the Screen.
- * These are typically one-time events.
  */
 sealed interface UiEvent {
-    /**
-     * Event to show a toast message.
-     * @property messageResId The resource ID of the string to display.
-     * @property args Optional arguments for string formatting.
-     */
     data class ShowToast(val messageResId: Int, val args: List<Any> = emptyList()) : UiEvent
 }
 
 /**
  * ViewModel for the screen used to create or edit a [DiceSet].
- *
- * This ViewModel manages the state of the dice set being created or edited,
- * including its name and the list of [DiceConfig]s. It handles loading an
- * existing dice set if an ID is provided, and saving the changes (either as a new
- * set or an update to an existing one). It also provides validation for saving
- * and manages the state of the dice configuration input section, including limits
- * on individual dice counts and the total number of dice in a set.
- *
- * @param application The application context, used for accessing resources (e.g., strings) and the database.
- * @param diceSetId The ID of the [DiceSet] to be edited. If `null`, a new dice set is being created.
  */
-class CreateEditDiceSetViewModel(
-    private val application: Application,
-    private val diceSetId: Long?
+@HiltViewModel
+class CreateEditDiceSetViewModel @Inject constructor(
+    private val stringProvider: StringProvider,
+    private val diceSetDao: DiceSetDao,
+    savedStateHandle: SavedStateHandle,
+    private val dispatchers: AppDispatchers
 ) : ViewModel() {
 
-    private val diceSetDao: DiceSetDao = AppDatabase.getDatabase(application).diceSetDao()
+    private val diceSetId: Long? = savedStateHandle.get<String>(AppDestinations.DICE_SET_ID_ARG)?.toLongOrNull()
+
+    private val _isLoading = MutableStateFlow(diceSetId != null)
+    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
     private val _setName = MutableStateFlow("")
     val setName: StateFlow<String> = _setName.asStateFlow()
@@ -77,10 +74,10 @@ class CreateEditDiceSetViewModel(
     private val _editingConfigIndex = MutableStateFlow<Int?>(null)
     val editingConfigIndex: StateFlow<Int?> = _editingConfigIndex.asStateFlow()
 
-    private val _uiEvents = Channel<UiEvent>()
+    private val _uiEvents = Channel<UiEvent>(Channel.BUFFERED)
     val uiEvents: Flow<UiEvent> = _uiEvents.receiveAsFlow()
 
-    private val _navigateBackEvent = Channel<Unit>()
+    private val _navigateBackEvent = Channel<Unit>(Channel.BUFFERED)
     val navigateBackEvent: Flow<Unit> = _navigateBackEvent.receiveAsFlow()
 
     private var originalDiceSetForEdit: DiceSet? = null
@@ -89,21 +86,28 @@ class CreateEditDiceSetViewModel(
         if (diceSetId != null) {
             loadDiceSet(diceSetId)
         } else {
-            _setName.value = application.getString(R.string.default_new_dice_set_name)
+            _setName.value = stringProvider.getString(R.string.default_new_dice_set_name)
             prepareForNewConfig()
         }
     }
 
     private fun loadDiceSet(id: Long) {
         viewModelScope.launch {
-            val loadedSet = withContext(Dispatchers.IO) {
-                diceSetDao.getDiceSetByIdBlocking(id)
-            }
-            loadedSet?.let { set ->
-                originalDiceSetForEdit = set
-                _setName.value = set.name
-                _diceConfigs.value = set.diceConfigs
-                prepareForNewConfig()
+            try {
+                val loadedSet = withContext(dispatchers.io) {
+                    diceSetDao.getDiceSetByIdBlocking(id)
+                }
+                if (loadedSet != null) {
+                    originalDiceSetForEdit = loadedSet
+                    _setName.value = loadedSet.name
+                    _diceConfigs.value = loadedSet.diceConfigs
+                    prepareForNewConfig()
+                } else {
+                    _uiEvents.send(UiEvent.ShowToast(R.string.error_active_set_not_found))
+                    _navigateBackEvent.send(Unit)
+                }
+            } finally {
+                _isLoading.value = false
             }
         }
     }
@@ -124,14 +128,10 @@ class CreateEditDiceSetViewModel(
             _currentDiceCountStringForInput.value = ""
         } else if (newString.all { it.isDigit() }) {
             val countAsLong = newString.toLongOrNull()
-            if (countAsLong != null) {
-                _currentDiceCountStringForInput.value = if (countAsLong > MAX_DICE_COUNT_VM) {
-                    MAX_DICE_COUNT_VM.toString()
-                } else {
-                    newString
-                }
+            _currentDiceCountStringForInput.value = if (countAsLong != null && countAsLong <= MAX_DICE_COUNT_VM) {
+                newString
             } else {
-                _currentDiceCountStringForInput.value = MAX_DICE_COUNT_VM.toString()
+                MAX_DICE_COUNT_VM.toString()
             }
         }
     }
@@ -155,14 +155,6 @@ class CreateEditDiceSetViewModel(
         prepareForNewConfig()
     }
 
-    /**
-     * Submits the current dice configuration from the input fields.
-     * Validates individual dice count and total dice in set against limits.
-     * If valid, adds or updates the configuration in the [_diceConfigs] list,
-     * merging with existing configurations of the same type or clamping counts as needed.
-     * Shows toast messages for validation errors via [UiEvent].
-     * @return `true` if the submission was successful, `false` otherwise.
-     */
     fun submitDiceConfig(): Boolean {
         val countString = _currentDiceCountStringForInput.value
         val count = countString.toIntOrNull()
@@ -172,53 +164,56 @@ class CreateEditDiceSetViewModel(
             return false
         }
         if (count > MAX_DICE_COUNT_VM) {
-            viewModelScope.launch { _uiEvents.send(UiEvent.ShowToast(R.string.error_max_dice_count_exceeded, listOf(MAX_DICE_COUNT_VM))) }
+            viewModelScope.launch {
+                _uiEvents.send(UiEvent.ShowToast(R.string.error_max_dice_count_exceeded, listOf(MAX_DICE_COUNT_VM)))
+            }
             return false
         }
 
         val typeToSubmit = _currentDiceTypeForInput.value
         val indexBeingEdited = _editingConfigIndex.value
 
-        // --- VALIDATION FOR THE TOTAL DICE IN SET ---
-        // Simulate the list after the current config is added/updated to check total.
         val projectedList = _diceConfigs.value.toMutableList()
-        if (indexBeingEdited != null) { // Editing existing config
+        if (indexBeingEdited != null) {
             if (indexBeingEdited >= 0 && indexBeingEdited < projectedList.size) {
                 val otherConfigWithNewTypeIndex = projectedList.indexOfFirst {
                     it.diceType == typeToSubmit && projectedList.indexOf(it) != indexBeingEdited
                 }
-                if (otherConfigWithNewTypeIndex != -1) { // Will merge
+                if (otherConfigWithNewTypeIndex != -1) {
                     val targetConfig = projectedList[otherConfigWithNewTypeIndex]
-                    val mergedCount = targetConfig.count + count
-                    projectedList[otherConfigWithNewTypeIndex] = targetConfig.copy(count = mergedCount.coerceAtMost(MAX_DICE_COUNT_VM))
+                    val mergedCount = (targetConfig.count + count).coerceAtMost(MAX_DICE_COUNT_VM)
+                    projectedList[otherConfigWithNewTypeIndex] = targetConfig.copy(count = mergedCount)
                     projectedList.removeAt(indexBeingEdited)
-                } else { // Simple update
-                    projectedList[indexBeingEdited] = projectedList[indexBeingEdited].copy(diceType = typeToSubmit, count = count)
+                } else {
+                    projectedList[indexBeingEdited] = projectedList[indexBeingEdited].copy(
+                        diceType = typeToSubmit,
+                        count = count
+                    )
                 }
             }
-        } else { // Adding a new config
+        } else {
             val existingConfigIndex = projectedList.indexOfFirst { it.diceType == typeToSubmit }
-            if (existingConfigIndex != -1) { // Will merge
+            if (existingConfigIndex != -1) {
                 val existingConfig = projectedList[existingConfigIndex]
-                val newTotalCount = existingConfig.count + count
-                projectedList[existingConfigIndex] = existingConfig.copy(count = newTotalCount.coerceAtMost(MAX_DICE_COUNT_VM))
-            } else { // Add as new
+                val newTotalCount = (existingConfig.count + count).coerceAtMost(MAX_DICE_COUNT_VM)
+                projectedList[existingConfigIndex] = existingConfig.copy(count = newTotalCount)
+            } else {
                 projectedList.add(DiceConfig(diceType = typeToSubmit, count = count))
             }
         }
-        val potentialNewTotalDiceInSet = projectedList.sumOf { it.count }
 
+        val potentialNewTotalDiceInSet = projectedList.sumOf { it.count }
         if (potentialNewTotalDiceInSet > MAX_TOTAL_DICE_IN_SET) {
-            viewModelScope.launch { _uiEvents.send(UiEvent.ShowToast(R.string.error_max_dice_count_exceeded, listOf(MAX_TOTAL_DICE_IN_SET))) }
+            viewModelScope.launch {
+                _uiEvents.send(UiEvent.ShowToast(R.string.error_max_dice_count_exceeded, listOf(MAX_TOTAL_DICE_IN_SET)))
+            }
             return false
         }
-        // --- END OF VALIDATION FOR TOTAL DICE IN SET ---
 
-        // If all validations pass, update the actual list
         _diceConfigs.value = projectedList
 
         if (_saveError.value == R.string.error_no_dice_configs || _saveError.value == R.string.error_max_dice_count_exceeded) {
-            _saveError.value = null // Clear relevant errors
+            _saveError.value = null
         }
         prepareForNewConfig()
         return true
@@ -243,10 +238,9 @@ class CreateEditDiceSetViewModel(
                 if (config.count < MAX_DICE_COUNT_VM && (currentTotalWithoutThisConfig + config.count + 1) <= MAX_TOTAL_DICE_IN_SET) {
                     currentList.toMutableList().apply { this[index] = config.copy(count = config.count + 1) }
                 } else {
-                    if (config.count >= MAX_DICE_COUNT_VM) {
-                        viewModelScope.launch { _uiEvents.send(UiEvent.ShowToast(R.string.error_max_dice_count_exceeded, listOf(MAX_DICE_COUNT_VM))) }
-                    } else {
-                        viewModelScope.launch { _uiEvents.send(UiEvent.ShowToast(R.string.error_max_dice_count_exceeded, listOf(MAX_TOTAL_DICE_IN_SET))) }
+                    val limit = if (config.count >= MAX_DICE_COUNT_VM) MAX_DICE_COUNT_VM else MAX_TOTAL_DICE_IN_SET
+                    viewModelScope.launch {
+                        _uiEvents.send(UiEvent.ShowToast(R.string.error_max_dice_count_exceeded, listOf(limit)))
                     }
                     currentList
                 }
@@ -271,14 +265,9 @@ class CreateEditDiceSetViewModel(
         }
     }
 
-    /**
-     * Attempts to save the current dice set configuration.
-     * Performs validation for set name, at least one dice configuration,
-     * and the total number of dice in the set against [MAX_TOTAL_DICE_IN_SET].
-     * If validation fails, [_saveError] is updated, and a toast may be shown.
-     * On successful validation, inserts/updates the set in the database and sends a [navigateBackEvent].
-     */
     fun saveDiceSet() {
+        if (_isLoading.value) return
+
         val nameToSave = _setName.value.trim()
         val configsToSave = _diceConfigs.value
 
@@ -291,50 +280,42 @@ class CreateEditDiceSetViewModel(
             return
         }
 
-        // --- VALIDATION FOR TOTAL DICE IN SET ON SAVE ---
         val totalDiceInSet = configsToSave.sumOf { it.count }
         if (totalDiceInSet > MAX_TOTAL_DICE_IN_SET) {
             _saveError.value = R.string.error_max_dice_count_exceeded
-            // Send a toast as well, as _saveError might not be prominently displayed for this.
-            viewModelScope.launch { _uiEvents.send(UiEvent.ShowToast(R.string.error_max_dice_count_exceeded, listOf(MAX_TOTAL_DICE_IN_SET))) }
+            viewModelScope.launch {
+                _uiEvents.send(UiEvent.ShowToast(R.string.error_max_dice_count_exceeded, listOf(MAX_TOTAL_DICE_IN_SET)))
+            }
             return
         }
-        // --- END OF VALIDATION FOR TOTAL DICE IN SET ON SAVE ---
 
-        _saveError.value = null // Clear any previous errors.
+        val isNewSet = diceSetId == null
+        val existingSet = originalDiceSetForEdit
+        if (!isNewSet && existingSet == null) {
+            viewModelScope.launch { _uiEvents.send(UiEvent.ShowToast(R.string.error_active_set_not_found)) }
+            return
+        }
+
+        _saveError.value = null
 
         viewModelScope.launch {
-            val isNewSet = diceSetId == null
-            val setForDatabaseOperations = if (isNewSet) {
+            val setToPersist = if (isNewSet) {
                 DiceSet(name = nameToSave, diceConfigs = configsToSave, isFavorite = false)
             } else {
-                originalDiceSetForEdit!!.copy(
+                existingSet!!.copy(
                     name = nameToSave,
                     diceConfigs = configsToSave
                 )
             }
 
-            withContext(Dispatchers.IO) {
+            withContext(dispatchers.io) {
                 if (isNewSet) {
-                    diceSetDao.insert(setForDatabaseOperations)
+                    diceSetDao.insert(setToPersist)
                 } else {
-                    diceSetDao.update(setForDatabaseOperations)
+                    diceSetDao.update(setToPersist)
                 }
             }
             _navigateBackEvent.send(Unit)
         }
-    }
-}
-
-class CreateEditDiceSetViewModelFactory(
-    private val application: Application,
-    private val diceSetId: Long?
-) : ViewModelProvider.Factory {
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        if (modelClass.isAssignableFrom(CreateEditDiceSetViewModel::class.java)) {
-            @Suppress("UNCHECKED_CAST")
-            return CreateEditDiceSetViewModel(application, diceSetId) as T
-        }
-        throw IllegalArgumentException("Unknown ViewModel class for CreateEditDiceSetViewModelFactory: ${modelClass.name}")
     }
 }

@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">Korištenje setova kockica</string>
     <string name="stats_results_distribution_title">Raspodjela rezultata</string>
     <string name="stats_unknown_dice_set">Nepoznati set</string>
+    <string name="error_max_dice_count_exceeded">Ukupan broj kockica u setu ne može premašiti %1$d.</string>
+    <string name="info_version_fmt">Verzija %1$s (međuverzija %2$d)</string>
+    <string name="github_profile">GitHub profil</string>
+    <string name="info_playstore_btn">Više aplikacija autora Crock</string>
+    <string name="info_rate_btn">Ocijenite aplikaciju</string>
+    <string name="info_privacy_title">Privatnost</string>
+    <string name="info_privacy_body">Oraknium radi 100 % izvanmrežno. Vaši setovi kockica, statistika i postavke ostaju pohranjeni lokalno na vašem uređaju. Nikakvi osobni podaci se ne prikupljaju, ne prate niti dijele s trećim stranama.</string>
 </resources>

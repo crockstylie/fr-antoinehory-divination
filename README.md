@@ -1,104 +1,67 @@
-# Oraknium - The Fun Divination App
+# Oraknium — The Mystic Pocket Divination App
 
-Oraknium is a delightful Android application designed to bring a bit of fun and chance to your decision-making moments or just for a quick dose of entertainment. Shake your device or tap a button to get answers from the mystical Magic 8 Ball, flip a coin, play Rock Paper Scissors, or roll the dice!
-
-## Features
-
-*   **Magic 8 Ball:** Ask a yes/no question, shake your device, and let the virtual Magic 8 Ball reveal its cryptic answer.
-*   **Coin Flip:** Can't decide? Let fate choose with a simple coin flip – Heads or Tails?
-*   **Rock Paper Scissors:** Challenge the app to a classic game of Rock, Paper, Scissors. Shake to make your move!
-*   **Dice Roll:** Need a random number between 1 and 6? Just roll the virtual dice.
-*   **Shake Gesture Support:** Many features utilize the accelerometer for an intuitive shake-to-play experience (with fallback options for devices without an accelerometer).
-*   **Clean & Simple UI:** Easy-to-use interface, focusing on the fun.
-*   **Multilingual Support:** Oraknium is available in multiple languages!
-    *   English
-    *   French
-    *   Indonesian
-    *   Italian
-    *   Japanese
-    *   Korean
-    *   Dutch
-    *   Portuguese
-    *   Russian
-    *   Chinese (Simplified)
-    *   Greek
-    *   Romanian
-    *   *(And more to come!)*
-
-## Screenshots
-
-![Oraknium Main Menu](screenshots/Capture d'écran 2025-07-25 143056.png)
-![Magic 8 Ball in Action](screenshots/Capture d'écran 2025-07-25 143352.png)
-
-## Technology Stack
-
-*   **Kotlin:** The primary programming language used.
-*   **Jetpack Compose:** Modern toolkit for building native Android UI.
-*   **ViewModel:** Part of Android Jetpack for managing UI-related data in a lifecycle-conscious way.
-*   **Coroutines:** For asynchronous programming.
-*   **Material Design 3:** For modern and appealing visual design.
-
-## Getting Started
-
-To get a local copy up and running, follow these simple steps.
-
-### Prerequisites
-
-*   Android Studio (latest stable version recommended - e.g., Hedgehog, Iguana)
-*   Android SDK Platform (target a recent API level, e.g., API 34)
-
-### Installation
-
-1.  **Clone the repo**
-    *   `sh git clone https://github.com/crockstylie/fr-antoinehory-divination.git`
-2.  **Open in Android Studio**
-    *   Launch Android Studio.
-    *   Select "Open" (or "Open an existing Android Studio project" in older versions).
-    *   Navigate to the cloned directory (`fr-antoinehory-divination`) and select it.
-3.  **Build the project**
-    *   Android Studio will automatically sync the project with Gradle files. This might take a few minutes.
-    *   If prompted, install any missing SDK components.
-    *   Once synced, build the project by selecting `Build > Make Project` or by clicking the hammer icon.
-4.  **Run the app**
-    *   Select an emulator or connect a physical Android device (ensure USB debugging is enabled).
-    *   Choose the device from the dropdown menu in the toolbar.
-    *   Click the "Run 'app'" button (green play icon).
-
-## Contributing
-
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
-Don't forget to give the project a star! Thanks again!
-
-1.  Fork the Project (`https://github.com/crockstylie/fr-antoinehory-divination/fork`)
-2.  Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3.  Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4.  Push to the Branch (`git push origin feature/AmazingFeature`)
-5.  Open a Pull Request against the `main` branch of the original repository.
-
-## License
-
-Distributed under the MIT License. See `LICENSE.txt` for more information.
-
-## Contact
-
-Antoine Hory
-*   GitHub: [crockstylie](https://github.com/crockstylie)
-*   WebSite: [https://antoinehory.fr](https://antoinehory.fr)
-*   Email : [contact@antoinehory.fr](mailto:contact@antoinehory.fr)
-*   Donate: [https://www.paypal.com/paypalme/kuroku](https://www.paypal.com/paypalme/kuroku)
-
-Project Link: [https://github.com/crockstylie/fr-antoinehory-divination](https://github.com/crockstylie/fr-antoinehory-divination)
-
-## Acknowledgements
-
-*   JetBrains.
-*   Gemini.
-*   Android Jetpack Team for Compose and other lifecycle-aware components.
-*   The Kotlin community.
+**Oraknium** (`fr.antoinehory.divination`) is a 100% offline, ad-free Android companion built with Kotlin and Jetpack Compose for quick decisions, tabletop dice rolls, and playful chance mini-games.
 
 ---
 
-*This README was generated as well as the app with the help of an AI assistant and tailored for the Oraknium project.*
-    
+## Features
+
+- **Magic 8-Ball:** Ask a question, tap or shake your phone, and reveal a non-repeating localized answer.
+- **Coin Flip:** Animated Heads or Tails toss with local play history.
+- **Rock Paper Scissors:** Instant randomized Rock, Paper, Scissors draw.
+- **Custom Dice Sets (`D2`–`D20`):** Create, edit, copy, favorite, and roll custom dice configurations (up to 1,000 dice per set), and lock individual dice between re-rolls.
+- **Tap or Shake Interaction:** Trigger games via screen tap or accelerometer shake (active only while a game screen is `RESUMED`).
+- **Statistics & History:** Global game share chart, per-game outcome breakdown charts, timestamped roll history, and selective or global stats reset in Settings.
+- **34 Languages:** Full localization across 34 `values*/strings.xml` locales, native Edge-to-Edge Material 3 UI, and Android 12+ Splash Screen.
+
+---
+
+## Tech Stack
+
+- **SDK:** `minSdk = 29`, `targetSdk = 36`, `compileSdk = 36`
+- **Language & Build:** Kotlin `2.2.10` (`jvmTarget = 11`), AGP `8.12.0`, KSP `2.3.13` (`ksp.useKSP2=true`), Version Catalog (`gradle/libs.versions.toml`), global R8 + resource shrinking in Release.
+- **Architecture:** Clean MVVM + pure Kotlin `domain/usecase/` layer + `StringProvider` + injectable `AppDispatchers`.
+- **UI:** Jetpack Compose (BOM `2026.02.01`), Material 3, Navigation Compose `2.9.7`, Lifecycle `2.9.4`, Core Splashscreen `1.2.0`.
+- **DI & Persistence:** Dagger Hilt `2.57`, Room `2.8.5` (non-destructive migrations `1 -> 2 -> 3` with exported JSON schemas), DataStore Preferences `1.2.0`.
+
+---
+
+## Useful Gradle Commands
+
+- **Run JVM unit tests:**
+  ```bash
+  ./gradlew :app:testDebugUnitTest
+  ```
+- **Regenerate Play Store assets (`512x512` icon & `1024x500` feature graphic in `docs/play_store_assets/`):**
+  ```bash
+  ./gradlew :app:testDebugUnitTest -PgenerateStoreAssets=true
+  ```
+- **Run Android Lint:**
+  ```bash
+  ./gradlew :app:lintDebug
+  ```
+- **Build Release APK (R8 minified & resource-shrunk):**
+  ```bash
+  ./gradlew :app:assembleRelease
+  ```
+
+---
+
+## Documentation
+
+- [`AGENTS.md`](./AGENTS.md) — AI entry point & project guardrails
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — Clean MVVM architecture & file map
+- [`docs/CODING_STANDARDS.md`](./docs/CODING_STANDARDS.md) — Kotlin, Compose, Room & testing standards
+- [`docs/DECISIONS.md`](./docs/DECISIONS.md) — Architectural Decision Records (ADRs)
+- [`PLAY_STORE.md`](./PLAY_STORE.md) — Google Play Store listings & multi-locale release notes
+- [`POLITIQUE_DE_CONFIDENTIALITE.md`](./POLITIQUE_DE_CONFIDENTIALITE.md) — Offline privacy policy
+- [`CHANGELOG.md`](./CHANGELOG.md) — Version history
+
+---
+
+## Contact
+
+**Antoine "Crock" Hory**
+- Website: [https://antoinehory.fr](https://antoinehory.fr)
+- GitHub: [crockstylie/fr-antoinehory-divination](https://github.com/crockstylie/fr-antoinehory-divination)
+- Email: [contact@antoinehory.fr](mailto:contact@antoinehory.fr)

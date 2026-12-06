@@ -84,8 +84,8 @@ fun GameResultPieChart(
 ) {
     if (statItems.isEmpty()) return
 
-    val sortedItems = statItems.sortedByDescending { it.percentage }
-    val totalCount = sortedItems.sumOf { it.count }.toFloat().coerceAtLeast(0.001f)
+    val sortedItems = remember(statItems) { statItems.sortedByDescending { it.percentage } }
+    val totalCount = remember(sortedItems) { sortedItems.sumOf { it.count }.toFloat().coerceAtLeast(0.001f) }
     val density = LocalDensity.current
     val borderWidthPx = with(density) { borderWidthDp.toPx() }
 
@@ -172,6 +172,8 @@ fun GlobalDistributionChart(chartEntries: List<GameGlobalShareEntry>, modifier: 
     val topPadding = with(density) { 8.dp.toPx() }
     val spacingBetweenBars = with(density) { 8.dp.toPx() }
     val valueTextMarginFromBarBottomPx = with(density) { 4.dp.toPx() }
+    val gameNameOffsetY = with(density) { 15.dp.toPx() }
+    val textBounds = remember { android.graphics.Rect() }
 
     Canvas(modifier = modifier
         .fillMaxWidth()
@@ -190,8 +192,6 @@ fun GlobalDistributionChart(chartEntries: List<GameGlobalShareEntry>, modifier: 
         val chartAreaHeight = canvasHeight - topPadding - bottomPaddingForGameName
 
         if (chartAreaHeight <= 0f) return@Canvas
-
-        val textBounds = android.graphics.Rect()
 
         chartEntries.forEachIndexed { index, entry ->
             val barHeight = (entry.sharePercentage / maxPercentage) * chartAreaHeight
@@ -220,7 +220,7 @@ fun GlobalDistributionChart(chartEntries: List<GameGlobalShareEntry>, modifier: 
             }
 
             val gameNameText = entry.gameDisplayName
-            val gameNameBaselineY = canvasHeight - bottomPaddingForGameName + with(density) { 15.dp.toPx() }
+            val gameNameBaselineY = canvasHeight - bottomPaddingForGameName + gameNameOffsetY
 
             drawContext.canvas.nativeCanvas.drawText(
                 gameNameText,

@@ -193,4 +193,11 @@
     <string name="stats_dice_set_usage_title">Penggunaan Set Dadu</string>
     <string name="stats_results_distribution_title">Distribusi Hasil</string>
     <string name="stats_unknown_dice_set">Set Tidak Dikenal</string>
+    <string name="error_max_dice_count_exceeded">Jumlah total dadu dalam set tidak boleh melebihi %1$d.</string>
+    <string name="info_version_fmt">Versi %1$s (build %2$d)</string>
+    <string name="github_profile">Profil GitHub</string>
+    <string name="info_playstore_btn">Aplikasi lain dari Crock</string>
+    <string name="info_rate_btn">Beri nilai aplikasi</string>
+    <string name="info_privacy_title">Privasi</string>
+    <string name="info_privacy_body">Oraknium berjalan 100% offline. Set dadu, statistik, dan preferensi Anda tetap tersimpan secara lokal di perangkat Anda. Tidak ada data pribadi yang dikumpulkan, dilacak, atau dibagikan kepada pihak ketiga.</string>
 </resources>

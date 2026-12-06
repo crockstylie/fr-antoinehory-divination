@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">Brug af terningsæt</string>
     <string name="stats_results_distribution_title">Resultatfordeling</string>
     <string name="stats_unknown_dice_set">Ukendt sæt</string>
+    <string name="error_max_dice_count_exceeded">Det samlede antal terninger i sættet må ikke overstige %1$d.</string>
+    <string name="info_version_fmt">Version %1$s (build %2$d)</string>
+    <string name="github_profile">GitHub-profil</string>
+    <string name="info_playstore_btn">Flere apps fra Crock</string>
+    <string name="info_rate_btn">Bedøm denne app</string>
+    <string name="info_privacy_title">Privatliv</string>
+    <string name="info_privacy_body">Oraknium fungerer 100 % offline. Dine terningsæt, statistikker og indstillinger gemmes lokalt på din enhed. Ingen persondata indsamles, spores eller deles med tredjeparter.</string>
 </resources>

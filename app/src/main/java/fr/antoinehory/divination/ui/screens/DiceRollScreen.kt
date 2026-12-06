@@ -1,115 +1,94 @@
 package fr.antoinehory.divination.ui.screens
 
-import android.app.Application
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.* // Keep existing wildcard import
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material3.Divider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import fr.antoinehory.divination.R
-import fr.antoinehory.divination.data.model.InteractionMode
 import fr.antoinehory.divination.data.model.GameType
-import fr.antoinehory.divination.ui.common.GameHistoryDisplay
+import fr.antoinehory.divination.data.model.InteractionMode
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
+import fr.antoinehory.divination.ui.common.GameHistoryDisplay
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
 import fr.antoinehory.divination.viewmodels.DiceRollViewModel
-import fr.antoinehory.divination.viewmodels.InteractionDetectViewModel
-import fr.antoinehory.divination.DivinationApplication
-import fr.antoinehory.divination.data.database.AppDatabase
-import fr.antoinehory.divination.data.repository.UserPreferencesRepository
-import fr.antoinehory.divination.viewmodels.DiceRollViewModelFactory
 import fr.antoinehory.divination.viewmodels.IndividualDiceRollResult
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.font.FontWeight
+import fr.antoinehory.divination.viewmodels.InteractionDetectViewModel
 
 /**
  * Composable screen for the Dice Roll game.
- * It allows users to roll a set of dice, lock individual dice, and view recent roll history.
- * Interactions can be via tap or shake, based on user preference and device capability.
- *
- * @param onNavigateBack Callback to navigate to the previous screen.
- * @param interactionViewModel ViewModel for detecting user interactions (tap/shake). Defaults to a new instance.
- * @param onNavigateToStats Callback to navigate to the statistics screen for the Dice Roll game.
- * @param onNavigateToDiceSetManagement Callback to navigate to the dice set management screen.
- * @param onNavigateToInfo Callback to navigate to the application information screen.
  */
-@OptIn(ExperimentalLayoutApi::class) // For FlowRow
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DiceRollScreen(
     onNavigateBack: () -> Unit,
-    interactionViewModel: InteractionDetectViewModel = viewModel(),
+    interactionViewModel: InteractionDetectViewModel = hiltViewModel(),
+    diceRollViewModel: DiceRollViewModel = hiltViewModel(),
     onNavigateToStats: (GameType) -> Unit,
     onNavigateToDiceSetManagement: () -> Unit,
     onNavigateToInfo: () -> Unit
 ) {
-    val context = LocalContext.current
-    val application = context.applicationContext as DivinationApplication
+    val currentMessage by diceRollViewModel.currentMessage.collectAsStateWithLifecycle()
+    val activeDiceSet by diceRollViewModel.activeDiceSet.collectAsStateWithLifecycle()
+    val diceResults by diceRollViewModel.diceResults.collectAsStateWithLifecycle()
+    val isRolling by diceRollViewModel.isRolling.collectAsStateWithLifecycle()
+    val recentLogs by diceRollViewModel.recentLogs.collectAsStateWithLifecycle()
+    val totalRollValue by diceRollViewModel.totalRollValue.collectAsStateWithLifecycle()
+    val hasLockedDice by diceRollViewModel.hasLockedDice.collectAsStateWithLifecycle()
 
-    // Dependencies for the DiceRollViewModel.
-    val userPreferencesRepository = UserPreferencesRepository(context.applicationContext)
-    val diceSetDao = AppDatabase.getDatabase(context.applicationContext).diceSetDao()
+    val interactionPrefs by interactionViewModel.interactionPreferences.collectAsStateWithLifecycle()
+    val isShakeAvailable by interactionViewModel.isShakeAvailable.collectAsStateWithLifecycle()
 
-    // ViewModel for managing dice roll logic and state.
-    val diceRollViewModel: DiceRollViewModel = viewModel(
-        factory = DiceRollViewModelFactory(
-            application = context.applicationContext as Application,
-            launchLogRepository = application.launchLogRepository,
-            userPreferencesRepository = userPreferencesRepository,
-            diceSetDao = diceSetDao
-        )
-    )
+    LifecycleResumeEffect(interactionViewModel) {
+        interactionViewModel.setDetectionActive(true)
+        onPauseOrDispose {
+            interactionViewModel.setDetectionActive(false)
+        }
+    }
 
-    // Collecting state from DiceRollViewModel.
-    val currentMessage by diceRollViewModel.currentMessage.collectAsState()
-    val activeDiceSet by diceRollViewModel.activeDiceSet.collectAsState()
-    val diceResults by diceRollViewModel.diceResults.collectAsState()
-    val isRolling by diceRollViewModel.isRolling.collectAsState()
-    val recentLogs by diceRollViewModel.recentLogs.collectAsState()
-    val totalRollValue by diceRollViewModel.totalRollValue.collectAsState()
-    val hasLockedDice by diceRollViewModel.hasLockedDice.collectAsState()
-
-    // Collecting state from InteractionDetectViewModel.
-    val interactionPrefs by interactionViewModel.interactionPreferences.collectAsState()
-    val isShakeAvailable by interactionViewModel.isShakeAvailable.collectAsState()
-
-    // Triggers a dice roll when an interaction (e.g., shake) is detected and dice are not currently rolling.
-    LaunchedEffect(interactionViewModel, diceRollViewModel, isRolling) {
-        interactionViewModel.interactionTriggered.collect { _event ->
-            if (!isRolling) {
-                diceRollViewModel.performRoll()
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val currentIsRolling by rememberUpdatedState(isRolling)
+    LaunchedEffect(interactionViewModel, diceRollViewModel, lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            interactionViewModel.interactionTriggered.collect {
+                if (!currentIsRolling) {
+                    diceRollViewModel.performRoll()
+                }
             }
         }
     }
 
-    // Animation for the alpha of dice results, making them semi-transparent while rolling
-    // if any non-locked dice have not yet received a value.
     val resultsAlpha by animateFloatAsState(
-        targetValue = if (isRolling && diceResults.any { !it.isLocked && it.value == 0 } ) 0.3f else 1f,
+        targetValue = if (isRolling && diceResults.any { !it.isLocked && it.value == 0 }) 0.3f else 1f,
         animationSpec = tween(durationMillis = 300),
-        label = "diceResultsAlpha" // Label for animation tooling
+        label = "diceResultsAlpha"
     )
 
     AppScaffold(
@@ -118,7 +97,7 @@ fun DiceRollScreen(
         onNavigateBack = onNavigateBack,
         bottomBar = {
             BottomAppNavigationBar(
-                onSettingsClick = onNavigateToDiceSetManagement, // "Settings" button navigates to dice set management.
+                onSettingsClick = onNavigateToDiceSetManagement,
                 onStatsClick = { onNavigateToStats(GameType.DICE_ROLL) },
                 onInfoClick = onNavigateToInfo
             )
@@ -128,117 +107,98 @@ fun DiceRollScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .verticalScroll(rememberScrollState()) // Allows content to scroll if it exceeds screen height.
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp)
-                .clickable { // Handles tap interaction for rolling dice.
-                    if (!isRolling) {
-                        if (interactionPrefs.activeInteractionMode == InteractionMode.TAP) {
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = {
+                        if (!isRolling && interactionPrefs.activeInteractionMode == InteractionMode.TAP) {
                             interactionViewModel.userTappedScreen()
                         }
                     }
-                },
+                ),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Display a warning if shake interaction is preferred but accelerometer is not available.
             if (interactionPrefs.activeInteractionMode == InteractionMode.SHAKE && !isShakeAvailable) {
                 Text(
                     text = stringResource(id = R.string.dice_accelerometer_not_available_ui_message),
                     style = MaterialTheme.typography.labelMedium,
                     textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.error, // Correctly using theme color
+                    color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.padding(bottom = 16.dp)
                 )
             }
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Button to unlock all dice, shown if any dice are locked and results are present.
             if (hasLockedDice && diceResults.isNotEmpty()) {
                 TextButton(
                     onClick = { diceRollViewModel.unlockAllDice() },
                     modifier = Modifier.padding(bottom = 8.dp)
                 ) {
-                    Text(stringResource(id = R.string.unlock_all_dice_button)) // Text color will be primary by default
+                    Text(stringResource(id = R.string.unlock_all_dice_button))
                 }
             } else {
-                // Spacer to maintain layout consistency when the unlock button is not visible.
-                Spacer(modifier = Modifier.height(8.dp + 36.dp)) // 36dp is approx. TextButton height
+                Spacer(modifier = Modifier.height(44.dp))
             }
 
-            // Display "Rolling..." message or the dice results.
             if (isRolling && diceResults.all { it.value == 0 && !it.isLocked } && diceResults.isNotEmpty()) {
-                // Shown when initially rolling and no non-locked dice have values yet.
                 Text(
                     stringResource(R.string.dice_rolling_message),
                     style = MaterialTheme.typography.headlineMedium,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.alpha(resultsAlpha).fillMaxHeight(0.3f) // Occupy some vertical space
+                    modifier = Modifier
+                        .graphicsLayer { alpha = resultsAlpha }
+                        .fillMaxHeight(0.3f)
                 )
             } else if (diceResults.isNotEmpty()) {
-                // Display individual dice results using FlowRow for responsiveness.
                 FlowRow(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 8.dp)
-                        .alpha(resultsAlpha), // Apply fade effect while rolling.
+                        .graphicsLayer { alpha = resultsAlpha },
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
-                    maxItemsInEachRow = 5 // Adjust based on desired layout.
+                    maxItemsInEachRow = 5
                 ) {
                     diceResults.forEachIndexed { index, result ->
                         DiceResultDisplay(
                             result = result,
                             index = index,
-                            onClick = { idx -> diceRollViewModel.toggleLockState(idx) }, // Toggle lock on click.
-                            modifier = Modifier.sizeIn(minWidth = 60.dp, minHeight = 60.dp) // Ensure minimum size for dice.
+                            onClick = { idx -> diceRollViewModel.toggleLockState(idx) },
+                            modifier = Modifier.sizeIn(minWidth = 60.dp, minHeight = 60.dp)
                         )
                     }
                 }
-                // Display total roll value if available.
                 totalRollValue?.let { total ->
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
                         text = stringResource(R.string.total_roll_value_format, total),
                         style = MaterialTheme.typography.headlineSmall,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.alpha(resultsAlpha) // Apply fade effect.
+                        modifier = Modifier.graphicsLayer { alpha = resultsAlpha }
                     )
                 }
             } else {
-                // Placeholder Box to maintain layout consistency when no results are shown (e.g., initial state).
-                Box(modifier = Modifier.size(120.dp).fillMaxHeight(0.3f), contentAlignment = Alignment.Center) {
-                    // Content inside can be an icon or placeholder text if needed
-                }
+                Box(modifier = Modifier.size(120.dp).fillMaxHeight(0.3f), contentAlignment = Alignment.Center) {}
             }
             Spacer(modifier = Modifier.height(24.dp))
-            // Main message text (e.g., "Roll!", "You rolled...", or instructions).
             Text(
                 currentMessage,
                 style = MaterialTheme.typography.headlineMedium,
                 textAlign = TextAlign.Center
             )
-            // Divider before showing recent game history.
             if (recentLogs.isNotEmpty()) {
-                Divider(modifier = Modifier.padding(vertical = 16.dp))
+                HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
             }
-            // Display recent game history.
             GameHistoryDisplay(recentLogs = recentLogs, gameType = GameType.DICE_ROLL)
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
 }
 
-/**
- * Composable that displays a single dice result.
- * It shows the rolled value, the dice type (e.g., "/20"), and a lock icon if the dice is locked.
- * The appearance changes based on the lock state.
- *
- * @param result The [IndividualDiceRollResult] to display.
- * @param index The index of this dice in the list, used for the onClick callback.
- * @param onClick Lambda function invoked when the dice display is clicked, typically to toggle its lock state.
- * @param modifier [Modifier] to be applied to the outer Box of this composable.
- */
 @Composable
 fun DiceResultDisplay(
     result: IndividualDiceRollResult,
@@ -246,36 +206,33 @@ fun DiceResultDisplay(
     onClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // Determine background and text color based on whether the dice is locked.
     val backgroundColor = if (result.isLocked) {
-        MaterialTheme.colorScheme.surfaceVariant // Different background for locked dice.
+        MaterialTheme.colorScheme.surfaceVariant
     } else {
-        MaterialTheme.colorScheme.primary // MODIFIÉ: Primary color for unlocked dice.
+        MaterialTheme.colorScheme.primary
     }
     val textColor = if (result.isLocked) {
         MaterialTheme.colorScheme.onSurfaceVariant
     } else {
-        MaterialTheme.colorScheme.onPrimary // MODIFIÉ: Contrast color for primary.
+        MaterialTheme.colorScheme.onPrimary
     }
 
     Box(
         modifier = modifier
-            .alpha(if (result.isLocked) 0.7f else 1f) // Locked dice are slightly faded.
-            .clickable { onClick(index) } // Allow clicking to toggle lock state.
+            .alpha(if (result.isLocked) 0.7f else 1f)
+            .clickable { onClick(index) }
     ) {
         Box(
             modifier = Modifier
-                .matchParentSize() // Ensure inner Box matches the size of the outer clickable Box.
+                .matchParentSize()
                 .background(backgroundColor, RoundedCornerShape(8.dp))
-                .padding(horizontal = 8.dp, vertical = 8.dp), // Padding inside the dice display.
+                .padding(horizontal = 8.dp, vertical = 8.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = if (result.value == 0 && !result.isLocked && result.diceType.sides > 0) {
-                    // Display "..." if dice is rolling, not locked, and is a valid dice type.
                     buildAnnotatedString { append("...") }
                 } else {
-                    // Display "value/sides" (e.g., "15/20").
                     buildAnnotatedString {
                         withStyle(style = SpanStyle(fontWeight = FontWeight.Bold, fontSize = MaterialTheme.typography.titleMedium.fontSize)) {
                             append("${result.value}")
@@ -291,7 +248,6 @@ fun DiceResultDisplay(
             )
         }
 
-        // Display a lock icon at the top-end if the dice is locked.
         if (result.isLocked) {
             Icon(
                 imageVector = Icons.Filled.Lock,
@@ -299,22 +255,17 @@ fun DiceResultDisplay(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .size(18.dp)
-                    .padding(2.dp), // Small padding around the lock icon.
-                tint = MaterialTheme.colorScheme.primary // MODIFIÉ: Ensure lock icon matches theme accent.
+                    .padding(2.dp),
+                tint = MaterialTheme.colorScheme.primary
             )
         }
     }
 }
 
-/**
- * Preview composable for the [DiceRollScreen].
- * This preview shows a placeholder text as the screen relies heavily on ViewModel interactions.
- */
 @Preview(showBackground = true)
 @Composable
 fun DiceRollScreenPreview() {
-    // val context = LocalContext.current // Not strictly needed for this simple preview
     DivinationAppTheme {
-        Text("DiceRollScreen Preview - ViewModel dependent") // Placeholder for preview
+        Text("DiceRollScreen Preview - ViewModel dependent")
     }
 }

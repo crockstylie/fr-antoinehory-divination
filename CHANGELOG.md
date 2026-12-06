@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-06
+
+### Added
+- **Clean Architecture & Domain Use Cases:**
+  - Extracted pure Kotlin use cases (`GetCoinFlipResultUseCase`, `GetRpsOutcomeUseCase`, `PickMagicBallAnswerUseCase`, `RollDiceSetUseCase`, `ComputeGameStatsUseCase`).
+  - Added `StringProvider`, `AppDispatchers`, `RepositoryModule`, and explicit Room migrations (`MIGRATION_1_2`, `MIGRATION_2_3`) with `index_launch_logs_gameType`.
+- **Testing & Play Store Assets:**
+  - Added JVM unit test suite covering converters, repositories, domain use cases, and all ViewModels.
+  - Added `AppDatabaseInstrumentedTest` covering Room DAOs and migrations `1 -> 2 -> 3`.
+  - Added `PlayStoreAssetsGeneratorTest` (`-PgenerateStoreAssets=true`) producing `512x512` icon and `1024x500` feature graphic in `docs/play_store_assets/`.
+- **Documentation & Governance:**
+  - Added `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/CODING_STANDARDS.md`, `docs/DECISIONS.md`, `PLAY_STORE.md`, and `POLITIQUE_DE_CONFIDENTIALITE.md`.
+
+### Changed
+- **Target API 36 & Dependency Stack:**
+  - Updated `compileSdk` and `targetSdk` to `36` (Android 16), bumped `versionCode = 10` / `versionName = "2.6.0"`, upgraded Kotlin `2.2.10`, KSP2 `2.3.13`, Compose BOM `2026.02.01`, Room `2.8.5`, Lifecycle `2.9.4`, Navigation `2.9.7`, and Core Splashscreen `1.2.0`.
+- **Edge-to-Edge, Lifecycle & Compose Performance:**
+  - Added Android 12+ `installSplashScreen()`, full `enableEdgeToEdge` with `isNavigationBarContrastEnforced = false`, `WindowInsets.safeDrawing` + `consumeWindowInsets`, lifecycle-aware `ShakeDetector` (`RESUMED` only), `collectAsStateWithLifecycle()`, `graphicsLayer` animations, and zero-allocation Canvas/list optimizations.
+- **Info Screen & Localization:**
+  - Aligned `InfoScreen` with dynamic version/build code, GitHub repository link, Play Store rate/more-apps buttons, and offline privacy card; completed translations across all 34 `values*/strings.xml` locales.
+
+### Fixed
+- **ViewModels & Release Build:**
+  - Replaced `AndroidViewModel` with pure `ViewModel` + `StringProvider`; fixed `DiceSetViewModel` init race & active set reassignment on deletion; removed `!!` and added loading state in `CreateEditDiceSetViewModel`; introduced `ClearStatsTarget` in `SettingsViewModel`.
+  - Enabled full R8 `isShrinkResources = true` and `EdgeToEdge.enable*` ProGuard rules for Release builds.
+
 ## [2.5.1] - 2025-08-09
 
 ### Fixed

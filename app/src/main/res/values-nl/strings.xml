@@ -206,5 +206,12 @@
     <string name="stats_dice_set_usage_title">Gebruik dobbelstenensets</string>
     <string name="stats_results_distribution_title">Resultatenverdeling</string>
     <string name="stats_unknown_dice_set">Onbekende set</string>
+    <string name="error_max_dice_count_exceeded">Het totale aantal dobbelstenen in de set mag niet hoger zijn dan %1$d.</string>
+    <string name="info_version_fmt">Versie %1$s (build %2$d)</string>
+    <string name="github_profile">GitHub-profiel</string>
+    <string name="info_playstore_btn">Meer apps van Crock</string>
+    <string name="info_rate_btn">App beoordelen</string>
+    <string name="info_privacy_title">Privacy</string>
+    <string name="info_privacy_body">Oraknium werkt 100% offline. Je dobbelstenensets, statistieken en voorkeuren blijven lokaal op je apparaat opgeslagen. Er worden geen persoonsgegevens verzameld, gevolgd of gedeeld met derden.</string>
 </resources>
 

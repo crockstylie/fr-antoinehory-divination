@@ -193,5 +193,11 @@
     <string name="stats_dice_set_usage_title">Χρήση Σετ Ζαριών</string>
     <string name="stats_results_distribution_title">Κατανομή Αποτελεσμάτων</string>
     <string name="stats_unknown_dice_set">Άγνωστο Σετ</string>
-
+    <string name="error_max_dice_count_exceeded">Ο συνολικός αριθμός ζαριών στο σετ δεν μπορεί να υπερβαίνει τα %1$d.</string>
+    <string name="info_version_fmt">Έκδοση %1$s (build %2$d)</string>
+    <string name="github_profile">Προφίλ GitHub</string>
+    <string name="info_playstore_btn">Περισσότερες εφαρμογές από Crock</string>
+    <string name="info_rate_btn">Αξιολογήστε την εφαρμογή</string>
+    <string name="info_privacy_title">Απόρρητο</string>
+    <string name="info_privacy_body">Το Oraknium λειτουργεί 100% εκτός σύνδεσης. Τα σετ ζαριών, τα στατιστικά και οι προτιμήσεις σας αποθηκεύονται τοπικά στη συσκευή σας. Δεν συλλέγονται, παρακολουθούνται ή κοινοποιούνται προσωπικά δεδομένα σε τρίτους.</string>
 </resources>

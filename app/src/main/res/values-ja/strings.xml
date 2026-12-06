@@ -206,4 +206,11 @@
     <string name="stats_dice_set_usage_title">ダイスセットの使用状況</string>
     <string name="stats_results_distribution_title">結果の分布</string>
     <string name="stats_unknown_dice_set">不明なセット</string>
+    <string name="error_max_dice_count_exceeded">セット内のダイスの合計数は %1$d を超えることはできません。</string>
+    <string name="info_version_fmt">バージョン %1$s (ビルド %2$d)</string>
+    <string name="github_profile">GitHub プロフィール</string>
+    <string name="info_playstore_btn">Crock の他のアプリ</string>
+    <string name="info_rate_btn">このアプリを評価</string>
+    <string name="info_privacy_title">プライバシー</string>
+    <string name="info_privacy_body">Oraknium は 100% オフラインで動作します。ダイスセット、統計、設定はすべて端末内にローカル保存されます。個人データの収集、追跡、第三者との共有は一切行われません。</string>
 </resources>

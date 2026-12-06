@@ -1,0 +1,133 @@
+package fr.antoinehory.divination.domain.usecase
+
+import fr.antoinehory.divination.data.database.entity.LaunchLog
+import fr.antoinehory.divination.data.model.DiceConfig
+import fr.antoinehory.divination.data.model.DiceType
+import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.viewmodels.CoinFace
+import fr.antoinehory.divination.viewmodels.IndividualDiceRollResult
+import fr.antoinehory.divination.viewmodels.RPSOutcome
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.util.Date
+import kotlin.random.Random
+
+class DomainUseCasesTest {
+
+    @Test
+    fun getCoinFlipResult_producesBothFacesAcrossSeeds() {
+        val useCase = GetCoinFlipResultUseCase()
+        val random = Random(42)
+        val results = (1..40).map { useCase(random) }.toSet()
+        assertTrue(results.contains(CoinFace.HEADS))
+        assertTrue(results.contains(CoinFace.TAILS))
+    }
+
+    @Test
+    fun getRpsOutcome_producesAllOutcomesAcrossSeeds() {
+        val useCase = GetRpsOutcomeUseCase()
+        val random = Random(7)
+        val results = (1..50).map { useCase(random) }.toSet()
+        assertEquals(RPSOutcome.entries.toSet(), results)
+    }
+
+    @Test
+    fun pickMagicBallAnswer_avoidsImmediateRepetitionAndHandlesEmptyPool() {
+        val useCase = PickMagicBallAnswerUseCase()
+        val pool = listOf("Yes", "No", "Maybe")
+        val random = Random(123)
+
+        repeat(20) {
+            val picked = useCase(
+                possibleAnswers = pool,
+                currentResponse = "Yes",
+                shufflingMessage = "Predicting...",
+                initialMessage = "Ask me",
+                defaultAnswerIfEmpty = "Empty",
+                random = random
+            )
+            assertNotEquals("Yes", picked)
+            assertTrue(picked in pool)
+        }
+
+        val fallback = useCase(
+            possibleAnswers = emptyList(),
+            currentResponse = "Ask me",
+            shufflingMessage = "Predicting...",
+            initialMessage = "Ask me",
+            defaultAnswerIfEmpty = "Empty",
+            random = random
+        )
+        assertEquals("Empty", fallback)
+    }
+
+    @Test
+    fun rollDiceSet_respectsDiceBoundsAndLockedDice() {
+        val useCase = RollDiceSetUseCase()
+        val configs = listOf(
+            DiceConfig(diceType = DiceType.D6, count = 2),
+            DiceConfig(diceType = DiceType.D20, count = 1)
+        )
+        val initialOutcome = useCase(
+            diceConfigs = configs,
+            previousResults = emptyList(),
+            random = Random(99)
+        )
+
+        assertEquals(3, initialOutcome.results.size)
+        assertEquals(initialOutcome.results.sumOf { it.value }, initialOutcome.totalSum)
+        assertTrue(initialOutcome.results[0].value in 1..6)
+        assertTrue(initialOutcome.results[1].value in 1..6)
+        assertTrue(initialOutcome.results[2].value in 1..20)
+        assertFalse(initialOutcome.logSummaryDetails.contains("(L)"))
+
+        val lockedPrevious = listOf(
+            IndividualDiceRollResult(DiceType.D6, value = 6, configIndex = 0, rollIndex = 0, isLocked = true),
+            IndividualDiceRollResult(DiceType.D6, value = 2, configIndex = 0, rollIndex = 1, isLocked = false),
+            IndividualDiceRollResult(DiceType.D20, value = 10, configIndex = 1, rollIndex = 0, isLocked = false)
+        )
+        val rerollOutcome = useCase(
+            diceConfigs = configs,
+            previousResults = lockedPrevious,
+            random = Random(2026)
+        )
+
+        assertEquals(6, rerollOutcome.results[0].value)
+        assertTrue(rerollOutcome.results[0].isLocked)
+        assertFalse(rerollOutcome.results[1].isLocked)
+        assertEquals(rerollOutcome.results.sumOf { it.value }, rerollOutcome.totalSum)
+        assertTrue(rerollOutcome.logSummaryDetails.contains("6(L)/6"))
+    }
+
+    @Test
+    fun computeGameStats_aggregatesGlobalAndDiceSpecificCorrectly() {
+        val useCase = ComputeGameStatsUseCase()
+        val t1 = Date(1000L)
+        val t2 = Date(2000L)
+        val t3 = Date(3000L)
+        val t4 = Date(4000L)
+
+        val logs = listOf(
+            LaunchLog(1, GameType.COIN_FLIP, "HEADS", t1),
+            LaunchLog(2, GameType.COIN_FLIP, "TAILS", t2),
+            LaunchLog(3, GameType.DICE_ROLL, "Rolled Combat Set. Total: 15.\nDetails: 5/6, 10/20", t3),
+            LaunchLog(4, GameType.DICE_ROLL, "Rolled BadFormat", t4)
+        )
+
+        val global = useCase(logs, specificGameType = null, unknownDiceSetLabel = "Unknown Set")
+        assertEquals(4, global.totalPlays)
+        assertTrue(global.fullHistoryLogs.isEmpty())
+        assertEquals(2, global.globalShares.size)
+        assertEquals(50f, global.globalShares[0].sharePercentage, 0.01f)
+
+        val diceOnly = useCase(logs, specificGameType = GameType.DICE_ROLL, unknownDiceSetLabel = "Unknown Set")
+        assertEquals(2, diceOnly.totalPlays)
+        assertEquals(listOf(4L, 3L), diceOnly.fullHistoryLogs.map { it.id })
+        val keys = diceOnly.statEntries.associate { it.resultKey to it.count }
+        assertEquals(1, keys["Combat Set"])
+        assertEquals(1, keys["Unknown Set"])
+    }
+}

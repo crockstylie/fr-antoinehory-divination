@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">Използване на комплекти зарове</string>
     <string name="stats_results_distribution_title">Разпределение на резултатите</string>
     <string name="stats_unknown_dice_set">Неизвестен комплект</string>
+    <string name="error_max_dice_count_exceeded">Общият брой зарове в комплекта не може да надвишава %1$d.</string>
+    <string name="info_version_fmt">Версия %1$s (билд %2$d)</string>
+    <string name="github_profile">Профил в GitHub</string>
+    <string name="info_playstore_btn">Още приложения от Crock</string>
+    <string name="info_rate_btn">Оценете приложението</string>
+    <string name="info_privacy_title">Поверителност</string>
+    <string name="info_privacy_body">Oraknium работи 100% офлайн. Вашите комплекти зарове, статистики и предпочитания остават съхранени локално на устройството ви. Не се събират, проследяват или споделят лични данни с трети страни.</string>
 </resources>

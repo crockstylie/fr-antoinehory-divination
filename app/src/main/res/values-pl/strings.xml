@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">Użycie zestawów kości</string>
     <string name="stats_results_distribution_title">Rozkład wyników</string>
     <string name="stats_unknown_dice_set">Nieznany zestaw</string>
+    <string name="error_max_dice_count_exceeded">Łączna liczba kości w zestawie nie może przekroczyć %1$d.</string>
+    <string name="info_version_fmt">Wersja %1$s (kompilacja %2$d)</string>
+    <string name="github_profile">Profil GitHub</string>
+    <string name="info_playstore_btn">Więcej aplikacji od Crock</string>
+    <string name="info_rate_btn">Oceń aplikację</string>
+    <string name="info_privacy_title">Prywatność</string>
+    <string name="info_privacy_body">Oraknium działa w 100% offline. Twoje zestawy kości, statystyki i ustawienia pozostają zapisane lokalnie na urządzeniu. Żadne dane osobowe nie są zbierane, śledzone ani udostępniane podmiotom trzecim.</string>
 </resources>

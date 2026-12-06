@@ -10,6 +10,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -27,16 +28,14 @@ import java.util.Locale
  *
  * @param logs The list of [LaunchLog] items to display.
  * @param logResultFormatter An instance of [LogResultFormatter] used to format the game result string.
- *                           (Assuming [LogResultFormatter] is an interface or class responsible for formatting).
  * @param modifier [Modifier] to be applied to the Column containing the list. Defaults to [Modifier].
  */
 @Composable
 fun FullGameHistoryList(
     logs: List<LaunchLog>,
-    logResultFormatter: LogResultFormatter, // Assuming LogResultFormatter is a defined interface/class
+    logResultFormatter: LogResultFormatter,
     modifier: Modifier = Modifier
 ) {
-    // Display a message if no history is available
     if (logs.isEmpty()) {
         Text(
             text = stringResource(id = R.string.stats_no_history_available),
@@ -49,19 +48,26 @@ fun FullGameHistoryList(
         return
     }
 
+    val locale = Locale.getDefault()
+    val dateFormatter = remember(locale) {
+        SimpleDateFormat("dd/MM/yyyy HH:mm", locale)
+    }
+
     Column(modifier = modifier) {
-        // Title for the full history list
         Text(
             text = stringResource(id = R.string.stats_full_history_title),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(bottom = 8.dp, top = 16.dp)
         )
-        // Scrollable list of game logs
         LazyColumn(modifier = Modifier.fillMaxWidth()) {
-            items(logs, key = { it.id }) { log ->
-                // Format the timestamp to a human-readable date and time
-                val formattedDate = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(log.timestamp)
-                // Format the game result using the provided formatter
+            items(
+                items = logs,
+                key = { it.id },
+                contentType = { "history_row" }
+            ) { log ->
+                val formattedDate = remember(log.id, log.timestamp, dateFormatter) {
+                    dateFormatter.format(log.timestamp)
+                }
                 val formattedResult = logResultFormatter.format(log.result, log.gameType)
 
                 Column {
@@ -71,13 +77,11 @@ fun FullGameHistoryList(
                             .padding(vertical = 8.dp, horizontal = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        // Display the formatted date
                         Text(
                             text = formattedDate,
                             style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.weight(0.4f)
                         )
-                        // Display the formatted game result
                         Text(
                             text = formattedResult,
                             style = MaterialTheme.typography.bodyMedium,
@@ -87,7 +91,6 @@ fun FullGameHistoryList(
                             textAlign = TextAlign.End
                         )
                     }
-                    // Visual separator between items
                     HorizontalDivider(modifier = Modifier.padding(horizontal = 8.dp))
                 }
             }

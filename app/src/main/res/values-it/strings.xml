@@ -206,4 +206,11 @@
     <string name="stats_dice_set_usage_title">Utilizzo set di dadi</string>
     <string name="stats_results_distribution_title">Distribuzione risultati</string>
     <string name="stats_unknown_dice_set">Set sconosciuto</string>
+    <string name="error_max_dice_count_exceeded">Il numero totale di dadi nel set non può superare %1$d.</string>
+    <string name="info_version_fmt">Versione %1$s (build %2$d)</string>
+    <string name="github_profile">Profilo GitHub</string>
+    <string name="info_playstore_btn">Altre app di Crock</string>
+    <string name="info_rate_btn">Valuta questa app</string>
+    <string name="info_privacy_title">Privacy</string>
+    <string name="info_privacy_body">Oraknium funziona al 100% offline. I tuoi set di dadi, statistiche e preferenze restano salvati localmente sul dispositivo. Nessun dato personale viene raccolto, tracciato o condiviso con terze parti.</string>
 </resources>

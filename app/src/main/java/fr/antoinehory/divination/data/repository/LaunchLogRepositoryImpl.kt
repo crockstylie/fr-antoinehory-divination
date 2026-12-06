@@ -7,6 +7,7 @@ import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
 import kotlinx.coroutines.flow.Flow
 import java.util.Date
+import javax.inject.Inject
 
 /**
  * Implementation of [LaunchLogRepository] that uses [LaunchLogDao] for data operations.
@@ -14,7 +15,7 @@ import java.util.Date
  *
  * @property launchLogDao The Data Access Object for [LaunchLog] entities.
  */
-class LaunchLogRepositoryImpl(
+class LaunchLogRepositoryImpl @Inject constructor(
     private val launchLogDao: LaunchLogDao
 ) : LaunchLogRepository {
 

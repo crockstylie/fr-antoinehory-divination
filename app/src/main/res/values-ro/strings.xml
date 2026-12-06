@@ -193,5 +193,12 @@
     <string name="stats_dice_set_usage_title">Utilizare seturi de zaruri</string>
     <string name="stats_results_distribution_title">Distribuție rezultate</string>
     <string name="stats_unknown_dice_set">Set necunoscut</string>
+    <string name="error_max_dice_count_exceeded">Numărul total de zaruri din set nu poate depăși %1$d.</string>
+    <string name="info_version_fmt">Versiunea %1$s (build %2$d)</string>
+    <string name="github_profile">Profil GitHub</string>
+    <string name="info_playstore_btn">Mai multe aplicații de la Crock</string>
+    <string name="info_rate_btn">Evaluează aplicația</string>
+    <string name="info_privacy_title">Confidențialitate</string>
+    <string name="info_privacy_body">Oraknium funcționează 100% offline. Seturile dvs. de zaruri, statisticile și preferințele rămân stocate local pe dispozitiv. Nu sunt colectate, urmărite sau partajate date personale cu terți.</string>
 </resources>
 

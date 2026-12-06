@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">Användning av tärningsset</string>
     <string name="stats_results_distribution_title">Resultatfördelning</string>
     <string name="stats_unknown_dice_set">Okänt set</string>
+    <string name="error_max_dice_count_exceeded">Det totala antalet tärningar i setet får inte överstiga %1$d.</string>
+    <string name="info_version_fmt">Version %1$s (bygge %2$d)</string>
+    <string name="github_profile">GitHub-profil</string>
+    <string name="info_playstore_btn">Fler appar från Crock</string>
+    <string name="info_rate_btn">Betygsätt appen</string>
+    <string name="info_privacy_title">Integritet</string>
+    <string name="info_privacy_body">Oraknium fungerar 100 % offline. Dina tärningsset, statistik och inställningar förblir lokalt lagrade på din enhet. Inga personuppgifter samlas in, spåras eller delas med tredje part.</string>
 </resources>

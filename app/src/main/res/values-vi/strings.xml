@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">Sử dụng bộ xúc xắc</string>
     <string name="stats_results_distribution_title">Phân phối kết quả</string>
     <string name="stats_unknown_dice_set">Bộ không xác định</string>
+    <string name="error_max_dice_count_exceeded">Tổng số xúc xắc trong bộ không được vượt quá %1$d.</string>
+    <string name="info_version_fmt">Phiên bản %1$s (bản dựng %2$d)</string>
+    <string name="github_profile">Hồ sơ GitHub</string>
+    <string name="info_playstore_btn">Ứng dụng khác của Crock</string>
+    <string name="info_rate_btn">Đánh giá ứng dụng</string>
+    <string name="info_privacy_title">Quyền riêng tư</string>
+    <string name="info_privacy_body">Oraknium hoạt động ngoại tuyến 100%. Bộ xúc xắc, thống kê và tùy chọn của bạn được lưu trữ cục bộ trên thiết bị. Không có dữ liệu cá nhân nào bị thu thập, theo dõi hoặc chia sẻ với bên thứ ba.</string>
 </resources>

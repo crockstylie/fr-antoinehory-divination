@@ -1,7 +1,6 @@
 package fr.antoinehory.divination.navigation
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -9,6 +8,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.ui.screens.*
+import fr.antoinehory.divination.ui.screens.coinflip.CoinFlipScreen
+import fr.antoinehory.divination.ui.screens.magicball.MagicBallScreen
+import fr.antoinehory.divination.ui.screens.rps.RockPaperScissorsScreen
 
 /**
  * Defines all navigation destinations and argument keys used in the application.
@@ -65,8 +67,6 @@ object AppDestinations {
  */
 @Composable
 fun AppNavigation(navController: NavHostController) {
-    val context = LocalContext.current // Typically used for ViewModel factories or resource access
-
     NavHost(
         navController = navController,
         startDestination = AppDestinations.MENU_ROUTE
@@ -125,9 +125,10 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateToCreateSet = {
                     navController.navigate(AppDestinations.CREATE_EDIT_DICE_SET_BASE_ROUTE) // Navigate without ID for creation
                 },
-                onLaunchSet = { /* diceSet -> Bug: Parameter not used, but likely intended for navigation or ViewModel interaction */
-                    // Consider navigating to DICE_ROLL_ROUTE with the selected diceSet or its ID
-                    navController.navigate(AppDestinations.DICE_ROLL_ROUTE)
+                onLaunchSet = { _ ->
+                    if (!navController.popBackStack(AppDestinations.DICE_ROLL_ROUTE, inclusive = false)) {
+                        navController.navigate(AppDestinations.DICE_ROLL_ROUTE)
+                    }
                 },
                 onNavigateToEditSet = { diceSetId ->
                     navController.navigate("${AppDestinations.CREATE_EDIT_DICE_SET_BASE_ROUTE}?${AppDestinations.DICE_SET_ID_ARG}=${diceSetId}")

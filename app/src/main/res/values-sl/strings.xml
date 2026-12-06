@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">Uporaba kompletov kock</string>
     <string name="stats_results_distribution_title">Porazdelitev rezultatov</string>
     <string name="stats_unknown_dice_set">Neznan komplet</string>
+    <string name="error_max_dice_count_exceeded">Skupno število kock v kompletu ne sme preseči %1$d.</string>
+    <string name="info_version_fmt">Različica %1$s (gradnja %2$d)</string>
+    <string name="github_profile">Profil GitHub</string>
+    <string name="info_playstore_btn">Več aplikacij avtorja Crock</string>
+    <string name="info_rate_btn">Ocenite aplikacijo</string>
+    <string name="info_privacy_title">Zasebnost</string>
+    <string name="info_privacy_body" formatted="false">Oraknium deluje 100 % brez povezave. Vaši kompleti kock, statistike in nastavitve ostanejo shranjeni lokalno v vaši napravi. Osebni podatki se ne zbirajo, ne sledijo in ne delijo s tretjimi osebami.</string>
 </resources>

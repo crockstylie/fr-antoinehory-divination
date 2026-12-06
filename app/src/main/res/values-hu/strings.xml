@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">Kockakészlet használat</string>
     <string name="stats_results_distribution_title">Eredmények eloszlása</string>
     <string name="stats_unknown_dice_set">Ismeretlen készlet</string>
+    <string name="error_max_dice_count_exceeded">A készletben lévő kockák teljes száma nem haladhatja meg a(z) %1$d értéket.</string>
+    <string name="info_version_fmt">Verzió: %1$s (build %2$d)</string>
+    <string name="github_profile">GitHub-profil</string>
+    <string name="info_playstore_btn">További appok (Crock)</string>
+    <string name="info_rate_btn">App értékelése</string>
+    <string name="info_privacy_title">Adatvédelem</string>
+    <string name="info_privacy_body" formatted="false">Az Oraknium 100%-ban offline működik. Kockakészletei, statisztikái és beállításai helyben, az eszközén maradnak. Semmilyen személyes adatot nem gyűjtünk, nem követünk nyomon és nem osztunk meg harmadik felekkel.</string>
 </resources>

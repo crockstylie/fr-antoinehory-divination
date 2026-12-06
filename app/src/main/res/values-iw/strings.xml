@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">שימוש בערכות קוביות</string>
     <string name="stats_results_distribution_title">התפלגות תוצאות</string>
     <string name="stats_unknown_dice_set">ערכה לא ידועה</string>
+    <string name="error_max_dice_count_exceeded">המספר הכולל של הקוביות בערכה אינו יכול לעלות על %1$d.</string>
+    <string name="info_version_fmt">גרסה %1$s (build %2$d)</string>
+    <string name="github_profile">פרופיל GitHub</string>
+    <string name="info_playstore_btn">אפליקציות נוספות של Crock</string>
+    <string name="info_rate_btn">דרג אפליקציה זו</string>
+    <string name="info_privacy_title">פרטיות</string>
+    <string name="info_privacy_body">Oraknium פועל 100% במצב לא מקוון. ערכות הקוביות, הסטטיסטיקות וההעדפות שלך נשמרות מקומית במכשיר. אין איסוף, מעקב או שיתוף של נתונים אישיים עם צד שלישי.</string>
 </resources>

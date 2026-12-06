@@ -1,32 +1,22 @@
 package fr.antoinehory.divination.ui.screens
 
-import android.app.Application
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.DiceConfig
 import fr.antoinehory.divination.data.model.DiceSet
@@ -34,46 +24,23 @@ import fr.antoinehory.divination.data.model.DiceType
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.DiceSetItemCard
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
-import fr.antoinehory.divination.data.repository.UserPreferencesRepository
 import fr.antoinehory.divination.viewmodels.DiceSetViewModel
-import fr.antoinehory.divination.viewmodels.DiceSetViewModelFactory
 
 /**
  * Composable screen for managing user-created dice sets.
- * This screen displays a list of dice sets, allowing users to create, edit, delete,
- * copy, favorite, and launch (set as active) dice sets.
- * It uses [DiceSetViewModel] to handle the business logic and data operations.
- *
- * @param onNavigateBack Callback invoked when the user navigates back from this screen.
- * @param onNavigateToCreateSet Callback invoked when the user taps the FloatingActionButton to create a new dice set.
- * @param onLaunchSet Callback invoked when a dice set is confirmed to be launched (set as active).
- *                    The [DiceSet] to be launched is passed as a parameter.
- * @param onNavigateToEditSet Callback invoked when the user chooses to edit a dice set.
- *                            The ID of the dice set to edit is passed as a [String].
  */
 @Composable
 fun DiceSetManagementScreen(
     onNavigateBack: () -> Unit,
     onNavigateToCreateSet: () -> Unit,
     onLaunchSet: (DiceSet) -> Unit,
-    onNavigateToEditSet: (diceSetId: String) -> Unit
+    onNavigateToEditSet: (diceSetId: String) -> Unit,
+    diceSetViewModel: DiceSetViewModel = hiltViewModel()
 ) {
-    val context = LocalContext.current
-    val application = context.applicationContext as Application
-
-    // Repository for user preferences, used by the ViewModel.
-    val userPreferencesRepository = UserPreferencesRepository(context.applicationContext)
-
-    // ViewModel for managing dice set data and operations.
-    val diceSetViewModel: DiceSetViewModel = viewModel(
-        factory = DiceSetViewModelFactory(application, userPreferencesRepository)
-    )
-
-    // Collecting state from the DiceSetViewModel.
-    val diceSets by diceSetViewModel.allDiceSets.collectAsState()
-    val diceSetToDeleteConfirm by diceSetViewModel.diceSetToDeleteConfirm.collectAsState() // DiceSet pending delete confirmation.
-    val diceSetToCopyConfirm by diceSetViewModel.diceSetToCopyConfirm.collectAsState()     // DiceSet pending copy confirmation.
-    val diceSetToSetActiveConfirm by diceSetViewModel.diceSetToSetActiveConfirm.collectAsState() // DiceSet pending activation confirmation.
+    val diceSets by diceSetViewModel.allDiceSets.collectAsStateWithLifecycle()
+    val diceSetToDeleteConfirm by diceSetViewModel.diceSetToDeleteConfirm.collectAsStateWithLifecycle()
+    val diceSetToCopyConfirm by diceSetViewModel.diceSetToCopyConfirm.collectAsStateWithLifecycle()
+    val diceSetToSetActiveConfirm by diceSetViewModel.diceSetToSetActiveConfirm.collectAsStateWithLifecycle()
 
     AppScaffold(
         title = stringResource(id = R.string.dice_set_management_screen_title),
@@ -85,31 +52,39 @@ fun DiceSetManagementScreen(
             }
         }
     ) { paddingValues ->
-        // Display a message if no dice sets are available.
         if (diceSets.isEmpty()) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .padding(16.dp), // Additional padding for content.
+                    .consumeWindowInsets(paddingValues)
+                    .padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
                 Text(
                     stringResource(id = R.string.dice_set_no_sets_available),
-                    color = MaterialTheme.colorScheme.primary // MODIFIÉ
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
         } else {
-            // Display the list of dice sets.
+            val layoutDirection = LocalLayoutDirection.current
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(horizontal = 8.dp, vertical = 8.dp),
-                contentPadding = PaddingValues(bottom = 80.dp) // Padding at the bottom to avoid FAB overlap.
+                    .consumeWindowInsets(paddingValues),
+                contentPadding = PaddingValues(
+                    start = 8.dp + paddingValues.calculateStartPadding(layoutDirection),
+                    top = 8.dp + paddingValues.calculateTopPadding(),
+                    end = 8.dp + paddingValues.calculateEndPadding(layoutDirection),
+                    bottom = 80.dp + paddingValues.calculateBottomPadding()
+                )
             ) {
-                items(diceSets, key = { it.id }) { diceSet ->
+                items(
+                    items = diceSets,
+                    key = { it.id },
+                    contentType = { "dice_set" }
+                ) { diceSet ->
                     DiceSetItemCard(
                         diceSet = diceSet,
                         onLaunch = { diceSetViewModel.requestSetActiveConfirmation(diceSet) },
@@ -122,7 +97,6 @@ fun DiceSetManagementScreen(
             }
         }
 
-        // Confirmation dialog for deleting a dice set.
         diceSetToDeleteConfirm?.let { setToBeDeleted ->
             AlertDialog(
                 onDismissRequest = { diceSetViewModel.cancelDeleteConfirmation() },
@@ -141,9 +115,7 @@ fun DiceSetManagementScreen(
             )
         }
 
-        // Confirmation dialog for copying a dice set.
         diceSetToCopyConfirm?.let { setToBeCopied ->
-            // Memoize the string representation of dice configurations for the dialog.
             val diceConfigsString = remember(setToBeCopied.diceConfigs) {
                 setToBeCopied.diceConfigs.joinToString(", ") { "${it.count}x ${it.diceType.displayName}" }
             }
@@ -164,7 +136,6 @@ fun DiceSetManagementScreen(
             )
         }
 
-        // Confirmation dialog for setting a dice set as active (launching).
         diceSetToSetActiveConfirm?.let { setToBeActivated ->
             AlertDialog(
                 onDismissRequest = { diceSetViewModel.cancelSetActiveConfirmation() },
@@ -181,7 +152,7 @@ fun DiceSetManagementScreen(
                     Button(
                         onClick = {
                             diceSetViewModel.confirmSetActiveDiceSet(setToBeActivated)
-                            onLaunchSet(setToBeActivated) // Propagate launch event.
+                            onLaunchSet(setToBeActivated)
                         }
                     ) {
                         Text(stringResource(R.string.confirm_set_active))
@@ -197,14 +168,9 @@ fun DiceSetManagementScreen(
     }
 }
 
-/**
- * Preview composable for the [DiceSetManagementScreen].
- * This preview displays the screen with a sample list of dice sets.
- */
 @Preview(showBackground = true)
 @Composable
 fun DiceSetManagementScreenPreview() {
-    // Sample data for the preview.
     val previewSets = listOf(
         DiceSet(
             id = 1,
@@ -222,21 +188,15 @@ fun DiceSetManagementScreenPreview() {
                 DiceConfig(diceType = DiceType.D8, count = 3),
                 DiceConfig(diceType = DiceType.D4, count = 1)
             )
-        ),
-        DiceSet(
-            id = 3,
-            name = "Initiative",
-            diceConfigs = listOf(DiceConfig(diceType = DiceType.D20, count = 1))
         )
     )
     DivinationAppTheme {
-        // AppScaffold is used directly here as the ViewModel interactions are mocked.
         AppScaffold(
-            title = "Gérer les Sets (Aperçu)", // Preview-specific title.
+            title = "Gérer les Sets (Aperçu)",
             canNavigateBack = true,
-            onNavigateBack = {}, // No-op for preview.
+            onNavigateBack = {},
             floatingActionButton = {
-                FloatingActionButton(onClick = {}) { // No-op FAB for preview.
+                FloatingActionButton(onClick = {}) {
                     Icon(Icons.Filled.Add, contentDescription = "Créer un set")
                 }
             }
@@ -248,10 +208,10 @@ fun DiceSetManagementScreenPreview() {
                     .padding(horizontal = 8.dp, vertical = 8.dp),
                 contentPadding = PaddingValues(bottom = 80.dp)
             ) {
-                items(previewSets, key = { it.id }) { diceSet ->
+                items(previewSets, key = { it.id }, contentType = { "dice_set" }) { diceSet ->
                     DiceSetItemCard(
                         diceSet = diceSet,
-                        onLaunch = { }, // No-op actions for preview.
+                        onLaunch = { },
                         onToggleFavorite = { },
                         onEdit = { },
                         onDelete = { },
@@ -262,39 +222,3 @@ fun DiceSetManagementScreenPreview() {
         }
     }
 }
-
-/**
- * Preview composable for the [DiceSetManagementScreen] in its empty state.
- * This preview displays the screen when no dice sets are available.
- */
-@Preview(showBackground = true, name = "DiceSetManagementScreen - Empty")
-@Composable
-fun DiceSetManagementScreenEmptyPreview() {
-    DivinationAppTheme {
-        AppScaffold(
-            title = "Gérer les Sets (Vide - Aperçu)",
-            canNavigateBack = true,
-            onNavigateBack = {},
-            floatingActionButton = {
-                FloatingActionButton(onClick = {}) {
-                    Icon(Icons.Filled.Add, contentDescription = "Créer un set")
-                }
-            }
-        ) { paddingValues ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text(
-                    stringResource(id = R.string.dice_set_no_sets_available),
-                    color = MaterialTheme.colorScheme.primary // MODIFIÉ (Aussi dans le preview pour cohérence)
-                )
-            }
-        }
-    }
-}
-

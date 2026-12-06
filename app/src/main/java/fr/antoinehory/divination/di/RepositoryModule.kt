@@ -1,0 +1,36 @@
+package fr.antoinehory.divination.di
+
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import fr.antoinehory.divination.data.repository.LaunchLogRepository
+import fr.antoinehory.divination.data.repository.LaunchLogRepositoryImpl
+import fr.antoinehory.divination.data.repository.UserPreferencesRepository
+import fr.antoinehory.divination.data.repository.UserPreferencesRepositoryImpl
+import fr.antoinehory.divination.ui.common.AndroidStringProvider
+import fr.antoinehory.divination.ui.common.StringProvider
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+
+    @Binds
+    @Singleton
+    abstract fun bindLaunchLogRepository(
+        launchLogRepositoryImpl: LaunchLogRepositoryImpl
+    ): LaunchLogRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindUserPreferencesRepository(
+        userPreferencesRepositoryImpl: UserPreferencesRepositoryImpl
+    ): UserPreferencesRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindStringProvider(
+        androidStringProvider: AndroidStringProvider
+    ): StringProvider
+}

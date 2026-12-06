@@ -1,41 +1,43 @@
 [versions]
 # Gradle et Kotlin
-agp = "8.12.0"  # Version corrigée
-kotlin = "2.2.0"
-ksp = "2.2.0-2.0.2"
-composeCompilerArtifactVersion = "1.5.14"
+agp = "8.12.0"
+kotlin = "2.2.10"
+ksp = "2.3.13"
 
 # Jetpack Compose
-composeBom = "2024.05.00"
+composeBom = "2026.02.01"
 
 # AndroidX Core & Activity
-coreKtx = "1.13.1"
-activityKtx = "1.9.0"
-activityComposeVersion = "1.9.0"
+coreKtx = "1.17.0"
+coreSplashscreen = "1.2.0"
+activityKtx = "1.11.0"
+activityCompose = "1.11.0"
 
 # AndroidX Lifecycle
-lifecycleVersion = "2.8.0"
+lifecycle = "2.9.4"
 
 # AndroidX Navigation
-navigationCompose = "2.7.7"
+navigationCompose = "2.9.7"
 
 # AndroidX Room
-room = "2.7.2"
+room = "2.8.5"
+
+# Dagger Hilt
+hilt = "2.57"
+hiltNavigationCompose = "1.3.0"
 
 # AndroidX DataStore
-datastorePreferences = "1.1.1"
+datastorePreferences = "1.2.0"
 
 # Bibliothèques UI XML
-appcompat = "1.6.1"
-material = "1.12.0"
-
-# Bibliothèque Vico
-vico = "2.1.3"
+appcompat = "1.7.1"
+material = "1.13.0"
 
 # Tests
 junit = "4.13.2"
-androidxJunit = "1.1.5"
-espressoCore = "3.5.1"
+androidxJunit = "1.3.0"
+espressoCore = "3.7.0"
+coroutinesTest = "1.10.2"
 
 [libraries]
 # Jetpack Compose (utilise le BOM)
@@ -47,17 +49,17 @@ androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "u
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
-androidx-compose-compiler-artifact = { group = "androidx.compose.compiler", name = "compiler", version.ref = "composeCompilerArtifactVersion" }
 
 # AndroidX Core & Activity
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
-androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityComposeVersion" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 
 # AndroidX Lifecycle
-androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycleVersion" }
-androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleVersion" }
-androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleVersion" }
+androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
 
 # AndroidX Navigation
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
@@ -67,6 +69,7 @@ androidx-material-icons-extended = { group = "androidx.compose.material", name =
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+androidx-room-testing = { group = "androidx.room", name = "room-testing", version.ref = "room" }
 
 # AndroidX DataStore
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
@@ -75,15 +78,20 @@ androidx-datastore-preferences = { module = "androidx.datastore:datastore-prefer
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 
-vico-compose-m3 = { group = "com.patrykandpatrick.vico", name = "compose-m3", version.ref = "vico" }
+# Dagger Hilt
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
+androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
 
 # Tests
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxJunit" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 google-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+dagger-hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }

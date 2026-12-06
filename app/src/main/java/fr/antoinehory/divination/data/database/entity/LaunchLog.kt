@@ -1,6 +1,7 @@
 package fr.antoinehory.divination.data.database.entity
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import fr.antoinehory.divination.data.model.GameType
 import java.util.Date
@@ -16,7 +17,10 @@ import java.util.Date
  * @property timestamp The [Date] and time when the game play event occurred.
  *                     Defaults to the current date and time when the log is created.
  */
-@Entity(tableName = "launch_logs")
+@Entity(
+    tableName = "launch_logs",
+    indices = [Index(value = ["gameType"])]
+)
 data class LaunchLog(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,

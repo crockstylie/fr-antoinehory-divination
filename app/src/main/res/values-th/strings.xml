@@ -210,4 +210,11 @@
     <string name="stats_dice_set_usage_title">การใช้ชุดลูกเต๋า</string>
     <string name="stats_results_distribution_title">การกระจายผลลัพธ์</string>
     <string name="stats_unknown_dice_set">ชุดที่ไม่รู้จัก</string>
+    <string name="error_max_dice_count_exceeded">จำนวนลูกเต๋าทั้งหมดในชุดต้องไม่เกิน %1$d ลูก</string>
+    <string name="info_version_fmt">เวอร์ชัน %1$s (บิลด์ %2$d)</string>
+    <string name="github_profile">โปรไฟล์ GitHub</string>
+    <string name="info_playstore_btn">แอปเพิ่มเติมจาก Crock</string>
+    <string name="info_rate_btn">ให้คะแนนแอปนี้</string>
+    <string name="info_privacy_title">ความเป็นส่วนตัว</string>
+    <string name="info_privacy_body">Oraknium ทำงานแบบออฟไลน์ 100% ชุดลูกเต๋า สถิติ และการตั้งค่าของคุณจะถูกเก็บไว้ในเครื่องของคุณเท่านั้น ไม่มีการรวบรวม ติดตาม หรือแชร์ข้อมูลส่วนบุคคลกับบุคคลที่สาม</string>
 </resources>

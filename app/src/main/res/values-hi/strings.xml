@@ -206,4 +206,11 @@
     <string name="stats_dice_set_usage_title">डाइस सेट का उपयोग</string>
     <string name="stats_results_distribution_title">परिणाम वितरण</string>
     <string name="stats_unknown_dice_set">अज्ञात सेट</string>
+    <string name="error_max_dice_count_exceeded">सेट में कुल पासों की संख्या %1$d से अधिक नहीं हो सकती।</string>
+    <string name="info_version_fmt">संस्करण %1$s (बिल्ड %2$d)</string>
+    <string name="github_profile">GitHub प्रोफ़ाइल</string>
+    <string name="info_playstore_btn">Crock के अन्य ऐप्स</string>
+    <string name="info_rate_btn">इस ऐप को रेट करें</string>
+    <string name="info_privacy_title">गोपनीयता</string>
+    <string name="info_privacy_body">Oraknium 100% ऑफ़लाइन काम करता है। आपके डाइस सेट, आँकड़े और प्राथमिकताएँ आपके डिवाइस पर ही स्थानीय रूप से संग्रहीत रहती हैं। कोई भी व्यक्तिगत डेटा एकत्र, ट्रैक या तीसरे पक्ष के साथ साझा नहीं किया जाता है।</string>
 </resources>

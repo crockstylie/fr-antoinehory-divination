@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -52,7 +52,7 @@ fun interface LogResultFormatter {
  */
 @Composable
 fun defaultLogResultFormatter(): LogResultFormatter {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     return LogResultFormatter { logResult, gameType ->
         when (gameType) {
             GameType.DICE_ROLL -> {
@@ -66,14 +66,13 @@ fun defaultLogResultFormatter(): LogResultFormatter {
                 }
             }
             GameType.MAGIC_EIGHT_BALL -> {
-                val resources = context.resources
                 val index = logResult.toIntOrNull()
                 if (index != null) {
                     val possibleAnswers = resources.getStringArray(R.array.magic_ball_possible_answers)
                     possibleAnswers.getOrNull(index) ?: logResult
                 } else if (logResult == "FALLBACK") {
                     val fallbackDisplay = resources.getString(R.string.magic_ball_default_answer_if_empty)
-                    if (fallbackDisplay.isNotBlank()) fallbackDisplay else context.getString(R.string.stats_fallback_answer_display)
+                    if (fallbackDisplay.isNotBlank()) fallbackDisplay else resources.getString(R.string.stats_fallback_answer_display)
                 } else {
                     logResult
                 }

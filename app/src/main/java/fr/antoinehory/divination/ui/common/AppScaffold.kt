@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
@@ -20,18 +19,8 @@ import fr.antoinehory.divination.ui.theme.OrakniumGold
  *
  * This composable provides a consistent layout structure including a top app bar,
  * optional navigation icon, actions, bottom bar, and floating action button.
- * It also handles window insets for edge-to-edge display.
- *
- * @param title The title displayed in the [TopAppBar].
- * @param canNavigateBack Boolean indicating if the back navigation icon should be shown.
- * @param onNavigateBack Lambda function to be invoked when the navigation icon is clicked.
- * @param actions A composable lambda defining actions to be displayed in the [TopAppBar].
- *                Defaults to an empty composable.
- * @param bottomBar A composable lambda for the bottom bar content. Defaults to an empty composable.
- * @param floatingActionButton A composable lambda for the floating action button.
- *                             Defaults to an empty composable.
- * @param content A composable lambda that receives [PaddingValues] and defines the main content
- *                of the screen within the scaffold.
+ * It applies [WindowInsets.safeDrawing] via `contentWindowInsets` so the background
+ * extends cleanly behind system bars in edge-to-edge mode.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,9 +34,8 @@ fun AppScaffold(
     content: @Composable (PaddingValues) -> Unit
 ) {
     Scaffold(
-        modifier = Modifier
-            .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.safeDrawing), // Applies padding for system bars
+        modifier = Modifier.fillMaxSize(),
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             TopAppBar(
                 title = { Text(text = title, color = MaterialTheme.colorScheme.onBackground) },
@@ -57,7 +45,7 @@ fun AppScaffold(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                 contentDescription = stringResource(id = R.string.navigation_back_description),
-                                tint = OrakniumGold // Custom tint for the navigation icon
+                                tint = OrakniumGold
                             )
                         }
                     }
@@ -66,7 +54,7 @@ fun AppScaffold(
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
                     titleContentColor = MaterialTheme.colorScheme.onBackground,
-                    navigationIconContentColor = OrakniumGold // Ensures consistent color for navigation icon
+                    navigationIconContentColor = OrakniumGold
                 )
             )
         },

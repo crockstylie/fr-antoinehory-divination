@@ -1,0 +1,93 @@
+<en-US>
+Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
+• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
+• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
+• Safer Room database migrations preserving all stats & dice sets.
+• Updated Info screen & translations across 34 languages.
+</en-US>
+<en-AU>
+Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
+• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
+• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
+• Safer Room database migrations preserving all stats & dice sets.
+• Updated Info screen & translations across 34 languages.
+</en-AU>
+<en-CA>
+Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
+• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
+• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
+• Safer Room database migrations preserving all stats & dice sets.
+• Updated Info screen & translations across 34 languages.
+</en-CA>
+<en-GB>
+Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
+• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
+• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
+• Safer Room database migrations preserving all stats & dice sets.
+• Updated Info screen & translations across 34 languages.
+</en-GB>
+<en-IN>
+Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
+• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
+• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
+• Safer Room database migrations preserving all stats & dice sets.
+• Updated Info screen & translations across 34 languages.
+</en-IN>
+<en-SG>
+Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
+• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
+• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
+• Safer Room database migrations preserving all stats & dice sets.
+• Updated Info screen & translations across 34 languages.
+</en-SG>
+<en-ZA>
+Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
+• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
+• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
+• Safer Room database migrations preserving all stats & dice sets.
+• Updated Info screen & translations across 34 languages.
+</en-ZA>
+<es-419>
+Oraknium 2.6.0 — Android 16 (API 36), Fiabilidad y Pulido:
+• Compatibilidad actualizada con Android 16 (API 36), pantalla completa Edge-to-Edge y Splash Screen.
+• Sensores optimizados en primer plano y animaciones más fluidas en los 4 minijuegos.
+• Migraciones seguras de Room y traducciones completadas en 34 idiomas.
+</es-419>
+<es-ES>
+Oraknium 2.6.0 — Android 16 (API 36), Fiabilidad y Pulido:
+• Compatibilidad actualizada con Android 16 (API 36), pantalla completa Edge-to-Edge y Splash Screen.
+• Sensores optimizados en primer plano y animaciones más fluidas en los 4 minijuegos.
+• Migraciones seguras de Room y traducciones completadas en 34 idiomas.
+</es-ES>
+<es-US>
+Oraknium 2.6.0 — Android 16 (API 36), Fiabilidad y Pulido:
+• Compatibilidad actualizada con Android 16 (API 36), pantalla completa Edge-to-Edge y Splash Screen.
+• Sensores optimizados en primer plano y animaciones más fluidas en los 4 minijuegos.
+• Migraciones seguras de Room y traducciones completadas en 34 idiomas.
+</es-US>
+<fr-CA>
+Oraknium 2.6.0 — Android 16 (API 36), Fiabilité & Finitions :
+• Mise à niveau vers Android 16 (API 36), Edge-to-Edge intégral et Splash Screen natif.
+• Gestion optimisée des capteurs (secousse active uniquement à l'écran) et fluidité Compose améliorée.
+• Migrations Room non-destructives préservant historique et sets de dés.
+• Écran Infos mis à jour et traductions complétées sur 34 langues.
+</fr-CA>
+<fr-FR>
+Oraknium 2.6.0 — Android 16 (API 36), Fiabilité & Finitions :
+• Mise à niveau vers Android 16 (API 36), Edge-to-Edge intégral et Splash Screen natif.
+• Gestion optimisée des capteurs (secousse active uniquement à l'écran) et fluidité Compose améliorée.
+• Migrations Room non-destructives préservant historique et sets de dés.
+• Écran Infos mis à jour et traductions complétées sur 34 langues.
+</fr-FR>
+<pt-BR>
+Oraknium 2.6.0 — Android 16 (API 36), Fiabilidade e Acabamento:
+• Suporte atualizado para Android 16 (API 36), Edge-to-Edge completo e Splash Screen nativo.
+• Sensores otimizados em primeiro plano e animações mais fluidas nos 4 minijogos.
+• Migrações Room seguras e traduções completas em 34 idiomas.
+</pt-BR>
+<pt-PT>
+Oraknium 2.6.0 — Android 16 (API 36), Fiabilidade e Acabamento:
+• Suporte atualizado para Android 16 (API 36), Edge-to-Edge completo e Splash Screen nativo.
+• Sensores otimizados em primeiro plano e animações mais fluidas nos 4 minijogos.
+• Migrações Room seguras e traduções completas em 34 idiomas.
+</pt-PT>

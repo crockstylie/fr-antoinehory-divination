@@ -4,6 +4,8 @@ import fr.antoinehory.divination.data.model.DiceConfig
 import fr.antoinehory.divination.data.model.DiceSet
 import fr.antoinehory.divination.data.model.DiceType
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.domain.entropy.FallbackEntropyCollector
+import fr.antoinehory.divination.domain.model.EntropyTrigger
 import fr.antoinehory.divination.domain.usecase.GetCoinFlipResultUseCase
 import fr.antoinehory.divination.domain.usecase.GetRpsOutcomeUseCase
 import fr.antoinehory.divination.domain.usecase.PickMagicBallAnswerUseCase
@@ -29,7 +31,7 @@ class GameViewModelsTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     @Test
-    fun coinFlipViewModel_flipUpdatesStateAndLogsResult() = runTest {
+    fun coinFlipViewModel_flipUpdatesStateAndLogsResultAndEntropy() = runTest {
         val repo = FakeLaunchLogRepository()
         val vm = CoinFlipViewModel(
             stringProvider = FakeStringProvider(),
@@ -39,11 +41,16 @@ class GameViewModelsTest {
             random = Random(42)
         )
 
-        vm.performCoinFlip()
+        vm.performCoinFlip(EntropyTrigger(touchX = 120f, touchY = 340f, pressDurationMs = 35L))
 
         val state = vm.uiState.value
         assertFalse(state.isFlipping)
         assertNotNull(state.coinFace)
+        assertNotNull(state.lastEntropySnapshot)
+        assertEquals(120f, state.lastEntropySnapshot?.touchX)
+        assertEquals(340f, state.lastEntropySnapshot?.touchY)
+        assertEquals(35L, state.lastEntropySnapshot?.pressDurationMs)
+        assertEquals(1, state.flipTrigger)
         assertEquals(1, repo.currentLogs.size)
         assertEquals(GameType.COIN_FLIP, repo.currentLogs.first().gameType)
         assertEquals(state.coinFace!!.name, repo.currentLogs.first().result)
@@ -51,7 +58,7 @@ class GameViewModelsTest {
     }
 
     @Test
-    fun magicBallViewModel_predictionAvoidsImmediateRepeatAndLogsResult() = runTest {
+    fun magicBallViewModel_predictionAvoidsImmediateRepeatAndCapturesEntropy() = runTest {
         val repo = FakeLaunchLogRepository()
         val vm = MagicBallViewModel(
             stringProvider = FakeStringProvider(listOf("Yes", "No")),
@@ -61,20 +68,23 @@ class GameViewModelsTest {
             random = Random(12)
         )
 
-        vm.getNewPrediction()
+        vm.getNewPrediction(EntropyTrigger(triggeredByShake = true))
         val first = vm.uiState.value.responseText
         assertTrue(first == "Yes" || first == "No")
+        assertTrue(vm.uiState.value.lastEntropySnapshot?.triggeredByShake == true)
 
-        vm.getNewPrediction()
+        vm.getNewPrediction(EntropyTrigger(touchX = 50f, touchY = 90f, pressDurationMs = 19L))
         val second = vm.uiState.value.responseText
         assertTrue(second == "Yes" || second == "No")
         assertFalse(first == second)
+        assertEquals(2, vm.uiState.value.predictionTrigger)
+        assertEquals(2, vm.uiState.value.lastEntropySnapshot?.rollCounter)
         assertEquals(2, repo.currentLogs.size)
         assertEquals(GameType.MAGIC_EIGHT_BALL, repo.currentLogs.first().gameType)
     }
 
     @Test
-    fun rockPaperScissorsViewModel_playUpdatesOutcomeAndLogsResult() = runTest {
+    fun rockPaperScissorsViewModel_playUpdatesOutcomeAndLogsResultAndEntropy() = runTest {
         val repo = FakeLaunchLogRepository()
         val vm = RockPaperScissorsViewModel(
             stringProvider = FakeStringProvider(),
@@ -84,18 +94,20 @@ class GameViewModelsTest {
             random = Random(9)
         )
 
-        vm.playGame()
+        vm.playGame(EntropyTrigger(touchX = 210f, touchY = 515f, pressDurationMs = 28L))
 
         val state = vm.uiState.value
         assertFalse(state.isProcessing)
         assertNotNull(state.rpsOutcome)
+        assertNotNull(state.lastEntropySnapshot)
+        assertEquals(1, state.playTrigger)
         assertEquals(1, repo.currentLogs.size)
         assertEquals(GameType.ROCK_PAPER_SCISSORS, repo.currentLogs.first().gameType)
         assertEquals(state.rpsOutcome!!.name, repo.currentLogs.first().result)
     }
 
     @Test
-    fun diceRollViewModel_rollLockRerollUnlockAndClear() = runTest {
+    fun diceRollViewModel_rollLockRerollUnlockAndClearWithEntropy() = runTest {
         val repo = FakeLaunchLogRepository()
         val activeSet = DiceSet(
             id = 1L,
@@ -110,24 +122,29 @@ class GameViewModelsTest {
             userPreferencesRepository = prefs,
             diceSetDao = dao,
             rollDiceSetUseCase = RollDiceSetUseCase(),
+            entropyCollector = FallbackEntropyCollector(),
             rollAnimationDelayMs = 0L,
-            random = Random(101)
+            randomOverride = null
         )
 
         assertEquals(activeSet, vm.activeDiceSet.value)
 
-        vm.performRoll()
+        vm.performRoll(EntropyTrigger(touchX = 300f, touchY = 400f, pressDurationMs = 55L))
         assertEquals(2, vm.diceResults.value.size)
         val firstDieInitialValue = vm.diceResults.value[0].value
         assertEquals(vm.diceResults.value.sumOf { it.value }, vm.totalRollValue.value)
+        assertNotNull(vm.lastEntropySnapshot.value)
+        assertEquals(1, vm.rollTrigger.value)
         assertEquals(1, repo.currentLogs.size)
 
         vm.toggleLockState(0)
         assertTrue(vm.diceResults.value[0].isLocked)
 
-        vm.performRoll()
+        vm.performRoll(EntropyTrigger(triggeredByShake = true))
         assertEquals(firstDieInitialValue, vm.diceResults.value[0].value)
         assertTrue(vm.diceResults.value[0].isLocked)
+        assertEquals(2, vm.rollTrigger.value)
+        assertTrue(vm.lastEntropySnapshot.value?.triggeredByShake == true)
         assertEquals(2, repo.currentLogs.size)
 
         vm.unlockAllDice()

@@ -200,4 +200,22 @@
     <string name="info_rate_btn">Avaliar este app</string>
     <string name="info_privacy_title">Privacidade</string>
     <string name="info_privacy_body">O Oraknium funciona 100% offline. Seus conjuntos de dados, estatísticas e preferências permanecem armazenados localmente no dispositivo. Nenhum dado pessoal é coletado, rastreado ou compartilhado com terceiros.</string>
+    <string name="entropy_dialog_title">Rastro de Entropia de Hardware</string>
+    <string name="entropy_dialog_subtitle">Este sorteio foi forjado via SHA-256 a partir de sinais físicos e temporais capturados no momento exato:</string>
+    <string name="entropy_draw_counter_fmt">Sorteio #%1$d</string>
+    <string name="entropy_gyro_label">Giroscópio</string>
+    <string name="entropy_accel_label">Acelerômetro</string>
+    <string name="entropy_timing_label">Relógio nano</string>
+    <string name="entropy_trigger_label">Gatilho</string>
+    <string name="entropy_salt_label">Sal CSPRNG</string>
+    <string name="entropy_seed_label">Semente de 64 bits</string>
+    <string name="entropy_sensor_unavailable">Sensor ausente (fallback de software)</string>
+    <string name="entropy_trigger_shake">Agitação física</string>
+    <string name="entropy_trigger_tap_fmt">Toque (%1$.0f, %2$.0f) px • %3$d ms</string>
+    <string name="entropy_close_btn">Fechar</string>
+    <string name="menu_tagline">Oráculo Místico de Bolso</string>
+    <string name="menu_subtitle_magic_ball">20 respostas arcanas</string>
+    <string name="menu_subtitle_coin_flip">Cara ou Coroa</string>
+    <string name="menu_subtitle_rps">Pedra, Papel e Tesoura</string>
+    <string name="menu_subtitle_dice_roll">D2 a D20 • Conjuntos próprios</string>
 </resources>

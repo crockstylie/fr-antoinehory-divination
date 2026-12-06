@@ -1,0 +1,75 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle violet aura behind the arcane crest (centered in 66x66 safe zone) -->
+    <path android:pathData="M54,22 A32,32 0 1,1 53.99,22 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="54"
+                android:gradientRadius="32"
+                android:startColor="#885823A8"
+                android:endColor="#00170630" />
+        </aapt:attr>
+    </path>
+
+    <!-- Outer astrolabe golden ring -->
+    <path
+        android:pathData="M54,25 A29,29 0 1,1 53.99,25 Z"
+        android:strokeWidth="2.2"
+        android:strokeColor="#FFFFC947" />
+
+    <!-- Inner dashed-style orbital ring -->
+    <path
+        android:pathData="M54,30.5 A23.5,23.5 0 1,1 53.99,30.5 Z"
+        android:strokeWidth="1.0"
+        android:strokeColor="#99FFE38A" />
+
+    <!-- Polyhedral D20-inspired outer hexagon crystal -->
+    <path
+        android:pathData="M54,32 L73,43 L73,65 L54,76 L35,65 L35,43 Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FFFFE38A">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="35"
+                android:startY="32"
+                android:endX="73"
+                android:endY="76"
+                android:startColor="#FF3D1775"
+                android:endColor="#FF1A0736" />
+        </aapt:attr>
+    </path>
+
+    <!-- Facet geometry inside hexagon -->
+    <path
+        android:pathData="M54,32 L54,43 L73,43 M54,43 L35,43 M54,43 L68,62 L54,76 L40,62 Z M68,62 L73,65 M40,62 L35,65 M73,43 L68,62 M35,43 L40,62"
+        android:strokeWidth="1.1"
+        android:strokeColor="#88FFC947" />
+
+    <!-- Central 4-point arcane star / oracle spark -->
+    <path
+        android:pathData="M54,44 L57.2,51.8 L65,55 L57.2,58.2 L54,66 L50.8,58.2 L43,55 L50.8,51.8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="43"
+                android:startY="44"
+                android:endX="65"
+                android:endY="66"
+                android:startColor="#FFFFF0B0"
+                android:endColor="#FFFFB820" />
+        </aapt:attr>
+    </path>
+
+    <!-- Four cardinal starlight dots on astrolabe ring -->
+    <path
+        android:pathData="M54,23.2 A1.8,1.8 0 1,1 53.99,23.2 Z M54,81.2 A1.8,1.8 0 1,1 53.99,81.2 Z M25,52.2 A1.8,1.8 0 1,1 24.99,52.2 Z M83,52.2 A1.8,1.8 0 1,1 82.99,52.2 Z"
+        android:fillColor="#FFFFE38A" />
+</vector>

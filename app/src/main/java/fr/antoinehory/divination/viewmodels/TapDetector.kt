@@ -21,8 +21,18 @@ class TapDetector @Inject constructor() {
 
     val interactionDetected: SharedFlow<InteractionEvent> = _interactionDetected.asSharedFlow()
 
-    fun onScreenTapped() {
-        _interactionDetected.tryEmit(TapEvent)
+    fun onScreenTapped(
+        touchX: Float = 0f,
+        touchY: Float = 0f,
+        pressDurationMs: Long = 0L
+    ) {
+        _interactionDetected.tryEmit(
+            TapEvent(
+                touchX = touchX,
+                touchY = touchY,
+                pressDurationMs = pressDurationMs
+            )
+        )
     }
 
     fun completeInteractionProcessing() {

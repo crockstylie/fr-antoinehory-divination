@@ -54,13 +54,12 @@ Need a quick answer, a fair coin toss, or custom RPG dice sets on the go? Orakni
 • Zero ads, zero tracking, zero internet permission required: every roll and dice set stays strictly on your device.
 ```
 
-### Release Notes (`v2.6.0 / Build 10`) *(342 / 500 characters)*
+### Release Notes (`v2.6.0 / Build 10`) *(356 / 500 characters)*
 ```text
-Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
-• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
-• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
-• Safer Room database migrations preserving all stats & dice sets.
-• Updated Info screen & translations across 34 languages.
+Oraknium 2.6.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
+• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
+• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
+• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
 ```
 
 ---
@@ -99,13 +98,12 @@ Besoin d'une réponse rapide, d'un tirage au sort équitable ou de lancer vos se
 • Zéro pub, zéro traceur, aucune connexion requise : toutes vos données restent exclusivement sur votre appareil.
 ```
 
-### Notes de version (`v2.6.0 / Build 10`) *(369 / 500 caractères)*
+### Notes de version (`v2.6.0 / Build 10`) *(368 / 500 caractères)*
 ```text
-Oraknium 2.6.0 — Android 16 (API 36), Fiabilité & Finitions :
-• Mise à niveau vers Android 16 (API 36), Edge-to-Edge intégral et Splash Screen natif.
-• Gestion optimisée des capteurs (secousse active uniquement à l'écran) et fluidité Compose améliorée.
-• Migrations Room non-destructives préservant historique et sets de dés.
-• Écran Infos mis à jour et traductions complétées sur 34 langues.
+Oraknium 2.6.0 — Android 16 (API 36), Refonte Graphique & Entropie SHA-256 :
+• Nouveau thème Mystic Arcana : Boule Magique Canvas, dés polyédriques (D2-D20), pièce 3D, graphiques et icône repensés.
+• Aléa hybride capteurs + SHA-256 avec pastille d'inspection sur les 4 mini-jeux.
+• Target SDK 36, Edge-to-Edge intégral, Splash Screen, migrations Room sûres et 34 langues.
 ```
 
 ---
@@ -122,12 +120,12 @@ Oraknium
 Oráculo de bolsillo offline: Bola Mágica, Moneda, PPT y Sets de dados propios.
 ```
 
-### Notes de version (`v2.6.0 / Build 10`) *(330 / 500 caracteres)*
+### Notes de version (`v2.6.0 / Build 10`) *(363 / 500 caracteres)*
 ```text
-Oraknium 2.6.0 — Android 16 (API 36), Fiabilidad y Pulido:
-• Compatibilidad actualizada con Android 16 (API 36), pantalla completa Edge-to-Edge y Splash Screen.
-• Sensores optimizados en primer plano y animaciones más fluidas en los 4 minijuegos.
-• Migraciones seguras de Room y traducciones completadas en 34 idiomas.
+Oraknium 2.6.0 — Android 16 (API 36), Diseño Mystic Arcana y RNG SHA-256:
+• Rediseño completo Mystic Arcana: Bola 8 en Canvas, dados poliédricos (D2–D20), moneda 3D, gráficos e icono.
+• Aleatoriedad híbrida con sensores y SHA-256 e insignia de semilla verificable en los 4 juegos.
+• Target SDK 36, Edge-to-Edge, Splash Screen, migraciones Room seguras y 34 idiomas.
 ```
 
 ---
@@ -144,10 +142,10 @@ Oraknium
 Oráculo de bolso offline: Bola Mágica, Cara/Coroa, Jokenpô e Sets de dados.
 ```
 
-### Notes de version (`v2.6.0 / Build 10`) *(323 / 500 caracteres)*
+### Notes de version (`v2.6.0 / Build 10`) *(359 / 500 caracteres)*
 ```text
-Oraknium 2.6.0 — Android 16 (API 36), Fiabilidade e Acabamento:
-• Suporte atualizado para Android 16 (API 36), Edge-to-Edge completo e Splash Screen nativo.
-• Sensores otimizados em primeiro plano e animações mais fluidas nos 4 minijogos.
-• Migrações Room seguras e traduções completas em 34 idiomas.
+Oraknium 2.6.0 — Android 16 (API 36), Visual Mystic Arcana e RNG SHA-256:
+• Novo visual Mystic Arcana: Bola Mágica em Canvas, dados poliédricos (D2–D20), moeda 3D, gráficos e ícone.
+• Aleatoriedade híbrida com sensores e SHA-256 com selo de semente verificável nos 4 jogos.
+• Target SDK 36, Edge-to-Edge, Splash Screen, migrações Room seguras e 34 idiomas.
 ```

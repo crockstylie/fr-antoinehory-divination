@@ -6,22 +6,30 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 /**
- * Defines the dark color scheme for the Oraknium theme.
+ * Defines the dark color scheme for the Oraknium Mystic Arcana theme.
  */
 private val OrakniumDarkColorScheme = darkColorScheme(
     primary = OrakniumGold,
-    onPrimary = Color.Black,
-    secondary = OrakniumGold,
-    onSecondary = Color.Black,
-    tertiary = OrakniumGold,
-    onTertiary = Color.Black,
+    onPrimary = Color(0xFF1A0A00),
+    primaryContainer = OrakniumSurfaceElevated,
+    onPrimaryContainer = OrakniumGoldBright,
+    secondary = OrakniumCyan,
+    onSecondary = Color(0xFF001F24),
+    secondaryContainer = OrakniumSurface,
+    onSecondaryContainer = OrakniumTextSecondary,
+    tertiary = OrakniumEmerald,
+    onTertiary = Color(0xFF002112),
     background = OrakniumBackground,
-    onBackground = OrakniumGold,
+    onBackground = OrakniumTextPrimary,
     surface = OrakniumSurface,
-    onSurface = OrakniumGold,
-    outline = OrakniumGold,
-    error = Color(0xFFCF6679),
-    onError = Color(0xFF000000)
+    onSurface = OrakniumTextPrimary,
+    surfaceVariant = OrakniumSurfaceElevated,
+    onSurfaceVariant = OrakniumTextSecondary,
+    surfaceContainerHigh = OrakniumSurfaceElevated,
+    outline = OrakniumGold.copy(alpha = 0.55f),
+    outlineVariant = OrakniumDarkGold.copy(alpha = 0.45f),
+    error = OrakniumError,
+    onError = Color(0xFF1A0005)
 )
 
 /**

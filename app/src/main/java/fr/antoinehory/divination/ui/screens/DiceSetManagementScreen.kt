@@ -1,18 +1,33 @@
 package fr.antoinehory.divination.ui.screens
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.*
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -24,6 +39,10 @@ import fr.antoinehory.divination.data.model.DiceType
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.DiceSetItemCard
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
+import fr.antoinehory.divination.ui.theme.OrakniumGold
+import fr.antoinehory.divination.ui.theme.OrakniumSurfaceElevated
+import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
+import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
 import fr.antoinehory.divination.viewmodels.DiceSetViewModel
 
 /**
@@ -47,7 +66,12 @@ fun DiceSetManagementScreen(
         canNavigateBack = true,
         onNavigateBack = onNavigateBack,
         floatingActionButton = {
-            FloatingActionButton(onClick = onNavigateToCreateSet) {
+            FloatingActionButton(
+                onClick = onNavigateToCreateSet,
+                shape = CircleShape,
+                containerColor = OrakniumGold,
+                contentColor = Color(0xFF1A0A00)
+            ) {
                 Icon(Icons.Filled.Add, contentDescription = stringResource(id = R.string.dice_set_create_new_set_desc))
             }
         }
@@ -64,7 +88,8 @@ fun DiceSetManagementScreen(
             ) {
                 Text(
                     stringResource(id = R.string.dice_set_no_sets_available),
-                    color = MaterialTheme.colorScheme.primary
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = OrakniumTextSecondary
                 )
             }
         } else {
@@ -74,10 +99,10 @@ fun DiceSetManagementScreen(
                     .fillMaxSize()
                     .consumeWindowInsets(paddingValues),
                 contentPadding = PaddingValues(
-                    start = 8.dp + paddingValues.calculateStartPadding(layoutDirection),
-                    top = 8.dp + paddingValues.calculateTopPadding(),
-                    end = 8.dp + paddingValues.calculateEndPadding(layoutDirection),
-                    bottom = 80.dp + paddingValues.calculateBottomPadding()
+                    start = 14.dp + paddingValues.calculateStartPadding(layoutDirection),
+                    top = 12.dp + paddingValues.calculateTopPadding(),
+                    end = 14.dp + paddingValues.calculateEndPadding(layoutDirection),
+                    bottom = 88.dp + paddingValues.calculateBottomPadding()
                 )
             ) {
                 items(
@@ -100,16 +125,17 @@ fun DiceSetManagementScreen(
         diceSetToDeleteConfirm?.let { setToBeDeleted ->
             AlertDialog(
                 onDismissRequest = { diceSetViewModel.cancelDeleteConfirmation() },
-                title = { Text(stringResource(R.string.delete_dice_set_confirmation_title)) },
-                text = { Text(stringResource(R.string.delete_dice_set_confirmation_message, setToBeDeleted.name)) },
+                containerColor = OrakniumSurfaceElevated,
+                title = { Text(stringResource(R.string.delete_dice_set_confirmation_title), color = OrakniumGold) },
+                text = { Text(stringResource(R.string.delete_dice_set_confirmation_message, setToBeDeleted.name), color = OrakniumTextPrimary) },
                 confirmButton = {
-                    Button(onClick = { diceSetViewModel.deleteDiceSet(setToBeDeleted) }) {
-                        Text(stringResource(R.string.confirm_delete))
+                    TextButton(onClick = { diceSetViewModel.deleteDiceSet(setToBeDeleted) }) {
+                        Text(stringResource(R.string.confirm_delete), color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
                     }
                 },
                 dismissButton = {
-                    Button(onClick = { diceSetViewModel.cancelDeleteConfirmation() }) {
-                        Text(stringResource(R.string.cancel))
+                    TextButton(onClick = { diceSetViewModel.cancelDeleteConfirmation() }) {
+                        Text(stringResource(R.string.cancel), color = OrakniumGold)
                     }
                 }
             )
@@ -121,16 +147,17 @@ fun DiceSetManagementScreen(
             }
             AlertDialog(
                 onDismissRequest = { diceSetViewModel.cancelCopyConfirmation() },
-                title = { Text(stringResource(R.string.copy_dice_set_confirmation_title)) },
-                text = { Text(stringResource(R.string.copy_dice_set_confirmation_message, setToBeCopied.name, diceConfigsString)) },
+                containerColor = OrakniumSurfaceElevated,
+                title = { Text(stringResource(R.string.copy_dice_set_confirmation_title), color = OrakniumGold) },
+                text = { Text(stringResource(R.string.copy_dice_set_confirmation_message, setToBeCopied.name, diceConfigsString), color = OrakniumTextPrimary) },
                 confirmButton = {
-                    Button(onClick = { diceSetViewModel.confirmAndCopyDiceSet(setToBeCopied) }) {
-                        Text(stringResource(R.string.confirm_copy))
+                    TextButton(onClick = { diceSetViewModel.confirmAndCopyDiceSet(setToBeCopied) }) {
+                        Text(stringResource(R.string.confirm_copy), color = OrakniumGold, fontWeight = FontWeight.Bold)
                     }
                 },
                 dismissButton = {
-                    Button(onClick = { diceSetViewModel.cancelCopyConfirmation() }) {
-                        Text(stringResource(R.string.cancel))
+                    TextButton(onClick = { diceSetViewModel.cancelCopyConfirmation() }) {
+                        Text(stringResource(R.string.cancel), color = OrakniumTextSecondary)
                     }
                 }
             )
@@ -139,28 +166,30 @@ fun DiceSetManagementScreen(
         diceSetToSetActiveConfirm?.let { setToBeActivated ->
             AlertDialog(
                 onDismissRequest = { diceSetViewModel.cancelSetActiveConfirmation() },
-                title = { Text(stringResource(R.string.set_active_dice_set_confirmation_title)) },
+                containerColor = OrakniumSurfaceElevated,
+                title = { Text(stringResource(R.string.set_active_dice_set_confirmation_title), color = OrakniumGold) },
                 text = {
                     Text(
                         stringResource(
                             R.string.set_active_dice_set_confirmation_message,
                             setToBeActivated.name
-                        )
+                        ),
+                        color = OrakniumTextPrimary
                     )
                 },
                 confirmButton = {
-                    Button(
+                    TextButton(
                         onClick = {
                             diceSetViewModel.confirmSetActiveDiceSet(setToBeActivated)
                             onLaunchSet(setToBeActivated)
                         }
                     ) {
-                        Text(stringResource(R.string.confirm_set_active))
+                        Text(stringResource(R.string.confirm_set_active), color = OrakniumGold, fontWeight = FontWeight.Bold)
                     }
                 },
                 dismissButton = {
-                    Button(onClick = { diceSetViewModel.cancelSetActiveConfirmation() }) {
-                        Text(stringResource(R.string.cancel))
+                    TextButton(onClick = { diceSetViewModel.cancelSetActiveConfirmation() }) {
+                        Text(stringResource(R.string.cancel), color = OrakniumTextSecondary)
                     }
                 }
             )

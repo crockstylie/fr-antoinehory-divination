@@ -213,4 +213,22 @@
     <string name="info_rate_btn">Valorar esta app</string>
     <string name="info_privacy_title">Privacidad</string>
     <string name="info_privacy_body" formatted="false">Oraknium funciona 100 % sin conexión. Tus conjuntos de dados, estadísticas y preferencias permanecen almacenados localmente en tu dispositivo. No se recopilan, rastrean ni comparten datos personales con terceros.</string>
+    <string name="entropy_dialog_title">Traza de Entropía Hardware</string>
+    <string name="entropy_dialog_subtitle">Esta tirada se generó mediante SHA-256 a partir de señales físicas y temporales capturadas en el instante exacto:</string>
+    <string name="entropy_draw_counter_fmt">Tirada #%1$d</string>
+    <string name="entropy_gyro_label">Giroscopio</string>
+    <string name="entropy_accel_label">Acelerómetro</string>
+    <string name="entropy_timing_label">Reloj nano</string>
+    <string name="entropy_trigger_label">Activación</string>
+    <string name="entropy_salt_label">Sal CSPRNG</string>
+    <string name="entropy_seed_label">Semilla de 64 bits</string>
+    <string name="entropy_sensor_unavailable">Sensor ausente (respaldo de software)</string>
+    <string name="entropy_trigger_shake">Agitación física</string>
+    <string name="entropy_trigger_tap_fmt">Toque (%1$.0f, %2$.0f) px • %3$d ms</string>
+    <string name="entropy_close_btn">Cerrar</string>
+    <string name="menu_tagline">Oráculo Místico de Bolsillo</string>
+    <string name="menu_subtitle_magic_ball">20 respuestas arcanas</string>
+    <string name="menu_subtitle_coin_flip">Cara o Cruz</string>
+    <string name="menu_subtitle_rps">Piedra, Papel o Tijera</string>
+    <string name="menu_subtitle_dice_roll">D2 a D20 • Conjuntos propios</string>
 </resources>

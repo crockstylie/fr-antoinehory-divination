@@ -1,63 +1,55 @@
 package fr.antoinehory.divination.ui.common
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.ui.theme.OrakniumGold
+import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
+import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
 import fr.antoinehory.divination.viewmodels.RPSOutcome
 
 /**
  * A functional interface for formatting a game log result string based on the game type.
- * Implementations should provide a composable function that takes the raw log result and game type
- * and returns a localized, user-friendly string representation.
  */
 fun interface LogResultFormatter {
-    /**
-     * Formats the raw game log result into a displayable string.
-     *
-     * @param logResult The raw result string from the [LaunchLog].
-     * @param gameType The [GameType] of the game associated with the log.
-     * @return A [String] formatted for display in the UI. This string may be localized.
-     */
     @Composable
     fun format(logResult: String, gameType: GameType): String
 }
 
 /**
  * Provides a default implementation of [LogResultFormatter].
- * This composable function localizes and formats game results for known [GameType]s:
- * - [GameType.DICE_ROLL]: Returns the result as is.
- * - [GameType.COIN_FLIP]: Translates "HEADS" and "TAILS" to localized strings.
- * - [GameType.MAGIC_EIGHT_BALL]: Looks up the answer from `R.array.magic_ball_possible_answers`
- *   if the result is an index, or uses a fallback string for "FALLBACK".
- * - [GameType.ROCK_PAPER_SCISSORS]: Translates "ROCK", "PAPER", "SCISSORS" to localized strings.
- * - Other game types: Returns the result as is.
- *
- * @return An instance of [LogResultFormatter] with default formatting logic.
  */
 @Composable
 fun defaultLogResultFormatter(): LogResultFormatter {
     val resources = LocalResources.current
     return LogResultFormatter { logResult, gameType ->
         when (gameType) {
-            GameType.DICE_ROLL -> {
-                logResult
-            }
+            GameType.DICE_ROLL -> logResult
             GameType.COIN_FLIP -> {
                 when (logResult) {
                     "HEADS" -> stringResource(id = R.string.coin_flip_result_heads)
@@ -85,22 +77,13 @@ fun defaultLogResultFormatter(): LogResultFormatter {
                     else -> logResult
                 }
             }
-            else -> logResult // Includes GameType.DICE_SET if it exists
+            else -> logResult
         }
     }
 }
 
 /**
- * A composable function that displays a list of recent game logs for a specific game type.
- * It applies a visual effect where older logs are smaller and more transparent.
- * If the list of recent logs is empty, this composable will not render any visible output
- * other than what its parent might render.
- *
- * @param recentLogs A list of [LaunchLog] objects representing recent game plays, ordered by recency.
- * @param gameType The [GameType] for which the logs are being displayed. This is used by the [logResultFormatter].
- * @param modifier [Modifier] to be applied to the Column containing the logs. Defaults to [Modifier].
- * @param logResultFormatter An instance of [LogResultFormatter] used to format the result string of each log.
- *                           Defaults to [defaultLogResultFormatter].
+ * Displays a compact mystic card of recent game activity with subtle opacity fading for older draws.
  */
 @Composable
 fun GameHistoryDisplay(
@@ -109,43 +92,57 @@ fun GameHistoryDisplay(
     modifier: Modifier = Modifier,
     logResultFormatter: LogResultFormatter = defaultLogResultFormatter()
 ) {
-    if (recentLogs.isNotEmpty()) {
-        Spacer(modifier = Modifier.height(16.dp))
+    if (recentLogs.isEmpty()) return
+
+    Spacer(modifier = Modifier.height(16.dp))
+    MysticCard(
+        modifier = modifier.fillMaxWidth(),
+        cornerRadius = 18.dp,
+        borderColor = OrakniumGold.copy(alpha = 0.24f),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp)
+    ) {
         Text(
             text = stringResource(id = R.string.recent_activity_title),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(bottom = 8.dp).fillMaxWidth(),
-            textAlign = TextAlign.Center
+            style = MaterialTheme.typography.titleSmall,
+            color = OrakniumGold,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 10.dp)
         )
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = modifier.fillMaxWidth()
-        ) {
-            // Ensure at least 1 to avoid division by zero or NaN issues with very small lists.
-            val maxLogsForStyleEffect = recentLogs.size.coerceAtLeast(1)
 
+        val maxLogsForStyleEffect = recentLogs.size.coerceAtLeast(1)
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             recentLogs.forEachIndexed { index, log ->
                 val resultDisplay = logResultFormatter.format(log.result, gameType)
+                val itemAlpha = 1.0f - (index.toFloat() / maxLogsForStyleEffect.toFloat() * 0.58f).coerceIn(0f, 0.65f)
 
-                // Calculate alpha: fades out towards the end of the list.
-                // Max reduction of 0.7f, so last item will be 0.3f alpha if list is long enough.
-                // Clamped between 0f (fully transparent) and 0.8f (max transparency effect).
-                val itemAlpha = 1.0f - (index.toFloat() / maxLogsForStyleEffect.toFloat() * 0.7f).coerceIn(0f, 0.8f)
-
-                // Calculate size: reduces font size for older items.
-                // Max reduction of 10sp. Minimum size around 10sp if list is long.
-                val itemSize = ((20 - (index * 1.0f).coerceAtMost(10.0f))).sp
-
-                Text(
-                    text = resultDisplay,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = itemSize),
-                    textAlign = TextAlign.Center,
+                Row(
                     modifier = Modifier
-                        .alpha(itemAlpha)
-                        .padding(vertical = 10.dp) // Maintain consistent vertical spacing
-                )
+                        .fillMaxWidth()
+                        .alpha(itemAlpha),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .clip(CircleShape)
+                            .background(if (index == 0) OrakniumGold else OrakniumTextSecondary.copy(alpha = 0.6f))
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = resultDisplay,
+                        style = if (index == 0) MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium)
+                        else MaterialTheme.typography.bodySmall,
+                        color = if (index == 0) OrakniumTextPrimary else OrakniumTextSecondary,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
             }
         }
     }
 }
-

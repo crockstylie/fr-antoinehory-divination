@@ -1,20 +1,33 @@
 package fr.antoinehory.divination.viewmodels
 
-/**
- * Represents a generic user interaction event within the application.
- * This sealed interface serves as a base for specific interaction types
- * that can be observed and reacted to by ViewModels or UI components.
- */
-interface InteractionEvent
+import fr.antoinehory.divination.domain.model.EntropyTrigger
 
 /**
- * Represents a shake gesture detected by the device.
- * This event is typically emitted when the user shakes the device.
+ * Represents a user interaction event within the application.
  */
-object ShakeEvent : InteractionEvent
+sealed interface InteractionEvent {
+    fun toEntropyTrigger(): EntropyTrigger
+}
 
 /**
- * Represents a tap gesture on the screen.
- * This event is typically emitted when the user taps on a designated area or component.
+ * Represents a shake gesture detected by the device's accelerometer.
  */
-object TapEvent : InteractionEvent
+data object ShakeEvent : InteractionEvent {
+    override fun toEntropyTrigger(): EntropyTrigger = EntropyTrigger(triggeredByShake = true)
+}
+
+/**
+ * Represents a tap gesture on the screen, carrying touch coordinates and press duration for SHA-256 entropy.
+ */
+data class TapEvent(
+    val touchX: Float = 0f,
+    val touchY: Float = 0f,
+    val pressDurationMs: Long = 0L
+) : InteractionEvent {
+    override fun toEntropyTrigger(): EntropyTrigger = EntropyTrigger(
+        touchX = touchX,
+        touchY = touchY,
+        pressDurationMs = pressDurationMs,
+        triggeredByShake = false
+    )
+}

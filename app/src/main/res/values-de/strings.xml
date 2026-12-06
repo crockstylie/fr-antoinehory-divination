@@ -213,5 +213,23 @@
     <string name="info_rate_btn">App bewerten</string>
     <string name="info_privacy_title">Datenschutz</string>
     <string name="info_privacy_body">Oraknium funktioniert zu 100 % offline. Ihre Würfelsets, Statistiken und Einstellungen bleiben lokal auf Ihrem Gerät gespeichert. Es werden keine personenbezogenen Daten erhoben, verfolgt oder an Dritte weitergegeben.</string>
+    <string name="entropy_dialog_title">Hardware-Entropie-Protokoll</string>
+    <string name="entropy_dialog_subtitle">Dieser Zug wurde per SHA-256 aus physischen und zeitlichen Signalen genau im Moment der Auslösung erzeugt:</string>
+    <string name="entropy_draw_counter_fmt">Zug #%1$d</string>
+    <string name="entropy_gyro_label">Gyroskop</string>
+    <string name="entropy_accel_label">Beschleunigungssensor</string>
+    <string name="entropy_timing_label">Nano-Uhr</string>
+    <string name="entropy_trigger_label">Auslöser</string>
+    <string name="entropy_salt_label">CSPRNG-Salt</string>
+    <string name="entropy_seed_label">64-Bit-Seed</string>
+    <string name="entropy_sensor_unavailable">Sensor fehlt (Software-Fallback)</string>
+    <string name="entropy_trigger_shake">Physisches Schütteln</string>
+    <string name="entropy_trigger_tap_fmt">Tippen (%1$.0f, %2$.0f) px • %3$d ms</string>
+    <string name="entropy_close_btn">Schließen</string>
+    <string name="menu_tagline">Mystisches Taschen-Orakel</string>
+    <string name="menu_subtitle_magic_ball">20 arkane Antworten</string>
+    <string name="menu_subtitle_coin_flip">Kopf oder Zahl</string>
+    <string name="menu_subtitle_rps">Schere, Stein, Papier</string>
+    <string name="menu_subtitle_dice_roll">W2 bis W20 • Eigene Sets</string>
 </resources>
 

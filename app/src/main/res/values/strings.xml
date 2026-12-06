@@ -191,4 +191,23 @@
     <string name="info_rate_btn">Rate this app</string>
     <string name="info_privacy_title">Privacy</string>
     <string name="info_privacy_body" formatted="false">Oraknium runs 100% offline. Your dice sets, statistics, and preferences remain stored locally on your device. No personal data is collected, tracked, or shared with third parties.</string>
+    <string name="entropy_badge_prefix" translatable="false">SHA-256</string>
+    <string name="entropy_dialog_title">Hardware Entropy Trace</string>
+    <string name="entropy_dialog_subtitle">This draw was forged via SHA-256 from physical and temporal signals captured at the exact moment of action:</string>
+    <string name="entropy_draw_counter_fmt">Draw #%1$d</string>
+    <string name="entropy_gyro_label">Gyroscope</string>
+    <string name="entropy_accel_label">Accelerometer</string>
+    <string name="entropy_timing_label">Nano Clock</string>
+    <string name="entropy_trigger_label">Trigger</string>
+    <string name="entropy_salt_label">CSPRNG Salt</string>
+    <string name="entropy_seed_label">64-bit Seed</string>
+    <string name="entropy_sensor_unavailable">Sensor absent (software fallback)</string>
+    <string name="entropy_trigger_shake">Physical shake</string>
+    <string name="entropy_trigger_tap_fmt">Tap (%1$.0f, %2$.0f) px • %3$d ms</string>
+    <string name="entropy_close_btn">Close</string>
+    <string name="menu_tagline">Mystic Pocket Oracle</string>
+    <string name="menu_subtitle_magic_ball">20 arcane answers</string>
+    <string name="menu_subtitle_coin_flip">Heads or Tails</string>
+    <string name="menu_subtitle_rps">Rock, Paper, Scissors</string>
+    <string name="menu_subtitle_dice_roll">D2 to D20 • Custom sets</string>
 </resources>

@@ -7,20 +7,27 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.*
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.ui.theme.OrakniumGold
 
 /**
- * A reusable scaffold composable for application screens.
- *
- * This composable provides a consistent layout structure including a top app bar,
- * optional navigation icon, actions, bottom bar, and floating action button.
- * It applies [WindowInsets.safeDrawing] via `contentWindowInsets` so the background
- * extends cleanly behind system bars in edge-to-edge mode.
+ * A reusable scaffold composable for application screens rendered over [MysticBackdrop].
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -33,37 +40,53 @@ fun AppScaffold(
     floatingActionButton: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit
 ) {
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = {
-            TopAppBar(
-                title = { Text(text = title, color = MaterialTheme.colorScheme.onBackground) },
-                navigationIcon = {
-                    if (canNavigateBack) {
-                        IconButton(onClick = onNavigateBack) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(id = R.string.navigation_back_description),
-                                tint = OrakniumGold
+    MysticBackdrop(modifier = Modifier.fillMaxSize()) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            contentWindowInsets = WindowInsets.safeDrawing,
+            containerColor = Color.Transparent,
+            topBar = {
+                androidx.compose.foundation.layout.Column {
+                    CenterAlignedTopAppBar(
+                        title = {
+                            Text(
+                                text = title,
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                color = OrakniumGold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
-                        }
-                    }
-                },
-                actions = actions,
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
-                    titleContentColor = MaterialTheme.colorScheme.onBackground,
-                    navigationIconContentColor = OrakniumGold
-                )
-            )
-        },
-        bottomBar = bottomBar,
-        floatingActionButton = floatingActionButton,
-        containerColor = MaterialTheme.colorScheme.background // Sets the background color of the scaffold body
-    ) { innerPadding ->
-        // The main content of the screen is placed here, respecting the inner padding
-        // provided by the Scaffold (e.g., for top app bar, bottom bar).
-        content(innerPadding)
+                        },
+                        navigationIcon = {
+                            if (canNavigateBack) {
+                                IconButton(onClick = onNavigateBack) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                        contentDescription = stringResource(id = R.string.navigation_back_description),
+                                        tint = OrakniumGold
+                                    )
+                                }
+                            }
+                        },
+                        actions = actions,
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = Color.Transparent,
+                            titleContentColor = OrakniumGold,
+                            navigationIconContentColor = OrakniumGold,
+                            actionIconContentColor = OrakniumGold
+                        )
+                    )
+                    HorizontalDivider(
+                        color = OrakniumGold.copy(alpha = 0.16f),
+                        thickness = 1.dp
+                    )
+                }
+            },
+            bottomBar = bottomBar,
+            floatingActionButton = floatingActionButton
+        ) { innerPadding ->
+            content(innerPadding)
+        }
     }
 }

@@ -7,12 +7,32 @@ import android.net.Uri
 import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -29,7 +49,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.ui.common.AppScaffold
+import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
+import fr.antoinehory.divination.ui.theme.OrakniumGold
+import fr.antoinehory.divination.ui.theme.OrakniumSurfaceElevated
+import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
+import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
 
 /**
  * Composable screen displaying application version, developer information, social links,
@@ -52,25 +77,28 @@ fun InfoScreen(onNavigateBack: () -> Unit) {
                 .padding(paddingValues)
                 .consumeWindowInsets(paddingValues)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 24.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_launcher_foreground_mystic),
+                contentDescription = null,
+                modifier = Modifier.size(84.dp)
+            )
+
             Text(
-                text = stringResource(R.string.mes_informations_personnelles),
+                text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onBackground,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 20.dp, bottom = 8.dp)
+                color = OrakniumGold,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
             )
 
             Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
-                modifier = Modifier.padding(bottom = 12.dp)
+                shape = RoundedCornerShape(50),
+                color = OrakniumSurfaceElevated,
+                border = BorderStroke(1.dp, OrakniumGold.copy(alpha = 0.45f)),
+                modifier = Modifier.padding(top = 6.dp, bottom = 18.dp)
             ) {
                 Text(
                     text = stringResource(
@@ -79,17 +107,39 @@ fun InfoScreen(onNavigateBack: () -> Unit) {
                         versionInfo.second
                     ),
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    color = OrakniumGold,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
                 )
             }
 
-            InfoItemColumn(label = stringResource(R.string.d_veloppeur), value = "Antoine Crock HORY")
-            InfoItemColumn(label = stringResource(R.string.site_web), value = "antoinehory.fr", isLink = true, linkUri = "https://antoinehory.fr")
-            InfoItemColumn(label = stringResource(R.string.email), value = "contact@antoinehory.fr", isLink = true, linkUri = "mailto:contact@antoinehory.fr")
-            InfoItemColumn(label = stringResource(R.string.donate), value = "paypal.me/kuroku", isLink = true, linkUri = "https://paypal.me/kuroku")
+            MysticCard(
+                modifier = Modifier
+                    .widthIn(max = 520.dp)
+                    .fillMaxWidth(),
+                cornerRadius = 20.dp,
+                contentPadding = PaddingValues(18.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.mes_informations_personnelles),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = OrakniumGold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 10.dp)
+                )
 
-            Spacer(modifier = Modifier.height(16.dp))
+                InfoItemColumn(label = stringResource(R.string.d_veloppeur), value = "Antoine Crock HORY")
+                HorizontalDivider(color = OrakniumGold.copy(alpha = 0.14f))
+                InfoItemColumn(label = stringResource(R.string.site_web), value = "antoinehory.fr", isLink = true, linkUri = "https://antoinehory.fr")
+                HorizontalDivider(color = OrakniumGold.copy(alpha = 0.14f))
+                InfoItemColumn(label = stringResource(R.string.email), value = "contact@antoinehory.fr", isLink = true, linkUri = "mailto:contact@antoinehory.fr")
+                HorizontalDivider(color = OrakniumGold.copy(alpha = 0.14f))
+                InfoItemColumn(label = stringResource(R.string.donate), value = "paypal.me/kuroku", isLink = true, linkUri = "https://paypal.me/kuroku")
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
 
             Row(
                 modifier = Modifier
@@ -105,12 +155,14 @@ fun InfoScreen(onNavigateBack: () -> Unit) {
                             fallback = "https://play.google.com/store/search?q=pub:Crock&c=apps"
                         )
                     },
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    shape = RoundedCornerShape(50),
+                    border = BorderStroke(1.dp, OrakniumGold.copy(alpha = 0.55f)),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(
                         text = stringResource(R.string.info_playstore_btn),
                         style = MaterialTheme.typography.labelMedium,
+                        color = OrakniumGold,
                         textAlign = TextAlign.Center
                     )
                 }
@@ -123,100 +175,106 @@ fun InfoScreen(onNavigateBack: () -> Unit) {
                             fallback = "https://play.google.com/store/apps/details?id=$pkg"
                         )
                     },
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    shape = RoundedCornerShape(50),
+                    border = BorderStroke(1.dp, OrakniumGold.copy(alpha = 0.55f)),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(
                         text = stringResource(R.string.info_rate_btn),
                         style = MaterialTheme.typography.labelMedium,
+                        color = OrakniumGold,
                         textAlign = TextAlign.Center
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(18.dp))
 
-            Text(
-                text = stringResource(R.string.retrouvez_moi_sur),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onBackground,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 12.dp)
-            )
-
-            FlowRow(
+            MysticCard(
                 modifier = Modifier
                     .widthIn(max = 520.dp)
                     .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                cornerRadius = 20.dp,
+                contentPadding = PaddingValues(16.dp)
             ) {
-                SocialMediaIcon(
-                    iconResId = R.drawable.ic_linkedin_logo,
-                    contentDescription = stringResource(R.string.linkedin_profile),
-                    url = "https://www.linkedin.com/in/antoinehory/"
+                Text(
+                    text = stringResource(R.string.retrouvez_moi_sur),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = OrakniumGold,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 10.dp)
                 )
-                SocialMediaIcon(
-                    iconResId = R.drawable.ic_github_logo,
-                    contentDescription = stringResource(R.string.github_profile),
-                    url = "https://github.com/crockstylie/fr-antoinehory-divination"
-                )
-                SocialMediaIcon(
-                    iconResId = R.drawable.ic_behance_logo,
-                    contentDescription = stringResource(R.string.behance_profile),
-                    url = "https://www.behance.net/antoine-hory"
-                )
-                SocialMediaIcon(
-                    iconResId = R.drawable.ic_instagram_logo,
-                    contentDescription = stringResource(R.string.instagram_profile),
-                    url = "https://www.instagram.com/antoine.hory.web/"
-                )
-                SocialMediaIcon(
-                    iconResId = R.drawable.ic_facebook_logo,
-                    contentDescription = stringResource(R.string.facebook_profile),
-                    url = "https://www.facebook.com/antoinehory/"
-                )
-                SocialMediaIcon(
-                    iconResId = R.drawable.ic_spotify_logo,
-                    contentDescription = stringResource(R.string.spotify_profile),
-                    url = "https://open.spotify.com/user/crockstylie"
-                )
-                SocialMediaIcon(
-                    iconResId = R.drawable.ic_steam_logo,
-                    contentDescription = stringResource(R.string.steam_profile),
-                    url = "https://steamcommunity.com/id/crockstylie/"
-                )
-            }
 
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Surface(
-                modifier = Modifier
-                    .widthIn(max = 520.dp)
-                    .fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f))
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(
-                        text = stringResource(R.string.info_privacy_title),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
+                    SocialMediaIcon(
+                        iconResId = R.drawable.ic_linkedin_logo,
+                        contentDescription = stringResource(R.string.linkedin_profile),
+                        url = "https://www.linkedin.com/in/antoinehory/"
                     )
-                    Text(
-                        text = stringResource(R.string.info_privacy_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface
+                    SocialMediaIcon(
+                        iconResId = R.drawable.ic_github_logo,
+                        contentDescription = stringResource(R.string.github_profile),
+                        url = "https://github.com/crockstylie/fr-antoinehory-divination"
+                    )
+                    SocialMediaIcon(
+                        iconResId = R.drawable.ic_behance_logo,
+                        contentDescription = stringResource(R.string.behance_profile),
+                        url = "https://www.behance.net/antoine-hory"
+                    )
+                    SocialMediaIcon(
+                        iconResId = R.drawable.ic_instagram_logo,
+                        contentDescription = stringResource(R.string.instagram_profile),
+                        url = "https://www.instagram.com/antoine.hory.web/"
+                    )
+                    SocialMediaIcon(
+                        iconResId = R.drawable.ic_facebook_logo,
+                        contentDescription = stringResource(R.string.facebook_profile),
+                        url = "https://www.facebook.com/antoinehory/"
+                    )
+                    SocialMediaIcon(
+                        iconResId = R.drawable.ic_spotify_logo,
+                        contentDescription = stringResource(R.string.spotify_profile),
+                        url = "https://open.spotify.com/user/crockstylie"
+                    )
+                    SocialMediaIcon(
+                        iconResId = R.drawable.ic_steam_logo,
+                        contentDescription = stringResource(R.string.steam_profile),
+                        url = "https://steamcommunity.com/id/crockstylie/"
                     )
                 }
             }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            MysticCard(
+                modifier = Modifier
+                    .widthIn(max = 520.dp)
+                    .fillMaxWidth(),
+                cornerRadius = 18.dp,
+                contentPadding = PaddingValues(16.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.info_privacy_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = OrakniumGold,
+                    modifier = Modifier.padding(bottom = 6.dp)
+                )
+                Text(
+                    text = stringResource(R.string.info_privacy_body),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = OrakniumTextSecondary
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
         }
     }
 }
@@ -235,22 +293,22 @@ fun InfoItemColumn(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 10.dp)
+            .padding(vertical = 8.dp)
     ) {
         Text(
-            text = "$label :",
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onBackground,
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = OrakniumTextSecondary,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(2.dp))
 
         if (isLink && linkUri != null) {
             Text(
                 text = value,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.bodyLarge,
+                color = OrakniumGold,
                 textDecoration = TextDecoration.Underline,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
@@ -260,8 +318,9 @@ fun InfoItemColumn(
         } else {
             Text(
                 text = value,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.bodyLarge,
+                color = OrakniumTextPrimary,
+                fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -285,7 +344,7 @@ fun SocialMediaIcon(
             painter = painterResource(id = iconResId),
             contentDescription = contentDescription,
             tint = Color.Unspecified,
-            modifier = Modifier.size(36.dp)
+            modifier = Modifier.size(34.dp)
         )
     }
 }

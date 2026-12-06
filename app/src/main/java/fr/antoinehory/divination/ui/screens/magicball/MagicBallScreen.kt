@@ -3,18 +3,33 @@ package fr.antoinehory.divination.ui.screens.magicball
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -29,8 +44,18 @@ import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
+import fr.antoinehory.divination.ui.common.EntropyBadgeChip
+import fr.antoinehory.divination.ui.common.EntropyTraceDialog
 import fr.antoinehory.divination.ui.common.GameHistoryDisplay
+import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.common.MysticStatusPill
+import fr.antoinehory.divination.ui.common.captureArenaTapEntropy
+import fr.antoinehory.divination.ui.components.MysticEightBallCanvas
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
+import fr.antoinehory.divination.ui.theme.OrakniumCyan
+import fr.antoinehory.divination.ui.theme.OrakniumGold
+import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
+import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
 import fr.antoinehory.divination.viewmodels.InteractionDetectViewModel
 import fr.antoinehory.divination.viewmodels.MagicBallViewModel
 
@@ -48,6 +73,7 @@ fun MagicBallScreen(
     val uiState by magicBallViewModel.uiState.collectAsStateWithLifecycle()
     val interactionPrefs by interactionViewModel.interactionPreferences.collectAsStateWithLifecycle()
     val isShakeAvailable by interactionViewModel.isShakeAvailable.collectAsStateWithLifecycle()
+    var showEntropyDialog by remember { mutableStateOf(false) }
 
     LifecycleResumeEffect(interactionViewModel) {
         interactionViewModel.setDetectionActive(true)
@@ -60,26 +86,39 @@ fun MagicBallScreen(
     val currentIsPredicting by rememberUpdatedState(uiState.isPredicting)
     LaunchedEffect(interactionViewModel, magicBallViewModel, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            interactionViewModel.interactionTriggered.collect {
+            interactionViewModel.interactionTriggered.collect { event ->
                 if (!currentIsPredicting) {
-                    magicBallViewModel.getNewPrediction()
+                    magicBallViewModel.getNewPrediction(event.toEntropyTrigger())
                 }
             }
         }
     }
 
     val textAlpha by animateFloatAsState(
-        targetValue = if (uiState.isPredicting) 0.6f else 1.0f,
-        animationSpec = tween(durationMillis = 300),
+        targetValue = if (uiState.isPredicting) 0.55f else 1.0f,
+        animationSpec = tween(durationMillis = 280),
         label = "textAlphaMagicBall"
     )
 
     val textColor by animateColorAsState(
-        targetValue = if (uiState.isPredicting) MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
-        else MaterialTheme.colorScheme.onBackground,
-        animationSpec = tween(durationMillis = 300),
+        targetValue = if (uiState.isPredicting) OrakniumTextSecondary else OrakniumTextPrimary,
+        animationSpec = tween(durationMillis = 280),
         label = "textColorMagicBall"
     )
+
+    val initialGenericMessage = stringResource(id = R.string.magic_ball_initial_prompt_generic)
+    val noShakeInteractionPossible =
+        interactionPrefs.activeInteractionMode == InteractionMode.SHAKE && !isShakeAvailable
+    val tapEnabled = !uiState.isPredicting && interactionPrefs.activeInteractionMode == InteractionMode.TAP
+
+    if (showEntropyDialog) {
+        uiState.lastEntropySnapshot?.let { snapshot ->
+            EntropyTraceDialog(
+                snapshot = snapshot,
+                onDismiss = { showEntropyDialog = false }
+            )
+        }
+    }
 
     AppScaffold(
         title = stringResource(id = R.string.magic_ball_screen_title),
@@ -98,49 +137,89 @@ fun MagicBallScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .captureArenaTapEntropy(enabled = tapEnabled) { x, y, durationMs ->
+                    interactionViewModel.userTappedScreen(
+                        touchX = x,
+                        touchY = y,
+                        pressDurationMs = durationMs
+                    )
+                }
                 .verticalScroll(rememberScrollState())
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    onClick = {
-                        if (!uiState.isPredicting && interactionPrefs.activeInteractionMode == InteractionMode.TAP) {
-                            interactionViewModel.userTappedScreen()
-                        }
-                    }
-                )
-                .padding(horizontal = 32.dp, vertical = 16.dp),
+                .padding(horizontal = 24.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
-                text = uiState.responseText,
-                style = MaterialTheme.typography.headlineMedium,
-                textAlign = TextAlign.Center,
-                color = textColor,
-                modifier = Modifier.graphicsLayer { alpha = textAlpha }
+            MysticStatusPill(
+                text = if (interactionPrefs.activeInteractionMode == InteractionMode.SHAKE && isShakeAvailable) {
+                    stringResource(id = R.string.settings_interaction_mode_shake)
+                } else {
+                    stringResource(id = R.string.settings_interaction_mode_tap)
+                },
+                icon = if (interactionPrefs.activeInteractionMode == InteractionMode.SHAKE && isShakeAvailable) {
+                    Icons.Outlined.Vibration
+                } else {
+                    Icons.Outlined.AutoAwesome
+                },
+                accentColor = if (interactionPrefs.activeInteractionMode == InteractionMode.SHAKE && isShakeAvailable) {
+                    OrakniumCyan
+                } else {
+                    OrakniumGold
+                }
             )
+
+            Spacer(modifier = Modifier.height(18.dp))
+
+            MysticEightBallCanvas(
+                isPredicting = uiState.isPredicting,
+                hasPrediction = uiState.lastEntropySnapshot != null,
+                predictionTrigger = uiState.predictionTrigger,
+                size = 224.dp
+            )
+
+            Spacer(modifier = Modifier.height(18.dp))
+
+            MysticCard(
+                modifier = Modifier.fillMaxWidth(),
+                cornerRadius = 22.dp,
+                borderColor = if (uiState.isPredicting) OrakniumCyan.copy(alpha = 0.5f) else OrakniumGold.copy(alpha = 0.45f),
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 18.dp)
+            ) {
+                Text(
+                    text = uiState.responseText,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center,
+                    color = textColor,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .graphicsLayer { alpha = textAlpha }
+                )
+            }
+
+            if (uiState.lastEntropySnapshot != null) {
+                Spacer(modifier = Modifier.height(12.dp))
+                EntropyBadgeChip(
+                    snapshot = uiState.lastEntropySnapshot,
+                    onClick = { showEntropyDialog = true }
+                )
+            }
+
+            if (noShakeInteractionPossible && uiState.responseText == initialGenericMessage) {
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = stringResource(id = R.string.magic_ball_no_interaction_method_active),
+                    style = MaterialTheme.typography.labelMedium,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
 
             GameHistoryDisplay(
                 recentLogs = uiState.recentLogs,
                 gameType = GameType.MAGIC_EIGHT_BALL
             )
 
-            val initialGenericMessage = stringResource(id = R.string.magic_ball_initial_prompt_generic)
-            val noShakeInteractionPossible =
-                interactionPrefs.activeInteractionMode == InteractionMode.SHAKE && !isShakeAvailable
-
-            if (noShakeInteractionPossible && uiState.responseText == initialGenericMessage) {
-                Spacer(modifier = Modifier.weight(1f))
-                Text(
-                    text = stringResource(id = R.string.magic_ball_no_interaction_method_active),
-                    style = MaterialTheme.typography.labelMedium,
-                    textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(bottom = 16.dp)
-                )
-            } else {
-                Spacer(modifier = Modifier.height(16.dp))
-            }
+            Spacer(modifier = Modifier.height(12.dp))
         }
     }
 }
@@ -149,6 +228,10 @@ fun MagicBallScreen(
 @Composable
 fun MagicBallScreenPreviewIdle() {
     DivinationAppTheme {
-        Text("MagicBallScreen Preview - ViewModel dependent")
+        MysticEightBallCanvas(
+            isPredicting = false,
+            hasPrediction = false,
+            predictionTrigger = 0
+        )
     }
 }

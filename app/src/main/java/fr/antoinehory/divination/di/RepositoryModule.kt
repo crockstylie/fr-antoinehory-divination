@@ -8,6 +8,8 @@ import fr.antoinehory.divination.data.repository.LaunchLogRepository
 import fr.antoinehory.divination.data.repository.LaunchLogRepositoryImpl
 import fr.antoinehory.divination.data.repository.UserPreferencesRepository
 import fr.antoinehory.divination.data.repository.UserPreferencesRepositoryImpl
+import fr.antoinehory.divination.data.sensors.SensorEntropyCollector
+import fr.antoinehory.divination.domain.entropy.EntropyCollector
 import fr.antoinehory.divination.ui.common.AndroidStringProvider
 import fr.antoinehory.divination.ui.common.StringProvider
 import javax.inject.Singleton
@@ -33,4 +35,10 @@ abstract class RepositoryModule {
     abstract fun bindStringProvider(
         androidStringProvider: AndroidStringProvider
     ): StringProvider
+
+    @Binds
+    @Singleton
+    abstract fun bindEntropyCollector(
+        sensorEntropyCollector: SensorEntropyCollector
+    ): EntropyCollector
 }

@@ -6,6 +6,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
+import fr.antoinehory.divination.domain.entropy.EntropyCollector
+import fr.antoinehory.divination.domain.entropy.FallbackEntropyCollector
+import fr.antoinehory.divination.domain.model.EntropyTrigger
 import fr.antoinehory.divination.domain.usecase.GetRpsOutcomeUseCase
 import fr.antoinehory.divination.ui.common.StringProvider
 import fr.antoinehory.divination.ui.screens.rps.RockPaperScissorsUiState
@@ -31,21 +34,39 @@ class RockPaperScissorsViewModel internal constructor(
     private val stringProvider: StringProvider,
     private val launchLogRepository: LaunchLogRepository,
     private val getRpsOutcomeUseCase: GetRpsOutcomeUseCase,
+    private val entropyCollector: EntropyCollector,
     private val processingDelayMs: Long,
-    private val random: Random
+    private val randomOverride: Random?
 ) : ViewModel() {
+
+    internal constructor(
+        stringProvider: StringProvider,
+        launchLogRepository: LaunchLogRepository,
+        getRpsOutcomeUseCase: GetRpsOutcomeUseCase,
+        processingDelayMs: Long,
+        random: Random
+    ) : this(
+        stringProvider = stringProvider,
+        launchLogRepository = launchLogRepository,
+        getRpsOutcomeUseCase = getRpsOutcomeUseCase,
+        entropyCollector = FallbackEntropyCollector(),
+        processingDelayMs = processingDelayMs,
+        randomOverride = random
+    )
 
     @Inject
     constructor(
         stringProvider: StringProvider,
         launchLogRepository: LaunchLogRepository,
-        getRpsOutcomeUseCase: GetRpsOutcomeUseCase
+        getRpsOutcomeUseCase: GetRpsOutcomeUseCase,
+        entropyCollector: EntropyCollector
     ) : this(
         stringProvider = stringProvider,
         launchLogRepository = launchLogRepository,
         getRpsOutcomeUseCase = getRpsOutcomeUseCase,
+        entropyCollector = entropyCollector,
         processingDelayMs = PROCESSING_DELAY_MS,
-        random = Random.Default
+        randomOverride = null
     )
 
     private val _uiState = MutableStateFlow(
@@ -56,7 +77,7 @@ class RockPaperScissorsViewModel internal constructor(
     val uiState: StateFlow<RockPaperScissorsUiState> = _uiState.asStateFlow()
 
     companion object {
-        internal const val PROCESSING_DELAY_MS = 700L
+        internal const val PROCESSING_DELAY_MS = 650L
         private const val MAX_RECENT_LOGS = 10
     }
 
@@ -69,7 +90,7 @@ class RockPaperScissorsViewModel internal constructor(
         }
     }
 
-    fun playGame() {
+    fun playGame(trigger: EntropyTrigger = EntropyTrigger()) {
         if (_uiState.value.isProcessing) return
 
         viewModelScope.launch {
@@ -77,14 +98,17 @@ class RockPaperScissorsViewModel internal constructor(
                 it.copy(
                     isProcessing = true,
                     currentMessage = stringProvider.getString(R.string.rps_processing_message),
-                    rpsOutcome = null
+                    rpsOutcome = null,
+                    playTrigger = it.playTrigger + 1
                 )
             }
+            val seedOutcome = entropyCollector.captureSeed(trigger)
             if (processingDelayMs > 0) {
                 delay(processingDelayMs)
             }
 
-            val outcome = getRpsOutcomeUseCase(random)
+            val effectiveRandom = randomOverride ?: seedOutcome.random
+            val outcome = getRpsOutcomeUseCase(effectiveRandom)
             val message = when (outcome) {
                 RPSOutcome.ROCK -> stringProvider.getString(R.string.rps_result_rock)
                 RPSOutcome.PAPER -> stringProvider.getString(R.string.rps_result_paper)
@@ -95,7 +119,8 @@ class RockPaperScissorsViewModel internal constructor(
                 it.copy(
                     isProcessing = false,
                     rpsOutcome = outcome,
-                    currentMessage = message
+                    currentMessage = message,
+                    lastEntropySnapshot = seedOutcome.snapshot
                 )
             }
 

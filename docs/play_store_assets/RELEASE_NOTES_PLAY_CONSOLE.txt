@@ -1,93 +1,84 @@
 <en-US>
-Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
-• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
-• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
-• Safer Room database migrations preserving all stats & dice sets.
-• Updated Info screen & translations across 34 languages.
+Oraknium 2.6.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
+• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
+• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
+• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
 </en-US>
 <en-AU>
-Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
-• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
-• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
-• Safer Room database migrations preserving all stats & dice sets.
-• Updated Info screen & translations across 34 languages.
+Oraknium 2.6.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
+• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
+• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
+• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
 </en-AU>
 <en-CA>
-Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
-• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
-• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
-• Safer Room database migrations preserving all stats & dice sets.
-• Updated Info screen & translations across 34 languages.
+Oraknium 2.6.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
+• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
+• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
+• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
 </en-CA>
 <en-GB>
-Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
-• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
-• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
-• Safer Room database migrations preserving all stats & dice sets.
-• Updated Info screen & translations across 34 languages.
+Oraknium 2.6.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
+• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
+• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
+• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
 </en-GB>
 <en-IN>
-Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
-• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
-• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
-• Safer Room database migrations preserving all stats & dice sets.
-• Updated Info screen & translations across 34 languages.
+Oraknium 2.6.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
+• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
+• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
+• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
 </en-IN>
 <en-SG>
-Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
-• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
-• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
-• Safer Room database migrations preserving all stats & dice sets.
-• Updated Info screen & translations across 34 languages.
+Oraknium 2.6.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
+• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
+• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
+• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
 </en-SG>
 <en-ZA>
-Oraknium 2.6.0 — Android 16 (API 36), Reliability & Polish:
-• Updated target SDK to Android 16 (API 36) with full Edge-to-Edge & Splash Screen support.
-• Improved sensor lifecycle handling and smoother animations across all 4 mini-games.
-• Safer Room database migrations preserving all stats & dice sets.
-• Updated Info screen & translations across 34 languages.
+Oraknium 2.6.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
+• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
+• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
+• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
 </en-ZA>
 <es-419>
-Oraknium 2.6.0 — Android 16 (API 36), Fiabilidad y Pulido:
-• Compatibilidad actualizada con Android 16 (API 36), pantalla completa Edge-to-Edge y Splash Screen.
-• Sensores optimizados en primer plano y animaciones más fluidas en los 4 minijuegos.
-• Migraciones seguras de Room y traducciones completadas en 34 idiomas.
+Oraknium 2.6.0 — Android 16 (API 36), Diseño Mystic Arcana y RNG SHA-256:
+• Rediseño completo Mystic Arcana: Bola 8 en Canvas, dados poliédricos (D2–D20), moneda 3D, gráficos e icono.
+• Aleatoriedad híbrida con sensores y SHA-256 e insignia de semilla verificable en los 4 juegos.
+• Target SDK 36, Edge-to-Edge, Splash Screen, migraciones Room seguras y 34 idiomas.
 </es-419>
 <es-ES>
-Oraknium 2.6.0 — Android 16 (API 36), Fiabilidad y Pulido:
-• Compatibilidad actualizada con Android 16 (API 36), pantalla completa Edge-to-Edge y Splash Screen.
-• Sensores optimizados en primer plano y animaciones más fluidas en los 4 minijuegos.
-• Migraciones seguras de Room y traducciones completadas en 34 idiomas.
+Oraknium 2.6.0 — Android 16 (API 36), Diseño Mystic Arcana y RNG SHA-256:
+• Rediseño completo Mystic Arcana: Bola 8 en Canvas, dados poliédricos (D2–D20), moneda 3D, gráficos e icono.
+• Aleatoriedad híbrida con sensores y SHA-256 e insignia de semilla verificable en los 4 juegos.
+• Target SDK 36, Edge-to-Edge, Splash Screen, migraciones Room seguras y 34 idiomas.
 </es-ES>
 <es-US>
-Oraknium 2.6.0 — Android 16 (API 36), Fiabilidad y Pulido:
-• Compatibilidad actualizada con Android 16 (API 36), pantalla completa Edge-to-Edge y Splash Screen.
-• Sensores optimizados en primer plano y animaciones más fluidas en los 4 minijuegos.
-• Migraciones seguras de Room y traducciones completadas en 34 idiomas.
+Oraknium 2.6.0 — Android 16 (API 36), Diseño Mystic Arcana y RNG SHA-256:
+• Rediseño completo Mystic Arcana: Bola 8 en Canvas, dados poliédricos (D2–D20), moneda 3D, gráficos e icono.
+• Aleatoriedad híbrida con sensores y SHA-256 e insignia de semilla verificable en los 4 juegos.
+• Target SDK 36, Edge-to-Edge, Splash Screen, migraciones Room seguras y 34 idiomas.
 </es-US>
 <fr-CA>
-Oraknium 2.6.0 — Android 16 (API 36), Fiabilité & Finitions :
-• Mise à niveau vers Android 16 (API 36), Edge-to-Edge intégral et Splash Screen natif.
-• Gestion optimisée des capteurs (secousse active uniquement à l'écran) et fluidité Compose améliorée.
-• Migrations Room non-destructives préservant historique et sets de dés.
-• Écran Infos mis à jour et traductions complétées sur 34 langues.
+Oraknium 2.6.0 — Android 16 (API 36), Refonte Graphique & Entropie SHA-256 :
+• Nouveau thème Mystic Arcana : Boule Magique Canvas, dés polyédriques (D2-D20), pièce 3D, graphiques et icône repensés.
+• Aléa hybride capteurs + SHA-256 avec pastille d'inspection sur les 4 mini-jeux.
+• Target SDK 36, Edge-to-Edge intégral, Splash Screen, migrations Room sûres et 34 langues.
 </fr-CA>
 <fr-FR>
-Oraknium 2.6.0 — Android 16 (API 36), Fiabilité & Finitions :
-• Mise à niveau vers Android 16 (API 36), Edge-to-Edge intégral et Splash Screen natif.
-• Gestion optimisée des capteurs (secousse active uniquement à l'écran) et fluidité Compose améliorée.
-• Migrations Room non-destructives préservant historique et sets de dés.
-• Écran Infos mis à jour et traductions complétées sur 34 langues.
+Oraknium 2.6.0 — Android 16 (API 36), Refonte Graphique & Entropie SHA-256 :
+• Nouveau thème Mystic Arcana : Boule Magique Canvas, dés polyédriques (D2-D20), pièce 3D, graphiques et icône repensés.
+• Aléa hybride capteurs + SHA-256 avec pastille d'inspection sur les 4 mini-jeux.
+• Target SDK 36, Edge-to-Edge intégral, Splash Screen, migrations Room sûres et 34 langues.
 </fr-FR>
 <pt-BR>
-Oraknium 2.6.0 — Android 16 (API 36), Fiabilidade e Acabamento:
-• Suporte atualizado para Android 16 (API 36), Edge-to-Edge completo e Splash Screen nativo.
-• Sensores otimizados em primeiro plano e animações mais fluidas nos 4 minijogos.
-• Migrações Room seguras e traduções completas em 34 idiomas.
+Oraknium 2.6.0 — Android 16 (API 36), Visual Mystic Arcana e RNG SHA-256:
+• Novo visual Mystic Arcana: Bola Mágica em Canvas, dados poliédricos (D2–D20), moeda 3D, gráficos e ícone.
+• Aleatoriedade híbrida com sensores e SHA-256 com selo de semente verificável nos 4 jogos.
+• Target SDK 36, Edge-to-Edge, Splash Screen, migrações Room seguras e 34 idiomas.
 </pt-BR>
 <pt-PT>
-Oraknium 2.6.0 — Android 16 (API 36), Fiabilidade e Acabamento:
-• Suporte atualizado para Android 16 (API 36), Edge-to-Edge completo e Splash Screen nativo.
-• Sensores otimizados em primeiro plano e animações mais fluidas nos 4 minijogos.
-• Migrações Room seguras e traduções completas em 34 idiomas.
+Oraknium 2.6.0 — Android 16 (API 36), Visual Mystic Arcana e RNG SHA-256:
+• Novo visual Mystic Arcana: Bola Mágica em Canvas, dados poliédricos (D2–D20), moeda 3D, gráficos e ícone.
+• Aleatoriedade híbrida com sensores e SHA-256 com selo de semente verificável nos 4 jogos.
+• Target SDK 36, Edge-to-Edge, Splash Screen, migrações Room seguras e 34 idiomas.
 </pt-PT>

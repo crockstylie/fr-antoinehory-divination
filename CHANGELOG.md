@@ -8,21 +8,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.6.0] - 2026-12-06
 
 ### Added
+- **Neon5K-Inspired Hybrid Hardware + SHA-256 Entropy RNG:**
+  - Added pure-Kotlin `EntropySnapshot` & `EntropySeedGenerator` (`domain/entropy/`) and lifecycle-scoped `SensorEntropyCollector` (`data/sensors/`) combining live gyroscope/accelerometer vectors, touch coordinates & duration (`captureArenaTapEntropy`), high-precision `System.nanoTime()` delta, draw counter, and `SecureRandom` salt into a `SHA-256` seed.
+  - Added interactive `SHA-256 #XXXXXX` badge and `EntropyTraceDialog` across all 4 mini-games (`MagicBallScreen`, `CoinFlipScreen`, `RockPaperScissorsScreen`, `DiceRollScreen`).
 - **Clean Architecture & Domain Use Cases:**
   - Extracted pure Kotlin use cases (`GetCoinFlipResultUseCase`, `GetRpsOutcomeUseCase`, `PickMagicBallAnswerUseCase`, `RollDiceSetUseCase`, `ComputeGameStatsUseCase`).
   - Added `StringProvider`, `AppDispatchers`, `RepositoryModule`, and explicit Room migrations (`MIGRATION_1_2`, `MIGRATION_2_3`) with `index_launch_logs_gameType`.
 - **Testing & Play Store Assets:**
-  - Added JVM unit test suite covering converters, repositories, domain use cases, and all ViewModels.
+  - Added JVM unit test suite covering converters, repositories, `EntropySeedGeneratorTest`, domain use cases, and all ViewModels (including `EntropySnapshot` propagation).
   - Added `AppDatabaseInstrumentedTest` covering Room DAOs and migrations `1 -> 2 -> 3`.
   - Added `PlayStoreAssetsGeneratorTest` (`-PgenerateStoreAssets=true`) producing `512x512` icon and `1024x500` feature graphic in `docs/play_store_assets/`.
 - **Documentation & Governance:**
-  - Added `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/CODING_STANDARDS.md`, `docs/DECISIONS.md`, `PLAY_STORE.md`, and `POLITIQUE_DE_CONFIDENTIALITE.md`.
+  - Added `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/CODING_STANDARDS.md`, `docs/DECISIONS.md` (ADR-001 to ADR-012), `PLAY_STORE.md`, and `POLITIQUE_DE_CONFIDENTIALITE.md`.
 
 ### Changed
+- **Mystic Arcana Visual Overhaul & Custom Canvas Artwork:**
+  - Redesigned the app palette (`#1A0736` / `#0D031F` cosmic backdrop, `#251146` amethyst cards, `#FFC947` celestial gold, `#4CD994` emerald, `#5CE1E6` cyan), fixed `Type.kt` (`bodyLarge` from `36.sp` to `16.sp`), and upgraded `Charts.kt` with high-contrast `OrakniumChartPalette`.
+  - Built cached `Canvas` visuals (`MysticEightBallCanvas`, polyhedral `OrakniumDiceCanvas` D2–D20 with D6 pips & lock glow, 3D `rotationY` coin flip, RPS arcane triad) and a new adaptive launcher icon foreground (`ic_launcher_foreground_mystic.xml`).
 - **Target API 36 & Dependency Stack:**
   - Updated `compileSdk` and `targetSdk` to `36` (Android 16), bumped `versionCode = 10` / `versionName = "2.6.0"`, upgraded Kotlin `2.2.10`, KSP2 `2.3.13`, Compose BOM `2026.02.01`, Room `2.8.5`, Lifecycle `2.9.4`, Navigation `2.9.7`, and Core Splashscreen `1.2.0`.
 - **Edge-to-Edge, Lifecycle & Compose Performance:**
-  - Added Android 12+ `installSplashScreen()`, full `enableEdgeToEdge` with `isNavigationBarContrastEnforced = false`, `WindowInsets.safeDrawing` + `consumeWindowInsets`, lifecycle-aware `ShakeDetector` (`RESUMED` only), `collectAsStateWithLifecycle()`, `graphicsLayer` animations, and zero-allocation Canvas/list optimizations.
+  - Added Android 12+ `installSplashScreen()`, full `enableEdgeToEdge` with `isNavigationBarContrastEnforced = false`, `WindowInsets.safeDrawing` + `consumeWindowInsets`, lifecycle-aware `ShakeDetector` (`RESUMED` only), `collectAsStateWithLifecycle()`, `graphicsLayer` animations, and zero-allocation Canvas/list optimizations (`Modifier.drawWithCache`).
 - **Info Screen & Localization:**
   - Aligned `InfoScreen` with dynamic version/build code, GitHub repository link, Play Store rate/more-apps buttons, and offline privacy card; completed translations across all 34 `values*/strings.xml` locales.
 

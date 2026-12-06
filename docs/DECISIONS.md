@@ -63,3 +63,27 @@
 - **Contexte** : Fournir des visuels Store prêts à l'emploi (`512x512` et `1024x500`) fidèles au thème violet mystique (`#2B0757`) et or (`#FFBF2A`) d'Oraknium sans dépendance graphique AWT ni effet de bord en CI.
 - **Décision** : Implémenter `PlayStoreAssetsGeneratorTest` en Kotlin pur (`CRC32` + `Deflater`), protégé par `-PgenerateStoreAssets=true`, générant les PNG dans `docs/play_store_assets/`.
 - **Conséquences** : Assets reproductibles en une commande Gradle sans polluer les exécutions de tests classiques.
+
+## ADR-011 : Graine d'Entropie Hybride Matérielle + SHA-256 (Inspirée de Neon5K)
+- **Date** : 2026-12-06
+- **Contexte** : Remplacer la génération purement pseudo-aléatoire par une approche transparente et auditable inspirée de *Neon5K*, en combinant l'entropie physique des capteurs et des gestes de l'utilisateur avec un hachage cryptographique `SHA-256`.
+- **Décision** : Créer `EntropySnapshot`, `EntropySeedGenerator` (`domain/entropy/`, pur Kotlin) et `SensorEntropyCollector` (`data/sensors/`) qui capturent les vecteurs gyroscope/accéléromètre en direct, la position/durée du `Tap`, le delta temporel haute précision (`System.nanoTime()`), un compteur de tirage et un sel `SecureRandom`. Chaque tirage produit un `EntropySnapshot` exposé via la pastille `SHA-256 #XXXXXX` et la modale `EntropyTraceDialog` sur les 4 écrans de jeu.
+- **Conséquences** : Aléa enrichi par l'interaction physique réelle, traçabilité cryptographique visible par l'utilisateur sans aucune permission supplémentaire et testabilité complète sur JVM grâce à l'injection de `EntropyCollector` / `Random`.
+
+## ADR-012 : Refonte Graphique « Mystic Arcana » & Rendus Canvas Sur Mesure
+- **Date** : 2026-12-06
+- **Contexte** : L'interface initiale utilisait des composants basiques, souffrait d'une erreur typographique (`bodyLarge = 36.sp`) ainsi que d'un contraste faible sur les graphiques, et manquait d'identité visuelle marquante pour la Boule Magique n° 8, les dés polyédriques et l'icône d'application.
+- **Décision** : Déployer un système de design unifié (*Mystic Arcana* : fond cosmique `#1A0736`/`#0D031F`, cartes améthyste `#251146`, accents or `#FFC947`, émeraude `#4CD994` et cyan `#5CE1E6`), corriger `Type.kt` (`bodyLarge = 16.sp`) et `OrakniumChartPalette`, et implémenter des rendus Canvas mis en cache (`Modifier.drawWithCache` + `graphicsLayer`) : `MysticEightBallCanvas`, `OrakniumDiceCanvas` (D2 à D20, points dorés pour D6, lueur de verrouillage), pièce 3D `rotationY` et arène Pierre-Feuille-Ciseaux, ainsi qu'un nouvel avant-plan vectoriel d'icône adaptative (`ic_launcher_foreground_mystic.xml`).
+- **Conséquences** : Identité visuelle cohérente et fluide à 60 fps, meilleure lisibilité sur l'ensemble des écrans et conservation stricte des fonctionnalités des 4 mini-jeux.
+
+## ADR-013 : Réduction des Locales Maintenues à 5 Langues & Socle Modulaire Runes / Divination
+- **Date** : 2026-12-06
+- **Contexte** : Maintenir 34 fichiers `strings.xml` lors de l'ajout de nouveaux contenus riches (Runes Vikings, puis Tarot) représente une charge de maintenance inutile alors que la Google Play Console permet désormais la traduction assistée par Gemini.
+- **Décision** : Conserver uniquement les 5 locales de référence (`values/` [EN], `values-fr`, `values-es`, `values-de`, `values-pt`) dans `app/src/main/res/`, et préparer l'arrivée du module Runes via une architecture divinatoire modulaire (`ROADMAP.md`) et deux sources de vérité dédiées (`docs/runes/RUNES_FUTHARK_REFERENCE.md` et `docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md`).
+- **Conséquences** : Maintenance des ressources XML divisée par ~7, zéro erreur Lint sur les nouvelles fonctionnalités à venir, et séparation claire entre le socle réutilisable (`SpreadBasedDivination`) et chaque système divinatoire (Runes aujourd'hui, Tarot ensuite).
+
+## ADR-014 : Migration AGP 9.5.3, Gradle 9.6.0, Target/Compile API 37 & Alignement Dépendances (`LeFouteux`)
+- **Date** : 2026-12-06
+- **Contexte** : Synchroniser Oraknium sur les versions récentes de build et SDK de `LeFouteux` (`agp = 9.5.3`, `gradle = 9.6.0`, `compileSdk = 37`, `targetSdk = 37`) avant le démarrage du module Runes.
+- **Décision** : Migrer `gradle-wrapper.properties` vers `gradle-9.6.0-bin.zip` (avec `distributionSha256Sum`), activer AGP `9.5.3` avec Kotlin intégré (suppression du plugin `org.jetbrains.kotlin.android` et du bloc `kotlin { compilerOptions }` dans `app/build.gradle.kts`), passer `compileSdk { version = release(37) }` et `targetSdk = 37`, mettre à niveau Dagger Hilt (`2.61` + `hilt-navigation-compose 1.4.0` pour compatibilité AGP 9) ainsi que les bibliothèques AndroidX (`core-ktx 1.19.1`, `activity-compose/ktx 1.13.0`, `lifecycle 2.11.1`, `navigation-compose 2.10.2`, `datastore-preferences 1.3.0`, `appcompat 1.8.0`, `material 1.14.0`, `kotlinx-coroutines-test 1.11.0`). Corriger au passage `NonObservableLocale` dans `FullGameHistoryList.kt` via `LocalConfiguration.current.locales`.
+- **Conséquences** : Socle technique aligné sur `LeFouteux` et Android 17 (API 37), zéro avertissement AGP déprécié, tests unitaires JVM, Lint et build Release R8 validés avant l'implémentation des runes.

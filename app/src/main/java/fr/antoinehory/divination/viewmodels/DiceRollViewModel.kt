@@ -11,6 +11,10 @@ import fr.antoinehory.divination.data.model.DiceType
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
 import fr.antoinehory.divination.data.repository.UserPreferencesRepository
+import fr.antoinehory.divination.domain.entropy.EntropyCollector
+import fr.antoinehory.divination.domain.entropy.FallbackEntropyCollector
+import fr.antoinehory.divination.domain.model.EntropySnapshot
+import fr.antoinehory.divination.domain.model.EntropyTrigger
 import fr.antoinehory.divination.domain.usecase.RollDiceSetUseCase
 import fr.antoinehory.divination.ui.common.StringProvider
 import kotlinx.coroutines.delay
@@ -46,9 +50,29 @@ class DiceRollViewModel internal constructor(
     private val userPreferencesRepository: UserPreferencesRepository,
     private val diceSetDao: DiceSetDao,
     private val rollDiceSetUseCase: RollDiceSetUseCase,
+    private val entropyCollector: EntropyCollector,
     private val rollAnimationDelayMs: Long,
-    private val random: Random
+    private val randomOverride: Random?
 ) : ViewModel() {
+
+    internal constructor(
+        stringProvider: StringProvider,
+        launchLogRepository: LaunchLogRepository,
+        userPreferencesRepository: UserPreferencesRepository,
+        diceSetDao: DiceSetDao,
+        rollDiceSetUseCase: RollDiceSetUseCase,
+        rollAnimationDelayMs: Long,
+        random: Random
+    ) : this(
+        stringProvider = stringProvider,
+        launchLogRepository = launchLogRepository,
+        userPreferencesRepository = userPreferencesRepository,
+        diceSetDao = diceSetDao,
+        rollDiceSetUseCase = rollDiceSetUseCase,
+        entropyCollector = FallbackEntropyCollector(),
+        rollAnimationDelayMs = rollAnimationDelayMs,
+        randomOverride = random
+    )
 
     @Inject
     constructor(
@@ -56,19 +80,21 @@ class DiceRollViewModel internal constructor(
         launchLogRepository: LaunchLogRepository,
         userPreferencesRepository: UserPreferencesRepository,
         diceSetDao: DiceSetDao,
-        rollDiceSetUseCase: RollDiceSetUseCase
+        rollDiceSetUseCase: RollDiceSetUseCase,
+        entropyCollector: EntropyCollector
     ) : this(
         stringProvider = stringProvider,
         launchLogRepository = launchLogRepository,
         userPreferencesRepository = userPreferencesRepository,
         diceSetDao = diceSetDao,
         rollDiceSetUseCase = rollDiceSetUseCase,
+        entropyCollector = entropyCollector,
         rollAnimationDelayMs = ROLL_ANIMATION_DELAY_MS,
-        random = Random.Default
+        randomOverride = null
     )
 
     companion object {
-        internal const val ROLL_ANIMATION_DELAY_MS = 200L
+        internal const val ROLL_ANIMATION_DELAY_MS = 220L
         private const val MAX_RECENT_LOGS = 5
     }
 
@@ -95,6 +121,12 @@ class DiceRollViewModel internal constructor(
 
     private val _recentLogs = MutableStateFlow<List<LaunchLog>>(emptyList())
     val recentLogs: StateFlow<List<LaunchLog>> = _recentLogs.asStateFlow()
+
+    private val _lastEntropySnapshot = MutableStateFlow<EntropySnapshot?>(null)
+    val lastEntropySnapshot: StateFlow<EntropySnapshot?> = _lastEntropySnapshot.asStateFlow()
+
+    private val _rollTrigger = MutableStateFlow(0)
+    val rollTrigger: StateFlow<Int> = _rollTrigger.asStateFlow()
 
     init {
         viewModelScope.launch {
@@ -144,7 +176,7 @@ class DiceRollViewModel internal constructor(
         }
     }
 
-    fun performRoll() {
+    fun performRoll(trigger: EntropyTrigger = EntropyTrigger()) {
         if (_isRolling.value) return
 
         val activeSet = _activeDiceSet.value
@@ -155,7 +187,9 @@ class DiceRollViewModel internal constructor(
 
         viewModelScope.launch {
             _isRolling.value = true
+            _rollTrigger.value += 1
             val previousResults = _diceResults.value
+            val seedOutcome = entropyCollector.captureSeed(trigger)
 
             if (rollAnimationDelayMs > 0) {
                 if (previousResults.isNotEmpty() && previousResults.any { !it.isLocked }) {
@@ -167,14 +201,16 @@ class DiceRollViewModel internal constructor(
                 }
             }
 
+            val effectiveRandom = randomOverride ?: seedOutcome.random
             val outcome = rollDiceSetUseCase(
                 diceConfigs = activeSet.diceConfigs,
                 previousResults = previousResults,
-                random = random
+                random = effectiveRandom
             )
 
             _diceResults.value = outcome.results
             _totalRollValue.value = outcome.totalSum
+            _lastEntropySnapshot.value = seedOutcome.snapshot
             _currentMessage.value = stringProvider.getString(R.string.results_for_set, activeSet.name)
 
             val logSummary = "Rolled ${activeSet.name}. Total: ${outcome.totalSum}.\nDetails: ${outcome.logSummaryDetails}"

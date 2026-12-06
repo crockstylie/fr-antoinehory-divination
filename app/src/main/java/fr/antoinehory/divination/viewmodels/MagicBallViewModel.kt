@@ -6,6 +6,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
+import fr.antoinehory.divination.domain.entropy.EntropyCollector
+import fr.antoinehory.divination.domain.entropy.FallbackEntropyCollector
+import fr.antoinehory.divination.domain.model.EntropyTrigger
 import fr.antoinehory.divination.domain.usecase.PickMagicBallAnswerUseCase
 import fr.antoinehory.divination.ui.common.StringProvider
 import fr.antoinehory.divination.ui.screens.magicball.MagicBallUiState
@@ -26,21 +29,39 @@ class MagicBallViewModel internal constructor(
     private val stringProvider: StringProvider,
     private val launchLogRepository: LaunchLogRepository,
     private val pickMagicBallAnswerUseCase: PickMagicBallAnswerUseCase,
+    private val entropyCollector: EntropyCollector,
     private val predictionDelayMs: Long,
-    private val random: Random
+    private val randomOverride: Random?
 ) : ViewModel() {
+
+    internal constructor(
+        stringProvider: StringProvider,
+        launchLogRepository: LaunchLogRepository,
+        pickMagicBallAnswerUseCase: PickMagicBallAnswerUseCase,
+        predictionDelayMs: Long,
+        random: Random
+    ) : this(
+        stringProvider = stringProvider,
+        launchLogRepository = launchLogRepository,
+        pickMagicBallAnswerUseCase = pickMagicBallAnswerUseCase,
+        entropyCollector = FallbackEntropyCollector(),
+        predictionDelayMs = predictionDelayMs,
+        randomOverride = random
+    )
 
     @Inject
     constructor(
         stringProvider: StringProvider,
         launchLogRepository: LaunchLogRepository,
-        pickMagicBallAnswerUseCase: PickMagicBallAnswerUseCase
+        pickMagicBallAnswerUseCase: PickMagicBallAnswerUseCase,
+        entropyCollector: EntropyCollector
     ) : this(
         stringProvider = stringProvider,
         launchLogRepository = launchLogRepository,
         pickMagicBallAnswerUseCase = pickMagicBallAnswerUseCase,
+        entropyCollector = entropyCollector,
         predictionDelayMs = PREDICTION_DELAY_MS,
-        random = Random.Default
+        randomOverride = null
     )
 
     val possibleAnswers: List<String> by lazy {
@@ -55,7 +76,7 @@ class MagicBallViewModel internal constructor(
     val uiState: StateFlow<MagicBallUiState> = _uiState.asStateFlow()
 
     companion object {
-        internal const val PREDICTION_DELAY_MS = 1000L
+        internal const val PREDICTION_DELAY_MS = 950L
         private const val MAX_RECENT_LOGS = 10
     }
 
@@ -68,7 +89,7 @@ class MagicBallViewModel internal constructor(
         }
     }
 
-    fun getNewPrediction() {
+    fun getNewPrediction(trigger: EntropyTrigger = EntropyTrigger()) {
         if (_uiState.value.isPredicting) return
 
         val previousResponse = _uiState.value.responseText
@@ -80,26 +101,30 @@ class MagicBallViewModel internal constructor(
             _uiState.update {
                 it.copy(
                     isPredicting = true,
-                    responseText = shufflingMessage
+                    responseText = shufflingMessage,
+                    predictionTrigger = it.predictionTrigger + 1
                 )
             }
+            val seedOutcome = entropyCollector.captureSeed(trigger)
             if (predictionDelayMs > 0) {
                 delay(predictionDelayMs)
             }
 
+            val effectiveRandom = randomOverride ?: seedOutcome.random
             val newResponse = pickMagicBallAnswerUseCase(
                 possibleAnswers = possibleAnswers,
                 currentResponse = previousResponse,
                 shufflingMessage = shufflingMessage,
                 initialMessage = initialMessage,
                 defaultAnswerIfEmpty = defaultAnswerIfEmpty,
-                random = random
+                random = effectiveRandom
             )
 
             _uiState.update {
                 it.copy(
                     isPredicting = false,
-                    responseText = newResponse
+                    responseText = newResponse,
+                    lastEntropySnapshot = seedOutcome.snapshot
                 )
             }
 

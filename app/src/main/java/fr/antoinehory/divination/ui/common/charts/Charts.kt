@@ -1,5 +1,7 @@
 package fr.antoinehory.divination.ui.common.charts
 
+import android.graphics.Paint as AndroidPaint
+import android.graphics.Typeface as AndroidTypeface
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
@@ -7,12 +9,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
@@ -22,91 +25,69 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import fr.antoinehory.divination.ui.theme.OrakniumBackground
+import fr.antoinehory.divination.ui.theme.OrakniumChartPalette
+import fr.antoinehory.divination.ui.theme.OrakniumDarkGold
+import fr.antoinehory.divination.ui.theme.OrakniumGold
+import fr.antoinehory.divination.ui.theme.OrakniumGoldBright
+import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
 import fr.antoinehory.divination.viewmodels.GameGlobalShareEntry
 import fr.antoinehory.divination.viewmodels.StatItem
-import fr.antoinehory.divination.ui.theme.OrakniumBackground
-import fr.antoinehory.divination.ui.theme.OrakniumGold
-import android.graphics.Paint as AndroidPaint
-import android.graphics.Typeface as AndroidTypeface // Explicit import for clarity
 
 /**
- * Utility function to generate a map of colors for a list of [StatItem]s.
- * Colors are interpolated between a [startColor] and [endColor] based on the item's
- * percentage, after sorting the items by percentage in descending order.
- * This is typically used for assigning consistent colors to pie chart segments and their legends.
- *
- * @param statItems The list of [StatItem] objects to generate colors for.
- * @param startColor The color used for the item with the highest percentage (or for a single item).
- * @param endColor The color used for the item with the lowest percentage.
- * @return A map where keys are [StatItem.resultKey] and values are the calculated [Color].
- *         Returns an empty map if [statItems] is empty.
+ * Generates high-contrast slice & legend colors for a list of [StatItem]s.
+ * Cycles through [OrakniumChartPalette] so even small slices remain clearly visible
+ * against the dark violet background.
  */
 fun getStatItemColors(
     statItems: List<StatItem>,
-    startColor: Color,
-    endColor: Color
+    startColor: Color = OrakniumGold,
+    endColor: Color = OrakniumBackground
 ): Map<String, Color> {
     if (statItems.isEmpty()) return emptyMap()
     val sortedItems = statItems.sortedByDescending { it.percentage }
     val colors = mutableMapOf<String, Color>()
+    val paletteSize = OrakniumChartPalette.size
     sortedItems.forEachIndexed { index, item ->
-        val fraction = if (sortedItems.size > 1) {
-            index.toFloat() / (sortedItems.size - 1).toFloat()
+        val color = if (index < paletteSize) {
+            OrakniumChartPalette[index]
         } else {
-            0.5f
+            val base = OrakniumChartPalette[index % paletteSize]
+            lerp(base, startColor.takeIf { it != endColor } ?: OrakniumGoldBright, 0.28f)
         }
-        colors[item.resultKey] = lerp(startColor, endColor, fraction)
+        colors[item.resultKey] = color
     }
     return colors
 }
 
 /**
- * A composable that draws a pie chart based on a list of [StatItem]s.
- * Each slice of the pie represents a [StatItem], with its size proportional to [StatItem.count].
- * Colors for the slices are interpolated between [startColor] and [endColor].
- * An optional border can be drawn around the pie chart.
- *
- * @param statItems The list of [StatItem] objects to represent in the pie chart.
- * @param modifier [Modifier] to be applied to the chart's container Box.
- * @param startColor The color for the largest slice or the first in the sorted list.
- * @param endColor The color for the smallest slice or the last in the sorted list.
- * @param borderColor The color of the border drawn around the pie chart.
- * @param borderWidthDp The width of the border in Dp.
+ * Donut-style Mystic Pie Chart displaying result distributions with high-contrast colors.
  */
 @Composable
 fun GameResultPieChart(
     statItems: List<StatItem>,
     modifier: Modifier = Modifier,
-    startColor: Color = OrakniumGold,
-    endColor: Color = OrakniumBackground,
-    borderColor: Color = OrakniumGold,
+    borderColor: Color = OrakniumGold.copy(alpha = 0.7f),
     borderWidthDp: Dp = 1.5.dp
 ) {
     if (statItems.isEmpty()) return
 
     val sortedItems = remember(statItems) { statItems.sortedByDescending { it.percentage } }
+    val itemColors = remember(sortedItems) { getStatItemColors(sortedItems) }
     val totalCount = remember(sortedItems) { sortedItems.sumOf { it.count }.toFloat().coerceAtLeast(0.001f) }
     val density = LocalDensity.current
     val borderWidthPx = with(density) { borderWidthDp.toPx() }
 
-    Box(modifier = modifier
-        .aspectRatio(1f)
-        .padding(8.dp)
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(8.dp)
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             var currentStartAngle = -90f
-
-            sortedItems.forEachIndexed { index, item ->
-                val sweepAngle = if (totalCount > 0f) {
-                    (item.count.toFloat() / totalCount) * 360f
-                } else {
-                    0f
-                }
-                val fraction = if (sortedItems.size > 1) {
-                    index.toFloat() / (sortedItems.size - 1).toFloat()
-                } else { 0.5f }
-                val sliceColor = lerp(startColor, endColor, fraction)
-
+            sortedItems.forEach { item ->
+                val sweepAngle = (item.count.toFloat() / totalCount) * 360f
+                val sliceColor = itemColors[item.resultKey] ?: OrakniumGold
                 if (sweepAngle > 0f) {
                     drawArc(
                         color = sliceColor,
@@ -117,6 +98,17 @@ fun GameResultPieChart(
                 }
                 currentStartAngle += sweepAngle
             }
+
+            // Inner mystic donut cutout for cleaner legibility
+            drawCircle(
+                color = OrakniumBackground,
+                radius = size.minDimension * 0.24f
+            )
+            drawCircle(
+                color = borderColor.copy(alpha = 0.45f),
+                radius = size.minDimension * 0.24f,
+                style = Stroke(width = borderWidthPx)
+            )
 
             if (borderWidthPx > 0f) {
                 drawArc(
@@ -132,22 +124,14 @@ fun GameResultPieChart(
 }
 
 /**
- * Composable function that draws a global distribution bar chart.
- * This chart visualizes the share of total plays for each game type within the application.
- *
- * @param chartEntries A list of [GameGlobalShareEntry] data points, where each entry
- *                     represents a game type, its display name, total plays, and share percentage.
- * @param modifier Optional [Modifier] to be applied to the Canvas where the chart is drawn.
+ * Rounded golden gradient bar chart visualizing global distribution across mini-games.
  */
 @Composable
 fun GlobalDistributionChart(chartEntries: List<GameGlobalShareEntry>, modifier: Modifier = Modifier) {
-    if (chartEntries.isEmpty()) {
-        return
-    }
-    val density = LocalDensity.current
-    val barColor = MaterialTheme.colorScheme.primary
+    if (chartEntries.isEmpty()) return
 
-    val gameNameTextColor = MaterialTheme.colorScheme.onSurface
+    val density = LocalDensity.current
+    val gameNameTextColor = OrakniumTextSecondary
     val gameNameTextPaint = remember(gameNameTextColor, density) {
         AndroidPaint().apply {
             color = gameNameTextColor.toArgb()
@@ -157,7 +141,7 @@ fun GlobalDistributionChart(chartEntries: List<GameGlobalShareEntry>, modifier: 
         }
     }
 
-    val valueTextColorInBar = OrakniumBackground
+    val valueTextColorInBar = Color(0xFF1A0A00)
     val valueTextPaint = remember(valueTextColorInBar, density) {
         AndroidPaint().apply {
             color = valueTextColorInBar.toArgb()
@@ -168,21 +152,22 @@ fun GlobalDistributionChart(chartEntries: List<GameGlobalShareEntry>, modifier: 
         }
     }
 
-    val bottomPaddingForGameName = with(density) { 25.dp.toPx() }
+    val bottomPaddingForGameName = with(density) { 26.dp.toPx() }
     val topPadding = with(density) { 8.dp.toPx() }
-    val spacingBetweenBars = with(density) { 8.dp.toPx() }
-    val valueTextMarginFromBarBottomPx = with(density) { 4.dp.toPx() }
-    val gameNameOffsetY = with(density) { 15.dp.toPx() }
+    val spacingBetweenBars = with(density) { 10.dp.toPx() }
+    val valueTextMarginFromBarBottomPx = with(density) { 6.dp.toPx() }
+    val gameNameOffsetY = with(density) { 16.dp.toPx() }
+    val cornerRadiusPx = with(density) { 10.dp.toPx() }
     val textBounds = remember { android.graphics.Rect() }
 
-    Canvas(modifier = modifier
-        .fillMaxWidth()
-        .height(220.dp)
+    Canvas(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(210.dp)
     ) {
         val canvasWidth = size.width
         val canvasHeight = size.height
         val numBars = chartEntries.size
-
         val totalSpacing = spacingBetweenBars * (numBars - 1).coerceAtLeast(0)
         val barWidth = if (numBars > 0) (canvasWidth - totalSpacing) / numBars else 0f
 
@@ -190,7 +175,6 @@ fun GlobalDistributionChart(chartEntries: List<GameGlobalShareEntry>, modifier: 
 
         val maxPercentage = chartEntries.maxOfOrNull { it.sharePercentage }?.takeIf { it > 0f } ?: 1f
         val chartAreaHeight = canvasHeight - topPadding - bottomPaddingForGameName
-
         if (chartAreaHeight <= 0f) return@Canvas
 
         chartEntries.forEachIndexed { index, entry ->
@@ -199,10 +183,17 @@ fun GlobalDistributionChart(chartEntries: List<GameGlobalShareEntry>, modifier: 
             val barTopY = canvasHeight - bottomPaddingForGameName - barHeight
             val barBottomY = canvasHeight - bottomPaddingForGameName
 
-            drawRect(
-                color = barColor,
+            val barBrush = Brush.verticalGradient(
+                colors = listOf(OrakniumGoldBright, OrakniumGold, OrakniumDarkGold),
+                startY = barTopY,
+                endY = barBottomY
+            )
+
+            drawRoundRect(
+                brush = barBrush,
                 topLeft = Offset(x = barLeft, y = barTopY),
-                size = Size(barWidth.coerceAtLeast(0f), barHeight.coerceAtLeast(0f))
+                size = Size(barWidth.coerceAtLeast(0f), barHeight.coerceAtLeast(0f)),
+                cornerRadius = CornerRadius(cornerRadiusPx, cornerRadiusPx)
             )
 
             val valueText = entry.totalPlaysForGame.toString()
@@ -213,18 +204,16 @@ fun GlobalDistributionChart(chartEntries: List<GameGlobalShareEntry>, modifier: 
                 val valueTextBaselineY = barBottomY - valueTextMarginFromBarBottomPx - textBounds.bottom
                 drawContext.canvas.nativeCanvas.drawText(
                     valueText,
-                    barLeft + barWidth / 2,
+                    barLeft + barWidth / 2f,
                     valueTextBaselineY,
                     valueTextPaint
                 )
             }
 
-            val gameNameText = entry.gameDisplayName
             val gameNameBaselineY = canvasHeight - bottomPaddingForGameName + gameNameOffsetY
-
             drawContext.canvas.nativeCanvas.drawText(
-                gameNameText,
-                barLeft + barWidth / 2,
+                entry.gameDisplayName,
+                barLeft + barWidth / 2f,
                 gameNameBaselineY,
                 gameNameTextPaint
             )

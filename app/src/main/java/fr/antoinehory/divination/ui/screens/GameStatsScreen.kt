@@ -1,15 +1,33 @@
 package fr.antoinehory.divination.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -25,13 +43,15 @@ import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.displayNameResourceId
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.FullGameHistoryList
+import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.charts.GameResultPieChart
 import fr.antoinehory.divination.ui.common.charts.GlobalDistributionChart
 import fr.antoinehory.divination.ui.common.charts.getStatItemColors
 import fr.antoinehory.divination.ui.common.defaultLogResultFormatter
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
-import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumGold
+import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
+import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
 import fr.antoinehory.divination.viewmodels.GameGlobalShareEntry
 import fr.antoinehory.divination.viewmodels.GameStatsData
 import fr.antoinehory.divination.viewmodels.GameStatsViewModel
@@ -81,7 +101,7 @@ fun GameStatsContent(
                 .padding(scaffoldPadding),
             contentAlignment = Alignment.Center
         ) {
-            CircularProgressIndicator()
+            CircularProgressIndicator(color = OrakniumGold)
         }
         return
     }
@@ -89,9 +109,9 @@ fun GameStatsContent(
     val layoutDirection = LocalLayoutDirection.current
     val contentPadding = PaddingValues(
         start = 16.dp + scaffoldPadding.calculateStartPadding(layoutDirection),
-        top = scaffoldPadding.calculateTopPadding(),
+        top = 12.dp + scaffoldPadding.calculateTopPadding(),
         end = 16.dp + scaffoldPadding.calculateEndPadding(layoutDirection),
-        bottom = 16.dp + scaffoldPadding.calculateBottomPadding()
+        bottom = 20.dp + scaffoldPadding.calculateBottomPadding()
     )
 
     LazyColumn(
@@ -102,25 +122,44 @@ fun GameStatsContent(
     ) {
         if (statsData.totalPlays > 0) {
             item(key = "total_plays", contentType = "header") {
-                Text(
-                    text = stringResource(R.string.stats_total_plays, statsData.totalPlays),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
-                )
+                MysticCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 12.dp),
+                    cornerRadius = 18.dp,
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.stats_total_plays, statsData.totalPlays),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = OrakniumGold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
         }
 
         val chartShown = specificGameType == null && globalGameShares.isNotEmpty()
         if (chartShown) {
             item(key = "global_chart", contentType = "chart") {
-                Text(
-                    text = stringResource(R.string.stats_global_distribution_chart_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(top = if (statsData.totalPlays > 0) 8.dp else 16.dp, bottom = 8.dp)
-                )
-                GlobalDistributionChart(chartEntries = globalGameShares)
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                MysticCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp),
+                    cornerRadius = 20.dp,
+                    contentPadding = PaddingValues(16.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.stats_global_distribution_chart_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = OrakniumGold,
+                        modifier = Modifier.padding(bottom = 12.dp)
+                    )
+                    GlobalDistributionChart(chartEntries = globalGameShares)
+                }
             }
         }
 
@@ -136,6 +175,7 @@ fun GameStatsContent(
                         Text(
                             text = stringResource(R.string.stats_no_data_available),
                             style = MaterialTheme.typography.bodyMedium,
+                            color = OrakniumTextSecondary,
                             textAlign = TextAlign.Center
                         )
                     }
@@ -143,11 +183,11 @@ fun GameStatsContent(
             }
             if (specificGameType != null) {
                 item(key = "empty_history", contentType = "history") {
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
                     FullGameHistoryList(
                         logs = fullHistoryForSpecificGame,
                         logResultFormatter = defaultLogResultFormatter(),
-                        modifier = Modifier.heightIn(max = 300.dp)
+                        modifier = Modifier.heightIn(max = 320.dp)
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 }
@@ -161,33 +201,39 @@ fun GameStatsContent(
         if (shouldGroupByGame) {
             val groupedByGame = displayItems.groupBy { it.gameType }
             groupedByGame.entries.forEachIndexed { groupIndex, (gameType, itemsInGroup) ->
-                val itemColors = getStatItemColors(itemsInGroup, OrakniumGold, OrakniumBackground)
+                val itemColors = getStatItemColors(itemsInGroup)
                 val totalPlaysForThisGame = itemsInGroup.sumOf { it.count }
                 item(key = "group_header_${gameType.name}", contentType = "group_header") {
-                    Text(
-                        text = stringResource(id = gameType.displayNameResourceId),
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(
-                            top = if (chartShown || groupIndex > 0) 16.dp else 8.dp,
-                            bottom = 4.dp
-                        )
-                    )
-                    Text(
-                        text = stringResource(R.string.stats_total_plays_for_game, totalPlaysForThisGame),
-                        style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier.padding(bottom = 8.dp)
-                    )
-                    Box(
+                    MysticCard(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 8.dp),
-                        contentAlignment = Alignment.Center
+                            .padding(top = if (groupIndex > 0) 14.dp else 0.dp, bottom = 8.dp),
+                        cornerRadius = 20.dp,
+                        contentPadding = PaddingValues(16.dp)
                     ) {
-                        GameResultPieChart(
-                            statItems = itemsInGroup,
-                            modifier = Modifier.size(170.dp)
+                        Text(
+                            text = stringResource(id = gameType.displayNameResourceId),
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = OrakniumGold
                         )
+                        Text(
+                            text = stringResource(R.string.stats_total_plays_for_game, totalPlaysForThisGame),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = OrakniumTextSecondary,
+                            modifier = Modifier.padding(top = 2.dp, bottom = 10.dp)
+                        )
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            GameResultPieChart(
+                                statItems = itemsInGroup,
+                                modifier = Modifier.size(168.dp)
+                            )
+                        }
                     }
                 }
                 items(
@@ -200,25 +246,26 @@ fun GameStatsContent(
                         legendColor = itemColors[statItem.resultKey]
                     )
                 }
-                if (groupIndex < groupedByGame.size - 1) {
-                    item(key = "group_spacer_${gameType.name}", contentType = "spacer") {
-                        Spacer(Modifier.height(24.dp))
-                    }
-                }
             }
         } else {
-            val itemColors = getStatItemColors(displayItems, OrakniumGold, OrakniumBackground)
+            val itemColors = getStatItemColors(displayItems)
             item(key = "pie_chart", contentType = "chart") {
-                Box(
+                MysticCard(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                    contentAlignment = Alignment.Center
+                        .padding(bottom = 10.dp),
+                    cornerRadius = 20.dp,
+                    contentPadding = PaddingValues(16.dp)
                 ) {
-                    GameResultPieChart(
-                        statItems = displayItems,
-                        modifier = Modifier.size(170.dp)
-                    )
+                    Box(
+                        modifier = Modifier.fillMaxWidth(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        GameResultPieChart(
+                            statItems = displayItems,
+                            modifier = Modifier.size(176.dp)
+                        )
+                    }
                 }
             }
             items(
@@ -233,11 +280,11 @@ fun GameStatsContent(
             }
 
             item(key = "full_history", contentType = "history") {
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(18.dp))
                 FullGameHistoryList(
                     logs = fullHistoryForSpecificGame,
                     logResultFormatter = defaultLogResultFormatter(),
-                    modifier = Modifier.heightIn(max = 300.dp)
+                    modifier = Modifier.heightIn(max = 320.dp)
                 )
                 Spacer(modifier = Modifier.height(16.dp))
             }
@@ -251,33 +298,38 @@ fun StatRow(statItem: StatItem, modifier: Modifier = Modifier, legendColor: Colo
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 8.dp),
+                .padding(vertical = 10.dp, horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (legendColor != null) {
                 Box(
                     modifier = Modifier
-                        .size(10.dp)
+                        .size(11.dp)
+                        .clip(CircleShape)
                         .background(legendColor)
                 )
-                Spacer(Modifier.width(8.dp))
+                Spacer(Modifier.width(10.dp))
             }
             Text(
                 text = statItem.displayResult,
                 style = MaterialTheme.typography.titleSmall,
+                color = OrakniumTextPrimary,
                 modifier = Modifier.weight(1f)
             )
             Text(
                 text = stringResource(R.string.stats_count_format, statItem.count),
                 style = MaterialTheme.typography.bodyMedium,
+                color = OrakniumTextSecondary,
                 modifier = Modifier.padding(horizontal = 8.dp)
             )
             Text(
                 text = stringResource(R.string.stats_percentage_format, statItem.percentage),
-                style = MaterialTheme.typography.bodyMedium
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = OrakniumGold
             )
         }
-        HorizontalDivider()
+        HorizontalDivider(color = OrakniumGold.copy(alpha = 0.14f))
     }
 }
 

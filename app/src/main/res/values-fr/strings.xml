@@ -193,4 +193,22 @@
     <string name="info_rate_btn">Noter l\'application</string>
     <string name="info_privacy_title">Confidentialité</string>
     <string name="info_privacy_body" formatted="false">Oraknium fonctionne 100 % hors ligne. Vos sets de dés, statistiques et préférences restent stockés localement sur votre appareil. Aucune donnée personnelle n\'est collectée, tracée ni partagée avec des tiers.</string>
+    <string name="entropy_dialog_title">Trace d\'Entropie Matérielle</string>
+    <string name="entropy_dialog_subtitle">Ce tirage a été forgé par hachage SHA-256 à partir des signaux physiques et temporels capturés à l\'instant exact :</string>
+    <string name="entropy_draw_counter_fmt">Tirage #%1$d</string>
+    <string name="entropy_gyro_label">Gyroscope</string>
+    <string name="entropy_accel_label">Accéléromètre</string>
+    <string name="entropy_timing_label">Horloge nano</string>
+    <string name="entropy_trigger_label">Déclencheur</string>
+    <string name="entropy_salt_label">Sel CSPRNG</string>
+    <string name="entropy_seed_label">Graine 64 bits</string>
+    <string name="entropy_sensor_unavailable">Capteur absent (repli logiciel)</string>
+    <string name="entropy_trigger_shake">Secousse physique</string>
+    <string name="entropy_trigger_tap_fmt">Toucher (%1$.0f, %2$.0f) px • %3$d ms</string>
+    <string name="entropy_close_btn">Fermer</string>
+    <string name="menu_tagline">Oracle Mystique de Poche</string>
+    <string name="menu_subtitle_magic_ball">20 réponses arcaniques</string>
+    <string name="menu_subtitle_coin_flip">Pile ou Face</string>
+    <string name="menu_subtitle_rps">Pierre, Feuille, Ciseaux</string>
+    <string name="menu_subtitle_dice_roll">D2 à D20 • Sets personnalisés</string>
 </resources>

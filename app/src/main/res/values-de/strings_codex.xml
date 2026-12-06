@@ -22,6 +22,11 @@
     <string name="codex_inspect_symbol_desc">%1$s im Kodex ansehen</string>
     <string name="codex_close_button">Schließen</string>
 
+    <!-- Draw Intention & Focus Guidance -->
+    <string name="oracle_draw_intention_title">Fokus &amp; Intention beim Ziehen</string>
+    <string name="oracle_draw_intention_expand_desc">Ziehungshinweise anzeigen</string>
+    <string name="oracle_draw_intention_collapse_desc">Ziehungshinweise ausblenden</string>
+
     <!-- Elements & Polarities -->
     <string name="oracle_element_fire">Feuer</string>
     <string name="oracle_element_earth">Erde</string>

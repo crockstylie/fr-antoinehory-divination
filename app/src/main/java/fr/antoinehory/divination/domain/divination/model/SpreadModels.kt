@@ -46,4 +46,5 @@ interface SpreadDefinition {
     val titleResKey: String
     val levelResKey: String
     val descriptionResKey: String
+    val intentionPromptResKey: String
 }

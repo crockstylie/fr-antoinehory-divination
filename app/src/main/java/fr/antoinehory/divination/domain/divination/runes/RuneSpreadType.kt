@@ -16,6 +16,7 @@ enum class RuneSpreadType(
     override val titleResKey: String,
     override val levelResKey: String,
     override val descriptionResKey: String,
+    override val intentionPromptResKey: String,
     override val slots: List<SpreadSlot>
 ) : SpreadDefinition {
 
@@ -25,6 +26,7 @@ enum class RuneSpreadType(
         titleResKey = "rune_spread_daily_title",
         levelResKey = "rune_spread_daily_level",
         descriptionResKey = "rune_spread_daily_desc",
+        intentionPromptResKey = "rune_intention_daily",
         slots = listOf(
             SpreadSlot(
                 index = 0,
@@ -41,6 +43,7 @@ enum class RuneSpreadType(
         titleResKey = "rune_spread_norns_title",
         levelResKey = "rune_spread_norns_level",
         descriptionResKey = "rune_spread_norns_desc",
+        intentionPromptResKey = "rune_intention_norns",
         slots = listOf(
             SpreadSlot(
                 index = 0,
@@ -69,6 +72,7 @@ enum class RuneSpreadType(
         titleResKey = "rune_spread_cross_title",
         levelResKey = "rune_spread_cross_level",
         descriptionResKey = "rune_spread_cross_desc",
+        intentionPromptResKey = "rune_intention_cross",
         slots = listOf(
             SpreadSlot(
                 index = 0,
@@ -109,6 +113,7 @@ enum class RuneSpreadType(
         titleResKey = "rune_spread_odin_title",
         levelResKey = "rune_spread_odin_level",
         descriptionResKey = "rune_spread_odin_desc",
+        intentionPromptResKey = "rune_intention_odin",
         slots = listOf(
             SpreadSlot(
                 index = 0,

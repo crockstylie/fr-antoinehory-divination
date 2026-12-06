@@ -159,6 +159,17 @@ flowchart TB
 
 ---
 
+### Lot UX-5 — Guidance d'Intention & Posture Pendant la Pioche (`OracleIntentionGuidanceCard`)
+**Objectif :** Dans chaque interface de pioche divinatoire, rappeler au pratiquant *ce qu'il faut faire et à quoi penser* (type de question ouverte/fermée, visualisation temporelle ou thématique, recentrage) selon **l'art divinatoire** et **le tirage choisi**.
+
+- [x] **UX-5.1 — Contrat Domaine & Composant Réutilisable** :
+  - Ajout de `intentionPromptResKey` sur `SpreadDefinition` (`domain/divination/model/SpreadModels.kt`), implémenté pour chaque tirage (avec gestion des variantes comme `TarotThreeLineVariant`).
+  - Composant Compose repliable `OracleIntentionGuidanceCard` (`ui/divination/OracleIntentionGuidanceCard.kt`) affiché en tête des plateaux de pioche (`InteractiveDrawTray` pour les Runes, `TarotDrawTray` pour le Tarot), localisé dans les 5 langues.
+- [x] **UX-5.2 — Standard Obligatoire pour `D2 → D9`** :
+  - Tout nouveau module divinatoire (`Yi Jing`, `Lithomancie`, `Astragalomancie`, `Charm Casting`, `Kau Cim`, `Conchyomancie`, ainsi que les modes intuitifs/dés d'Astrologie et Numérologie) **doit** intégrer `OracleIntentionGuidanceCard` avec des consignes spécifiques à l'art et au tirage/rituel sélectionné.
+
+---
+
 ## 5. Lots de Développement des Nouveaux Tirages (D1 → D9)
 
 > Chaque lot suit le standard de recette Oraknium : **Tests unitaires JVM 100 % Kotlin pur** + **5 locales (`strings_*.xml`)** + **Lint 0 `MissingTranslation`** + **Build Release R8**.
@@ -168,15 +179,15 @@ flowchart TB
 ### Lot D1 — Tarot de Marseille (78 Lames)
 **Specs :** [`TAROT_MARSEILLE_REFERENCE.md`](./docs/tarot/TAROT_MARSEILLE_REFERENCE.md) • [`TAROT_TIRAGES_ET_SYNTHESE.md`](./docs/tarot/TAROT_TIRAGES_ET_SYNTHESE.md)
 
-- [ ] **D1.1 — Domaine Pur Kotlin (`domain/divination/tarot/`)** :
+- [x] **D1.1 — Domaine Pur Kotlin (`domain/divination/tarot/`)** :
   - `TarotSuit` (`MAJOR`, `BATONS`, `COUPES`, `EPEES`, `DENIERS`), `TarotRank` (`AS`..`ROI`), `TarotCard` (22 Majeurs avec numéros historiques `Justice=8`, `Force=11`, `Arcane XIII`, `Le Mat` + 56 Mineurs).
   - `TarotSpreadType` (`DAILY_ONE`, `THREE_LINE` [Chrono/Analytique], `CROSS_FIVE`, `CELTIC_CROSS_10`, `ASTRO_WHEEL_12`).
   - Calcul théosophique automatique de la **5e lame de Synthèse** (mode 22 Majeurs du Tirage en Croix) et **Lame Résultante** globale.
   - `InterpretTarotReadingUseCase` (ratio Majeurs/Mineurs, élément dominant, fluidité, paires archétypales, conseil final).
-- [ ] **D1.2 — Assets & Localisation** :
+- [x] **D1.2 — Assets & Localisation** :
   - `ic_tarot_card_back.xml`, 22 `ic_tarot_maj_*.xml`, 4 emblèmes `ic_tarot_suit_*.xml` + composant `TarotMinorCardCanvas` (`drawWithCache` pour les 56 mineurs), `ic_tarot_menu.xml`.
   - `strings_tarot.xml` dans les 5 locales.
-- [ ] **D1.3 — UI, Codex, Stats & Recette** :
+- [x] **D1.3 — UI, Codex, Stats & Recette** :
   - `GameType.TAROT`, persistance `divination_readings` (`systemType = "TAROT"` — zéro migration Room !).
   - Réutilisation de `ui/divination/` + layout dédié Croix Celtique 10 & Roue Astrologique 12, support `Tap/Shake` + `SHA-256`.
   - **Codex & Lore (`UX-3`)** : catalogue filtrable des 78 lames (*Majeurs / Bâtons / Coupes / Épées / Deniers*), pop-up avec bascule *Endroit/Renversée* et fiche *Histoire & Utilisation*.
@@ -324,9 +335,11 @@ flowchart TB
 
 ## 6. Ordre d'Exécution Recommandé
 
-1. **Phase A — Fondation UX/UI (`Lot UX-1` + `Lot UX-2`)** : assainir le menu principal, la navigation basse et l'ergonomie des dés *avant* d'ajouter de nouveaux écrans pour éviter de propager la dette UX.
-2. **Phase B — Socles Transverses Immédiats (`Lot UX-3` + `Lot UX-4`)** : livrer le **Codex + Pop-ups + Guide Histoire/Utilisation** sur les **Runes Vikings** et déployer la **bibliothèque de graphiques (`Barres, Courbes, Araignée, Histogrammes`) + Stats avancées** sur les Runes, les 4 mini-jeux existants et la Synthèse Globale. Chaque lot `D1–D9` n'aura plus qu'à brancher ses données dessus.
-3. **Phase C — Socles Textuels & Visuels (`Lot D1 Tarot` → `Lot D2 Yi Jing`)** : les deux grands classiques les plus attendus, qui réutilisent directement l'architecture `divination_readings`, `UX-3` et `UX-4` sans migration Room.
+> **Règle de cadence :** Pause obligatoire à la fin de chaque lot livré (tests, Lint, Release R8 et documentation à jour) afin que l'utilisateur puisse tester sur téléphone et valider avant de lancer le lot suivant.
+
+1. **Phase A — Fondation UX/UI (`Lot UX-1` + `Lot UX-2`)** : assainir le menu principal, la navigation basse et l'ergonomie des dés *avant* d'ajouter de nouveaux écrans pour éviter de propager la dette UX *(Livré)*.
+2. **Phase B — Socles Transverses Immédiats (`Lot UX-3` + `Lot UX-4` + `Lot UX-5`)** : livrer le **Codex + Pop-ups + Guide Histoire/Utilisation**, déployer la **bibliothèque de graphiques (`Barres, Courbes, Araignée, Histogrammes`) + Stats avancées** et ajouter la **guidance d'intention pendant la pioche (`OracleIntentionGuidanceCard`)** *(Livré)*.
+3. **Phase C — Socles Textuels & Visuels (`Lot D1 Tarot` [Livré] → `Lot D2 Yi Jing`)** : les deux grands classiques les plus attendus, qui réutilisent directement l'architecture `divination_readings`, `UX-3`, `UX-4` et `UX-5` sans migration Room.
 4. **Phase D — Socle Spatial 2D (`Lot D3 Lithomancie` → `Lot D7 Charm Casting` → `Lot D9 Conchyomancie`)** : création du moteur partagé `CastObjectsOnMatUseCase` en D3, amorti immédiatement sur D7 et D9.
 5. **Phase E — Rituels & Cléromancie (`Lot D4 Astragalomancie` → `Lot D8 Kau Cim`)** : mécaniques de lancer pondéré / rituel en 2 temps.
 6. **Phase F — Moteurs Analytiques & Profils (`Lot D5 Astrologie` → `Lot D6 Numérologie`)** : introduction unique de `MIGRATION_4_5` (`user_profiles`), amortie entre les deux modules.

@@ -19,6 +19,10 @@
     <string name="runes_drawing_tap_instruction">Tap a rune stone below to draw it</string>
     <string name="runes_drawing_shake_instruction">Shake your device or tap a stone to draw</string>
     <string name="runes_drawing_revealed_fmt">%1$s (%2$s)</string>
+    <string name="rune_intention_daily">Take a calm breath, clear your mind, and hold an open question (or simply ask: \"What energy should guide me today?\") as you pick your stone.</string>
+    <string name="rune_intention_norns">Picture a situation unfolding over time. With each draw, focus your attention on the active stage shown below (Past, Present, then emerging Future).</string>
+    <string name="rune_intention_cross">Frame a clear question about a current choice or obstacle. Reflect on each position shown below (context, block, resource, path, outcome) as you draw.</string>
+    <string name="rune_intention_odin">Anchor a deep personal or life question and keep an open mind: each stone illuminates visible and hidden layers, roots, opportunities, and synthesis.</string>
 
     <!-- Orientations & Labels -->
     <string name="runes_orientation_upright">Upright</string>

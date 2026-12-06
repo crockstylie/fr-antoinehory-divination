@@ -19,6 +19,10 @@
     <string name="runes_drawing_tap_instruction">Touchez une pierre runique ci-dessous pour la piocher</string>
     <string name="runes_drawing_shake_instruction">Secouez l\'appareil ou touchez une pierre pour piocher</string>
     <string name="runes_drawing_revealed_fmt">%1$s (%2$s)</string>
+    <string name="rune_intention_daily">Respirez calmement, faites le vide et posez intérieurement une question ouverte (ou demandez simplement : « Quelle énergie dois-je cultiver aujourd\'hui ? ») avant de choisir votre pierre.</string>
+    <string name="rune_intention_norns">Pensez à une situation qui évolue dans le temps. À chaque pioche, concentrez votre esprit sur l\'étape affichée (Passé, Présent, puis Futur probable).</string>
+    <string name="rune_intention_cross">Formulez une question précise sur un choix ou un blocage actuel. Pensez à chaque position affichée (ce qui entoure, ce qui freine, ce qui soutient) au moment de piocher.</string>
+    <string name="rune_intention_odin">Ancrez une question de fond (personnelle ou professionnelle) et gardez l\'esprit ouvert : chaque pierre éclaire tour à tour ce qui est visible, caché, vos racines et la synthèse.</string>
 
     <!-- Orientations & Libellés -->
     <string name="runes_orientation_upright">À l\'endroit</string>

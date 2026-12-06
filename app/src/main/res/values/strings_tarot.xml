@@ -26,6 +26,12 @@
     <string name="tarot_drawing_tap_instruction">Tap a face-down card in the fan to draw it</string>
     <string name="tarot_drawing_shake_instruction">Shake your device or tap a card to draw</string>
     <string name="tarot_drawing_auto_synthesis_note">Cross Synthesis (5th card) will be computed by theosophical reduction after 4 draws.</string>
+    <string name="tarot_intention_daily">Center yourself for a few seconds and ask the Arcana: \"What mindset or lesson accompanies me today?\" before tapping a card.</string>
+    <string name="tarot_intention_three_chrono">Visualize the trajectory of a situation or project. Focus in turn on its origins, the present stake, and the direction taking shape.</string>
+    <string name="tarot_intention_three_analytical">Keep a specific dilemma or block in mind. With each draw, focus in turn on the current state, the main challenge, and the key advice.</string>
+    <string name="tarot_intention_cross">Ask a clear question seeking a structured answer or decision. Hold in mind what supports you (Pro), what resists (Con), and the guiding axis as you draw.</string>
+    <string name="tarot_intention_celtic">Focus on a major life question or turning point. Without forcing, hold space for your hopes, fears, and inner stance across the 10 draws.</string>
+    <string name="tarot_intention_astro">Think of your current life cycle or the year ahead as a whole. Calmly hold each House of life in mind as you draw across the fan.</string>
     <string name="tarot_reading_complete_title">Tarot Reading</string>
     <string name="tarot_new_reading_button">New Reading</string>
     <string name="tarot_recent_readings_title">Recent Tarot Readings</string>

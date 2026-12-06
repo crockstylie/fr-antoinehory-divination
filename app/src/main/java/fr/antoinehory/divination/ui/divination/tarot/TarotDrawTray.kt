@@ -51,6 +51,7 @@ import fr.antoinehory.divination.domain.divination.tarot.TarotThreeLineVariant
 import fr.antoinehory.divination.domain.model.EntropyTrigger
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.MysticStatusPill
+import fr.antoinehory.divination.ui.divination.OracleIntentionGuidanceCard
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumGold
 import fr.antoinehory.divination.ui.theme.OrakniumSurfaceElevated
@@ -95,6 +96,11 @@ fun TarotDrawTray(
             },
             icon = if (isShakeModeActive) Icons.Outlined.Vibration else Icons.Outlined.AutoAwesome,
             accentColor = if (isShakeModeActive) OrakniumCyan else OrakniumGold
+        )
+
+        OracleIntentionGuidanceCard(
+            guidanceText = stringResource(id = spread.intentionRes(threeLineVariant)),
+            guidanceKey = "TAROT_${spread.id}_${threeLineVariant.name}"
         )
 
         MysticCard(

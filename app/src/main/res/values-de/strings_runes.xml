@@ -19,6 +19,10 @@
     <string name="runes_drawing_tap_instruction">Tippe unten auf einen Runenstein, um ihn zu ziehen</string>
     <string name="runes_drawing_shake_instruction">Schüttle dein Gerät oder tippe auf einen Stein</string>
     <string name="runes_drawing_revealed_fmt">%1$s (%2$s)</string>
+    <string name="rune_intention_daily">Atme ruhig durch, kläre deinen Geist und halte eine offene Frage im Sinn (oder frage schlicht: „Welche Energie soll mich heute leiten?“), bevor du deinen Stein wählst.</string>
+    <string name="rune_intention_norns">Stelle dir eine Situation in ihrer zeitlichen Entwicklung vor. Richte deine Aufmerksamkeit bei jedem Zug auf die angezeigte Stufe (Vergangenheit, Gegenwart, Zukunft).</string>
+    <string name="rune_intention_cross">Formuliere eine konkrete Frage zu einer aktuellen Wahl oder Blockade. Richte deinen Fokus beim Ziehen auf die jeweilige Position (Kontext, Hindernis, Ressource, Weg).</string>
+    <string name="rune_intention_odin">Verankere eine tiefgehende Lebens- oder Sinnfrage und bleibe offen: Jeder Stein beleuchtet nacheinander Sichtbares, Verborgenes, Wurzeln und Synthese.</string>
 
     <!-- Ausrichtungen & Bezeichnungen -->
     <string name="runes_orientation_upright">Aufrecht</string>

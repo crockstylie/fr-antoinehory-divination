@@ -26,6 +26,12 @@
     <string name="tarot_drawing_tap_instruction">Toca una carta boca abajo en el abanico para sacarla</string>
     <string name="tarot_drawing_shake_instruction">Agita el dispositivo o toca una carta para sacar</string>
     <string name="tarot_drawing_auto_synthesis_note">La Síntesis (5.ª carta) se calculará por reducción teosófica tras 4 extracciones.</string>
+    <string name="tarot_intention_daily">Céntrate unos segundos y pregunta al Arcano: «¿Qué actitud o enseñanza me acompaña hoy?» antes de tocar una carta.</string>
+    <string name="tarot_intention_three_chrono">Visualiza la trayectoria de una situación o proyecto. Enfócate sucesivamente en sus orígenes, el reto presente y la dirección que se perfila.</string>
+    <string name="tarot_intention_three_analytical">Mantén en mente un dilema o bloqueo preciso. Con cada carta, observa por turnos la situación actual, el obstáculo y el consejo clave.</string>
+    <string name="tarot_intention_cross">Plantea una pregunta clara que busque una decisión o respuesta estructurada. Sopesa mentalmente lo favorable (A favor), lo adverso (En contra) y el eje guía al extraer.</string>
+    <string name="tarot_intention_celtic">Concéntrate en una cuestión de fondo o un punto de inflexión importante. Acoge sin juicio tus anhelos, temores y actitud interior a lo largo de las 10 cartas.</string>
+    <string name="tarot_intention_astro">Piensa en tu ciclo actual o en el año venidero en su conjunto. Acompaña con calma cada Casa de vida mientras recorres el abanico.</string>
     <string name="tarot_reading_complete_title">Lectura del Tarot</string>
     <string name="tarot_new_reading_button">Nueva tirada</string>
     <string name="tarot_recent_readings_title">Tiradas de Tarot recientes</string>

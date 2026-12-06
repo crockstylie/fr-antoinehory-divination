@@ -26,6 +26,12 @@
     <string name="tarot_drawing_tap_instruction">Touchez une carte face cachée dans l\'éventail pour la tirer</string>
     <string name="tarot_drawing_shake_instruction">Secouez l\'appareil ou touchez une carte pour piocher</string>
     <string name="tarot_drawing_auto_synthesis_note">La Synthèse (5e lame) sera calculée par réduction théosophique après 4 tirages.</string>
+    <string name="tarot_intention_daily">Recentrez-vous quelques secondes et demandez à l\'arcane : « Quel état d\'esprit ou quel enseignement m\'accompagne aujourd\'hui ? » avant de toucher une carte.</string>
+    <string name="tarot_intention_three_chrono">Visualisez la trajectoire d\'une situation ou d\'un projet. Pensez successivement à ses origines, à l\'enjeu présent, puis à la direction qui se dessine.</string>
+    <string name="tarot_intention_three_analytical">Gardez en tête un dilemme ou un blocage précis. À chaque pioche, interrogez tour à tour l\'état actuel, le frein principal, puis le conseil d\'action.</string>
+    <string name="tarot_intention_cross">Posez une question claire appelant une réponse structurée ou une décision. Pesez mentalement les atouts (Pour), les freins (Contre) et l\'axe directeur pendant les tirages.</string>
+    <string name="tarot_intention_celtic">Concentrez-vous sur une question de fond ou un tournant important. Laissez venir sans jugement vos attentes, vos craintes et votre posture intérieure au fil des 10 cartes.</string>
+    <string name="tarot_intention_astro">Pensez à votre cycle actuel ou à votre année à venir dans son ensemble. Accueillez calmement chaque Maison de vie à mesure que vous parcourez l\'éventail.</string>
     <string name="tarot_reading_complete_title">Lecture du Tarot</string>
     <string name="tarot_new_reading_button">Nouveau tirage</string>
     <string name="tarot_recent_readings_title">Tirages Tarot récents</string>

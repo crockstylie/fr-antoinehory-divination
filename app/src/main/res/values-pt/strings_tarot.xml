@@ -26,6 +26,12 @@
     <string name="tarot_drawing_tap_instruction">Toque em uma carta virada para baixo no leque para tirá-la</string>
     <string name="tarot_drawing_shake_instruction">Agite o dispositivo ou toque em uma carta para tirar</string>
     <string name="tarot_drawing_auto_synthesis_note">A Síntese (5.ª carta) será calculada por redução teosófica após 4 extrações.</string>
+    <string name="tarot_intention_daily">Concentre-se por alguns segundos e pergunte ao Arcano: «Que postura ou ensinamento me acompanha hoje?» antes de tocar em uma carta.</string>
+    <string name="tarot_intention_three_chrono">Visualize a trajetória de uma situação ou projeto. Concentre-se sucessivamente em suas origens, no desafio presente e na direção que se desenha.</string>
+    <string name="tarot_intention_three_analytical">Mantenha em mente um dilema ou bloqueio específico. A cada carta, concentre-se na situação atual, no obstáculo e no conselho-chave.</string>
+    <string name="tarot_intention_cross">Formule uma pergunta clara buscando uma decisão ou resposta estruturada. Pense no que favorece (Prós), no que resiste (Contras) e no eixo guia ao sortear.</string>
+    <string name="tarot_intention_celtic">Concentre-se em uma questão profunda ou ponto de virada importante. Acolha sem julgamentos seus desejos, receios e postura interior ao longo das 10 cartas.</string>
+    <string name="tarot_intention_astro">Pense no seu ciclo atual ou no próximo ano como um todo. Acolha com calma cada Casa da vida enquanto percorre o leque de cartas.</string>
     <string name="tarot_reading_complete_title">Leitura do Tarô</string>
     <string name="tarot_new_reading_button">Nova tiragem</string>
     <string name="tarot_recent_readings_title">Tiragens de Tarô recentes</string>

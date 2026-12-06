@@ -58,6 +58,7 @@ import fr.antoinehory.divination.domain.model.EntropyTrigger
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.MysticStatusPill
 import fr.antoinehory.divination.ui.divination.runes.drawableRes
+import fr.antoinehory.divination.ui.divination.runes.intentionRes
 import fr.antoinehory.divination.ui.divination.runes.nameRes
 import fr.antoinehory.divination.ui.divination.runes.spreadSlotDescriptionRes
 import fr.antoinehory.divination.ui.divination.runes.spreadSlotTitleRes
@@ -104,6 +105,11 @@ fun InteractiveDrawTray(
             },
             icon = if (isShakeModeActive) Icons.Outlined.Vibration else Icons.Outlined.AutoAwesome,
             accentColor = if (isShakeModeActive) OrakniumCyan else OrakniumGold
+        )
+
+        OracleIntentionGuidanceCard(
+            guidanceText = stringResource(id = spread.intentionRes),
+            guidanceKey = "RUNES_${spread.id}"
         )
 
         MysticCard(

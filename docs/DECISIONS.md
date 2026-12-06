@@ -117,3 +117,14 @@
   2. **Kit Graphique & Moteur Analytics (`Lot UX-4`)** : Introduire [`ComputeAdvancedStatsUseCase`](app/src/main/java/fr/antoinehory/divination/domain/stats/ComputeAdvancedStatsUseCase.kt) en Kotlin pur (lecture conjointe `launch_logs` + `divination_readings`, filtres temporels `7j/30j/Tout`, zéro `android.*`) et un kit Canvas 60 fps dans [`MysticAdvancedCharts.kt`](app/src/main/java/fr/antoinehory/divination/ui/common/charts/MysticAdvancedCharts.kt) (`MysticRadarChart`, `MysticTrendLineChart`, `MysticHistogramChart`, `MysticStackedBarChart`, `MysticHorizontalBarChart`).
 - **Conséquences** : Les lots `D1–D9` n'ont plus qu'à enregistrer leur catalogue Codex et leurs agrégateurs de domaine sans réécrire d'écran encyclopédique ni de moteur graphique.
 
+---
+
+## ADR-018 : Module Tarot de Marseille (78 Lames), Canvas Mineurs & Guidance d'Intention (`Lot D1` + `Lot UX-5`)
+- **Date** : 2026-12-07
+- **Contexte** : Implémenter le Tarot de Marseille complet (22 Majeurs + 56 Mineurs) dans l'architecture Oracle Engine sans inflation d'assets XML ni migration Room, tout en guidant l'utilisateur sur la formulation de son intention pendant la pioche (`Lot UX-5`).
+- **Décision** :
+  1. **Modèle `TarotCard` scellé (`TarotCard.Major` / `TarotCard.Minor`)** dans `domain/divination/tarot/` respectant la numérotation historique de Marseille (`VIII = La Justice`, `XI = La Force`, `XIII = L'Arcane sans nom`, `Le Mat = 22`) et 5 tirages (`1`, `3` Chronologique/Analytique, `Croix 5` avec 4 pioches + 5e synthèse théosophique automatique en mode 22 Majeurs, `Croix Celtique 10`, `Roue Astrologique 12`).
+  2. **Rendu hybride Vector + Canvas** : 22 `VectorDrawable` pour les Arcanes Majeurs, 4 emblèmes d'enseigne + `TarotMinorCardCanvas` (`drawWithCache`) générant les 56 Mineurs (répétition géométrique `1..10` et figures *Valet/Cavalier/Reine/Roi*) sans 56 XML redondants ; persistance directe dans `divination_readings` (`systemType = "TAROT"`) sans migration Room.
+  3. **Guidance d'Intention pendant la pioche (`Lot UX-5`)** : ajout de `intentionPromptResKey` à `SpreadDefinition` et du composant repliable `OracleIntentionGuidanceCard` intégré dans `InteractiveDrawTray` (Runes) et `TarotDrawTray` (Tarot), localisé dans les 5 langues et imposé comme standard pour `D2 → D9`.
+- **Conséquences** : Empreinte APK maîtrisée malgré 78 cartes localisées et inspectables dans le Codex, zéro migration Room supplémentaire, et expérience de pioche guidée adaptée à chaque art et tirage.
+

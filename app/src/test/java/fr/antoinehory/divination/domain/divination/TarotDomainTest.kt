@@ -61,12 +61,21 @@ class TarotDomainTest {
             assertEquals(DivinationSystem.TAROT, spread.system)
             assertEquals(spread.symbolCount, spread.slots.size)
             assertEquals((0 until spread.symbolCount).toList(), spread.slots.map { it.index })
+            assertTrue(spread.intentionPromptResKey.isNotBlank())
         }
 
         val chrono = TarotSpreadType.THREE_LINE.slotsFor(TarotThreeLineVariant.CHRONOLOGICAL)
         val analytical = TarotSpreadType.THREE_LINE.slotsFor(TarotThreeLineVariant.ANALYTICAL)
         assertEquals("tarot_slot_three_past_title", chrono[0].titleResKey)
         assertEquals("tarot_slot_three_situation_title", analytical[0].titleResKey)
+        assertEquals(
+            "tarot_intention_three_chrono",
+            TarotSpreadType.THREE_LINE.intentionPromptResKeyFor(TarotThreeLineVariant.CHRONOLOGICAL)
+        )
+        assertEquals(
+            "tarot_intention_three_analytical",
+            TarotSpreadType.THREE_LINE.intentionPromptResKeyFor(TarotThreeLineVariant.ANALYTICAL)
+        )
 
         assertEquals(4, TarotSpreadType.CROSS_FIVE.manualDrawCount(TarotDeckMode.MAJOR_22))
         assertEquals(5, TarotSpreadType.CROSS_FIVE.manualDrawCount(TarotDeckMode.FULL_78))

@@ -11,6 +11,7 @@ import fr.antoinehory.divination.domain.divination.tarot.TarotMajorArcana
 import fr.antoinehory.divination.domain.divination.tarot.TarotRank
 import fr.antoinehory.divination.domain.divination.tarot.TarotSpreadType
 import fr.antoinehory.divination.domain.divination.tarot.TarotSuit
+import fr.antoinehory.divination.domain.divination.tarot.TarotThreeLineVariant
 import fr.antoinehory.divination.ui.common.StringProvider
 
 @get:DrawableRes
@@ -364,6 +365,21 @@ val TarotSpreadType.descriptionRes: Int
         TarotSpreadType.CELTIC_CROSS_10 -> R.string.tarot_spread_celtic_desc
         TarotSpreadType.ASTRO_WHEEL_12 -> R.string.tarot_spread_astro_desc
     }
+
+@StringRes
+fun TarotSpreadType.intentionRes(threeLineVariant: TarotThreeLineVariant): Int =
+    tarotIntentionRes(intentionPromptResKeyFor(threeLineVariant))
+
+@StringRes
+fun tarotIntentionRes(key: String): Int = when (key) {
+    "tarot_intention_daily" -> R.string.tarot_intention_daily
+    "tarot_intention_three_chrono" -> R.string.tarot_intention_three_chrono
+    "tarot_intention_three_analytical" -> R.string.tarot_intention_three_analytical
+    "tarot_intention_cross" -> R.string.tarot_intention_cross
+    "tarot_intention_celtic" -> R.string.tarot_intention_celtic
+    "tarot_intention_astro" -> R.string.tarot_intention_astro
+    else -> R.string.tarot_intention_daily
+}
 
 @StringRes
 fun tarotSlotTitleRes(key: String): Int = when (key) {

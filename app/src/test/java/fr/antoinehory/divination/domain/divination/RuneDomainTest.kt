@@ -65,6 +65,7 @@ class RuneDomainTest {
             assertEquals(DivinationSystem.RUNES, spread.system)
             assertEquals(spread.symbolCount, spread.slots.size)
             assertEquals((0 until spread.symbolCount).toList(), spread.slots.map { it.index })
+            assertTrue(spread.intentionPromptResKey.isNotBlank())
         }
     }
 

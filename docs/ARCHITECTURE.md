@@ -13,7 +13,9 @@
   - **Coin Flip (`CoinFlipScreen`)** : Tirage *Pile* / *Face* avec animation et historique des 10 derniers lancers.
   - **Rock Paper Scissors (`RockPaperScissorsScreen`)** : Tirage *Pierre* / *Feuille* / *Ciseaux* avec historique des 10 dernières parties.
   - **Dice Roll (`DiceRollScreen`)** : Lancer d'un *Dice Set* actif (`D2` à `D20`), somme totale, **verrouillage individuel de dés** pour les relances sélectives, sélecteur rapide `ModalBottomSheet` en 1 tap (`DiceSetQuickPickerSheet`) et historique des 5 derniers lancers.
-  - **Viking Runes (`RuneDrawScreen`)** : Socle modulaire *Oracle Engine* proposant 4 tirages de l'Ancien Futhark (1 Rune du jour, 3 Nornes, 5 en Croix, 7 Grand Tirage d'Odin) avec option *Runes renversées* (15 asymétriques / 9 symétriques), pioche séquentielle sans remise (Tap sur pierre ou Secousse), plateau géométrique adaptatif, matrice d'interprétation *(Position × Orientation)*, synthèse globale (Ætt dominant, fluidité, synergies, conseil final) et relecture des tirages sauvegardés.
+  - **Viking Runes (`RuneDrawScreen`)** : Socle modulaire *Oracle Engine* proposant 4 tirages de l'Ancien Futhark (1 Rune du jour, 3 Nornes, 5 en Croix, 7 Grand Tirage d'Odin) avec option *Runes renversées* (15 asymétriques / 9 symétriques), carte d'intention contextuelle (`OracleIntentionGuidanceCard`), pioche séquentielle sans remise (Tap sur pierre ou Secousse), plateau géométrique adaptatif, matrice d'interprétation *(Position × Orientation)*, synthèse globale (Ætt dominant, fluidité, synergies, conseil final) et relecture des tirages sauvegardés.
+  - **Tarot de Marseille (`TarotDrawScreen`)** : 78 lames (22 Arcanes Majeurs en ordre historique Marseille `Justice VIII / Force XI / Arcane XIII / Le Mat` + 56 Mineurs rendus en Canvas `TarotMinorCardCanvas`), choix de portée (*22 Majeurs* ou *78 Lames*), 5 tirages (1 Lame, 3 Lames Chronologique ou Analytique, Tirage en Croix à 5 lames avec 5e lame calculée par réduction théosophique en mode 22 Majeurs, Croix Celtique 10, Roue Astrologique 12), éventail interactif (`Tap`/`Shake`), carte d'intention (`OracleIntentionGuidanceCard`) et synthèse globale avec Lame Résultante.
+  - **Codex & Lore Universel (`OracleCodexScreen`, `OracleSymbolDetailDialog`, `OracleLoreSheet`)** : Catalogue filtrable et recherchable des symboles (24 Runes, 78 Lames de Tarot) avec pop-up détaillé et rotation 180° animée pour le sens renversé.
   - **Modes `TAP` / `SHAKE`** : Déclenchement par toucher écran (`captureArenaTapEntropy` + `TapDetector` ou appui direct sur pierre runique) ou secousse physique (accéléromètre `ShakeDetector` actif uniquement quand l'écran de jeu est `RESUMED`).
   - **Entropie Hybride Matérielle + SHA-256 (`domain/entropy/` + `SensorEntropyCollector`)** : Chaque tirage capture l'échantillon temps réel du gyroscope/accéléromètre, les coordonnées et la durée du toucher (`Tap`), le delta temporel (`System.nanoTime()`), un compteur de tirage et un sel cryptographique `SecureRandom` pour hacher une graine `SHA-256` (`EntropySeedGenerator`), consultable via la pastille interactive `SHA-256 #XXXXXX` (`EntropyTraceDialog`).
 - **Gestion & Édition des Sets de Dés (`DiceSetManagementScreen`, `CreateEditDiceSetScreen`)** : Activation directe en 1 tap, badge *Actif*, favori rapide, menu `⋮` (*Éditer / Dupliquer / Supprimer*), et éditeur visuel direct des 8 polyèdres (`D2` à `D20`) avec presets rapides, badge résumé dynamique (*N dés • Somme min–max*) et saisie directe.
@@ -53,7 +55,8 @@ fr.antoinehory.divination/
 │   │   ├── codex/                           # OracleCodexModels, GetOracleCodexCatalogUseCase (catalogue universel + Lore)
 │   │   ├── model/                           # DivinationSystem, OracleSymbol, SpreadModels, DrawnSymbol, ReadingSynthesis
 │   │   ├── usecase/                         # DrawOracleSymbolUseCase (pioche sans remise + orientation)
-│   │   └── runes/                           # RuneAett, Rune (24), RuneCodexProvider, RuneSpreadType (1/3/5/7), InterpretRuneReadingUseCase
+│   │   ├── runes/                           # RuneAett, Rune (24), RuneCodexProvider, RuneSpreadType (1/3/5/7), InterpretRuneReadingUseCase
+│   │   └── tarot/                           # TarotModels (78 lames), TarotSpreadType (1/3/5/10/12), InterpretTarotReadingUseCase, TarotCodexProvider
 │   ├── entropy/                             # KOTLIN PUR (zéro import android.*)
 │   │   ├── EntropyCollector.kt              # Interface + FallbackEntropyCollector
 │   │   └── EntropySeedGenerator.kt          # Hachage SHA-256 -> graine Long + EntropySnapshot
@@ -67,7 +70,7 @@ fr.antoinehory.divination/
 │       ├── GetRpsOutcomeUseCase.kt          # Tirage Pierre/Feuille/Ciseaux injectable
 │       ├── PickMagicBallAnswerUseCase.kt    # Tirage boule magique anti-répétition
 │       ├── RollDiceSetUseCase.kt            # Lancer + relance avec dés verrouillés
-│       └── ComputeGameStatsUseCase.kt       # Agrégation stats globales, par jeu, sets de dés & tirages runiques
+│       └── ComputeGameStatsUseCase.kt       # Agrégation stats globales, par jeu, sets de dés, runes & tarot
 ├── data/
 │   ├── database/
 │   │   ├── AppDatabase.kt                   # Room v4 + MIGRATION_1_2 + MIGRATION_2_3 + MIGRATION_3_4
@@ -79,7 +82,7 @@ fr.antoinehory.divination/
 │   └── sensors/
 │       └── SensorEntropyCollector.kt        # Capture gyroscope + accéléromètre (lifecycle-aware)
 ├── navigation/
-│   └── AppNavigation.kt                     # AppDestinations + NavHost Compose (RUNES_ROUTE, ORACLE_CODEX_ROUTE)
+│   └── AppNavigation.kt                     # AppDestinations + NavHost Compose (RUNES_ROUTE, TAROT_ROUTE, ORACLE_CODEX_ROUTE)
 ├── viewmodels/
 │   ├── MenuViewModel.kt                     # État Hub (dernier module ouvert + tuiles épinglées)
 │   ├── OracleCodexViewModel.kt              # État du Codex universel (recherche, filtres catégories, lore, fiche détail)
@@ -88,6 +91,7 @@ fr.antoinehory.divination/
 │   ├── RockPaperScissorsViewModel.kt        # État Pierre-Feuille-Ciseaux + EntropySnapshot
 │   ├── DiceRollViewModel.kt                 # État lancer de dés, sélecteur rapide, verrouillage & EntropySnapshot
 │   ├── RuneDrawViewModel.kt                 # État tirage de runes séquentiel, synthèse & relecture historique
+│   ├── TarotDrawViewModel.kt                # État tirage Tarot (22/78, variantes, synthèse théosophique & relecture)
 │   ├── DiceSetViewModel.kt                  # CRUD sets de dés + activation 1-tap + set par défaut
 │   ├── CreateEditDiceSetViewModel.kt        # Éditeur grille polyèdres + presets + validation (<= 1000 dés)
 │   ├── GameStatsViewModel.kt                # Stats localisées, analytics avancés (7j/30j/Tout) & historique
@@ -100,14 +104,16 @@ fr.antoinehory.divination/
     ├── theme/ (Color, Shapes, Theme, Type)
     ├── common/ (AppScaffold, BottomAppNavigationBar, DiceSetItemCard, EntropyComponents, FullGameHistoryList, GameHistoryDisplay, MysticComponents, StringProvider, charts/Charts, charts/MysticAdvancedCharts)
     ├── components/ (MysticEightBallCanvas, OrakniumDiceCanvas)
-    ├── divination/                          # Briques UI réutilisables Oracle Engine + Codex + ressources runes
+    ├── divination/                          # Briques UI réutilisables Oracle Engine + Codex + ressources runes & tarot
     │   ├── codex/                           # OracleCodexScreen, OracleSymbolDetailDialog, OracleLoreSheet, OracleLoreCard, OracleCodexResources
+    │   ├── OracleIntentionGuidanceCard.kt   # Bannière repliable d'intention & posture pendant la pioche (Runes, Tarot, futurs arts)
     │   ├── SpreadSelectorPanel.kt           # Sélecteur de tirage avec aperçu géométrique & option renversée
     │   ├── InteractiveDrawTray.kt           # Plateau de 24 pierres face cachée (Tap & Shake + flip 3D)
     │   ├── SpreadBoardLayout.kt             # Disposition adaptative 1, 3, 5-Croix, 6+1 + AllRunesGlyphsPreview
     │   ├── ReadingDetailAndSynthesisSection.kt # Cartes par emplacement (+ inspection Codex) & Synthèse globale
-    │   └── runes/RuneResources.kt           # Mappers @DrawableRes/@StringRes & codec log RUNES
-    └── screens/ (MenuScreen, SettingsScreen, GameStatsScreen, DiceSetManagementScreen, CreateEditDiceSetScreen, DiceRollScreen, InfoScreen, coinflip/, magicball/, rps/, runes/)
+    │   ├── runes/RuneResources.kt           # Mappers @DrawableRes/@StringRes & codec log RUNES
+    │   └── tarot/                           # TarotCardComponents (Canvas mineurs), TarotDrawTray, TarotSpreadBoardLayout, TarotSynthesisAndDetailSection, TarotResources
+    └── screens/ (MenuScreen, SettingsScreen, GameStatsScreen, DiceSetManagementScreen, CreateEditDiceSetScreen, DiceRollScreen, InfoScreen, coinflip/, magicball/, rps/, runes/, tarot/)
 ```
 
 ---
@@ -119,20 +125,22 @@ fr.antoinehory.divination/
 | `AGENTS.md` | Index documentaire, stack, skills et garde-fous | Actif |
 | `docs/ARCHITECTURE.md` | Architecture Clean MVVM, Use Cases, Room & cartographie | Actif |
 | `docs/CODING_STANDARDS.md` | Conventions Kotlin/Compose, Edge-to-Edge, Room, Hilt, R8 & tests | Actif |
-| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-015) | Actif |
-| `ROADMAP.md` | Roadmap modulaire Divination & Runes Vikings (futur Tarot) | Actif |
+| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-018) | Actif |
+| `ROADMAP.md` | Roadmap modulaire Divination, UX (`UX-1..UX-5`), Runes, Tarot & arts D2–D9 | Actif |
 | `docs/runes/RUNES_FUTHARK_REFERENCE.md` | Source de vérité des 24 runes (Ancien Futhark) | Actif |
 | `docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md` | Source de vérité des tirages (1/3/5/7) et de la synthèse | Actif |
+| `docs/tarot/TAROT_MARSEILLE_REFERENCE.md` | Source de vérité des 78 lames du Tarot de Marseille | Actif |
+| `docs/tarot/TAROT_TIRAGES_ET_SYNTHESE.md` | Source de vérité des 5 tirages Tarot et de la réduction théosophique | Actif |
 | `PLAY_STORE.md` | Fiche Store 4 langues + release notes | Actif |
 | `POLITIQUE_DE_CONFIDENTIALITE.md` | Politique de confidentialité 100 % hors-ligne | Actif |
-| `app/src/main/java/fr/antoinehory/divination/domain/divination/*` | Socle modulaire Oracle Engine & module Ancien Futhark pur Kotlin | Actif |
+| `app/src/main/java/fr/antoinehory/divination/domain/divination/*` | Socle modulaire Oracle Engine, Ancien Futhark & Tarot de Marseille pur Kotlin | Actif |
 | `app/src/main/java/fr/antoinehory/divination/domain/usecase/*` | 5 use cases pur Kotlin testables sur JVM | Actif |
 | `app/src/main/java/fr/antoinehory/divination/domain/entropy/*` | Générateur de graine SHA-256 & contrat d'entropie pur Kotlin | Actif |
 | `app/src/main/java/fr/antoinehory/divination/data/sensors/SensorEntropyCollector.kt` | Capture capteurs matériels (gyroscope/accéléromètre) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/ui/components/*` | Visuels Canvas sur mesure (`MysticEightBallCanvas`, `OrakniumDiceCanvas`) | Actif |
-| `app/src/main/java/fr/antoinehory/divination/ui/divination/*` | Composants Compose réutilisables (Runes aujourd'hui, futur Tarot) | Actif |
+| `app/src/main/java/fr/antoinehory/divination/ui/divination/*` | Composants Compose réutilisables (`OracleIntentionGuidanceCard`, Runes, Tarot, Codex) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/data/database/AppDatabase.kt` | Base Room v4 + migrations `1->2->3->4` + schémas `2.json`/`3.json`/`4.json` | Actif |
 | `app/src/main/java/fr/antoinehory/divination/ui/screens/InfoScreen.kt` | Fiche développeur standardisée (GitHub, Play Store, version dynamique, garantie vie privée) | Actif |
-| `app/src/test/java/fr/antoinehory/divination/*` | Suite unitaire JVM (`ConvertersTest`, `LaunchLogRepositoryImplTest`, `EntropySeedGeneratorTest`, `RuneDomainTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `GameViewModelsTest`, `RuneDrawViewModelTest`, `ManagementAndStatsViewModelsTest`) | Actif |
+| `app/src/test/java/fr/antoinehory/divination/*` | Suite unitaire JVM (`ConvertersTest`, `LaunchLogRepositoryImplTest`, `EntropySeedGeneratorTest`, `RuneDomainTest`, `TarotDomainTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `GameViewModelsTest`, `RuneDrawViewModelTest`, `TarotDrawViewModelTest`, `ManagementAndStatsViewModelsTest`) | Actif |
 | `app/src/test/java/fr/antoinehory/divination/tools/PlayStoreAssetsGeneratorTest.kt` | Générateur JVM des visuels Store (`512x512` et `1024x500`) | Actif |
 | `app/src/androidTest/java/fr/antoinehory/divination/AppDatabaseInstrumentedTest.kt` | Tests instrumentés DAO Room & migrations `1->2->3->4` | Actif |

@@ -209,6 +209,19 @@ val RuneSpreadType.descriptionRes: Int
         RuneSpreadType.ODIN_SEVEN -> R.string.rune_spread_odin_desc
     }
 
+@get:StringRes
+val RuneSpreadType.intentionRes: Int
+    get() = runeIntentionRes(intentionPromptResKey)
+
+@StringRes
+fun runeIntentionRes(key: String): Int = when (key) {
+    "rune_intention_daily" -> R.string.rune_intention_daily
+    "rune_intention_norns" -> R.string.rune_intention_norns
+    "rune_intention_cross" -> R.string.rune_intention_cross
+    "rune_intention_odin" -> R.string.rune_intention_odin
+    else -> R.string.rune_intention_daily
+}
+
 @StringRes
 fun spreadSlotTitleRes(key: String): Int = when (key) {
     "rune_slot_daily_guidance_title" -> R.string.rune_slot_daily_guidance_title

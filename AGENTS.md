@@ -12,7 +12,7 @@
 | [`AGENTS.md`](./AGENTS.md) | Règles globales, stack technique, skills, garde-fous | Au début de chaque tâche |
 | [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) | Structure Clean MVVM, Use Cases `domain/`, Room/DataStore, capteurs Tap/Shake, cartographie des fichiers | Avant de créer/modifier une classe ou l'architecture |
 | [`docs/CODING_STANDARDS.md`](./docs/CODING_STANDARDS.md) | Standards Kotlin/Compose, Edge-to-Edge, Room migrations non-destructives, Hilt DI, R8 & tests | Avant d'écrire ou refactoriser du code |
-| [`docs/DECISIONS.md`](./docs/DECISIONS.md) | Décisions techniques (ADR-001 à ADR-015) : Room, Use Cases, capteurs RESUMED, R8, AGP 9 / API 37, Oracle Engine | Lors d'un choix technique ou d'un arbitrage |
+| [`docs/DECISIONS.md`](./docs/DECISIONS.md) | Décisions techniques (ADR-001 à ADR-018) : Room, Use Cases, capteurs RESUMED, R8, AGP 9 / API 37, Oracle Engine, Tarot | Lors d'un choix technique ou d'un arbitrage |
 | [`ROADMAP.md`](./ROADMAP.md) | Roadmap modulaire Oracle Engine (Runes livrées, UX/UI Hub & Dés, Tarot, Yi Jing, Lithomancie, Astragalomancie, Astrologie, Numérologie, Charm Casting, Kau Cim, Conchyomancie) | Avant d'implémenter un lot ou une refonte UX |
 | [`docs/runes/RUNES_FUTHARK_REFERENCE.md`](./docs/runes/RUNES_FUTHARK_REFERENCE.md) | Référentiel des 24 runes de l'Ancien Futhark (endroit, renversée, mots-clés, géométrie XML) | Avant de coder les runes, textes ou SVG XML |
 | [`docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md`](./docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md) | Types de tirages (1, 3, 5, 7 runes), emplacements et algorithme de synthèse | Avant de coder les tirages ou la synthèse runique |
@@ -49,6 +49,8 @@
    - Dès qu'un fichier Kotlin est créé, déplacé ou supprimé, mets à jour la cartographie dans [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
    - Dès qu'une décision d'architecture est prise, ajoute une entrée dans [`docs/DECISIONS.md`](./docs/DECISIONS.md).
    - À chaque version livrée, mets à jour [`CHANGELOG.md`](./CHANGELOG.md) et [`PLAY_STORE.md`](./PLAY_STORE.md).
+4. **Pause obligatoire entre chaque lot** :
+   - À la fin du développement, des tests et de la mise à jour documentaire d'un lot de la roadmap (`D1`, `D2`, etc.), **marque systématiquement une pause** pour que l'utilisateur puisse jeter un œil et tester sur téléphone avant de démarrer le lot suivant.
 
 ---
 

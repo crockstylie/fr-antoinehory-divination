@@ -16,6 +16,7 @@ enum class TarotSpreadType(
     override val titleResKey: String,
     override val levelResKey: String,
     override val descriptionResKey: String,
+    override val intentionPromptResKey: String,
     override val slots: List<SpreadSlot>
 ) : SpreadDefinition {
 
@@ -25,6 +26,7 @@ enum class TarotSpreadType(
         titleResKey = "tarot_spread_daily_title",
         levelResKey = "tarot_spread_daily_level",
         descriptionResKey = "tarot_spread_daily_desc",
+        intentionPromptResKey = "tarot_intention_daily",
         slots = listOf(
             SpreadSlot(
                 index = 0,
@@ -41,6 +43,7 @@ enum class TarotSpreadType(
         titleResKey = "tarot_spread_three_title",
         levelResKey = "tarot_spread_three_level",
         descriptionResKey = "tarot_spread_three_desc",
+        intentionPromptResKey = "tarot_intention_three_chrono",
         slots = chronologicalThreeSlots()
     ),
 
@@ -50,6 +53,7 @@ enum class TarotSpreadType(
         titleResKey = "tarot_spread_cross_title",
         levelResKey = "tarot_spread_cross_level",
         descriptionResKey = "tarot_spread_cross_desc",
+        intentionPromptResKey = "tarot_intention_cross",
         slots = listOf(
             SpreadSlot(
                 index = 0,
@@ -90,6 +94,7 @@ enum class TarotSpreadType(
         titleResKey = "tarot_spread_celtic_title",
         levelResKey = "tarot_spread_celtic_level",
         descriptionResKey = "tarot_spread_celtic_desc",
+        intentionPromptResKey = "tarot_intention_celtic",
         slots = listOf(
             SpreadSlot(0, SlotCategory.CONTEXT_OR_PRESENT, "tarot_slot_celtic_1_title", "tarot_slot_celtic_1_desc"),
             SpreadSlot(1, SlotCategory.OBSTACLE_OR_CAUTION, "tarot_slot_celtic_2_title", "tarot_slot_celtic_2_desc"),
@@ -110,6 +115,7 @@ enum class TarotSpreadType(
         titleResKey = "tarot_spread_astro_title",
         levelResKey = "tarot_spread_astro_level",
         descriptionResKey = "tarot_spread_astro_desc",
+        intentionPromptResKey = "tarot_intention_astro",
         slots = listOf(
             SpreadSlot(0, SlotCategory.CONTEXT_OR_PRESENT, "tarot_slot_astro_1_title", "tarot_slot_astro_1_desc"),
             SpreadSlot(1, SlotCategory.RESOURCE_OR_ADVICE, "tarot_slot_astro_2_title", "tarot_slot_astro_2_desc"),
@@ -138,6 +144,14 @@ enum class TarotSpreadType(
             TarotThreeLineVariant.ANALYTICAL -> analyticalThreeSlots()
         }
         else -> slots
+    }
+
+    fun intentionPromptResKeyFor(threeLineVariant: TarotThreeLineVariant): String = when (this) {
+        THREE_LINE -> when (threeLineVariant) {
+            TarotThreeLineVariant.CHRONOLOGICAL -> "tarot_intention_three_chrono"
+            TarotThreeLineVariant.ANALYTICAL -> "tarot_intention_three_analytical"
+        }
+        else -> intentionPromptResKey
     }
 
     /**

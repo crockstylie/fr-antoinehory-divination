@@ -26,6 +26,12 @@
     <string name="tarot_drawing_tap_instruction">Tippe auf eine verdeckte Karte im Fächer</string>
     <string name="tarot_drawing_shake_instruction">Schüttle das Gerät oder tippe auf eine Karte</string>
     <string name="tarot_drawing_auto_synthesis_note">Die Synthese (5. Karte) wird nach 4 Ziehungen durch Quersumme berechnet.</string>
+    <string name="tarot_intention_daily">Sammle dich kurz und frage das Arkanum: „Welche Haltung oder Lehre begleitet mich heute?“, bevor du eine Karte antippst.</string>
+    <string name="tarot_intention_three_chrono">Visualisiere den Verlauf einer Situation oder eines Projekts. Denke nacheinander an den Ursprung, die aktuelle Lage und die kommende Richtung.</string>
+    <string name="tarot_intention_three_analytical">Behalte ein konkretes Dilemma oder Hindernis im Sinn. Frage bei jedem Zug nacheinander nach der aktuellen Lage, dem Kernproblem und dem passenden Rat.</string>
+    <string name="tarot_intention_cross">Stelle eine klare Frage nach einer Entscheidung oder Struktur. Beachte beim Ziehen die unterstützenden Kräfte (Pro), Widerstände (Kontra) und den Leitgedanken.</string>
+    <string name="tarot_intention_celtic">Konzentriere dich auf eine zentrale Lebensfrage oder einen Wendepunkt. Nimm während der 10 Züge deine Hoffnungen, Ängste und innere Haltung bewusst wahr.</string>
+    <string name="tarot_intention_astro">Denke an deinen aktuellen Lebenszyklus oder das kommende Jahr als Ganzes. Nimm beim Ziehen aus dem Fächer ruhig jedes einzelne Lebenshaus in den Blick.</string>
     <string name="tarot_reading_complete_title">Tarot-Deutung</string>
     <string name="tarot_new_reading_button">Neue Legung</string>
     <string name="tarot_recent_readings_title">Letzte Tarot-Legungen</string>

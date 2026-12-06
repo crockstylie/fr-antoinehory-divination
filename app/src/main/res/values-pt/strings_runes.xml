@@ -19,6 +19,10 @@
     <string name="runes_drawing_tap_instruction">Toque em uma pedra rúnica abaixo para sorteá-la</string>
     <string name="runes_drawing_shake_instruction">Agite seu dispositivo ou toque em uma pedra para sortear</string>
     <string name="runes_drawing_revealed_fmt">%1$s (%2$s)</string>
+    <string name="rune_intention_daily">Respire com calma, esvazie a mente e formule uma pergunta aberta (ou pergunte simplesmente: «Que energia deve me guiar hoje?») antes de escolher sua pedra.</string>
+    <string name="rune_intention_norns">Visualize uma situação em movimento no tempo. A cada sorteio, concentre sua mente na etapa indicada abaixo (Passado, Presente e Futuro provável).</string>
+    <string name="rune_intention_cross">Formule uma pergunta clara sobre uma escolha ou bloqueio atual. Pense em cada posição indicada abaixo (contexto, obstáculo, recurso, caminho, evolução) ao sortear.</string>
+    <string name="rune_intention_odin">Ancore uma questão profunda (pessoal ou de vida) com a mente aberta: cada pedra ilumina o visível, o oculto, as raízes, oportunidades e a síntese.</string>
 
     <!-- Orientações e Rótulos -->
     <string name="runes_orientation_upright">Normal</string>

@@ -19,6 +19,10 @@
     <string name="runes_drawing_tap_instruction">Toca una piedra rúnica abajo para extraerla</string>
     <string name="runes_drawing_shake_instruction">Agita tu dispositivo o toca una piedra para extraer</string>
     <string name="runes_drawing_revealed_fmt">%1$s (%2$s)</string>
+    <string name="rune_intention_daily">Respira con calma, despeja tu mente y formula una pregunta abierta (o simplemente pregunta: «¿Qué energía debo cultivar hoy?») antes de elegir tu piedra.</string>
+    <string name="rune_intention_norns">Visualiza una situación en evolución en el tiempo. En cada extracción, enfoca tu mente en la etapa indicada abajo (Pasado, Presente y Futuro probable).</string>
+    <string name="rune_intention_cross">Formula una pregunta concreta sobre una elección o bloqueo actual. Medita en cada posición indicada abajo (contexto, obstáculo, recurso, vía, evolución) al extraer.</string>
+    <string name="rune_intention_odin">Ancla una pregunta profunda (personal o vital) con mente abierta: cada piedra iluminará lo visible, lo oculto, las raíces, oportunidades y la síntesis.</string>
 
     <!-- Orientaciones y Etiquetas -->
     <string name="runes_orientation_upright">Derecha</string>

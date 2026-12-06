@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu & En-tête -->
+    <string name="runes_screen_title">Runes Vikings</string>
+    <string name="menu_button_runes">Runes Vikings</string>
+    <string name="menu_subtitle_runes">Ancien Futhark • 1 à 7 runes</string>
+
+    <!-- Choix du tirage -->
+    <string name="runes_choose_spread_title">Choisissez votre tirage</string>
+    <string name="runes_choose_spread_subtitle">Sélectionnez une méthode issue de l\'Ancien Futhark.</string>
+    <string name="runes_allow_reversals_title">Autoriser les runes renversées (Merkstave)</string>
+    <string name="runes_allow_reversals_subtitle">15 runes asymétriques peuvent révéler un frein ou un aspect d\'ombre.</string>
+    <string name="runes_start_draw_button">Commencer la pioche</string>
+    <string name="runes_slots_count_fmt">%1$d runes</string>
+
+    <!-- Pioche interactive -->
+    <string name="runes_drawing_progress_fmt">Pioche %1$d / %2$d</string>
+    <string name="runes_drawing_slot_prompt_fmt">Position %1$d : %2$s</string>
+    <string name="runes_drawing_tap_instruction">Touchez une pierre runique ci-dessous pour la piocher</string>
+    <string name="runes_drawing_shake_instruction">Secouez l\'appareil ou touchez une pierre pour piocher</string>
+    <string name="runes_drawing_revealed_fmt">%1$s (%2$s)</string>
+
+    <!-- Orientations & Libellés -->
+    <string name="runes_orientation_upright">À l\'endroit</string>
+    <string name="runes_orientation_reversed">Renversée</string>
+    <string name="runes_orientation_symmetric">Symétrique</string>
+    <string name="runes_reading_complete_title">Lecture du Tirage</string>
+    <string name="runes_new_reading_button">Nouveau tirage</string>
+    <string name="runes_recent_readings_title">Tirages récents</string>
+    <string name="runes_details_section_title">Interprétation par emplacement</string>
+    <string name="runes_synthesis_section_title">Synthèse globale</string>
+    <string name="runes_synthesis_thread_label">Fil conducteur</string>
+    <string name="runes_synthesis_synergy_label">Synergie clé</string>
+    <string name="runes_synthesis_focus_label">Point d\'attention</string>
+    <string name="runes_synthesis_advice_label">Conseil final</string>
+    <string name="runes_keywords_label">Mots-clés</string>
+    <string name="runes_literal_label">Sens littéral</string>
+    <string name="runes_slot_header_fmt">%1$d • %2$s</string>
+    <string name="runes_aett_dominant_fmt">Ætt dominant : %1$s • %2$s</string>
+    <string name="runes_synergy_fallback_fmt">%1$s agit ici comme le point pivot qui éclaire votre situation.</string>
+
+    <!-- Ættir & Fluidité -->
+    <string name="runes_aett_freyr">Freyr (Matière &amp; Vitalité)</string>
+    <string name="runes_aett_heimdall">Heimdall (Cycles &amp; Épreuves)</string>
+    <string name="runes_aett_tyr">Týr (Justice &amp; Accomplissement)</string>
+    <string name="runes_aett_balanced">Équilibre des trois Ættir</string>
+    <string name="runes_fluidity_flowing">Dynamique fluide</string>
+    <string name="runes_fluidity_balanced">Dynamique équilibrée</string>
+    <string name="runes_fluidity_challenging">Dynamique exigeante</string>
+
+    <!-- Tirages -->
+    <string name="rune_spread_daily_title">La Rune du Jour</string>
+    <string name="rune_spread_daily_level">Découverte • 1 Rune</string>
+    <string name="rune_spread_daily_desc">Éclaire le thème principal du moment, une question simple ou l\'attitude à adopter.</string>
+
+    <string name="rune_spread_norns_title">Le Tirage des Nornes</string>
+    <string name="rune_spread_norns_level">Classique • 3 Runes</string>
+    <string name="rune_spread_norns_desc">Relie le fil du temps entre Passé, Présent et Évolution possible.</string>
+
+    <string name="rune_spread_cross_title">Le Tirage en Croix</string>
+    <string name="rune_spread_cross_level">Intermédiaire • 5 Runes</string>
+    <string name="rune_spread_cross_desc">Cartographie le Contexte, l\'Obstacle, la Ressource, la Piste et l\'Évolution.</string>
+
+    <string name="rune_spread_odin_title">Le Grand Tirage d\'Odin</string>
+    <string name="rune_spread_odin_level">Approfondi • 7 Runes</string>
+    <string name="rune_spread_odin_desc">Explore les plans visible et caché, les origines interne et externe, les pistes et la synthèse.</string>
+
+    <!-- Emplacements -->
+    <string name="rune_slot_daily_guidance_title">Énergie &amp; Conseil du jour</string>
+    <string name="rune_slot_daily_guidance_desc">Le thème central et la posture juste pour aujourd\'hui.</string>
+
+    <string name="rune_slot_norns_past_title">Passé / Contexte</string>
+    <string name="rune_slot_norns_past_desc">Urðr — Ce qui précède et les bases déjà posées.</string>
+    <string name="rune_slot_norns_present_title">Présent / Point d\'attention</string>
+    <string name="rune_slot_norns_present_desc">Verðandi — L\'énergie active maintenant qui demande votre attention.</string>
+    <string name="rune_slot_norns_future_title">Futur / Évolution</string>
+    <string name="rune_slot_norns_future_desc">Skuld — La direction vers laquelle la situation tend.</string>
+
+    <string name="rune_slot_cross_context_title">Le Contexte (Centre)</string>
+    <string name="rune_slot_cross_context_desc">Ce qui entoure et résume actuellement la situation.</string>
+    <string name="rune_slot_cross_obstacle_title">L\'Obstacle (Haut)</string>
+    <string name="rune_slot_cross_obstacle_desc">Ce qui freine, bloque ou complique les choses.</string>
+    <string name="rune_slot_cross_resource_title">La Ressource (Bas)</string>
+    <string name="rune_slot_cross_resource_desc">L\'appui solide sur lequel compter pour avancer.</string>
+    <string name="rune_slot_cross_path_title">La Piste (Gauche)</string>
+    <string name="rune_slot_cross_path_desc">Une direction concrète ou une attitude à envisager.</string>
+    <string name="rune_slot_cross_evolution_title">L\'Évolution possible (Droite)</string>
+    <string name="rune_slot_cross_evolution_desc">Ce vers quoi la situation peut tendre en intégrant la piste.</string>
+
+    <string name="rune_slot_odin_visible_title">Situation — Aspect visible</string>
+    <string name="rune_slot_odin_visible_desc">Les faits manifestes et concrets de la problématique.</string>
+    <string name="rune_slot_odin_hidden_title">Situation — Aspect sous-jacent</string>
+    <string name="rune_slot_odin_hidden_desc">L\'enjeu émotionnel ou implicite en arrière-plan.</string>
+    <string name="rune_slot_odin_root_internal_title">Origine — Facteur interne</string>
+    <string name="rune_slot_odin_root_internal_desc">Vos choix, attitudes ou acquis qui ont conduit ici.</string>
+    <string name="rune_slot_odin_root_external_title">Origine — Facteur externe</string>
+    <string name="rune_slot_odin_root_external_desc">Le contexte ou les influences extérieures déterminantes.</string>
+    <string name="rune_slot_odin_opportunity_title">Piste — Opportunité à saisir</string>
+    <string name="rune_slot_odin_opportunity_desc">Le levier positif à activer dès maintenant.</string>
+    <string name="rune_slot_odin_caution_title">Piste — Point de vigilance</string>
+    <string name="rune_slot_odin_caution_desc">L\'écueil à éviter ou la limite saine à poser.</string>
+    <string name="rune_slot_odin_synthesis_title">Synthèse / Évolution</string>
+    <string name="rune_slot_odin_synthesis_desc">Le message clé et l\'évolution probable du tirage.</string>
+
+    <!-- Modulateurs -->
+    <string name="rune_mod_context_upright">En position présente, cette rune exprime pleinement son énergie directe.</string>
+    <string name="rune_mod_context_reversed">En position présente, son sens renversé signale un blocage, un retard ou une intériorisation.</string>
+    <string name="rune_mod_past_upright">En racine passée, cette force a façonné vos acquis et vos appuis actuels.</string>
+    <string name="rune_mod_past_reversed">En racine passée, une hésitation ou un frein antérieur influence encore le présent.</string>
+    <string name="rune_mod_obstacle_constructive_upright">En position d\'obstacle, attention à l\'excès, à l\'impatience ou à la dépendance envers cette qualité.</string>
+    <string name="rune_mod_obstacle_challenge_or_reversed">En position d\'obstacle, cette rune désigne avec précision le frein à dénouer en priorité.</string>
+    <string name="rune_mod_resource_constructive_upright">En ressource ou piste, appuyez-vous franchement sur cet élan constructif.</string>
+    <string name="rune_mod_resource_challenge_or_reversed">En ressource ou piste, votre force naît ici de la patience, de la sobriété et d\'une lucidité calme.</string>
+    <string name="rune_mod_outcome_upright">À l\'horizon, cette rune annonce une évolution cohérente et constructive.</string>
+    <string name="rune_mod_outcome_reversed">À l\'horizon, l\'ouverture demande d\'ajuster vos attentes et de lever d\'abord les retards.</string>
+
+    <!-- Archétypes de synthèse -->
+    <string name="rune_archetype_freyr_flowing">Élan Créateur &amp; Récolte Concrète</string>
+    <string name="rune_archetype_freyr_balanced">Action Ancrée &amp; Maîtrise</string>
+    <string name="rune_archetype_freyr_challenging">Consolidation des Ressources</string>
+    <string name="rune_archetype_heimdall_flowing">Transition Protégée &amp; Clarté</string>
+    <string name="rune_archetype_heimdall_balanced">Maturation Patiente des Cycles</string>
+    <string name="rune_archetype_heimdall_challenging">Carrefour d\'Épreuve &amp; Ancrage</string>
+    <string name="rune_archetype_tyr_flowing">Alignement Juste &amp; Éveil</string>
+    <string name="rune_archetype_tyr_balanced">Discernement &amp; Coopération</string>
+    <string name="rune_archetype_tyr_challenging">Recentrage Intérieur &amp; Valeurs</string>
+    <string name="rune_archetype_balanced_flowing">Convergence Harmonieuse</string>
+    <string name="rune_archetype_balanced_balanced">Équilibre sur Tous les Plans</string>
+    <string name="rune_archetype_balanced_challenging">Pause Lucide Avant Renouveau</string>
+
+    <!-- Récits de synthèse -->
+    <string name="rune_narrative_freyr_flowing">L\'Ætt de Freyr domine avec fluidité : énergie vitale, créativité et liens concrets convergent vers des résultats tangibles.</string>
+    <string name="rune_narrative_freyr_balanced">L\'Ætt de Freyr ancre le tirage dans le concret et vos ressources. Une gestion posée transforme ce potentiel en acquis durables.</string>
+    <string name="rune_narrative_freyr_challenging">Les enjeux matériels et vitaux de Freyr rencontrent des frictions. Préservez votre énergie, évitez la précipitation et consolidez vos bases.</string>
+    <string name="rune_narrative_heimdall_flowing">L\'Ætt d\'Heimdall éclaire une phase de transformation protégée, porteuse de déclics opportuns.</string>
+    <string name="rune_narrative_heimdall_balanced">Les cycles naturels d\'Heimdall invitent à respecter le rythme du temps, rester souple et laisser mûrir les choses.</string>
+    <string name="rune_narrative_heimdall_challenging">L\'Ætt d\'Heimdall marque un passage exigeant. Ne luttez pas frontalement contre l\'orage : gardez votre axe et attendez l\'éclaircie.</string>
+    <string name="rune_narrative_tyr_flowing">L\'Ætt de Týr valorise la droiture, l\'intuition et le collectif, vous guidant vers un accomplissement juste et durable.</string>
+    <string name="rune_narrative_tyr_balanced">Le tirage fait appel à la clarté de Týr : pesez vos décisions avec équité, accordez raison et ressenti, et misez sur l\'échange.</string>
+    <string name="rune_narrative_tyr_challenging">Des tensions autour des choix, limites ou émotions dans l\'Ætt de Týr invitent à une introspection honnête avant de trancher.</string>
+    <string name="rune_narrative_balanced_flowing">Les trois Ættir s\'unissent avec aisance, reliant action concrète, résilience intérieure et clarté de direction.</string>
+    <string name="rune_narrative_balanced_balanced">Votre tirage équilibre les plans matériel, transformateur et humain, appelant un discernement mesuré.</string>
+    <string name="rune_narrative_balanced_challenging">Des frictions sur plusieurs plans signalent une transition. Ralentissez, triez l\'essentiel et honorez vos priorités profondes.</string>
+
+    <!-- Synergies -->
+    <string name="rune_synergy_fehu_jera">Récolte prospère (Fehu + Jera) : Des efforts constants mûrissent vers une récompense concrète et durable.</string>
+    <string name="rune_synergy_isa_raidho">Déblocage après la pause (Isa + Raidho) : Tension entre attente et mouvement — patientez juste assez pour choisir le bon cap.</string>
+    <string name="rune_synergy_hagalaz_dagaz">Percée libératrice (Hagalaz + Dagaz) : Une secousse salutaire dissipe le brouillard et ouvre une aube nouvelle.</string>
+    <string name="rune_synergy_ansuz_kenaz">Éclair de lucidité (Ansuz + Kenaz) : Parole juste et compréhension profonde s\'allient pour révéler la solution.</string>
+    <string name="rune_synergy_gebo_ehwaz">Alliance fidèle (Gebo + Ehwaz) : Réciprocité et confiance mutuelle propulsent une collaboration solide.</string>
+    <string name="rune_synergy_thurisaz_algiz">Bouclier actif (Thurisaz + Algiz) : Instinct sûr et limites fermes protègent efficacement votre espace.</string>
+    <string name="rune_synergy_sowilo_tiwaz">Victoire honorable (Sowilo + Tiwaz) : Courage moral et clarté solaire mènent à un succès mérité.</string>
+    <string name="rune_synergy_laguz_perthro">Intuition révélatrice (Laguz + Perthro) : Sensibilité et synchronicités murmurent ce que la logique ne voit pas encore.</string>
+    <string name="rune_synergy_berkano_inguz">Nouveau cycle fertile (Berkano + Inguz) : Une maturation discrète est prête à éclore en renouveau bienveillant.</string>
+    <string name="rune_synergy_nauthiz_eihwaz">Résilience inébranlable (Nauthiz + Eihwaz) : La patience dans la contrainte forge une endurance profonde face au changement.</string>
+
+    <!-- 24 Runes -->
+    <string name="rune_fehu_name">Fehu</string>
+    <string name="rune_fehu_literal">Bétail, richesse mobile</string>
+    <string name="rune_fehu_keywords">RÉUSSITE • PROSPÉRITÉ • OBJECTIF</string>
+    <string name="rune_fehu_upright">Période propice aux gains concrets et à l\'aboutissement d\'efforts engagés. Reconnaissez vos ressources et faites-les circuler avec sagesse.</string>
+    <string name="rune_fehu_reversed">Risque de retard matériel, d\'éparpillement ou d\'attachement excessif. Sécurisez vos acquis et reportez les engagements risqués.</string>
+
+    <string name="rune_uruz_name">Uruz</string>
+    <string name="rune_uruz_literal">Aurochs, force vitale</string>
+    <string name="rune_uruz_keywords">REFUGE • AMOUR • PROTECTION</string>
+    <string name="rune_uruz_upright">Énergie vitale puissante, résilience et ancrage solide. Uruz protège l\'essentiel et donne le courage de franchir un cap exigeant.</string>
+    <string name="rune_uruz_reversed">Fatigue, baisse d\'élan ou résistance au changement. Accordez-vous du repos et évitez l\'entêtement par orgueil.</string>
+
+    <string name="rune_thurisaz_name">Thurisaz</string>
+    <string name="rune_thurisaz_literal">Géant, épine protectrice</string>
+    <string name="rune_thurisaz_keywords">FORCE • CHANGEMENT • FERTILITÉ</string>
+    <string name="rune_thurisaz_upright">Force instinctive de défense et de catalyse. Posez des limites saines, observez avant d\'agir et canalisez l\'élan vers un changement fécond.</string>
+    <string name="rune_thurisaz_reversed">Impulsivité, conflit évitable ou signal d\'alerte ignoré. Prenez du recul émotionnel avant de trancher.</string>
+
+    <string name="rune_ansuz_name">Ansuz</string>
+    <string name="rune_ansuz_literal">Souffle divin, parole</string>
+    <string name="rune_ansuz_keywords">PUISSANCE • HARMONIE • SAGESSE</string>
+    <string name="rune_ansuz_upright">Clarté d\'esprit, parole juste et inspiration féconde. Écoutez attentivement les conseils et signes, et exprimez votre pensée avec justesse.</string>
+    <string name="rune_ansuz_reversed">Malentendu, confusion ou refus d\'écouter. Vérifiez les faits et clarifiez vos propos avant de vous engager.</string>
+
+    <string name="rune_raidho_name">Raidho</string>
+    <string name="rune_raidho_literal">Chevauchée, voyage, rythme</string>
+    <string name="rune_raidho_keywords">PROGRÈS • NOUVEAUTÉ • CHANGEMENT</string>
+    <string name="rune_raidho_upright">Mouvement fluide et progression structurée. Déplacement ou évolution personnelle, le timing s\'aligne avec votre trajectoire.</string>
+    <string name="rune_raidho_reversed">Retard, contretemps ou impression de tourner en rond. Ralentissez pour vérifier votre cap plutôt que d\'accélérer à l\'aveugle.</string>
+
+    <string name="rune_kenaz_name">Kenaz</string>
+    <string name="rune_kenaz_literal">Torche, flamme maîtrisée</string>
+    <string name="rune_kenaz_keywords">SAVOIR • CRÉATIVITÉ • UNION</string>
+    <string name="rune_kenaz_upright">Illumination intérieure qui dissipe le doute. Maîtrise pratique, créativité et chaleur humaine éclairent la situation.</string>
+    <string name="rune_kenaz_reversed">Panne d\'inspiration, zone d\'ombre ou fin d\'un cycle. Acceptez cette phase de repos pour laisser renaître une nouvelle flamme.</string>
+
+    <string name="rune_gebo_name">Gebo</string>
+    <string name="rune_gebo_literal">Don, échange sacré</string>
+    <string name="rune_gebo_keywords">RELATION • GÉNÉROSITÉ • LIENS</string>
+    <string name="rune_gebo_upright">Alliance équilibrée entre donner et recevoir. Les partenariats justes, la gratitude et la générosité sincère portent leurs fruits.</string>
+    <string name="rune_gebo_reversed">Rune symétrique : veillez à corriger tout déséquilibre subtil entre ce que vous donnez et ce que vous recevez.</string>
+
+    <string name="rune_wunjo_name">Wunjo</string>
+    <string name="rune_wunjo_literal">Joie, bannière du clan</string>
+    <string name="rune_wunjo_keywords">JOIE • HARMONIE • PLAISIR</string>
+    <string name="rune_wunjo_upright">Sérénité retrouvée, reconnaissance et satisfaction méritée. Célébrez ce qui fonctionne et savourez l\'harmonie présente.</string>
+    <string name="rune_wunjo_reversed">Tristesse passagère, décalage ou difficulté à apprécier vos acquis. Identifiez avec douceur ce qui pèse sur votre moral.</string>
+
+    <string name="rune_hagalaz_name">Hagalaz</string>
+    <string name="rune_hagalaz_literal">Grêle, perturbation purificatrice</string>
+    <string name="rune_hagalaz_keywords">CYCLE • ÉVOLUTION • MÛRIR</string>
+    <string name="rune_hagalaz_upright">Un imprévu bouscule les plans établis, mais nettoie le terrain pour une évolution nécessaire. Adaptez-vous avec souplesse.</string>
+    <string name="rune_hagalaz_reversed">Rune symétrique : ne luttez pas contre la secousse ; observez ce qu\'elle libère pour reconstruire plus juste.</string>
+
+    <string name="rune_nauthiz_name">Nauthiz</string>
+    <string name="rune_nauthiz_literal">Besoin, contrainte formatrice</string>
+    <string name="rune_nauthiz_keywords">ÉPREUVE • PLÉNITUDE • NÉCESSITÉ</string>
+    <string name="rune_nauthiz_upright">Une contrainte forge la maîtrise de soi. Distinguez l\'essentiel du superflu et avancez avec patience et sobriété.</string>
+    <string name="rune_nauthiz_reversed">Rune symétrique : évitez l\'épuisement ou la dureté envers vous-même ; la constance débloque le passage.</string>
+
+    <string name="rune_isa_name">Isa</string>
+    <string name="rune_isa_literal">Glace, pause intérieure</string>
+    <string name="rune_isa_keywords">EXPRESSION • REPLI • AFFIRMATION</string>
+    <string name="rune_isa_upright">Temps d\'arrêt nécessaire. Forcer le passage serait vain : cultivez le calme, la lucidité froide et votre axe avant le dégel.</string>
+    <string name="rune_isa_reversed">Rune symétrique : l\'immobilité peut peser, mais la hâte fragiliserait l\'équilibre. Observez et consolidez en silence.</string>
+
+    <string name="rune_jera_name">Jera</string>
+    <string name="rune_jera_literal">Année, moisson naturelle</string>
+    <string name="rune_jera_keywords">ABONDANCE • HARMONIE • RÉCOMPENSE</string>
+    <string name="rune_jera_upright">On récolte ce que l\'on a semé. Vos efforts réguliers portent leurs fruits au moment juste dans le respect des cycles.</string>
+    <string name="rune_jera_reversed">Rune symétrique : faites confiance au rythme naturel ; vouloir récolter trop tôt fragilise le résultat.</string>
+
+    <string name="rune_eihwaz_name">Eihwaz</string>
+    <string name="rune_eihwaz_literal">L\'If, axe de longévité</string>
+    <string name="rune_eihwaz_keywords">SAVOIR • PROTECTION • TRANSITION</string>
+    <string name="rune_eihwaz_upright">Stabilité profonde au cœur du changement et protection discrète. Restez fidèle à vos valeurs durant cette transition.</string>
+    <string name="rune_eihwaz_reversed">Rune symétrique : évitez la rigidité ; pliez avec souplesse comme l\'if sans perdre votre verticalité.</string>
+
+    <string name="rune_perthro_name">Perthro</string>
+    <string name="rune_perthro_literal">Coupe du destin, mystère</string>
+    <string name="rune_perthro_keywords">INITIATION • CONTRÔLE • ALIGNEMENT</string>
+    <string name="rune_perthro_upright">Synchronicités, révélations et part d\'inconnu féconde. Restez ouvert aux hasards heureux sans tout verrouiller.</string>
+    <string name="rune_perthro_reversed">Impression d\'impasse, schémas répétitifs ou volonté excessive de contrôle. Revenez au concret et clarifiez les zones floues.</string>
+
+    <string name="rune_algiz_name">Algiz</string>
+    <string name="rune_algiz_literal">Élan, bouclier protecteur</string>
+    <string name="rune_algiz_keywords">RÉSISTANCE • AUTO-DÉFENSE • PUISSANCE</string>
+    <string name="rune_algiz_upright">Protection majeure et instinct sûr. Faites confiance à votre intuition première et préservez fermement votre espace intérieur.</string>
+    <string name="rune_algiz_reversed">Baisse de vigilance, fatigue protectrice ou limites floues. Protégez d\'abord votre énergie avant de porter celle des autres.</string>
+
+    <string name="rune_sowilo_name">Sowilo</string>
+    <string name="rune_sowilo_literal">Soleil, clarté rayonnante</string>
+    <string name="rune_sowilo_keywords">VICTOIRE • HONNEUR • SUCCÈS</string>
+    <string name="rune_sowilo_upright">Lumière solaire qui dissipe les doutes et confirme un succès honorable. Avancez avec confiance, chaleur et authenticité.</string>
+    <string name="rune_sowilo_reversed">Rune symétrique : évitez l\'épuisement ou l\'excès d\'ego ; rayonnez avec constance et mesure.</string>
+
+    <string name="rune_tiwaz_name">Tiwaz</string>
+    <string name="rune_tiwaz_literal">Týr, étoile polaire</string>
+    <string name="rune_tiwaz_keywords">JUSTICE • ÉQUILIBRE • VOLONTÉ</string>
+    <string name="rune_tiwaz_upright">Droiture, courage moral et décision ferme. Agissez selon vos principes et assumez pleinement vos choix légitimes.</string>
+    <string name="rune_tiwaz_reversed">Indécision, déséquilibre ou combat mal choisi. Recalibrez votre boussole éthique avant de concéder l\'essentiel.</string>
+
+    <string name="rune_berkano_name">Berkano</string>
+    <string name="rune_berkano_literal">Bouleau, renouveau doux</string>
+    <string name="rune_berkano_keywords">RENAISSANCE • FOYER • VIE</string>
+    <string name="rune_berkano_upright">Énergie nourricière de naissance, de guérison et d\'harmonie familiale. Prenez soin avec patience de ce qui grandit.</string>
+    <string name="rune_berkano_reversed">Croissance freinée, tensions au foyer ou oubli de soi. Revenez à l\'essentiel et veillez à votre propre équilibre.</string>
+
+    <string name="rune_ehwaz_name">Ehwaz</string>
+    <string name="rune_ehwaz_literal">Cheval, alliance en marche</string>
+    <string name="rune_ehwaz_keywords">LOYAUTÉ • RELATION • MAÎTRISE</string>
+    <string name="rune_ehwaz_upright">Coopération fluide et confiance mutuelle. Misez sur le travail d\'équipe et des alliés fidèles pour progresser.</string>
+    <string name="rune_ehwaz_reversed">Divergence de rythme, méfiance ou blocage dans un binôme. Rétablissez le dialogue avant de repartir.</string>
+
+    <string name="rune_mannaz_name">Mannaz</string>
+    <string name="rune_mannaz_literal">Humanité, conscience de soi</string>
+    <string name="rune_mannaz_keywords">ÉVEIL • INTELLIGENCE • RÉFLEXION</string>
+    <string name="rune_mannaz_upright">Lucidité sur soi-même et solidarité humaine. Alliez analyse fine et ouverture aux conseils bienveillants.</string>
+    <string name="rune_mannaz_reversed">Repli sur soi, jugement excessif ou refus d\'aide. Sortez de votre bulle avec humilité.</string>
+
+    <string name="rune_laguz_name">Laguz</string>
+    <string name="rune_laguz_literal">Eau, courant intuitif</string>
+    <string name="rune_laguz_keywords">ÉMOTIONS • INTUITION • AVENTURE</string>
+    <string name="rune_laguz_upright">Fluidité émotionnelle et flair intuitif. Suivez vos ressentis profonds et contournez les obstacles avec souplesse.</string>
+    <string name="rune_laguz_reversed">Débordement émotionnel, confusion ou fuite du réel. Ancrez-vous dans des repères concrets avant de décider.</string>
+
+    <string name="rune_ingwaz_name">Ingwaz</string>
+    <string name="rune_ingwaz_literal">Graine, gestation féconde</string>
+    <string name="rune_ingwaz_keywords">CROISSANCE • ISOLATION • DÉLIVRANCE</string>
+    <string name="rune_ingwaz_upright">Travail intérieur décisif avant l\'éclosion. Bouclez proprement l\'ancien cycle pour libérer un potentiel neuf.</string>
+    <string name="rune_ingwaz_reversed">Rune symétrique : veillez à ne pas prolonger le retrait une fois que le nouveau cycle est mûr.</string>
+
+    <string name="rune_dagaz_name">Dagaz</string>
+    <string name="rune_dagaz_literal">Jour, aube nouvelle</string>
+    <string name="rune_dagaz_keywords">LUMIÈRE • ÉQUILIBRE • CONSCIENCE</string>
+    <string name="rune_dagaz_upright">Prise de conscience libératrice et tournant lumineux. Osez franchir ce seuil avec confiance.</string>
+    <string name="rune_dagaz_reversed">Rune symétrique : la percée est proche si vous accueillez le changement avec lucidité.</string>
+
+    <string name="rune_othala_name">Othala</string>
+    <string name="rune_othala_literal">Domaine ancestral, héritage</string>
+    <string name="rune_othala_keywords">LIBERTÉ • HÉRITAGE • KARMA</string>
+    <string name="rune_othala_upright">Liberté bâtie sur des racines solides. Capitalisez sur votre expérience, vos valeurs et ce qui mérite d\'être transmis.</string>
+    <string name="rune_othala_reversed">Poids du passé ou habitudes rigides. Gardez la sagesse de vos racines et libérez les conditionnements dépassés.</string>
+</resources>

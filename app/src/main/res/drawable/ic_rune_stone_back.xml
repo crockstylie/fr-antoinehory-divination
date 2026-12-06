@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Engraved rune stone silhouette -->
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 L50,15 L53,36 L44,56 L20,56 L11,36 L14,15 Z"
+        android:strokeColor="#FFC947"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+    <!-- Inner mystic ring & compass lines -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,14 L43,21 L45,35 L39,49 L25,49 L19,35 L21,21 Z"
+        android:strokeColor="#5CE1E6"
+        android:strokeAlpha="0.55"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+    <!-- Central bindrune / star -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,20 L32,44 M23,28 L41,36 M41,28 L23,36"
+        android:strokeColor="#FFC947"
+        android:strokeAlpha="0.85"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+</vector>

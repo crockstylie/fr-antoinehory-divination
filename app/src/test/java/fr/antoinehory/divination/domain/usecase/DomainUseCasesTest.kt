@@ -1,9 +1,15 @@
 package fr.antoinehory.divination.domain.usecase
 
+import fr.antoinehory.divination.data.database.entity.DrawnItemRecord
+import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.DiceConfig
 import fr.antoinehory.divination.data.model.DiceType
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.ui.divination.runes.formatRuneLaunchLogResult
+import fr.antoinehory.divination.ui.divination.runes.parseRuneLaunchLogResult
+import fr.antoinehory.divination.domain.divination.runes.Rune
+import fr.antoinehory.divination.domain.divination.runes.RuneSpreadType
 import fr.antoinehory.divination.viewmodels.CoinFace
 import fr.antoinehory.divination.viewmodels.IndividualDiceRollResult
 import fr.antoinehory.divination.viewmodels.RPSOutcome
@@ -129,5 +135,49 @@ class DomainUseCasesTest {
         val keys = diceOnly.statEntries.associate { it.resultKey to it.count }
         assertEquals(1, keys["Combat Set"])
         assertEquals(1, keys["Unknown Set"])
+    }
+
+    @Test
+    fun computeGameStats_aggregatesRunesBySpreadId() {
+        val useCase = ComputeGameStatsUseCase()
+        val logs = listOf(
+            LaunchLog(1, GameType.RUNES, "DAILY_ONE:FEHU+", Date(1000L)),
+            LaunchLog(2, GameType.RUNES, "DAILY_ONE:URUZ-", Date(2000L)),
+            LaunchLog(3, GameType.RUNES, "NORNS_THREE:FEHU+,GEBO+,OTHALA+", Date(3000L))
+        )
+
+        val runesStats = useCase(logs, specificGameType = GameType.RUNES, unknownDiceSetLabel = "Unknown")
+        assertEquals(3, runesStats.totalPlays)
+        val bySpread = runesStats.statEntries.associate { it.resultKey to it.count }
+        assertEquals(2, bySpread["DAILY_ONE"])
+        assertEquals(1, bySpread["NORNS_THREE"])
+    }
+
+    @Test
+    fun drawnItemsJsonCodec_andLaunchLogFormatter_roundTripCleanly() {
+        val records = listOf(
+            DrawnItemRecord(symbolId = "FEHU", slotIndex = 0, isReversed = false),
+            DrawnItemRecord(symbolId = "THURISAZ", slotIndex = 1, isReversed = true)
+        )
+        val encoded = DrawnItemsJsonCodec.encode(records)
+        assertEquals(records, DrawnItemsJsonCodec.decode(encoded))
+        assertTrue(DrawnItemsJsonCodec.decode("").isEmpty())
+
+        val formatted = formatRuneLaunchLogResult(
+            spreadId = RuneSpreadType.NORNS_THREE.id,
+            drawn = listOf(
+                Rune.FEHU to false,
+                Rune.GEBO to false,
+                Rune.OTHALA to true
+            )
+        )
+        assertEquals("NORNS_THREE:FEHU+,GEBO+,OTHALA-", formatted)
+
+        val (parsedSpread, parsedRunes) = parseRuneLaunchLogResult(formatted)
+        assertEquals(RuneSpreadType.NORNS_THREE, parsedSpread)
+        assertEquals(
+            listOf(Rune.FEHU to false, Rune.GEBO to false, Rune.OTHALA to true),
+            parsedRunes
+        )
     }
 }

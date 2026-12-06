@@ -9,9 +9,11 @@ import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.displayNameResourceId
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
+import fr.antoinehory.divination.domain.divination.runes.RuneSpreadType
 import fr.antoinehory.divination.domain.usecase.ComputeGameStatsUseCase
 import fr.antoinehory.divination.navigation.AppDestinations
 import fr.antoinehory.divination.ui.common.StringProvider
+import fr.antoinehory.divination.ui.divination.runes.titleRes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -154,6 +156,14 @@ class GameStatsViewModel @Inject constructor(
                 RPSOutcome.PAPER.name -> stringProvider.getString(R.string.rps_result_paper)
                 RPSOutcome.SCISSORS.name -> stringProvider.getString(R.string.rps_result_scissors)
                 else -> resultKey
+            }
+            GameType.RUNES -> {
+                val spread = RuneSpreadType.fromId(resultKey)
+                if (spread != null) {
+                    stringProvider.getString(spread.titleRes)
+                } else {
+                    resultKey
+                }
             }
         }
     }

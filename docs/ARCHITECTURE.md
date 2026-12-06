@@ -6,14 +6,15 @@
 
 ## 1. Parcours Fonctionnels Nominaux
 
-- **Acteur** : Utilisateur souhaitant prendre une décision rapide ou jouer avec le hasard 100 % hors-ligne via 4 mini-jeux, suivre ses statistiques/historique et gérer ses sets de dés personnalisés.
-- **Menu Principal (`MenuScreen`)** : Accès direct aux 4 mini-jeux (*Magic 8-Ball*, *Coin Flip*, *Rock Paper Scissors*, *Dice Roll*) ainsi qu'à la barre de navigation inférieure (*Menu*, *Stats*, *Settings*, *Info*).
-- **Mini-Jeux & Modes d'Interaction** :
+- **Acteur** : Utilisateur souhaitant consulter un tirage de runes Vikings (Ancien Futhark), prendre une décision rapide ou jouer avec le hasard 100 % hors-ligne via 4 mini-jeux, suivre ses statistiques/historique et gérer ses sets de dés personnalisés.
+- **Menu Principal (`MenuScreen`)** : Accès direct aux 4 mini-jeux (*Magic 8-Ball*, *Coin Flip*, *Rock Paper Scissors*, *Dice Roll*) et au module divinatoire (*Viking Runes*) ainsi qu'à la barre de navigation inférieure (*Menu*, *Stats*, *Settings*, *Info*).
+- **Mini-Jeux, Tirage de Runes & Modes d'Interaction** :
   - **Magic 8-Ball (`MagicBallScreen`)** : Réponse aléatoire parmi le pool localisé sans répétition immédiate + historique des 10 derniers tirages.
   - **Coin Flip (`CoinFlipScreen`)** : Tirage *Pile* / *Face* avec animation et historique des 10 derniers lancers.
   - **Rock Paper Scissors (`RockPaperScissorsScreen`)** : Tirage *Pierre* / *Feuille* / *Ciseaux* avec historique des 10 dernières parties.
   - **Dice Roll (`DiceRollScreen`)** : Lancer d'un *Dice Set* actif (`D2` à `D20`), somme totale, **verrouillage individuel de dés** pour les relances sélectives et historique des 5 derniers lancers.
-  - **Modes `TAP` / `SHAKE`** : Déclenchement par toucher écran (`captureArenaTapEntropy` + `TapDetector`) ou secousse physique (accéléromètre `ShakeDetector` actif uniquement quand l'écran de jeu est `RESUMED`).
+  - **Viking Runes (`RuneDrawScreen`)** : Socle modulaire *Oracle Engine* proposant 4 tirages de l'Ancien Futhark (1 Rune du jour, 3 Nornes, 5 en Croix, 7 Grand Tirage d'Odin) avec option *Runes renversées* (15 asymétriques / 9 symétriques), pioche séquentielle sans remise (Tap sur pierre ou Secousse), plateau géométrique adaptatif, matrice d'interprétation *(Position × Orientation)*, synthèse globale (Ætt dominant, fluidité, synergies, conseil final) et relecture des tirages sauvegardés.
+  - **Modes `TAP` / `SHAKE`** : Déclenchement par toucher écran (`captureArenaTapEntropy` + `TapDetector` ou appui direct sur pierre runique) ou secousse physique (accéléromètre `ShakeDetector` actif uniquement quand l'écran de jeu est `RESUMED`).
   - **Entropie Hybride Matérielle + SHA-256 (`domain/entropy/` + `SensorEntropyCollector`)** : Chaque tirage capture l'échantillon temps réel du gyroscope/accéléromètre, les coordonnées et la durée du toucher (`Tap`), le delta temporel (`System.nanoTime()`), un compteur de tirage et un sel cryptographique `SecureRandom` pour hacher une graine `SHA-256` (`EntropySeedGenerator`), consultable via la pastille interactive `SHA-256 #XXXXXX` (`EntropyTraceDialog`).
 - **Gestion & Édition des Sets de Dés (`DiceSetManagementScreen`, `CreateEditDiceSetScreen`)** : Création, modification, copie, suppression (avec réassignation automatique du set actif), mise en favori et activation immédiate.
 - **Statistiques & Historique (`GameStatsScreen`, `Charts.kt`)** : Vue globale (répartition entre jeux sur Canvas) ou filtrée par jeu (compteurs, pourcentages, graphique de distribution et historique complet horodaté).
@@ -29,8 +30,8 @@ flowchart LR
     VM -->|StateFlow + Channel| UI
     VM <--> UC["Domain Use Cases & Entropy SHA-256 (Kotlin Pur)"]
     VM <--> SP["StringProvider (ui/common)"]
-    VM <--> Repo["LaunchLogRepository & UserPreferencesRepository"]
-    Repo <--> DB["Room v3 (LaunchLogDao / DiceSetDao)"]
+    VM <--> Repo["LaunchLogRepository, DivinationReadingRepository & UserPreferencesRepository"]
+    Repo <--> DB["Room v4 (LaunchLogDao / DiceSetDao / DivinationReadingDao)"]
     Repo <--> DS["DataStore Preferences"]
     UI <--> Sensors["InteractionDetectViewModel + ShakeDetector / TapDetector / SensorEntropyCollector"]
 ```
@@ -45,9 +46,13 @@ fr.antoinehory.divination/
 ├── MainActivity.kt                          # Point d'entrée unique (SplashScreen, EdgeToEdge)
 ├── di/
 │   ├── AppDispatchers.kt                    # Dispatchers injectables (io, default, main)
-│   ├── DatabaseModule.kt                    # Fournit AppDatabase, LaunchLogDao, DiceSetDao
-│   └── RepositoryModule.kt                  # Lie LaunchLogRepository, UserPreferencesRepository, StringProvider, EntropyCollector
+│   ├── DatabaseModule.kt                    # Fournit AppDatabase, LaunchLogDao, DiceSetDao, DivinationReadingDao
+│   └── RepositoryModule.kt                  # Lie LaunchLogRepository, DivinationReadingRepository, UserPreferencesRepository, StringProvider, EntropyCollector
 ├── domain/
+│   ├── divination/                          # KOTLIN PUR (zéro import android.*) — Socle Modulaire Oracle Engine
+│   │   ├── model/                           # DivinationSystem, OracleSymbol, SpreadModels, DrawnSymbol, ReadingSynthesis
+│   │   ├── usecase/                         # DrawOracleSymbolUseCase (pioche sans remise + orientation)
+│   │   └── runes/                           # RuneAett, Rune (24), RuneSpreadType (1/3/5/7), InterpretRuneReadingUseCase
 │   ├── entropy/                             # KOTLIN PUR (zéro import android.*)
 │   │   ├── EntropyCollector.kt              # Interface + FallbackEntropyCollector
 │   │   └── EntropySeedGenerator.kt          # Hachage SHA-256 -> graine Long + EntropySnapshot
@@ -58,28 +63,29 @@ fr.antoinehory.divination/
 │       ├── GetRpsOutcomeUseCase.kt          # Tirage Pierre/Feuille/Ciseaux injectable
 │       ├── PickMagicBallAnswerUseCase.kt    # Tirage boule magique anti-répétition
 │       ├── RollDiceSetUseCase.kt            # Lancer + relance avec dés verrouillés
-│       └── ComputeGameStatsUseCase.kt       # Agrégation stats globales, par jeu et sets de dés
+│       └── ComputeGameStatsUseCase.kt       # Agrégation stats globales, par jeu, sets de dés & tirages runiques
 ├── data/
 │   ├── database/
-│   │   ├── AppDatabase.kt                   # Room v3 + MIGRATION_1_2 + MIGRATION_2_3
-│   │   ├── dao/ (LaunchLogDao, DiceSetDao)
-│   │   ├── entity/ (LaunchLog)
+│   │   ├── AppDatabase.kt                   # Room v4 + MIGRATION_1_2 + MIGRATION_2_3 + MIGRATION_3_4
+│   │   ├── dao/ (LaunchLogDao, DiceSetDao, DivinationReadingDao)
+│   │   ├── entity/ (LaunchLog, DivinationReadingEntity + DrawnItemsJsonCodec)
 │   │   └── util/ (DateConverter, DiceConfigListConverter, GameTypeConverter)
 │   ├── model/ (DiceConfig, DiceSet, DiceType, GameType, InteractionModels)
-│   ├── repository/ (LaunchLogRepository[Impl], UserPreferencesRepository[Impl])
+│   ├── repository/ (LaunchLogRepository[Impl], DivinationReadingRepository[Impl], UserPreferencesRepository[Impl])
 │   └── sensors/
 │       └── SensorEntropyCollector.kt        # Capture gyroscope + accéléromètre (lifecycle-aware)
 ├── navigation/
-│   └── AppNavigation.kt                     # AppDestinations + NavHost Compose
+│   └── AppNavigation.kt                     # AppDestinations + NavHost Compose (incl. RUNES_ROUTE)
 ├── viewmodels/
 │   ├── CoinFlipViewModel.kt                 # État Pile ou Face + EntropySnapshot
 │   ├── MagicBallViewModel.kt                # État Magic 8-Ball + EntropySnapshot
 │   ├── RockPaperScissorsViewModel.kt        # État Pierre-Feuille-Ciseaux + EntropySnapshot
 │   ├── DiceRollViewModel.kt                 # État lancer de dés, verrouillage & EntropySnapshot
+│   ├── RuneDrawViewModel.kt                 # État tirage de runes séquentiel, synthèse & relecture historique
 │   ├── DiceSetViewModel.kt                  # CRUD sets de dés + set par défaut
 │   ├── CreateEditDiceSetViewModel.kt        # Édition/validation set de dés (<= 1000 dés)
 │   ├── GameStatsViewModel.kt                # Stats localisées & historique
-│   ├── SettingsViewModel.kt                 # Mode d'interaction & purge ciblée
+│   ├── SettingsViewModel.kt                 # Mode d'interaction & purge ciblée (logs + readings)
 │   ├── InteractionDetectViewModel.kt        # Orchestrateur Tap/Shake & écoute capteur entropie
 │   ├── InteractionEvent.kt                  # Événements TapEvent / ShakeEvent avec télémétrie
 │   ├── ShakeDetector.kt                     # Écoute SensorManager (accéléromètre)
@@ -88,7 +94,13 @@ fr.antoinehory.divination/
     ├── theme/ (Color, Shapes, Theme, Type)
     ├── common/ (AppScaffold, BottomAppNavigationBar, DiceSetItemCard, EntropyComponents, FullGameHistoryList, GameHistoryDisplay, MysticComponents, StringProvider, charts/Charts)
     ├── components/ (MysticEightBallCanvas, OrakniumDiceCanvas)
-    └── screens/ (MenuScreen, SettingsScreen, GameStatsScreen, DiceSetManagementScreen, CreateEditDiceSetScreen, DiceRollScreen, InfoScreen, coinflip/, magicball/, rps/)
+    ├── divination/                          # Briques UI réutilisables Oracle Engine + ressources runes
+    │   ├── SpreadSelectorPanel.kt           # Sélecteur de tirage avec aperçu géométrique & option renversée
+    │   ├── InteractiveDrawTray.kt           # Plateau de 24 pierres face cachée (Tap & Shake + flip 3D)
+    │   ├── SpreadBoardLayout.kt             # Disposition adaptative 1, 3, 5-Croix, 6+1 + AllRunesGlyphsPreview
+    │   ├── ReadingDetailAndSynthesisSection.kt # Cartes par emplacement & Synthèse globale
+    │   └── runes/RuneResources.kt           # Mappers @DrawableRes/@StringRes & codec log RUNES
+    └── screens/ (MenuScreen, SettingsScreen, GameStatsScreen, DiceSetManagementScreen, CreateEditDiceSetScreen, DiceRollScreen, InfoScreen, coinflip/, magicball/, rps/, runes/)
 ```
 
 ---
@@ -100,18 +112,20 @@ fr.antoinehory.divination/
 | `AGENTS.md` | Index documentaire, stack, skills et garde-fous | Actif |
 | `docs/ARCHITECTURE.md` | Architecture Clean MVVM, Use Cases, Room & cartographie | Actif |
 | `docs/CODING_STANDARDS.md` | Conventions Kotlin/Compose, Edge-to-Edge, Room, Hilt, R8 & tests | Actif |
-| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-014) | Actif |
+| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-015) | Actif |
 | `ROADMAP.md` | Roadmap modulaire Divination & Runes Vikings (futur Tarot) | Actif |
 | `docs/runes/RUNES_FUTHARK_REFERENCE.md` | Source de vérité des 24 runes (Ancien Futhark) | Actif |
 | `docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md` | Source de vérité des tirages (1/3/5/7) et de la synthèse | Actif |
-| `PLAY_STORE.md` | Fiche Store 4 langues + release notes 14 locales | Actif |
+| `PLAY_STORE.md` | Fiche Store 4 langues + release notes | Actif |
 | `POLITIQUE_DE_CONFIDENTIALITE.md` | Politique de confidentialité 100 % hors-ligne | Actif |
+| `app/src/main/java/fr/antoinehory/divination/domain/divination/*` | Socle modulaire Oracle Engine & module Ancien Futhark pur Kotlin | Actif |
 | `app/src/main/java/fr/antoinehory/divination/domain/usecase/*` | 5 use cases pur Kotlin testables sur JVM | Actif |
 | `app/src/main/java/fr/antoinehory/divination/domain/entropy/*` | Générateur de graine SHA-256 & contrat d'entropie pur Kotlin | Actif |
 | `app/src/main/java/fr/antoinehory/divination/data/sensors/SensorEntropyCollector.kt` | Capture capteurs matériels (gyroscope/accéléromètre) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/ui/components/*` | Visuels Canvas sur mesure (`MysticEightBallCanvas`, `OrakniumDiceCanvas`) | Actif |
-| `app/src/main/java/fr/antoinehory/divination/data/database/AppDatabase.kt` | Base Room v3 + migrations `1->2` et `2->3` + schémas `2.json`/`3.json` | Actif |
+| `app/src/main/java/fr/antoinehory/divination/ui/divination/*` | Composants Compose réutilisables (Runes aujourd'hui, futur Tarot) | Actif |
+| `app/src/main/java/fr/antoinehory/divination/data/database/AppDatabase.kt` | Base Room v4 + migrations `1->2->3->4` + schémas `2.json`/`3.json`/`4.json` | Actif |
 | `app/src/main/java/fr/antoinehory/divination/ui/screens/InfoScreen.kt` | Fiche développeur standardisée (GitHub, Play Store, version dynamique, garantie vie privée) | Actif |
-| `app/src/test/java/fr/antoinehory/divination/*` | Suite unitaire JVM (`ConvertersTest`, `LaunchLogRepositoryImplTest`, `EntropySeedGeneratorTest`, `DomainUseCasesTest`, `GameViewModelsTest`, `ManagementAndStatsViewModelsTest`) | Actif |
+| `app/src/test/java/fr/antoinehory/divination/*` | Suite unitaire JVM (`ConvertersTest`, `LaunchLogRepositoryImplTest`, `EntropySeedGeneratorTest`, `RuneDomainTest`, `DomainUseCasesTest`, `GameViewModelsTest`, `RuneDrawViewModelTest`, `ManagementAndStatsViewModelsTest`) | Actif |
 | `app/src/test/java/fr/antoinehory/divination/tools/PlayStoreAssetsGeneratorTest.kt` | Générateur JVM des visuels Store (`512x512` et `1024x500`) | Actif |
-| `app/src/androidTest/java/fr/antoinehory/divination/AppDatabaseInstrumentedTest.kt` | Tests instrumentés DAO Room & migrations `1->2->3` | Actif |
+| `app/src/androidTest/java/fr/antoinehory/divination/AppDatabaseInstrumentedTest.kt` | Tests instrumentés DAO Room & migrations `1->2->3->4` | Actif |

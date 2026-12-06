@@ -52,7 +52,7 @@ import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
 import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
 
 /**
- * Main hub screen of Oraknium presenting the Arcane Crest and the 4 divination mini-games.
+ * Main hub screen of Oraknium presenting the Arcane Crest and the divination mini-games & oracle spreads.
  */
 @Composable
 fun MenuScreen(
@@ -60,6 +60,7 @@ fun MenuScreen(
     onNavigateToCoinFlip: () -> Unit,
     onNavigateToRockPaperScissors: () -> Unit,
     onNavigateToDiceRoll: () -> Unit,
+    onNavigateToRunes: () -> Unit = {},
     onNavigateToInfo: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onNavigateToStats: () -> Unit
@@ -146,6 +147,14 @@ fun MenuScreen(
                         accentColor = OrakniumGold,
                         onClick = onNavigateToDiceRoll
                     )
+                    ArcaneGameCard(
+                        title = stringResource(id = R.string.menu_button_runes),
+                        subtitle = stringResource(id = R.string.menu_subtitle_runes),
+                        drawableRes = R.drawable.ic_rune_menu_emblem,
+                        tintDrawableWithAccent = true,
+                        accentColor = OrakniumCyan,
+                        onClick = onNavigateToRunes
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -231,7 +240,7 @@ private fun ArcaneGameCard(
 @Composable
 fun MenuScreenPreviewPortrait() {
     DivinationAppTheme {
-        MenuScreen({}, {}, {}, {}, {}, {}, {})
+        MenuScreen({}, {}, {}, {}, {}, {}, {}, {})
     }
 }
 
@@ -239,6 +248,6 @@ fun MenuScreenPreviewPortrait() {
 @Composable
 fun MenuScreenPreviewLandscape() {
     DivinationAppTheme {
-        MenuScreen({}, {}, {}, {}, {}, {}, {})
+        MenuScreen({}, {}, {}, {}, {}, {}, {}, {})
     }
 }

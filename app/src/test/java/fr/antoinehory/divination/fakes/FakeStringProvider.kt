@@ -36,7 +36,12 @@ class FakeStringProvider(
         R.string.coin_flip_screen_title to "Coin Flip",
         R.string.magic_ball_screen_title to "Magic 8-Ball",
         R.string.dice_roll_screen_title to "Dice Roll",
-        R.string.rps_screen_title to "Rock Paper Scissors"
+        R.string.rps_screen_title to "Rock Paper Scissors",
+        R.string.runes_screen_title to "Viking Runes",
+        R.string.rune_spread_daily_title to "Daily Rune",
+        R.string.rune_spread_norns_title to "The Three Norns",
+        R.string.rune_spread_cross_title to "Runic Cross",
+        R.string.rune_spread_odin_title to "Odin's Spread"
     )
 
     override fun getString(@StringRes resId: Int): String =

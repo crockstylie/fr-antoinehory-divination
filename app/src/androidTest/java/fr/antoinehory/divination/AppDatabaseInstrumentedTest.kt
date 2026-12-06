@@ -10,6 +10,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import fr.antoinehory.divination.data.database.AppDatabase
+import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.DiceConfig
 import fr.antoinehory.divination.data.model.DiceSet
@@ -198,7 +199,7 @@ class AppDatabaseInstrumentedTest {
         helper.close()
 
         val upgradedDb = Room.databaseBuilder(context, AppDatabase::class.java, dbName)
-            .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3)
+            .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4)
             .allowMainThreadQueries()
             .build()
 
@@ -212,9 +213,99 @@ class AppDatabaseInstrumentedTest {
                 DiceSet(name = "Migrated Set", diceConfigs = listOf(DiceConfig(diceType = DiceType.D10, count = 1)))
             )
             assertTrue(insertedId > 0L)
+
+            val readingId = upgradedDb.divinationReadingDao().insertReading(
+                DivinationReadingEntity(
+                    systemType = "RUNES",
+                    spreadId = "DAILY_ONE",
+                    allowReversals = true,
+                    drawnItemsJson = "[]",
+                    dominantGroup = "FREYR",
+                    fluidityLevel = "FLOWING",
+                    seedHex = "DEAD1234",
+                    timestamp = Date(1700000000000L)
+                )
+            )
+            assertTrue(readingId > 0L)
         } finally {
             upgradedDb.close()
             context.deleteDatabase(dbName)
         }
+    }
+
+    @Test
+    fun divinationReadingDao_insertQueryAndDelete() = runBlocking {
+        val dao = database.divinationReadingDao()
+        val id1 = dao.insertReading(
+            DivinationReadingEntity(
+                systemType = "RUNES",
+                spreadId = "DAILY_ONE",
+                allowReversals = true,
+                drawnItemsJson = "[{\"symbolId\":\"FEHU\",\"slotIndex\":0,\"isReversed\":false}]",
+                dominantGroup = "FREYR",
+                fluidityLevel = "FLOWING",
+                seedHex = "1234ABCD",
+                timestamp = Date(1000L)
+            )
+        )
+        val id2 = dao.insertReading(
+            DivinationReadingEntity(
+                systemType = "RUNES",
+                spreadId = "NORNS_THREE",
+                allowReversals = false,
+                drawnItemsJson = "[]",
+                dominantGroup = "BALANCED",
+                fluidityLevel = "BALANCED",
+                seedHex = "CAFEBABE",
+                timestamp = Date(2000L)
+            )
+        )
+
+        val recent = dao.getRecentReadingsBySystem("RUNES", 1).first()
+        assertEquals(listOf(id2), recent.map { it.id })
+
+        val loaded = dao.getReadingById(id1)
+        assertNotNull(loaded)
+        assertEquals("DAILY_ONE", loaded?.spreadId)
+
+        dao.deleteReadingsBySystem("RUNES")
+        assertTrue(dao.getAllReadingsBySystem("RUNES").first().isEmpty())
+    }
+
+    @Test
+    fun migrate_3_to_4_preservesDataAndCreatesDivinationReadingsTable() {
+        val dbName = "oraknium_migration_3_to_4.db"
+        migrationHelper.createDatabase(dbName, 3).apply {
+            execSQL(
+                """
+                INSERT INTO launch_logs (gameType, result, timestamp)
+                VALUES ('COIN_FLIP', 'TAILS', 1710000000000)
+                """.trimIndent()
+            )
+            close()
+        }
+
+        val migrated = migrationHelper.runMigrationsAndValidate(
+            dbName,
+            4,
+            true,
+            AppDatabase.MIGRATION_3_4
+        )
+
+        migrated.query("SELECT gameType, result FROM launch_logs").use { cursor ->
+            assertTrue(cursor.moveToFirst())
+            assertEquals("COIN_FLIP", cursor.getString(0))
+            assertEquals("TAILS", cursor.getString(1))
+        }
+        migrated.query("PRAGMA index_list('divination_readings')").use { cursor ->
+            var foundIndex = false
+            while (cursor.moveToNext()) {
+                if (cursor.getString(1) == "index_divination_readings_systemType_timestamp") {
+                    foundIndex = true
+                }
+            }
+            assertTrue(foundIndex)
+        }
+        migrated.close()
     }
 }

@@ -12,12 +12,12 @@
 | [`AGENTS.md`](./AGENTS.md) | Règles globales, stack technique, skills, garde-fous | Au début de chaque tâche |
 | [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) | Structure Clean MVVM, Use Cases `domain/`, Room/DataStore, capteurs Tap/Shake, cartographie des fichiers | Avant de créer/modifier une classe ou l'architecture |
 | [`docs/CODING_STANDARDS.md`](./docs/CODING_STANDARDS.md) | Standards Kotlin/Compose, Edge-to-Edge, Room migrations non-destructives, Hilt DI, R8 & tests | Avant d'écrire ou refactoriser du code |
-| [`docs/DECISIONS.md`](./docs/DECISIONS.md) | Décisions techniques (ADR-001 à ADR-014) : Room, Use Cases, capteurs RESUMED, R8, AGP 9 / API 37, Locales | Lors d'un choix technique ou d'un arbitrage |
+| [`docs/DECISIONS.md`](./docs/DECISIONS.md) | Décisions techniques (ADR-001 à ADR-015) : Room, Use Cases, capteurs RESUMED, R8, AGP 9 / API 37, Oracle Engine | Lors d'un choix technique ou d'un arbitrage |
 | [`ROADMAP.md`](./ROADMAP.md) | Roadmap modulaire Divination & Tirage de Runes Vikings (futur Tarot) | Avant d'implémenter le module divination / runes / tarot |
 | [`docs/runes/RUNES_FUTHARK_REFERENCE.md`](./docs/runes/RUNES_FUTHARK_REFERENCE.md) | Référentiel des 24 runes de l'Ancien Futhark (endroit, renversée, mots-clés, géométrie XML) | Avant de coder les runes, textes ou SVG XML |
 | [`docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md`](./docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md) | Types de tirages (1, 3, 5, 7 runes), emplacements et algorithme de synthèse | Avant de coder les tirages ou la synthèse runique |
 | [`README.md`](./README.md) | Présentation d'Oraknium, fonctionnalités, stack et commandes Gradle | Lors d'un changement majeur de fonctionnalité ou de build |
-| [`CHANGELOG.md`](./CHANGELOG.md) | Historique des versions (`1.0` → `2.6.0`) | À chaque nouvelle release |
+| [`CHANGELOG.md`](./CHANGELOG.md) | Historique des versions (`1.0` → `2.7.0`) | À chaque nouvelle release |
 | [`PLAY_STORE.md`](./PLAY_STORE.md) | Fiche Google Play Store (EN, FR, ES, PT) + notes de version multi-locales (`<= 500` car.) | Avant publication sur le Play Store |
 | [`POLITIQUE_DE_CONFIDENTIALITE.md`](./POLITIQUE_DE_CONFIDENTIALITE.md) | Politique de confidentialité officielle (100 % hors-ligne, Room/DataStore local, zéro pub, zéro traceur) | En cas d'évolution touchant aux données ou permissions |
 
@@ -51,7 +51,7 @@
 - **Nom de l'application** : `Oraknium`
 - **Package racine / Namespace** : `fr.antoinehory.divination`
 - **SDK** : `minSdk = 29`, `targetSdk = 37`, `compileSdk = 37`
-- **Version actuelle** : `2.6.0` (`versionCode = 10`)
+- **Version actuelle** : `2.7.0` (`versionCode = 11`)
 - **Langage & Build** : Kotlin `2.2.10` (`jvmTarget = 11`, Kotlin intégré AGP 9), AGP `9.5.3`, Gradle `9.6.0`, KSP `2.3.13` (`ksp.useKSP2=true`), Version Catalog (`gradle/libs.versions.toml`)
 - **UI & Thème** :
   - Jetpack Compose (BOM `2026.02.01`), Material 3, `core-ktx 1.19.1`, `lifecycle 2.11.1`, `activity-compose 1.13.0`, `navigation-compose 2.10.2`, Splash Screen Android 12+ (`core-splashscreen:1.2.0`).
@@ -60,7 +60,7 @@
   - **5 locales** maintenues dans le repo (`values/` [EN], `values-fr`, `values-es`, `values-de`, `values-pt`) — traduction des autres langues déléguée à la Google Play Console (Gemini).
 - **DI, Persistance & Capteurs** :
   - Dagger Hilt (`2.61`, `hilt-navigation-compose 1.4.0`, `@HiltViewModel`, `@param:ApplicationContext`).
-  - AndroidX Room (`2.8.5` via KSP) : base `divination_database` (v3) avec migrations non-destructives `1 -> 2 -> 3` et index sur `launch_logs.gameType`.
+  - AndroidX Room (`2.8.5` via KSP) : base `divination_database` (v4) avec migrations non-destructives `1 -> 2 -> 3 -> 4`, index sur `launch_logs.gameType` et table générique `divination_readings`.
   - AndroidX DataStore Preferences (`1.3.0`) : mode d'interaction (`TAP` / `SHAKE`) et set de dés actif.
   - Capteur accéléromètre (`ShakeDetector`) géré proprement sur cycle de vie `RESUMED`.
 

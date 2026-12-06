@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.data.repository.DivinationReadingRepository
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
+import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,8 +27,14 @@ sealed interface ClearStatsTarget {
  */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
-    private val launchLogRepository: LaunchLogRepository
+    private val launchLogRepository: LaunchLogRepository,
+    private val divinationReadingRepository: DivinationReadingRepository?
 ) : ViewModel() {
+
+    internal constructor(launchLogRepository: LaunchLogRepository) : this(
+        launchLogRepository = launchLogRepository,
+        divinationReadingRepository = null
+    )
 
     private val _showClearConfirmationDialog = MutableStateFlow(false)
     val showClearConfirmationDialog: StateFlow<Boolean> = _showClearConfirmationDialog.asStateFlow()
@@ -54,8 +62,16 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             when (target) {
                 ClearStatsTarget.None -> Unit
-                ClearStatsTarget.AllGames -> launchLogRepository.deleteAllLogs()
-                is ClearStatsTarget.SpecificGame -> launchLogRepository.deleteLogsByGameType(target.gameType)
+                ClearStatsTarget.AllGames -> {
+                    launchLogRepository.deleteAllLogs()
+                    divinationReadingRepository?.deleteAllReadings()
+                }
+                is ClearStatsTarget.SpecificGame -> {
+                    launchLogRepository.deleteLogsByGameType(target.gameType)
+                    if (target.gameType == GameType.RUNES) {
+                        divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.RUNES)
+                    }
+                }
             }
         }
     }

@@ -2,14 +2,17 @@ package fr.antoinehory.divination.viewmodels
 
 import androidx.lifecycle.SavedStateHandle
 import fr.antoinehory.divination.R
+import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.DiceConfig
 import fr.antoinehory.divination.data.model.DiceSet
 import fr.antoinehory.divination.data.model.DiceType
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.di.AppDispatchers
+import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.usecase.ComputeGameStatsUseCase
 import fr.antoinehory.divination.fakes.FakeDiceSetDao
+import fr.antoinehory.divination.fakes.FakeDivinationReadingRepository
 import fr.antoinehory.divination.fakes.FakeLaunchLogRepository
 import fr.antoinehory.divination.fakes.FakeStringProvider
 import fr.antoinehory.divination.fakes.FakeUserPreferencesRepository
@@ -142,6 +145,23 @@ class ManagementAndStatsViewModelsTest {
         assertEquals(1, specificVm.statsData.value?.totalPlays)
         assertEquals("Heads", specificVm.statsData.value?.statItems?.first()?.displayResult)
         assertEquals(1, specificVm.fullHistoryLogs.value.size)
+
+        val runeRepo = FakeLaunchLogRepository(
+            listOf(
+                LaunchLog(1, GameType.RUNES, "DAILY_ONE:FEHU+", Date(1000L)),
+                LaunchLog(2, GameType.RUNES, "NORNS_THREE:FEHU+,GEBO+,OTHALA-", Date(2000L))
+            )
+        )
+        val runesVm = GameStatsViewModel(
+            stringProvider = FakeStringProvider(),
+            launchLogRepository = runeRepo,
+            computeGameStatsUseCase = ComputeGameStatsUseCase(),
+            savedStateHandle = SavedStateHandle(mapOf(AppDestinations.STATS_GAME_TYPE_ARG to GameType.RUNES.name))
+        )
+        assertEquals("Viking Runes Stats", runesVm.statsData.value?.title)
+        assertEquals(2, runesVm.statsData.value?.totalPlays)
+        val runeDisplayTitles = runesVm.statsData.value?.statItems?.map { it.displayResult }?.toSet()
+        assertEquals(setOf("Daily Rune", "The Three Norns"), runeDisplayTitles)
     }
 
     @Test
@@ -149,10 +169,26 @@ class ManagementAndStatsViewModelsTest {
         val repo = FakeLaunchLogRepository(
             listOf(
                 LaunchLog(1, GameType.COIN_FLIP, "HEADS", Date(1000L)),
-                LaunchLog(2, GameType.DICE_ROLL, "Rolled Quick. Total: 4.", Date(2000L))
+                LaunchLog(2, GameType.DICE_ROLL, "Rolled Quick. Total: 4.", Date(2000L)),
+                LaunchLog(3, GameType.RUNES, "DAILY_ONE:FEHU+", Date(3000L))
             )
         )
-        val vm = SettingsViewModel(repo)
+        val readingRepo = FakeDivinationReadingRepository(
+            listOf(
+                DivinationReadingEntity(
+                    id = 10L,
+                    systemType = DivinationSystem.RUNES.name,
+                    spreadId = "DAILY_ONE",
+                    allowReversals = true,
+                    drawnItemsJson = "[]",
+                    dominantGroup = "FREYR",
+                    fluidityLevel = "FLOWING",
+                    seedHex = "ABCD",
+                    timestamp = Date(3000L)
+                )
+            )
+        )
+        val vm = SettingsViewModel(repo, readingRepo)
 
         vm.onClearSelectedStatsClicked()
         assertFalse(vm.showClearConfirmationDialog.value)
@@ -164,8 +200,14 @@ class ManagementAndStatsViewModelsTest {
         vm.onConfirmClearSelectedStats()
         assertFalse(vm.showClearConfirmationDialog.value)
         assertEquals(ClearStatsTarget.None, vm.selectedClearTarget.value)
+        assertEquals(2, repo.currentLogs.size)
+        assertEquals(1, readingRepo.currentReadings.size)
+
+        vm.onClearTargetSelected(ClearStatsTarget.SpecificGame(GameType.RUNES))
+        vm.onClearSelectedStatsClicked()
+        vm.onConfirmClearSelectedStats()
         assertEquals(1, repo.currentLogs.size)
-        assertEquals(GameType.DICE_ROLL, repo.currentLogs.first().gameType)
+        assertTrue(readingRepo.currentReadings.isEmpty())
 
         vm.onClearTargetSelected(ClearStatsTarget.AllGames)
         vm.onClearSelectedStatsClicked()

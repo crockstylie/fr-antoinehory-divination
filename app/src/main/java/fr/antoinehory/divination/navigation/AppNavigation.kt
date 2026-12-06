@@ -11,6 +11,7 @@ import fr.antoinehory.divination.ui.screens.*
 import fr.antoinehory.divination.ui.screens.coinflip.CoinFlipScreen
 import fr.antoinehory.divination.ui.screens.magicball.MagicBallScreen
 import fr.antoinehory.divination.ui.screens.rps.RockPaperScissorsScreen
+import fr.antoinehory.divination.ui.screens.runes.RuneDrawScreen
 
 /**
  * Defines all navigation destinations and argument keys used in the application.
@@ -28,6 +29,8 @@ object AppDestinations {
     const val ROCK_PAPER_SCISSORS_ROUTE = "rock_paper_scissors"
     /** Route for the Dice Roll game screen. */
     const val DICE_ROLL_ROUTE = "dice_roll"
+    /** Route for the Viking Runes divination screen. */
+    const val RUNES_ROUTE = "runes"
     /** Route for the information screen. */
     const val INFO_ROUTE = "info"
     /** Route for the settings screen. */
@@ -77,6 +80,7 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateToCoinFlip = { navController.navigate(AppDestinations.COIN_FLIP_ROUTE) },
                 onNavigateToRockPaperScissors = { navController.navigate(AppDestinations.ROCK_PAPER_SCISSORS_ROUTE) },
                 onNavigateToDiceRoll = { navController.navigate(AppDestinations.DICE_ROLL_ROUTE) },
+                onNavigateToRunes = { navController.navigate(AppDestinations.RUNES_ROUTE) },
                 onNavigateToInfo = { navController.navigate(AppDestinations.INFO_ROUTE) },
                 onNavigateToSettings = { navController.navigate(AppDestinations.SETTINGS_ROUTE) },
                 onNavigateToStats = { navController.navigate(AppDestinations.STATS_BASE_ROUTE) }
@@ -116,6 +120,15 @@ fun AppNavigation(navController: NavHostController) {
                     navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
                 },
                 onNavigateToDiceSetManagement = { navController.navigate(AppDestinations.DICE_SET_MANAGEMENT_ROUTE) },
+                onNavigateToInfo = { navController.navigate(AppDestinations.INFO_ROUTE) }
+            )
+        }
+        composable(AppDestinations.RUNES_ROUTE) {
+            RuneDrawScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateToStats = { gameType ->
+                    navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
+                },
                 onNavigateToInfo = { navController.navigate(AppDestinations.INFO_ROUTE) }
             )
         }

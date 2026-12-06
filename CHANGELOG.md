@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.0] - 2026-12-06
+
+### Added
+- **Viking Runes (Elder Futhark) & Modular Oracle Engine:**
+  - Built pure-Kotlin modular divination core (`domain/divination/`) and Elder Futhark module (`Rune` with all 24 runes and 9 non-reversible symmetric runes, `RuneSpreadType` with 1, 3, 5-Cross, and 7-Odin spreads, `DrawOracleSymbolUseCase` without replacement, and `InterpretRuneReadingUseCase` with Position × Orientation modulation, Ætt dominance, fluidity balance, 10 rune synergies, and final counsel).
+  - Created 24 custom `VectorDrawable` glyphs (`ic_rune_01_fehu.xml` … `ic_rune_24_othala.xml`), `ic_rune_stone_back.xml`, `ic_rune_menu_emblem.xml`, and modular `strings_runes.xml` across all 5 maintained locales (`values/`, `values-fr`, `values-es`, `values-de`, `values-pt`).
+  - Added reusable `ui/divination/` components (`SpreadSelectorPanel`, `InteractiveDrawTray` with Tap/Shake + 3D reveal, adaptive `SpreadBoardLayout`, `ReadingDetailAndSynthesisSection`), `RuneDrawViewModel`, `RuneDrawScreen` (responsive 2-pane landscape/tablet support + recent reading replay), and 5th hub card in `MenuScreen`.
+  - Added `DivinationReadingEntity` (`divination_readings`), pure-Kotlin `DrawnItemsJsonCodec`, `DivinationReadingDao`, `DivinationReadingRepository`, `GameType.RUNES`, and non-destructive Room `MIGRATION_3_4` (database v4).
+  - Added `RuneDomainTest`, `RuneDrawViewModelTest`, updated `DomainUseCasesTest`, `ManagementAndStatsViewModelsTest`, and `AppDatabaseInstrumentedTest` (`MIGRATION_3_4` + `1 -> 2 -> 3 -> 4`).
+
+### Changed
+- Upgraded build & Android SDK stack to AGP `9.5.3`, Gradle `9.6.0`, `compileSdk = 37` / `targetSdk = 37` (Android 17), Dagger Hilt `2.61`, and AndroidX dependencies, bumping `versionCode = 11` / `versionName = "2.7.0"`.
+
 ## [2.6.0] - 2026-12-06
 
 ### Added

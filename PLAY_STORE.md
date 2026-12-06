@@ -16,6 +16,10 @@ Ce document rassemble les textes prêts à être copiés-collés dans la **Googl
 | :--- | :--- | :--- |
 | **Icône Play Store** | `512x512 px` PNG 32-bit | [`docs/play_store_assets/play_store_icon_512x512.png`](./docs/play_store_assets/play_store_icon_512x512.png) |
 | **Feature Graphic** | `1024x500 px` PNG 32-bit | [`docs/play_store_assets/play_store_feature_graphic_1024x500.png`](./docs/play_store_assets/play_store_feature_graphic_1024x500.png) |
+| **Screenshot 1 (Menu)** | `1344x2992 px` PNG | [`docs/play_store_assets/screenshot_1_menu.png`](./docs/play_store_assets/screenshot_1_menu.png) |
+| **Screenshot 2 (Runes — Croix)** | `1344x2992 px` PNG | [`docs/play_store_assets/screenshot_2_runes_cross.png`](./docs/play_store_assets/screenshot_2_runes_cross.png) |
+| **Screenshot 3 (Dice Roll)** | `1344x2992 px` PNG | [`docs/play_store_assets/screenshot_3_dice_roll.png`](./docs/play_store_assets/screenshot_3_dice_roll.png) |
+| **Screenshot 4 (Statistiques)** | `1344x2992 px` PNG | [`docs/play_store_assets/screenshot_4_stats.png`](./docs/play_store_assets/screenshot_4_stats.png) |
 | **Notes de version XML** | 14 locales (`<= 500` car.) | [`docs/play_store_assets/RELEASE_NOTES_PLAY_CONSOLE.txt`](./docs/play_store_assets/RELEASE_NOTES_PLAY_CONSOLE.txt) |
 
 ---
@@ -27,9 +31,9 @@ Ce document rassemble les textes prêts à être copiés-collés dans la **Googl
 Oraknium
 ```
 
-### Short Description *(76 / 80 characters)*
+### Short Description *(79 / 80 characters)*
 ```text
-Offline pocket oracle: Magic 8-Ball, Coin Flip, RPS & custom Dice Sets.
+Offline pocket oracle: Viking Runes, Magic 8-Ball, Coin Flip, RPS & Dice Sets.
 ```
 
 ### Full Description
@@ -54,12 +58,11 @@ Need a quick answer, a fair coin toss, or custom RPG dice sets on the go? Orakni
 • Zero ads, zero tracking, zero internet permission required: every roll and dice set stays strictly on your device.
 ```
 
-### Release Notes (`v2.6.0 / Build 10`) *(356 / 500 characters)*
+### Release Notes (`v2.7.0 / Build 11`) *(330 / 500 characters)*
 ```text
-Oraknium 2.6.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
-• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
-• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
-• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
+Oraknium 2.7.0 — Viking Runes (Elder Futhark) & Android 17 (API 37):
+• New Viking Runes oracle: 24 Elder Futhark glyphs, 1/3/5/7-rune spreads, optional reversed runes, per-position meanings & global synthesis.
+• Sequential Tap or Shake draw with SHA-256 hardware entropy verification & saved reading replay.
 ```
 
 ---
@@ -73,7 +76,7 @@ Oraknium
 
 ### Description courte *(78 / 80 caractères)*
 ```text
-Oracle de poche hors-ligne : Boule Magique, Pile/Face, PFC et Sets de dés.
+Oracle de poche hors-ligne : Runes Vikings, Boule Magique, Pile/Face, PFC, Dés.
 ```
 
 ### Description complète
@@ -98,12 +101,11 @@ Besoin d'une réponse rapide, d'un tirage au sort équitable ou de lancer vos se
 • Zéro pub, zéro traceur, aucune connexion requise : toutes vos données restent exclusivement sur votre appareil.
 ```
 
-### Notes de version (`v2.6.0 / Build 10`) *(368 / 500 caractères)*
+### Notes de version (`v2.7.0 / Build 11`) *(342 / 500 caractères)*
 ```text
-Oraknium 2.6.0 — Android 16 (API 36), Refonte Graphique & Entropie SHA-256 :
-• Nouveau thème Mystic Arcana : Boule Magique Canvas, dés polyédriques (D2-D20), pièce 3D, graphiques et icône repensés.
-• Aléa hybride capteurs + SHA-256 avec pastille d'inspection sur les 4 mini-jeux.
-• Target SDK 36, Edge-to-Edge intégral, Splash Screen, migrations Room sûres et 34 langues.
+Oraknium 2.7.0 — Runes Vikings (Ancien Futhark) & Android 17 (API 37) :
+• Nouveau module Runes Vikings : 24 glyphes gravés, 4 tirages (1, 3, 5 en croix, 7 d'Odin), option runes renversées et synthèse complète.
+• Pioche séquentielle Tap ou Secousse avec entropie SHA-256 et historique des tirages consultable.
 ```
 
 ---
@@ -120,12 +122,11 @@ Oraknium
 Oráculo de bolsillo offline: Bola Mágica, Moneda, PPT y Sets de dados propios.
 ```
 
-### Notes de version (`v2.6.0 / Build 10`) *(363 / 500 caracteres)*
+### Notas de la versión (`v2.7.0 / Build 11`) *(339 / 500 caracteres)*
 ```text
-Oraknium 2.6.0 — Android 16 (API 36), Diseño Mystic Arcana y RNG SHA-256:
-• Rediseño completo Mystic Arcana: Bola 8 en Canvas, dados poliédricos (D2–D20), moneda 3D, gráficos e icono.
-• Aleatoriedad híbrida con sensores y SHA-256 e insignia de semilla verificable en los 4 juegos.
-• Target SDK 36, Edge-to-Edge, Splash Screen, migraciones Room seguras y 34 idiomas.
+Oraknium 2.7.0 — Runas Vikingas (Futhark Antiguo) y Android 17 (API 37):
+• Nuevo oráculo de Runas: 24 glifos, tiradas de 1, 3, 5 (Cruz) y 7 (Odín), runas invertidas opcionales y síntesis global.
+• Extracción secuencial por toque o agitación con entropía SHA-256 e historial de lecturas.
 ```
 
 ---
@@ -139,13 +140,12 @@ Oraknium
 
 ### Breve descrição *(78 / 80 caracteres)*
 ```text
-Oráculo de bolso offline: Bola Mágica, Cara/Coroa, Jokenpô e Sets de dados.
+Oráculo de bolso offline: Runas Vikings, Bola Mágica, Moeda, Jokenpô e Dados.
 ```
 
-### Notes de version (`v2.6.0 / Build 10`) *(359 / 500 caracteres)*
+### Notas de versão (`v2.7.0 / Build 11`) *(334 / 500 caracteres)*
 ```text
-Oraknium 2.6.0 — Android 16 (API 36), Visual Mystic Arcana e RNG SHA-256:
-• Novo visual Mystic Arcana: Bola Mágica em Canvas, dados poliédricos (D2–D20), moeda 3D, gráficos e ícone.
-• Aleatoriedade híbrida com sensores e SHA-256 com selo de semente verificável nos 4 jogos.
-• Target SDK 36, Edge-to-Edge, Splash Screen, migrações Room seguras e 34 idiomas.
+Oraknium 2.7.0 — Runas Vikings (Futhark Antigo) e Android 17 (API 37):
+• Novo oráculo de Runas: 24 glifos, tiragens de 1, 3, 5 (Cruz) e 7 (Odin), runas invertidas opcionais e síntese global.
+• Sorteio sequencial por toque ou agitação com entropia SHA-256 e histórico de leituras.
 ```

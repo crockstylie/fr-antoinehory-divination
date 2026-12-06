@@ -8,6 +8,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import fr.antoinehory.divination.data.database.AppDatabase
 import fr.antoinehory.divination.data.database.dao.DiceSetDao
+import fr.antoinehory.divination.data.database.dao.DivinationReadingDao
 import fr.antoinehory.divination.data.database.dao.LaunchLogDao
 import javax.inject.Singleton
 
@@ -29,5 +30,10 @@ object DatabaseModule {
     @Provides
     fun provideDiceSetDao(database: AppDatabase): DiceSetDao {
         return database.diceSetDao()
+    }
+
+    @Provides
+    fun provideDivinationReadingDao(database: AppDatabase): DivinationReadingDao {
+        return database.divinationReadingDao()
     }
 }

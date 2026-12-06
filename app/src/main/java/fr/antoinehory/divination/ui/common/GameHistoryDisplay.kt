@@ -28,6 +28,9 @@ import androidx.compose.ui.unit.dp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.ui.divination.runes.nameRes
+import fr.antoinehory.divination.ui.divination.runes.parseRuneLaunchLogResult
+import fr.antoinehory.divination.ui.divination.runes.titleRes
 import fr.antoinehory.divination.ui.theme.OrakniumGold
 import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
 import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
@@ -77,7 +80,19 @@ fun defaultLogResultFormatter(): LogResultFormatter {
                     else -> logResult
                 }
             }
-            else -> logResult
+            GameType.RUNES -> {
+                val (spread, runes) = parseRuneLaunchLogResult(logResult)
+                if (spread != null && runes.isNotEmpty()) {
+                    val spreadTitle = resources.getString(spread.titleRes)
+                    val runeNames = runes.joinToString(", ") { (rune, reversed) ->
+                        val name = resources.getString(rune.nameRes)
+                        if (reversed) "$name ↓" else name
+                    }
+                    "$spreadTitle: $runeNames"
+                } else {
+                    logResult
+                }
+            }
         }
     }
 }

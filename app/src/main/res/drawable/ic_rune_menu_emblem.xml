@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Stone tablet outline -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,6 L50,16 L52,40 L42,56 L22,56 L12,40 L14,16 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.5" />
+    <!-- Stylized Othala + Algiz bindrune inside -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,16 L32,46 M22,26 L32,16 L42,26 M24,46 L40,30 M40,46 L24,30"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+</vector>

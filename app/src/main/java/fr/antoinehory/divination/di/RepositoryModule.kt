@@ -4,6 +4,8 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import fr.antoinehory.divination.data.repository.DivinationReadingRepository
+import fr.antoinehory.divination.data.repository.DivinationReadingRepositoryImpl
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
 import fr.antoinehory.divination.data.repository.LaunchLogRepositoryImpl
 import fr.antoinehory.divination.data.repository.UserPreferencesRepository
@@ -23,6 +25,12 @@ abstract class RepositoryModule {
     abstract fun bindLaunchLogRepository(
         launchLogRepositoryImpl: LaunchLogRepositoryImpl
     ): LaunchLogRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindDivinationReadingRepository(
+        divinationReadingRepositoryImpl: DivinationReadingRepositoryImpl
+    ): DivinationReadingRepository
 
     @Binds
     @Singleton

@@ -76,6 +76,23 @@ class ComputeGameStatsUseCase @Inject constructor() {
                         )
                     )
                 }
+            } else if (gameType == GameType.RUNES) {
+                val spreadCounts = mutableMapOf<String, Int>()
+                logsForGameType.forEach { log ->
+                    val spreadKey = log.result.substringBefore(':').trim().ifEmpty { log.result }
+                    spreadCounts[spreadKey] = (spreadCounts[spreadKey] ?: 0) + 1
+                }
+                spreadCounts.forEach { (spreadKey, count) ->
+                    val percentage = if (totalForGame > 0) (count.toFloat() / totalForGame.toFloat()) * 100f else 0f
+                    statEntries.add(
+                        RawStatEntry(
+                            gameType = GameType.RUNES,
+                            resultKey = spreadKey,
+                            count = count,
+                            percentage = percentage
+                        )
+                    )
+                }
             } else {
                 logsForGameType.groupBy { it.result }.forEach { (resultKey, matchingLogs) ->
                     val count = matchingLogs.size

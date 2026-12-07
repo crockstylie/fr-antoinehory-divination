@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu & Screen Header -->
+    <string name="lithomancy_screen_title">Litomancia</string>
+    <string name="menu_button_lithomancy">Litomancia</string>
+    <string name="menu_subtitle_lithomancy">13–18 piedras • Tirada espacial</string>
+
+    <!-- Spread Selection & Options -->
+    <string name="lithomancy_choose_spread_title">Elige tu Ritual de Litomancia</string>
+    <string name="lithomancy_choose_spread_subtitle">Lanza las piedras sobre los círculos concéntricos o saca de la bolsa para iluminar tu pregunta.</string>
+    <string name="lithomancy_spread_cast_mat_title">Tirada Tradicional sobre Tapete</string>
+    <string name="lithomancy_spread_cast_mat_level">Espacial • 13 o 18 piedras</string>
+    <string name="lithomancy_spread_cast_mat_desc">Lanza todas las piedras sobre el paño concéntrico: cercanía al Corazón, cúmulos y bordes revelan el panorama completo.</string>
+    <string name="lithomancy_spread_bag_three_title">Saca de la Bolsa (3 Piedras)</string>
+    <string name="lithomancy_spread_bag_three_level">Equilibrado • 3 piedras</string>
+    <string name="lithomancy_spread_bag_three_desc">Extracción secuencial: Situación Actual, Obstáculo o Vigilancia y Recurso / Evolución.</string>
+    <string name="lithomancy_spread_daily_title">Piedra del Día</string>
+    <string name="lithomancy_spread_daily_level">Rápido • 1 piedra</string>
+    <string name="lithomancy_spread_daily_desc">Extrae una única aliada mineral con su color, elemento y consejo práctico.</string>
+    <string name="lithomancy_spread_yes_no_title">Tirada Binaria Sol vs Saturno</string>
+    <string name="lithomancy_spread_yes_no_level">Binario • 2 polos</string>
+    <string name="lithomancy_spread_yes_no_desc">Compara la atracción hacia el Corazón entre Sol (Ojo de Tigre) y Saturno (Obsidiana Negra).</string>
+
+    <string name="lithomancy_stone_set_title">Juego de Piedras</string>
+    <string name="lithomancy_stone_set_classic_label">Clásico 13 (Valiente)</string>
+    <string name="lithomancy_stone_set_extended_label">Extendido 18 (+5 Cristales)</string>
+    <string name="lithomancy_stone_set_desc">El clásico de 13 reúne 7 piedras planetarias y 6 temáticas; el extendido añade 5 cristales contemporáneos.</string>
+    <string name="lithomancy_start_draw_button">Preparar las Piedras</string>
+
+    <!-- Intention Guidance (UX-5) -->
+    <string name="lithomancy_intention_cast_mat">Mantén tu situación clara en mente como si reunieras las piedras entre las manos. Al agitar o soltar, deja que la gravedad muestre qué ocupa el Corazón y qué piedras se agrupan.</string>
+    <string name="lithomancy_intention_bag_three">Formula una pregunta abierta con intención clara. Enfócate paso a paso en dónde te encuentras, qué pide atención y qué recurso interno te impulsa.</string>
+    <string name="lithomancy_intention_daily">Respira con calma y acoge la cualidad mineral que mejor enraizará y guiará tus pasos hoy.</string>
+    <string name="lithomancy_intention_yes_no">Haz una pregunta clara y directa. Observa si la energía solar expansiva o el límite saturnino reclama el centro.</string>
+
+    <!-- Interactive Cast / Draw Tray -->
+    <string name="lithomancy_drawing_cast_tap_instruction">Toca el cuenco para lanzar sobre el tapete</string>
+    <string name="lithomancy_drawing_cast_shake_instruction">Agita tu dispositivo o toca el cuenco para lanzar</string>
+    <string name="lithomancy_drawing_cast_bowl_title">Lanzar %1$d Piedras</string>
+    <string name="lithomancy_drawing_cast_bowl_subtitle_fmt">Suelta para dispersar entre el Corazón, el Anillo Activo y el Borde</string>
+    <string name="lithomancy_drawing_bag_tap_instruction">Toca la bolsa para sacar la siguiente piedra</string>
+    <string name="lithomancy_drawing_bag_shake_instruction">Agita tu dispositivo o toca la bolsa para sacar</string>
+    <string name="lithomancy_drawing_bag_progress_fmt">Piedra %1$d / %2$d</string>
+    <string name="lithomancy_drawing_yesno_hint">Comparando distancia al centro de Sol (Ojo de Tigre) vs Saturno (Obsidiana)</string>
+
+    <!-- Spread Slots -->
+    <string name="lithomancy_slot_mat_stone">Posición en el Tapete</string>
+    <string name="lithomancy_slot_mat_stone_desc">Influencia ponderada por distancia concéntrica desde el Corazón.</string>
+    <string name="lithomancy_slot_bag_1_title">1. Situación Actual</string>
+    <string name="lithomancy_slot_bag_1_desc">La energía central que da forma a tu pregunta ahora.</string>
+    <string name="lithomancy_slot_bag_2_title">2. Obstáculo / Vigilancia</string>
+    <string name="lithomancy_slot_bag_2_desc">Fricción, faceta de sombra o límite que requiere cuidado.</string>
+    <string name="lithomancy_slot_bag_3_title">3. Recurso / Evolución</string>
+    <string name="lithomancy_slot_bag_3_desc">La corriente mineral favorable que guía tu siguiente paso.</string>
+    <string name="lithomancy_slot_daily_title">Guía Mineral del Día</string>
+    <string name="lithomancy_slot_daily_desc">Tono de anclaje y reflexión clave para hoy.</string>
+    <string name="lithomancy_slot_yesno_sun_title">Polo Sol (Luz)</string>
+    <string name="lithomancy_slot_yesno_sun_desc">Expansión, claridad e impulso afirmativo.</string>
+    <string name="lithomancy_slot_yesno_saturn_title">Polo Saturno (Límite)</string>
+    <string name="lithomancy_slot_yesno_saturn_desc">Estructura, demora, prudencia o frontera necesaria.</string>
+
+    <!-- Zones & Mat Visuals -->
+    <string name="lithomancy_zone_heart">Corazón (r ≤ 0,35)</string>
+    <string name="lithomancy_zone_active">Anillo Activo (0,35–0,85)</string>
+    <string name="lithomancy_zone_periphery">Periferia (0,85–1,0)</string>
+    <string name="lithomancy_zone_outside">Fuera del Círculo (r &gt; 1,0)</string>
+    <string name="lithomancy_zone_heart_desc">Foco inmediato y decisivo (peso ×3)</string>
+    <string name="lithomancy_zone_active_desc">Dinámicas activas y contexto presente (peso ×2)</string>
+    <string name="lithomancy_zone_periphery_desc">Influencias nacientes o lejanas (peso ×1)</string>
+    <string name="lithomancy_zone_outside_desc">Factores externos fuera de control directo (peso ×0)</string>
+    <string name="lithomancy_mat_compass_n">AIRE</string>
+    <string name="lithomancy_mat_compass_e">FUEGO</string>
+    <string name="lithomancy_mat_compass_s">TIERRA</string>
+    <string name="lithomancy_mat_compass_w">AGUA</string>
+    <string name="lithomancy_mat_tap_hint">Toca cualquier piedra del tapete para ver su zona y sentido</string>
+    <string name="lithomancy_cluster_badge_fmt">Cúmulo #%1$d</string>
+
+    <!-- Reading Result & Synthesis -->
+    <string name="lithomancy_reading_complete_title">Lectura de Litomancia</string>
+    <string name="lithomancy_new_reading_button">Nueva Tirada</string>
+    <string name="lithomancy_recent_readings_title">Tiradas Recientes de Litomancia</string>
+    <string name="lithomancy_pivots_title">Piedras Pivote (Más Cerca del Corazón)</string>
+    <string name="lithomancy_clusters_title">Sinergias de Cúmulo y Posiciones Clave</string>
+    <string name="lithomancy_zones_summary_title">Distribución Concéntrica</string>
+    <string name="lithomancy_synthesis_title">Síntesis Mineral</string>
+    <string name="lithomancy_details_title">Detalle de las Piedras</string>
+    <string name="lithomancy_dominant_element_fmt">Elemento Dominante: %1$s</string>
+
+    <string name="lithomancy_yesno_verdict_yes">SÍ — El Impulso Solar Lidera</string>
+    <string name="lithomancy_yesno_verdict_nuanced">MATIZADO — Tensión Equilibrada</string>
+    <string name="lithomancy_yesno_verdict_no">NO / ESPERAR — Saturno Pide Mesura</string>
+    <string name="lithomancy_yesno_distance_fmt">Sol r = %1$.2f  •  Saturno r = %2$.2f</string>
+
+    <string name="lithomancy_archetype_fire">Dominante Fuego • Acción e Impulso Vital</string>
+    <string name="lithomancy_archetype_earth">Dominante Tierra • Anclaje y Estructura</string>
+    <string name="lithomancy_archetype_air">Dominante Aire • Claridad e Intercambio</string>
+    <string name="lithomancy_archetype_water">Dominante Agua • Intuición y Corazón</string>
+    <string name="lithomancy_archetype_yesno_yes">Atracción Solar Afirmativa</string>
+    <string name="lithomancy_archetype_yesno_nuanced">Equilibrio entre Polos</string>
+    <string name="lithomancy_archetype_yesno_no">Frontera Saturnina</string>
+
+    <string name="lithomancy_narrative_heart_concentration">Fuerte concentración en el Corazón: las energías convergen ahora alrededor de tus piedras pivote, exigiendo claridad decisiva.</string>
+    <string name="lithomancy_narrative_outer_dispersal">Muchas piedras cayeron en el borde o fuera del círculo: pesan factores externos y conviene paciencia antes de forzar los hechos.</string>
+    <string name="lithomancy_narrative_cluster_synergy">Cúmulos cercanos tejen una historia conectada: apoya tu acción práctica en la pareja más próxima dentro del círculo activo.</string>
+    <string name="lithomancy_narrative_flowing">Flujo mineral armonioso sobre el tapete: piedras favorables anclan el centro y abren un impulso constructivo.</string>
+    <string name="lithomancy_narrative_challenging">Configuración densa y exigente: el peso saturnino o marcial pide disciplina, límites claros y ritmo constante.</string>
+    <string name="lithomancy_narrative_balanced">Distribución equilibrada entre anillos: el avance firme nace de unir la luz de tu piedra pivote con un paso medido.</string>
+    <string name="lithomancy_narrative_daily">Lleva la piedra de hoy como ancla: encarna su cualidad elemental tanto en pequeños gestos como en decisiones clave.</string>
+    <string name="lithomancy_narrative_bag_flowing">El trío de la bolsa fluye con armonía desde tu base presente, pasando por una cautela manejable hacia un recurso claro.</string>
+    <string name="lithomancy_narrative_bag_challenging">El trío muestra fricción real en el centro; respeta el límite señalado por el obstáculo antes de apoyarte en el recurso final.</string>
+    <string name="lithomancy_narrative_bag_balanced">Tu secuencia de tres piedras equilibra contexto presente, vigilancia serena e impulso constructivo.</string>
+    <string name="lithomancy_narrative_yes">El Ojo de Tigre (Sol) queda más cerca del centro que la Obsidiana (Saturno): las condiciones favorecen avanzar con confianza.</string>
+    <string name="lithomancy_narrative_nuanced">Sol y Saturno reposan a distancia casi igual del centro: el desenlace depende del momento, la claridad y una preparación cuidada.</string>
+    <string name="lithomancy_narrative_no">La Obsidiana (Saturno) ancla más cerca del Corazón que el Sol: haz una pausa, refuerza límites o aclara datos antes de comprometerte.</string>
+
+    <string name="lithomancy_insight_cluster_fmt">Cúmulo más estrecho (d = %1$.2f): %2$s + %3$s unen sus sentidos en estrecha sinergia.</string>
+    <string name="lithomancy_insight_news_positive_fmt">La Unakita (Noticias) reposa junto a %1$s, anunciando un mensaje alentador o esclarecedor próximo.</string>
+    <string name="lithomancy_insight_news_challenging_fmt">La Unakita (Noticias) yace cerca de %1$s: la noticia venidera requerirá temple y verificación.</string>
+    <string name="lithomancy_insight_jupiter_heart">La Amatista (Júpiter) descansa en el Corazón: benevolencia, expansión y amparo rodean el asunto.</string>
+    <string name="lithomancy_insight_jupiter_outside">La Amatista (Júpiter) cayó fuera del círculo: la apertura depende de ampliar tu mirada más allá de la rutina.</string>
+    <string name="lithomancy_insight_saturn_heart">La Obsidiana (Saturno) ocupa el Corazón: rigor, verdad y compromiso firme no pueden eludirse.</string>
+    <string name="lithomancy_insight_saturn_outside">La Obsidiana (Saturno) cayó fuera del círculo: las restricciones permanecen periféricas o manejables a distancia.</string>
+
+    <string name="lithomancy_stone_light_badge">Luz / Centro</string>
+    <string name="lithomancy_stone_shadow_badge">Sombra / Borde</string>
+    <string name="lithomancy_inspect_stone_desc">Inspeccionar %1$s en el Códice</string>
+
+    <!-- Codex & Lore (UX-3) -->
+    <string name="codex_lithomancy_title">Códice de Litomancia</string>
+    <string name="codex_lithomancy_cat_planetary">7 Planetarias</string>
+    <string name="codex_lithomancy_cat_thematic">6 Temáticas</string>
+    <string name="codex_lithomancy_cat_extended">5 Extendidas</string>
+    <string name="codex_lithomancy_light_section">Sentido Principal / Luz</string>
+    <string name="codex_lithomancy_shadow_section">Sombra / Posición en Borde</string>
+    <string name="codex_lithomancy_lore_history">La cleromancia con piedras y cristales bebe de la tradición mineral mediterránea y las correspondencias planetarias, popularizada en forma moderna como sistema de 13 piedras por Doreen Valiente en el siglo XX.</string>
+    <string name="codex_lithomancy_lore_usage">1. Elige la Tirada Tradicional (13 o 18 piedras), Saca de 3 Piedras, Piedra del Día o Binaria Sol vs Saturno.\n2. Mantén tu pregunta clara.\n3. Agita el dispositivo o toca el cuenco/bolsa para lanzar.\n4. Lee los círculos concéntricos: las piedras cercanas al Corazón pesan más y los cúmulos combinan sus voces.</string>
+    <string name="codex_lithomancy_lore_rules">El motor espacial 2D proyecta las piedras mediante entropía hardware + SHA-256 en cuatro zonas: Corazón (r ≤ 0,35, ×3), Anillo Activo (0,35–0,85, ×2), Periferia (0,85–1,0, ×1) y Fuera (&gt; 1,0, ×0). Pares con d &lt; 0,28 forman cúmulos, y la Unakita toma el tono de su vecina más cercana.</string>
+    <string name="codex_lithomancy_lore_tips">Observa primero las 1–3 piedras más próximas al Corazón y luego los cúmulos estrechos. Las piedras fuera del círculo muestran influencias distantes, no callejones sin salida.</string>
+
+    <!-- Stats (UX-4) -->
+    <string name="stats_lithomancy_elements_radar_title">Equilibrio Elemental</string>
+    <string name="stats_lithomancy_zones_radar_title">Zonas Concéntricas del Tapete</string>
+    <string name="stats_lithomancy_top_pivots_title">Piedras Pivote Más Frecuentes</string>
+    <string name="stats_lithomancy_cluster_rate_title">Tiradas con Cúmulos</string>
+    <string name="stats_lithomancy_with_cluster">Con Cúmulo</string>
+    <string name="stats_lithomancy_without_cluster">Dispersas</string>
+    <string name="stats_lithomancy_spreads_title">Formatos de Consulta</string>
+
+    <!-- 18 Stones Reference -->
+    <string name="lithomancy_stone_sun_tiger_eye_name">Ojo de Tigre</string>
+    <string name="lithomancy_stone_sun_tiger_eye_theme">Sol • Ámbar Dorado</string>
+    <string name="lithomancy_stone_sun_tiger_eye_keywords">Vitalidad • Éxito • Protección</string>
+    <string name="lithomancy_stone_sun_tiger_eye_upright">Claridad, irradiación, autoconfianza, desenlace favorable e impulso solar activo.</string>
+    <string name="lithomancy_stone_sun_tiger_eye_shadow">Orgullo, impaciencia o fatiga pasajera que pide dosificar tu energía.</string>
+
+    <string name="lithomancy_stone_moon_white_quartz_name">Cuarzo Blanco</string>
+    <string name="lithomancy_stone_moon_white_quartz_theme">Luna • Blanco Lechoso</string>
+    <string name="lithomancy_stone_moon_white_quartz_keywords">Intuición • Sueños • Ciclos</string>
+    <string name="lithomancy_stone_moon_white_quartz_upright">Sensibilidad, escucha interior, gestación serena y verdad emocional silenciosa.</string>
+    <string name="lithomancy_stone_moon_white_quartz_shadow">Indecisión, bruma emocional o ignorar lo que tu intuición ya percibe.</string>
+
+    <string name="lithomancy_stone_mercury_agate_name">Ágata Bandeada</string>
+    <string name="lithomancy_stone_mercury_agate_theme">Mercurio • Gris Azulado</string>
+    <string name="lithomancy_stone_mercury_agate_keywords">Intercambio • Movimiento • Mente</string>
+    <string name="lithomancy_stone_mercury_agate_upright">Comunicación clara, viajes, acuerdos, ideas frescas y aprendizaje ágil.</string>
+    <string name="lithomancy_stone_mercury_agate_shadow">Malentendidos, dispersión mental, retrasos logísticos o rumores sin confirmar.</string>
+
+    <string name="lithomancy_stone_venus_aventurine_name">Aventurina Verde</string>
+    <string name="lithomancy_stone_venus_aventurine_theme">Venus • Verde Esmeralda</string>
+    <string name="lithomancy_stone_venus_aventurine_keywords">Armonía • Corazón • Dulzura</string>
+    <string name="lithomancy_stone_venus_aventurine_upright">Calma afectiva, atracción sincera, gracia relacional y sanación constante.</string>
+    <string name="lithomancy_stone_venus_aventurine_shadow">Afecto desatendido o necesidad de equilibrar el dar y el recibir.</string>
+
+    <string name="lithomancy_stone_mars_red_jasper_name">Jaspe Rojo</string>
+    <string name="lithomancy_stone_mars_red_jasper_theme">Marte • Rojo Ladrillo</string>
+    <string name="lithomancy_stone_mars_red_jasper_keywords">Coraje • Acción • Arraigo</string>
+    <string name="lithomancy_stone_mars_red_jasper_upright">Determinación, defensa de límites sanos, empuje concreto y resistencia firme.</string>
+    <string name="lithomancy_stone_mars_red_jasper_shadow">Impulsividad, tensión nerviosa o conflictos evitables con serenidad.</string>
+
+    <string name="lithomancy_stone_jupiter_amethyst_name">Amatista</string>
+    <string name="lithomancy_stone_jupiter_amethyst_theme">Júpiter • Violeta Real</string>
+    <string name="lithomancy_stone_jupiter_amethyst_keywords">Fortuna • Expansión • Sabiduría</string>
+    <string name="lithomancy_stone_jupiter_amethyst_upright">\"Gran Fortuna\": apertura de caminos, elevación, amparo benévolo y lucidez.</string>
+    <string name="lithomancy_stone_jupiter_amethyst_shadow">Exceso de optimismo, dispersión o promesas que requieren verificación real.</string>
+
+    <string name="lithomancy_stone_saturn_obsidian_name">Obsidiana Negra</string>
+    <string name="lithomancy_stone_saturn_obsidian_theme">Saturno • Negro Obsidiana</string>
+    <string name="lithomancy_stone_saturn_obsidian_keywords">Verdad • Límites • Prueba</string>
+    <string name="lithomancy_stone_saturn_obsidian_upright">\"Señora del Tiempo\": rigor, confrontación necesaria, verdad sobria y resistencia.</string>
+    <string name="lithomancy_stone_saturn_obsidian_shadow">Bloqueo obstinado, temor o lastre del pasado que exige un corte limpio.</string>
+
+    <string name="lithomancy_stone_life_carnelian_name">Cornalina</string>
+    <string name="lithomancy_stone_life_carnelian_theme">Vida e Impulso • Naranja Cálido</string>
+    <string name="lithomancy_stone_life_carnelian_keywords">Vitalidad • Creatividad • Alegría</string>
+    <string name="lithomancy_stone_life_carnelian_upright">Fuerza vital cotidiana, chispa creativa, calidez y movimiento renovado.</string>
+    <string name="lithomancy_stone_life_carnelian_shadow">Baja motivación, postergación o inquietud creativa en busca de cauce.</string>
+
+    <string name="lithomancy_stone_home_moss_agate_name">Ágata Musgosa</string>
+    <string name="lithomancy_stone_home_moss_agate_theme">Hogar y Raíces • Verde Bosque</string>
+    <string name="lithomancy_stone_home_moss_agate_keywords">Hogar • Estabilidad • Crecimiento</string>
+    <string name="lithomancy_stone_home_moss_agate_upright">Arraigo profundo, paz doméstica, seguridad familiar y crecimiento paciente.</string>
+    <string name="lithomancy_stone_home_moss_agate_shadow">Inquietud doméstica, falta de suelo o cambios imprevistos en el hogar.</string>
+
+    <string name="lithomancy_stone_love_rose_quartz_name">Cuarzo Rosa</string>
+    <string name="lithomancy_stone_love_rose_quartz_theme">Amor • Rosa Suave</string>
+    <string name="lithomancy_stone_love_rose_quartz_keywords">Ternura • Vínculo • Perdón</string>
+    <string name="lithomancy_stone_love_rose_quartz_upright">Calidez incondicional, reconciliación, cuidado tierno hacia ti y los tuyos.</string>
+    <string name="lithomancy_stone_love_rose_quartz_shadow">Vulnerabilidad afectiva o heridas sensibles que piden paciencia y cuidado propio.</string>
+
+    <string name="lithomancy_stone_news_unakite_name">Unakita</string>
+    <string name="lithomancy_stone_news_unakite_theme">Noticias • Musgo y Coral</string>
+    <string name="lithomancy_stone_news_unakite_keywords">Mensaje • Sorpresa • Sincronicidad</string>
+    <string name="lithomancy_stone_news_unakite_upright">Anuncio o mensaje inminente cuyo tono refleja a su piedra vecina más cercana.</string>
+    <string name="lithomancy_stone_news_unakite_shadow">Noticia demorada o señal mixta que aconseja verificar con calma.</string>
+
+    <string name="lithomancy_stone_luck_citrine_name">Citrino / Pirita</string>
+    <string name="lithomancy_stone_luck_citrine_theme">Suerte • Oro Pálido</string>
+    <string name="lithomancy_stone_luck_citrine_keywords">Oportunidad • Abundancia • Chispa</string>
+    <string name="lithomancy_stone_luck_citrine_upright">Golpe de suerte oportuno, sincronicidad feliz y ventana propicia por aprovechar.</string>
+    <string name="lithomancy_stone_luck_citrine_shadow">Ocasión desaprovechada por duda o espera demasiado pasiva.</string>
+
+    <string name="lithomancy_stone_magic_labradorite_name">Labradorita</string>
+    <string name="lithomancy_stone_magic_labradorite_theme">Magia y Destino • Iridiscente</string>
+    <string name="lithomancy_stone_magic_labradorite_keywords">Revelación • Misterio • Escudo</string>
+    <string name="lithomancy_stone_magic_labradorite_upright">Giro extraordinario, intuición fulgurante y sutil escudo energético.</string>
+    <string name="lithomancy_stone_magic_labradorite_shadow">Ilusión o absorber en exceso la carga emocional del entorno.</string>
+
+    <string name="lithomancy_stone_tourmaline_black_name">Turmalina Negra</string>
+    <string name="lithomancy_stone_tourmaline_black_theme">Escudo • Negro Carbón</string>
+    <string name="lithomancy_stone_tourmaline_black_keywords">Protección • Anclaje • Limpieza</string>
+    <string name="lithomancy_stone_tourmaline_black_upright">Fuerte escudo protector, descarga de tensiones y presencia bien enraizada.</string>
+    <string name="lithomancy_stone_tourmaline_black_shadow">Actitud defensiva excesiva o cerrarse al apoyo sano.</string>
+
+    <string name="lithomancy_stone_lapis_lazuli_name">Lapislázuli</string>
+    <string name="lithomancy_stone_lapis_lazuli_theme">Verdad • Ultramar y Oro</string>
+    <string name="lithomancy_stone_lapis_lazuli_keywords">Verdad • Discernimiento • Voz</string>
+    <string name="lithomancy_stone_lapis_lazuli_upright">Palabra clara, discernimiento soberano y honestidad intelectual.</string>
+    <string name="lithomancy_stone_lapis_lazuli_shadow">Brusquedad o callar una verdad esencial por exceso de cautela.</string>
+
+    <string name="lithomancy_stone_selenite_name">Selenita</string>
+    <string name="lithomancy_stone_selenite_theme">Claridad • Blanco Nacarado</string>
+    <string name="lithomancy_stone_selenite_keywords">Purificación • Paz • Lucidez</string>
+    <string name="lithomancy_stone_selenite_upright">Calma mental, disolución de tensiones acumuladas y perspectiva luminosa.</string>
+    <string name="lithomancy_stone_selenite_shadow">Fragilidad ante el caos o desconexión de los detalles prácticos.</string>
+
+    <string name="lithomancy_stone_turquoise_name">Turquesa</string>
+    <string name="lithomancy_stone_turquoise_theme">Viaje • Turquesa Celeste</string>
+    <string name="lithomancy_stone_turquoise_keywords">Viaje • Aliado • Renovación</string>
+    <string name="lithomancy_stone_turquoise_upright">Travesía segura, cambio de aires reparador y compañía fiel.</string>
+    <string name="lithomancy_stone_turquoise_shadow">Demora en desplazamientos o inquietud por cambiar de rumbo demasiado pronto.</string>
+
+    <string name="lithomancy_stone_fluorite_name">Fluorita</string>
+    <string name="lithomancy_stone_fluorite_theme">Enfoque • Violeta-Cerceta</string>
+    <string name="lithomancy_stone_fluorite_keywords">Concentración • Orden • Estudio</string>
+    <string name="lithomancy_stone_fluorite_upright">Concentración aguda, orden en la complejidad y estudio disciplinado.</string>
+    <string name="lithomancy_stone_fluorite_shadow">Parálisis por análisis o perfeccionismo rígido que frena el avance.</string>
+</resources>

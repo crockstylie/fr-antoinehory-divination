@@ -150,4 +150,16 @@
   3. **Analytics Dés isolés & métriques normalisées** : ajout dans [`ComputeAdvancedStatsUseCase`](app/src/main/java/fr/antoinehory/divination/domain/stats/ComputeAdvancedStatsUseCase.kt) d'un indice de chance normalisé (`0–100 %`), de statistiques isolées **par Set** (`DiceSetDetailStats`) et **par type de dé `D2..D20`** (`DiceTypeDetailStats` avec moyenne observée vs théorique, critiques, fumbles et histogramme de faces comparé à l'espérance uniforme), d'un indice d'équilibre Shannon (`0–100 %`) pour Pierre-Feuille-Ciseaux, d'un radar horaire *Matin/Après-midi/Soirée/Nuit*, d'un graphique global horizontal défilable à libellés sur 2 lignes, et du repliement par défaut des légendes de camemberts dans [`GameStatsScreen`](app/src/main/java/fr/antoinehory/divination/ui/screens/GameStatsScreen.kt).
 - **Conséquences** : Lisibilité et inspection artistique nettement renforcées sur les tirages et le Codex, zéro distorsion statistique entre sets de dés hétérogènes, et synchronisation complète des 5 locales (`values`, `values-fr`, `values-es`, `values-de`, `values-pt`).
 
+---
+
+## ADR-021 : Module Lithomancie (13/18 Pierres), Moteur Spatial 2D Réutilisable (`CastObjectsOnMatUseCase`) & Relecture Sans Migration (`Lot D3`)
+- **Date** : 2026-12-07
+- **Contexte** : Introduire la Lithomancie (13 pierres traditionnelles de Doreen Valiente + 5 cristaux étendus, 4 modes : *Jet sur tapis*, *Pioche au sac*, *Pierre du jour*, *Oui/Non Soleil vs Saturne*) tout en posant le socle spatial 2D qui sera amorti immédiatement sur les prochains lots spatiaux (`D7 Charm Casting` et `D9 Conchyomancie`).
+- **Décision** :
+  1. **Moteur Spatial 2D Pur Kotlin (`domain/divination/spatial/`)** : création de `MatZone` (*Cœur* `r ≤ 0.35`, *Actif* `0.35–0.85`, *Périphérie* `0.85–1.0`, *Hors-cercle* `> 1.0`), `CastMatOutcome` et `CastObjectsOnMatUseCase` avec projection polaire alimentée par `EntropySeedGenerator` (SHA-256), relaxation légère anti-chevauchement, détection de composantes connexes en clusters (`d < 0.28`) et méthode `analyzePlacedItems` pour la relecture déterministe.
+  2. **Persistance spatiale dans `divination_readings` (Room `v4`, zéro migration)** : extension rétrocompatible de `DrawnItemRecord` / `DrawnItemsJsonCodec` avec les champs optionnels `x`, `y` et `zone` permettant de rejouer à l'identique la géométrie du tapis lors de la consultation des tirages récents et d'alimenter les statistiques de zones et de clusters.
+  3. **Rendu minéral procédural & Codex/Stats intégrés** : `OrakniumStoneCanvas` (`drawWithCache`) dessine des galets polygonaux organiques sans multiplier les XML, associé au tapis concentrique `LithomancyMatCanvas` (`AIR/FIRE/EARTH/WATER`), à `OracleIntentionGuidanceCard` (`UX-5`), au catalogue 18 pierres dans `OracleCodexScreen` (`UX-3`), au pôle *Jets & Sorts* du Hub (`MenuCategory.CASTING`) et aux graphiques dédiés dans `ComputeAdvancedStatsUseCase` / `GameStatsScreen` (`UX-4`).
+- **Conséquences** : Base Room stable en `version = 4`, moteur spatial 2D immédiatement réutilisable pour **D7 (Charm Casting)** et **D9 (Conchyomancie 16 cauris)**, et réordonnancement de la roadmap sur la séquence `D3 → D7 → D9 → D4 → D8 → D5 → D6`.
+
+
 

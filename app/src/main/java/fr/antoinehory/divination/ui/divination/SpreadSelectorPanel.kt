@@ -319,6 +319,40 @@ fun SpreadMiniDiagram(
                     )
                 }
             }
+            SpreadLayoutType.SPATIAL_MAT -> {
+                val cx = w / 2f
+                val cy = h / 2f
+                drawCircle(
+                    color = accentColor.copy(alpha = 0.45f),
+                    radius = w * 0.42f,
+                    center = Offset(cx, cy),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.4.dp.toPx())
+                )
+                drawCircle(
+                    color = accentColor.copy(alpha = 0.65f),
+                    radius = w * 0.25f,
+                    center = Offset(cx, cy),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.2.dp.toPx())
+                )
+                val dotR = w * 0.055f
+                drawCircle(color = OrakniumGold, radius = dotR, center = Offset(cx * 0.92f, cy * 0.94f))
+                drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.29f, h * 0.34f))
+                drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.72f, h * 0.36f))
+                drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.67f, h * 0.73f))
+                drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.24f, h * 0.72f))
+            }
+            SpreadLayoutType.BINARY_TWO -> {
+                drawCircle(
+                    color = OrakniumGold,
+                    radius = w * 0.14f,
+                    center = Offset(w * 0.30f, h * 0.50f)
+                )
+                drawCircle(
+                    color = accentColor,
+                    radius = w * 0.14f,
+                    center = Offset(w * 0.70f, h * 0.50f)
+                )
+            }
         }
     }
 }

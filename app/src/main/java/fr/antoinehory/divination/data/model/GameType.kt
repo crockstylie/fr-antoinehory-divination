@@ -20,7 +20,9 @@ enum class GameType {
     /** Represents the Tarot de Marseille divination spread. */
     TAROT,
     /** Represents the Yi Jing (Book of Changes) 64-hexagram divination. */
-    YIJING
+    YIJING,
+    /** Represents the Lithomancy stones & crystals divination. */
+    LITHOMANCY
 }
 
 /**
@@ -36,4 +38,5 @@ val GameType.displayNameResourceId: Int
         GameType.RUNES -> R.string.runes_screen_title
         GameType.TAROT -> R.string.tarot_screen_title
         GameType.YIJING -> R.string.yijing_screen_title
+        GameType.LITHOMANCY -> R.string.lithomancy_screen_title
     }

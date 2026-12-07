@@ -66,6 +66,7 @@ import androidx.compose.ui.window.DialogProperties
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.divination.lithomancy.OrakniumStoneCanvas
 import fr.antoinehory.divination.ui.divination.tarot.TarotCardFace
 import fr.antoinehory.divination.ui.divination.yijing.YiJingPolarityLinesCanvas
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
@@ -358,7 +359,13 @@ private fun OracleSymbolDetailPageBody(
                         .border(2.dp, accentColor.copy(alpha = 0.65f), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    if (entry.yijingLines != null) {
+                    if (entry.lithomancyStone != null) {
+                        OrakniumStoneCanvas(
+                            stone = entry.lithomancyStone,
+                            isSelected = true,
+                            modifier = Modifier.size(76.dp)
+                        )
+                    } else if (entry.yijingLines != null) {
                         YiJingPolarityLinesCanvas(
                             linesYang = entry.yijingLines,
                             accentColor = accentColor,

@@ -57,6 +57,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.ui.common.AppScaffold
+import fr.antoinehory.divination.ui.divination.lithomancy.OrakniumStoneCanvas
 import fr.antoinehory.divination.ui.divination.tarot.TarotMinorCardCanvas
 import fr.antoinehory.divination.ui.divination.yijing.YiJingPolarityLinesCanvas
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
@@ -371,7 +372,12 @@ private fun CodexSymbolTile(
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        if (entry.yijingLines != null) {
+        if (entry.lithomancyStone != null) {
+            OrakniumStoneCanvas(
+                stone = entry.lithomancyStone,
+                modifier = Modifier.size(42.dp)
+            )
+        } else if (entry.yijingLines != null) {
             YiJingPolarityLinesCanvas(
                 linesYang = entry.yijingLines,
                 accentColor = OrakniumGold,

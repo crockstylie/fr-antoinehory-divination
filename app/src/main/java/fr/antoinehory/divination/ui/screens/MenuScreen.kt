@@ -129,6 +129,7 @@ fun MenuScreen(
     onNavigateToRunes: () -> Unit = {},
     onNavigateToTarot: () -> Unit = {},
     onNavigateToYiJing: () -> Unit = {},
+    onNavigateToLithomancy: () -> Unit = {},
     onNavigateToHub: (HubDestination) -> Unit = {},
     menuViewModel: MenuViewModel = hiltViewModel()
 ) {
@@ -150,6 +151,7 @@ fun MenuScreen(
         onNavigateToRunes = onNavigateToRunes,
         onNavigateToTarot = onNavigateToTarot,
         onNavigateToYiJing = onNavigateToYiJing,
+        onNavigateToLithomancy = onNavigateToLithomancy,
         onNavigateToHub = onNavigateToHub
     )
 }
@@ -167,6 +169,7 @@ private fun MenuScreenContent(
     onNavigateToRunes: () -> Unit,
     onNavigateToTarot: () -> Unit,
     onNavigateToYiJing: () -> Unit,
+    onNavigateToLithomancy: () -> Unit,
     onNavigateToHub: (HubDestination) -> Unit
 ) {
     var selectedCategory by rememberSaveable { mutableStateOf(MenuCategory.ALL) }
@@ -203,6 +206,16 @@ private fun MenuScreenContent(
             drawableRes = R.drawable.ic_yijing_bagua,
             tintDrawableWithAccent = true,
             onOpen = onNavigateToYiJing
+        ),
+        MenuModuleSpec(
+            gameType = GameType.LITHOMANCY,
+            category = MenuCategory.CASTING,
+            title = stringResource(id = R.string.menu_button_lithomancy),
+            subtitle = stringResource(id = R.string.menu_subtitle_lithomancy),
+            accentColor = OrakniumGold,
+            drawableRes = R.drawable.ic_lithomancy_menu,
+            tintDrawableWithAccent = true,
+            onOpen = onNavigateToLithomancy
         ),
         MenuModuleSpec(
             gameType = GameType.MAGIC_EIGHT_BALL,
@@ -710,6 +723,7 @@ fun MenuScreenPreviewPortrait() {
             onNavigateToRunes = {},
             onNavigateToTarot = {},
             onNavigateToYiJing = {},
+            onNavigateToLithomancy = {},
             onNavigateToHub = {}
         )
     }
@@ -731,6 +745,7 @@ fun MenuScreenPreviewLandscape() {
             onNavigateToRunes = {},
             onNavigateToTarot = {},
             onNavigateToYiJing = {},
+            onNavigateToLithomancy = {},
             onNavigateToHub = {}
         )
     }

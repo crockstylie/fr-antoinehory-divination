@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Concentric casting aura -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,8 A24,24 0 1,1 31.99,8 Z"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2" />
+    <!-- Top central faceted crystal stone -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,12 L42,20 L38,31 L26,31 L22,20 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,12 L32,31 M22,20 L42,20"
+        android:strokeAlpha="0.7"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8" />
+    <!-- Bottom-left pebble -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M14,38 L24,35 L28,44 L21,52 L11,48 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+    <!-- Bottom-right pebble -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M40,35 L51,38 L53,48 L43,52 L36,44 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+</vector>

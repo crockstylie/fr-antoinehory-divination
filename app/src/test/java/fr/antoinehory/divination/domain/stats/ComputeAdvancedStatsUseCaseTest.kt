@@ -5,11 +5,15 @@ import fr.antoinehory.divination.data.database.entity.DrawnItemRecord
 import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.divination.model.FluidityLevel
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneElement
+import fr.antoinehory.divination.domain.divination.spatial.MatZone
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.domain.divination.tarot.TarotElement
 import fr.antoinehory.divination.domain.divination.tarot.TarotMajorArcana
@@ -370,5 +374,108 @@ class ComputeAdvancedStatsUseCaseTest {
         assertEquals(3f, elementAxes[RuneElement.AIR.name]?.value)
         assertEquals(1f, elementAxes[RuneElement.EARTH.name]?.value)
         assertEquals(2, summary.globalStats.categoryMixBar.segments.first { it.key == "DIVINATION" }.count)
+    }
+
+    @Test
+    fun lithomancyStats_computesSpatialZonesClustersPivotsAndCastingPole() {
+        // Spatial cast with tight cluster in HEART (SUN_TIGER_EYE & LIFE_CARNELIAN) + SATURN_OBSIDIAN OUTSIDE
+        val spatialReading = DivinationReadingEntity(
+            id = 40L,
+            systemType = DivinationSystem.LITHOMANCY.name,
+            spreadId = LithomancySpreadType.CAST_MAT.id,
+            allowReversals = false,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                listOf(
+                    DrawnItemRecord(
+                        symbolId = LithomancyStone.SUN_TIGER_EYE.id,
+                        slotIndex = 0,
+                        isReversed = false,
+                        x = 0.10f,
+                        y = 0.05f,
+                        zone = MatZone.HEART.name
+                    ),
+                    DrawnItemRecord(
+                        symbolId = LithomancyStone.LIFE_CARNELIAN.id,
+                        slotIndex = 1,
+                        isReversed = false,
+                        x = 0.18f,
+                        y = 0.08f,
+                        zone = MatZone.HEART.name
+                    ),
+                    DrawnItemRecord(
+                        symbolId = LithomancyStone.MOON_WHITE_QUARTZ.id,
+                        slotIndex = 2,
+                        isReversed = false,
+                        x = 0.55f,
+                        y = 0.10f,
+                        zone = MatZone.ACTIVE.name
+                    ),
+                    DrawnItemRecord(
+                        symbolId = LithomancyStone.SATURN_OBSIDIAN.id,
+                        slotIndex = 3,
+                        isReversed = true,
+                        x = 1.05f,
+                        y = 0.10f,
+                        zone = MatZone.OUTSIDE.name
+                    )
+                )
+            ),
+            dominantGroup = LithomancyElement.FIRE.name,
+            fluidityLevel = FluidityLevel.FLOWING.name,
+            seedHex = "LITH01",
+            timestamp = dateAt(1)
+        )
+        // Bag 3-stone reading (no spatial coords)
+        val bagReading = DivinationReadingEntity(
+            id = 41L,
+            systemType = DivinationSystem.LITHOMANCY.name,
+            spreadId = LithomancySpreadType.BAG_THREE.id,
+            allowReversals = false,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                listOf(
+                    DrawnItemRecord(LithomancyStone.SUN_TIGER_EYE.id, 0, isReversed = false),
+                    DrawnItemRecord(LithomancyStone.JUPITER_AMETHYST.id, 1, isReversed = true),
+                    DrawnItemRecord(LithomancyStone.LOVE_ROSE_QUARTZ.id, 2, isReversed = false)
+                )
+            ),
+            dominantGroup = LithomancyElement.WATER.name,
+            fluidityLevel = FluidityLevel.BALANCED.name,
+            seedHex = "LITH02",
+            timestamp = dateAt(0)
+        )
+
+        val summary = useCase(
+            allLogs = listOf(
+                LaunchLog(40, GameType.LITHOMANCY, "${LithomancySpreadType.CAST_MAT.id}:SUN_TIGER_EYE", dateAt(1)),
+                LaunchLog(41, GameType.LITHOMANCY, "${LithomancySpreadType.BAG_THREE.id}:SUN_TIGER_EYE", dateAt(0))
+            ),
+            allReadings = listOf(spatialReading, bagReading),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+
+        val litho = requireNotNull(summary.lithomancyStats)
+        val zoneAxes = requireNotNull(litho.zoneRadar?.axes?.associateBy { it.key })
+        assertEquals(2f, zoneAxes[MatZone.HEART.name]?.value)
+        assertEquals(1f, zoneAxes[MatZone.ACTIVE.name]?.value)
+        assertEquals(1f, zoneAxes[MatZone.OUTSIDE.name]?.value)
+
+        val clusterBar = requireNotNull(litho.clusterRateBar)
+        assertEquals(1, clusterBar.segments.first { it.key == "WITH_CLUSTER" }.count)
+        assertEquals(0, clusterBar.segments.first { it.key == "WITHOUT_CLUSTER" }.count)
+
+        assertEquals(LithomancyStone.SUN_TIGER_EYE.id, litho.topPivotStonesBar.first().key)
+        assertEquals(2, litho.topPivotStonesBar.first().count)
+        assertEquals(2, litho.spreadFormatBar.size)
+
+        val poleAxes = summary.globalStats.hubPoleRadar.axes.associateBy { it.key }
+        assertEquals(2f, poleAxes["CASTING"]?.value)
+        assertEquals(2, summary.globalStats.categoryMixBar.segments.first { it.key == "DIVINATION" }.count)
+
+        val globalElAxes = requireNotNull(summary.globalStats.elementRadar?.axes?.associateBy { it.key })
+        // SUN_TIGER_EYE (3x1 + 1) + LIFE_CARNELIAN (3x1) = 7 FIRE
+        assertEquals(7f, requireNotNull(globalElAxes[RuneElement.FIRE.name]?.value), 0.01f)
     }
 }

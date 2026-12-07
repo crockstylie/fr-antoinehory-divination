@@ -196,6 +196,14 @@ data class YiJingAdvancedStats(
     val mutationTrend: TrendSeriesData
 )
 
+data class LithomancyAdvancedStats(
+    val elementRadar: RadarChartData,
+    val zoneRadar: RadarChartData?,
+    val clusterRateBar: StackedBarData?,
+    val topPivotStonesBar: List<HorizontalBarItem>,
+    val spreadFormatBar: List<HorizontalBarItem>
+)
+
 /**
  * Complete domain-level analytics output across global hub and individual modules.
  */
@@ -205,6 +213,7 @@ data class AdvancedStatsSummary(
     val runesStats: RunesAdvancedStats?,
     val tarotStats: TarotAdvancedStats? = null,
     val yijingStats: YiJingAdvancedStats? = null,
+    val lithomancyStats: LithomancyAdvancedStats? = null,
     val magicBallStats: MagicBallAdvancedStats?,
     val coinFlipStats: CoinFlipAdvancedStats?,
     val rpsStats: RpsAdvancedStats?,

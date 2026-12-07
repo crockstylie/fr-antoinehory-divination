@@ -154,6 +154,22 @@ class DomainUseCasesTest {
     }
 
     @Test
+    fun computeGameStats_aggregatesLithomancyBySpreadId() {
+        val useCase = ComputeGameStatsUseCase()
+        val logs = listOf(
+            LaunchLog(1, GameType.LITHOMANCY, "LITHOMANCY_CAST_MAT:SUN_TIGER_EYE,MOON_WHITE_QUARTZ", Date(1000L)),
+            LaunchLog(2, GameType.LITHOMANCY, "LITHOMANCY_YES_NO:SUN_TIGER_EYE,SATURN_OBSIDIAN:YES", Date(2000L)),
+            LaunchLog(3, GameType.LITHOMANCY, "LITHOMANCY_YES_NO:SUN_TIGER_EYE,SATURN_OBSIDIAN:NO", Date(3000L))
+        )
+
+        val lithoStats = useCase(logs, specificGameType = GameType.LITHOMANCY, unknownDiceSetLabel = "Unknown")
+        assertEquals(3, lithoStats.totalPlays)
+        val bySpread = lithoStats.statEntries.associate { it.resultKey to it.count }
+        assertEquals(1, bySpread["LITHOMANCY_CAST_MAT"])
+        assertEquals(2, bySpread["LITHOMANCY_YES_NO"])
+    }
+
+    @Test
     fun drawnItemsJsonCodec_andLaunchLogFormatter_roundTripCleanly() {
         val records = listOf(
             DrawnItemRecord(symbolId = "FEHU", slotIndex = 0, isReversed = false),

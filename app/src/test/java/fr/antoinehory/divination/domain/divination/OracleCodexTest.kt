@@ -2,6 +2,8 @@ package fr.antoinehory.divination.domain.divination
 
 import androidx.lifecycle.SavedStateHandle
 import fr.antoinehory.divination.domain.divination.codex.GetOracleCodexCatalogUseCase
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyCodexProvider
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyGroup
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
@@ -145,6 +147,33 @@ class OracleCodexTest {
         YiJingTrigram.entries.forEach { trigram ->
             assertEquals(8, useCaseCatalog.entries.count { it.categoryId == trigram.name })
         }
+        assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.tipsResKey.isNotBlank())
+    }
+
+    @Test
+    fun lithomancyCodexProvider_andUseCase_returnComplete18StoneCatalog() {
+        val directCatalog = LithomancyCodexProvider.buildCatalog()
+        val useCaseCatalog = GetOracleCodexCatalogUseCase().invoke(DivinationSystem.LITHOMANCY)
+
+        assertEquals(directCatalog, useCaseCatalog)
+        assertEquals(DivinationSystem.LITHOMANCY, useCaseCatalog.system)
+        assertEquals("codex_lithomancy_title", useCaseCatalog.titleResKey)
+        assertEquals(3, useCaseCatalog.categories.size)
+        assertEquals(
+            listOf(
+                LithomancyGroup.PLANETARY.name,
+                LithomancyGroup.THEMATIC.name,
+                LithomancyGroup.EXTENDED.name
+            ),
+            useCaseCatalog.categories.map { it.id }
+        )
+        assertEquals(18, useCaseCatalog.entries.size)
+        assertEquals(7, useCaseCatalog.entries.count { it.categoryId == LithomancyGroup.PLANETARY.name })
+        assertEquals(6, useCaseCatalog.entries.count { it.categoryId == LithomancyGroup.THEMATIC.name })
+        assertEquals(5, useCaseCatalog.entries.count { it.categoryId == LithomancyGroup.EXTENDED.name })
         assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())

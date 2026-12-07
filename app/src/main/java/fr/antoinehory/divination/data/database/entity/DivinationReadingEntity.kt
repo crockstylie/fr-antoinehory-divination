@@ -28,11 +28,16 @@ data class DivinationReadingEntity(
 
 /**
  * Serializable entry representing a single drawn symbol inside a persisted reading.
+ * Optional spatial coordinates `(x, y, zone)` enable exact replay of 2D mat throws
+ * (Lithomancy, Charm Casting, Conchyomancy) without extra Room migrations.
  */
 data class DrawnItemRecord(
     val symbolId: String,
     val slotIndex: Int,
-    val isReversed: Boolean
+    val isReversed: Boolean,
+    val x: Float? = null,
+    val y: Float? = null,
+    val zone: String? = null
 )
 
 /**
@@ -44,14 +49,24 @@ object DrawnItemsJsonCodec {
     private val symbolIdRegex = Regex(""""symbolId"\s*:\s*"((?:[^"\\]|\\.)*)"""")
     private val slotIndexRegex = Regex(""""slotIndex"\s*:\s*(-?\d+)""")
     private val isReversedRegex = Regex(""""isReversed"\s*:\s*(true|false)""")
+    private val xRegex = Regex(""""x"\s*:\s*(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)""")
+    private val yRegex = Regex(""""y"\s*:\s*(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)""")
+    private val zoneRegex = Regex(""""zone"\s*:\s*"((?:[^"\\]|\\.)*)"""")
 
     fun encode(items: List<DrawnItemRecord>): String {
         if (items.isEmpty()) return "[]"
         return items.joinToString(prefix = "[", postfix = "]", separator = ",") { item ->
-            val escapedId = item.symbolId
-                .replace("\\", "\\\\")
-                .replace("\"", "\\\"")
-            """{"symbolId":"$escapedId","slotIndex":${item.slotIndex},"isReversed":${item.isReversed}}"""
+            val escapedId = escapeJson(item.symbolId)
+            val sb = StringBuilder()
+            sb.append("""{"symbolId":"$escapedId","slotIndex":${item.slotIndex},"isReversed":${item.isReversed}""")
+            if (item.x != null && item.y != null) {
+                sb.append(""","x":${item.x},"y":${item.y}""")
+            }
+            if (item.zone != null) {
+                sb.append(""","zone":"${escapeJson(item.zone)}"""")
+            }
+            sb.append("}")
+            sb.toString()
         }
     }
 
@@ -62,15 +77,29 @@ object DrawnItemsJsonCodec {
             objectRegex.findAll(trimmed).mapNotNull { match ->
                 val body = match.groupValues[1]
                 val rawId = symbolIdRegex.find(body)?.groupValues?.get(1) ?: return@mapNotNull null
-                val symbolId = rawId.replace("\\\"", "\"").replace("\\\\", "\\")
+                val symbolId = unescapeJson(rawId)
                 val slotIndex = slotIndexRegex.find(body)?.groupValues?.get(1)?.toIntOrNull() ?: return@mapNotNull null
                 val isReversed = isReversedRegex.find(body)?.groupValues?.get(1)?.toBooleanStrictOrNull() ?: false
+                val x = xRegex.find(body)?.groupValues?.get(1)?.toFloatOrNull()
+                val y = yRegex.find(body)?.groupValues?.get(1)?.toFloatOrNull()
+                val zone = zoneRegex.find(body)?.groupValues?.get(1)?.let(::unescapeJson)
                 DrawnItemRecord(
                     symbolId = symbolId,
                     slotIndex = slotIndex,
-                    isReversed = isReversed
+                    isReversed = isReversed,
+                    x = x,
+                    y = y,
+                    zone = zone
                 )
             }.toList()
         }.getOrDefault(emptyList())
     }
+
+    private fun escapeJson(value: String): String = value
+        .replace("\\", "\\\\")
+        .replace("\"", "\\\"")
+
+    private fun unescapeJson(value: String): String = value
+        .replace("\\\"", "\"")
+        .replace("\\\\", "\\")
 }

@@ -1,5 +1,6 @@
 package fr.antoinehory.divination.domain.divination.codex
 
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.divination.runes.RuneCodexProvider
 import fr.antoinehory.divination.domain.divination.tarot.TarotCodexProvider
@@ -16,5 +17,6 @@ class GetOracleCodexCatalogUseCase @Inject constructor() {
         DivinationSystem.RUNES -> RuneCodexProvider.buildCatalog()
         DivinationSystem.TAROT -> TarotCodexProvider.buildCatalog()
         DivinationSystem.YIJING -> YiJingCodexProvider.buildCatalog()
+        DivinationSystem.LITHOMANCY -> LithomancyCodexProvider.buildCatalog()
     }
 }

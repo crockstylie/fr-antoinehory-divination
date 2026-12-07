@@ -18,6 +18,7 @@ import fr.antoinehory.divination.ui.screens.InfoScreen
 import fr.antoinehory.divination.ui.screens.MenuScreen
 import fr.antoinehory.divination.ui.screens.SettingsScreen
 import fr.antoinehory.divination.ui.screens.coinflip.CoinFlipScreen
+import fr.antoinehory.divination.ui.screens.lithomancy.LithomancyDrawScreen
 import fr.antoinehory.divination.ui.screens.magicball.MagicBallScreen
 import fr.antoinehory.divination.ui.screens.rps.RockPaperScissorsScreen
 import fr.antoinehory.divination.ui.screens.runes.RuneDrawScreen
@@ -46,6 +47,8 @@ object AppDestinations {
     const val TAROT_ROUTE = "tarot"
     /** Route for the Yi Jing divination screen. */
     const val YIJING_ROUTE = "yijing"
+    /** Route for the Lithomancy divination screen. */
+    const val LITHOMANCY_ROUTE = "lithomancy"
     /** Route for the information screen. */
     const val INFO_ROUTE = "info"
     /** Route for the settings screen. */
@@ -127,6 +130,7 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateToRunes = { navController.navigate(AppDestinations.RUNES_ROUTE) },
                 onNavigateToTarot = { navController.navigate(AppDestinations.TAROT_ROUTE) },
                 onNavigateToYiJing = { navController.navigate(AppDestinations.YIJING_ROUTE) },
+                onNavigateToLithomancy = { navController.navigate(AppDestinations.LITHOMANCY_ROUTE) },
                 onNavigateToHub = onNavigateToHub
             )
         }
@@ -193,6 +197,17 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.YIJING.name}")
+                }
+            )
+        }
+        composable(AppDestinations.LITHOMANCY_ROUTE) {
+            LithomancyDrawScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateToStats = { gameType ->
+                    navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
+                },
+                onNavigateToCodex = {
+                    navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.LITHOMANCY.name}")
                 }
             )
         }

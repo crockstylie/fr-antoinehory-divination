@@ -61,6 +61,7 @@ import fr.antoinehory.divination.domain.stats.AdvancedStatsSummary
 import fr.antoinehory.divination.domain.stats.CoinFlipAdvancedStats
 import fr.antoinehory.divination.domain.stats.DiceRollAdvancedStats
 import fr.antoinehory.divination.domain.stats.GlobalAdvancedStats
+import fr.antoinehory.divination.domain.stats.LithomancyAdvancedStats
 import fr.antoinehory.divination.domain.stats.MagicBallAdvancedStats
 import fr.antoinehory.divination.domain.stats.RpsAdvancedStats
 import fr.antoinehory.divination.domain.stats.RunesAdvancedStats
@@ -613,6 +614,7 @@ private fun SpecificGameAdvancedChartsSection(
             GameType.RUNES -> summary.runesStats?.let { RunesChartsBlock(it) }
             GameType.TAROT -> summary.tarotStats?.let { TarotChartsBlock(it) }
             GameType.YIJING -> summary.yijingStats?.let { YiJingChartsBlock(it) }
+            GameType.LITHOMANCY -> summary.lithomancyStats?.let { LithomancyChartsBlock(it) }
             GameType.MAGIC_EIGHT_BALL -> summary.magicBallStats?.let { MagicBallChartsBlock(it) }
             GameType.COIN_FLIP -> summary.coinFlipStats?.let { CoinFlipChartsBlock(it) }
             GameType.ROCK_PAPER_SCISSORS -> summary.rpsStats?.let { RpsChartsBlock(it) }
@@ -701,6 +703,36 @@ private fun YiJingChartsBlock(stats: YiJingAdvancedStats) {
                 accentColor = OrakniumCyan,
                 valueFormatter = { v -> v.toInt().toString() }
             )
+        }
+    }
+}
+
+@Composable
+private fun LithomancyChartsBlock(stats: LithomancyAdvancedStats) {
+    stats.clusterRateBar?.let { clusterBar ->
+        ChartCard(title = stringResource(id = R.string.stats_lithomancy_cluster_rate_title)) {
+            MysticStackedBarChart(
+                data = clusterBar,
+                segmentColors = listOf(OrakniumEmerald, OrakniumGold)
+            )
+        }
+    }
+    ChartCard(title = stringResource(id = R.string.stats_lithomancy_elements_radar_title)) {
+        MysticRadarChart(data = stats.elementRadar, accentColor = OrakniumGold)
+    }
+    stats.zoneRadar?.let { zoneRadar ->
+        ChartCard(title = stringResource(id = R.string.stats_lithomancy_zones_radar_title)) {
+            MysticRadarChart(data = zoneRadar, accentColor = OrakniumCyan)
+        }
+    }
+    if (stats.topPivotStonesBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_lithomancy_top_pivots_title)) {
+            MysticHorizontalBarChart(items = stats.topPivotStonesBar, accentColor = OrakniumGold)
+        }
+    }
+    if (stats.spreadFormatBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_lithomancy_spreads_title)) {
+            MysticHorizontalBarChart(items = stats.spreadFormatBar, accentColor = OrakniumCyan)
         }
     }
 }

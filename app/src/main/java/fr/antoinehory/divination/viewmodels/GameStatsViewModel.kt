@@ -10,10 +10,14 @@ import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.displayNameResourceId
 import fr.antoinehory.divination.data.repository.DivinationReadingRepository
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneElement
 import fr.antoinehory.divination.domain.divination.runes.RuneSpreadType
+import fr.antoinehory.divination.domain.divination.spatial.MatZone
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.domain.divination.tarot.TarotElement
 import fr.antoinehory.divination.domain.divination.tarot.TarotSpreadType
@@ -29,6 +33,9 @@ import fr.antoinehory.divination.domain.stats.StatsTimeFilter
 import fr.antoinehory.divination.domain.usecase.ComputeGameStatsUseCase
 import fr.antoinehory.divination.navigation.AppDestinations
 import fr.antoinehory.divination.ui.common.StringProvider
+import fr.antoinehory.divination.ui.divination.lithomancy.labelRes as lithoZoneLabelRes
+import fr.antoinehory.divination.ui.divination.lithomancy.nameRes as lithoStoneNameRes
+import fr.antoinehory.divination.ui.divination.lithomancy.titleRes as lithoTitleRes
 import fr.antoinehory.divination.ui.divination.runes.nameRes
 import fr.antoinehory.divination.ui.divination.runes.runeAettLabelRes
 import fr.antoinehory.divination.ui.divination.runes.titleRes
@@ -378,11 +385,42 @@ class GameStatsViewModel internal constructor(
             )
         }
 
+        val localizedLithomancy = raw.lithomancyStats?.let { litho ->
+            litho.copy(
+                elementRadar = litho.elementRadar.localize { key ->
+                    when (key) {
+                        LithomancyElement.FIRE.name -> stringProvider.getString(R.string.oracle_element_fire)
+                        LithomancyElement.AIR.name -> stringProvider.getString(R.string.oracle_element_air)
+                        LithomancyElement.WATER.name -> stringProvider.getString(R.string.oracle_element_water)
+                        LithomancyElement.EARTH.name -> stringProvider.getString(R.string.oracle_element_earth)
+                        else -> key
+                    }
+                },
+                zoneRadar = litho.zoneRadar?.localize { key ->
+                    MatZone.fromName(key)?.let { stringProvider.getString(it.lithoZoneLabelRes) } ?: key
+                },
+                clusterRateBar = litho.clusterRateBar?.localize { key ->
+                    when (key) {
+                        "WITH_CLUSTER" -> stringProvider.getString(R.string.stats_lithomancy_with_cluster)
+                        "WITHOUT_CLUSTER" -> stringProvider.getString(R.string.stats_lithomancy_without_cluster)
+                        else -> key
+                    }
+                },
+                topPivotStonesBar = litho.topPivotStonesBar.localize { key ->
+                    LithomancyStone.fromId(key)?.let { stringProvider.getString(it.lithoStoneNameRes) } ?: key
+                },
+                spreadFormatBar = litho.spreadFormatBar.localize { key ->
+                    LithomancySpreadType.fromId(key)?.let { stringProvider.getString(it.lithoTitleRes) } ?: key
+                }
+            )
+        }
+
         return raw.copy(
             globalStats = localizedGlobal,
             runesStats = localizedRunes,
             tarotStats = localizedTarot,
             yijingStats = localizedYiJing,
+            lithomancyStats = localizedLithomancy,
             magicBallStats = localizedMagicBall,
             coinFlipStats = localizedCoinFlip,
             rpsStats = localizedRps
@@ -444,6 +482,14 @@ class GameStatsViewModel internal constructor(
                 val spread = YiJingSpreadType.fromId(resultKey)
                 if (spread != null) {
                     stringProvider.getString(spread.yiJingTitleRes)
+                } else {
+                    resultKey
+                }
+            }
+            GameType.LITHOMANCY -> {
+                val spread = LithomancySpreadType.fromId(resultKey)
+                if (spread != null) {
+                    stringProvider.getString(spread.lithoTitleRes)
                 } else {
                     resultKey
                 }

@@ -10,6 +10,9 @@ import fr.antoinehory.divination.domain.divination.codex.OracleCodexCatalog
 import fr.antoinehory.divination.domain.divination.codex.OracleCodexCategory
 import fr.antoinehory.divination.domain.divination.codex.OracleCodexEntry
 import fr.antoinehory.divination.domain.divination.codex.OracleLoreInfo
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyCodexProvider
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyGroup
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
@@ -24,6 +27,11 @@ import fr.antoinehory.divination.domain.divination.tarot.TarotSuit
 import fr.antoinehory.divination.domain.divination.yijing.YiJingCodexProvider
 import fr.antoinehory.divination.domain.divination.yijing.YiJingHexagram
 import fr.antoinehory.divination.domain.divination.yijing.YiJingTrigram
+import fr.antoinehory.divination.ui.divination.lithomancy.keywordsRes
+import fr.antoinehory.divination.ui.divination.lithomancy.nameRes
+import fr.antoinehory.divination.ui.divination.lithomancy.shadowRes
+import fr.antoinehory.divination.ui.divination.lithomancy.themeRes
+import fr.antoinehory.divination.ui.divination.lithomancy.uprightRes
 import fr.antoinehory.divination.ui.divination.runes.drawableRes
 import fr.antoinehory.divination.ui.divination.runes.keywordsRes
 import fr.antoinehory.divination.ui.divination.runes.literalRes
@@ -81,6 +89,7 @@ data class ResolvedCodexEntry(
     val tarotMajorArcana: TarotMajorArcana? = null,
     val useOriginalColors: Boolean = false,
     val yijingLines: List<Boolean>? = null,
+    val lithomancyStone: LithomancyStone? = null,
     @param:StringRes val uprightTitleOverrideRes: Int? = null,
     @param:StringRes val secondaryTitleOverrideRes: Int? = null
 )
@@ -139,6 +148,12 @@ fun OracleLoreInfo.resolveUiResources(): ResolvedOracleLore = when (system) {
         rulesSummaryRes = R.string.codex_yijing_lore_rules,
         tipsRes = R.string.codex_yijing_lore_tips
     )
+    DivinationSystem.LITHOMANCY -> ResolvedOracleLore(
+        historyRes = R.string.codex_lithomancy_lore_history,
+        usageGuideRes = R.string.codex_lithomancy_lore_usage,
+        rulesSummaryRes = R.string.codex_lithomancy_lore_rules,
+        tipsRes = R.string.codex_lithomancy_lore_tips
+    )
 }
 
 fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodexEntry? = when (system) {
@@ -168,12 +183,22 @@ fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodex
             categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.YIJING, domainEntry.categoryId)
         )
     }
+    DivinationSystem.LITHOMANCY -> {
+        val stone = LithomancyStone.fromId(symbolId) ?: return null
+        val catalog = LithomancyCodexProvider.buildCatalog()
+        val domainEntry = catalog.entries.firstOrNull { it.id == stone.id } ?: return null
+        domainEntry.resolveUiResources(
+            system = DivinationSystem.LITHOMANCY,
+            categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.LITHOMANCY, domainEntry.categoryId)
+        )
+    }
 }
 
 fun resolveCatalogTitleRes(system: DivinationSystem): Int = when (system) {
     DivinationSystem.RUNES -> R.string.codex_runes_title
     DivinationSystem.TAROT -> R.string.codex_tarot_title
     DivinationSystem.YIJING -> R.string.codex_yijing_title
+    DivinationSystem.LITHOMANCY -> R.string.codex_lithomancy_title
 }
 
 private fun OracleCodexCategory.resolveCategory(system: DivinationSystem): ResolvedCodexCategory =
@@ -208,6 +233,12 @@ private fun resolveCategoryLabelRes(system: DivinationSystem, categoryId: String
         YiJingTrigram.XUN.name -> R.string.codex_yijing_cat_xun
         YiJingTrigram.LI.name -> R.string.codex_yijing_cat_li
         YiJingTrigram.DUI.name -> R.string.codex_yijing_cat_dui
+        else -> R.string.codex_filter_all
+    }
+    DivinationSystem.LITHOMANCY -> when (categoryId) {
+        LithomancyGroup.PLANETARY.name -> R.string.codex_lithomancy_cat_planetary
+        LithomancyGroup.THEMATIC.name -> R.string.codex_lithomancy_cat_thematic
+        LithomancyGroup.EXTENDED.name -> R.string.codex_lithomancy_cat_extended
         else -> R.string.codex_filter_all
     }
 }
@@ -325,6 +356,29 @@ private fun OracleCodexEntry.resolveUiResources(
                 secondaryTitleOverrideRes = R.string.codex_yijing_lines_section
             )
         }
+    }
+    DivinationSystem.LITHOMANCY -> {
+        val stone = LithomancyStone.fromId(id) ?: return null
+        ResolvedCodexEntry(
+            id = id,
+            order = order,
+            categoryId = categoryId,
+            categoryLabelRes = categoryLabelRes,
+            drawableRes = R.drawable.ic_lithomancy_menu,
+            nameRes = stone.nameRes,
+            literalRes = stone.themeRes,
+            glyphBadge = glyphBadge,
+            phoneticBadge = phoneticBadge,
+            elementRes = resolveElementRes(elementKey),
+            polarityRes = null,
+            keywordsRes = stone.keywordsRes,
+            uprightRes = stone.uprightRes,
+            reversedRes = stone.shadowRes,
+            canBeReversed = false,
+            lithomancyStone = stone,
+            uprightTitleOverrideRes = R.string.codex_lithomancy_light_section,
+            secondaryTitleOverrideRes = R.string.codex_lithomancy_shadow_section
+        )
     }
 }
 

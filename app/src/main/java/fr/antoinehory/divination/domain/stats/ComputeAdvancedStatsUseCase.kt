@@ -4,11 +4,16 @@ import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
+import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.divination.model.FluidityLevel
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneElement
+import fr.antoinehory.divination.domain.divination.spatial.MatZone
+import fr.antoinehory.divination.domain.divination.spatial.MatZoneConfig
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.domain.divination.tarot.TarotElement
 import fr.antoinehory.divination.domain.divination.yijing.YiJingHexagram
@@ -20,6 +25,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import javax.inject.Inject
+import kotlin.math.hypot
 
 /**
  * Pure Kotlin use case computing rich analytics across `launch_logs` and `divination_readings`
@@ -81,6 +87,11 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             yijingReadings = filteredReadings.filter { it.systemType == DivinationSystem.YIJING.name }
         )
 
+        val lithomancyStats = computeLithomancyStats(
+            lithomancyLogs = filteredLogs.filter { it.gameType == GameType.LITHOMANCY },
+            lithomancyReadings = filteredReadings.filter { it.systemType == DivinationSystem.LITHOMANCY.name }
+        )
+
         val magicBallStats = computeMagicBallStats(
             logs = filteredLogs.filter { it.gameType == GameType.MAGIC_EIGHT_BALL }
         )
@@ -104,6 +115,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             runesStats = runesStats,
             tarotStats = tarotStats,
             yijingStats = yijingStats,
+            lithomancyStats = lithomancyStats,
             magicBallStats = magicBallStats,
             coinFlipStats = coinFlipStats,
             rpsStats = rpsStats,
@@ -140,7 +152,10 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
         )
 
         val divinationCount = filteredLogs.count {
-            it.gameType == GameType.RUNES || it.gameType == GameType.TAROT || it.gameType == GameType.YIJING
+            it.gameType == GameType.RUNES ||
+                it.gameType == GameType.TAROT ||
+                it.gameType == GameType.YIJING ||
+                it.gameType == GameType.LITHOMANCY
         }
         val miniGameCount = filteredLogs.size - divinationCount
         val total = filteredLogs.size.coerceAtLeast(1)
@@ -169,7 +184,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
         val oraclesCount = filteredLogs.count {
             it.gameType == GameType.RUNES || it.gameType == GameType.TAROT || it.gameType == GameType.YIJING
         }.toFloat()
-        val castingCount = 0f
+        val castingCount = filteredLogs.count { it.gameType == GameType.LITHOMANCY }.toFloat()
         val starsNumbersCount = 0f
         val miniGamesCount = miniGameCount.toFloat()
         val maxPole = maxOf(oraclesCount, castingCount, starsNumbersCount, miniGamesCount, 1f)
@@ -292,10 +307,10 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
     private fun computeGlobalElementRadar(readings: List<DivinationReadingEntity>): RadarChartData? {
         if (readings.isEmpty()) return null
         val elementCounts = mutableMapOf(
-            RuneElement.FIRE to 0,
-            RuneElement.EARTH to 0,
-            RuneElement.AIR to 0,
-            RuneElement.WATER to 0
+            RuneElement.FIRE to 0f,
+            RuneElement.EARTH to 0f,
+            RuneElement.AIR to 0f,
+            RuneElement.WATER to 0f
         )
         var totalSymbols = 0
         readings.forEach { entity ->
@@ -303,7 +318,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                 DivinationSystem.RUNES.name -> {
                     DrawnItemsJsonCodec.decode(entity.drawnItemsJson).forEach { record ->
                         val rune = Rune.fromId(record.symbolId) ?: return@forEach
-                        elementCounts[rune.element] = (elementCounts[rune.element] ?: 0) + 1
+                        elementCounts[rune.element] = (elementCounts[rune.element] ?: 0f) + 1f
                         totalSymbols++
                     }
                 }
@@ -316,7 +331,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                             TarotElement.AIR -> RuneElement.AIR
                             TarotElement.WATER -> RuneElement.WATER
                         }
-                        elementCounts[mapped] = (elementCounts[mapped] ?: 0) + 1
+                        elementCounts[mapped] = (elementCounts[mapped] ?: 0f) + 1f
                         totalSymbols++
                     }
                 }
@@ -332,7 +347,31 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                                 "AIR" -> RuneElement.AIR
                                 else -> RuneElement.WATER
                             }
-                            elementCounts[mapped] = (elementCounts[mapped] ?: 0) + 1
+                            elementCounts[mapped] = (elementCounts[mapped] ?: 0f) + 1f
+                            totalSymbols++
+                        }
+                    }
+                }
+                DivinationSystem.LITHOMANCY.name -> {
+                    DrawnItemsJsonCodec.decode(entity.drawnItemsJson).forEach { record ->
+                        val stone = LithomancyStone.fromId(record.symbolId) ?: return@forEach
+                        val zoneMultiplier = if (record.x != null && record.y != null) {
+                            val zone = MatZone.fromName(record.zone)
+                                ?: classifyLithomancyZone(hypot(record.x, record.y))
+                            zone.weight.toFloat()
+                        } else {
+                            1f
+                        }
+                        if (zoneMultiplier > 0f) {
+                            stone.elementWeights().forEach { (el, w) ->
+                                val mapped = when (el) {
+                                    LithomancyElement.FIRE -> RuneElement.FIRE
+                                    LithomancyElement.EARTH -> RuneElement.EARTH
+                                    LithomancyElement.AIR -> RuneElement.AIR
+                                    LithomancyElement.WATER -> RuneElement.WATER
+                                }
+                                elementCounts[mapped] = (elementCounts[mapped] ?: 0f) + (w * zoneMultiplier)
+                            }
                             totalSymbols++
                         }
                     }
@@ -340,7 +379,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             }
         }
         if (totalSymbols == 0) return null
-        val maxVal = elementCounts.values.maxOrNull()?.toFloat()?.coerceAtLeast(1f) ?: 1f
+        val maxVal = elementCounts.values.maxOrNull()?.coerceAtLeast(1f) ?: 1f
         return RadarChartData(
             axes = listOf(
                 RuneElement.FIRE,
@@ -351,7 +390,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                 RadarAxisValue(
                     key = element.name,
                     label = element.name,
-                    value = (elementCounts[element] ?: 0).toFloat()
+                    value = elementCounts[element] ?: 0f
                 )
             },
             maxValue = maxVal
@@ -766,6 +805,209 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             topHexagramsBar = topHexagramsBar,
             mutationTrend = mutationTrend
         )
+    }
+
+    private fun computeLithomancyStats(
+        lithomancyLogs: List<LaunchLog>,
+        lithomancyReadings: List<DivinationReadingEntity>
+    ): LithomancyAdvancedStats? {
+        if (lithomancyLogs.isEmpty() && lithomancyReadings.isEmpty()) return null
+
+        val elementCounts = mutableMapOf(
+            LithomancyElement.FIRE to 0f,
+            LithomancyElement.AIR to 0f,
+            LithomancyElement.WATER to 0f,
+            LithomancyElement.EARTH to 0f
+        )
+        val zoneCounts = MatZone.entries.associateWith { 0 }.toMutableMap()
+        val pivotCounts = mutableMapOf<LithomancyStone, Int>()
+        val spreadCounts = mutableMapOf<String, Int>()
+        var spatialCastsCount = 0
+        var castsWithClusterCount = 0
+        val zoneConfig = MatZoneConfig()
+
+        if (lithomancyReadings.isNotEmpty()) {
+            lithomancyReadings.forEach { entity ->
+                spreadCounts[entity.spreadId] = (spreadCounts[entity.spreadId] ?: 0) + 1
+                val records = DrawnItemsJsonCodec.decode(entity.drawnItemsJson).sortedBy { it.slotIndex }
+                val isSpatial = records.any { it.x != null && it.y != null }
+                if (isSpatial) {
+                    spatialCastsCount++
+                    val spatialRecords = records.filter { it.x != null && it.y != null }
+                    var hasAnyWeightedElement = false
+                    spatialRecords.forEach { rec ->
+                        val stone = LithomancyStone.fromId(rec.symbolId) ?: return@forEach
+                        val r = hypot(rec.x!!, rec.y!!)
+                        val zone = MatZone.fromName(rec.zone) ?: classifyLithomancyZone(r, zoneConfig)
+                        zoneCounts[zone] = (zoneCounts[zone] ?: 0) + 1
+                        val weight = zone.weight.toFloat()
+                        if (weight > 0f) {
+                            hasAnyWeightedElement = true
+                            stone.elementWeights().forEach { (el, w) ->
+                                elementCounts[el] = (elementCounts[el] ?: 0f) + (w * weight)
+                            }
+                        }
+                    }
+                    if (!hasAnyWeightedElement) {
+                        spatialRecords.forEach { rec ->
+                            val stone = LithomancyStone.fromId(rec.symbolId) ?: return@forEach
+                            stone.elementWeights().forEach { (el, w) ->
+                                elementCounts[el] = (elementCounts[el] ?: 0f) + w
+                            }
+                        }
+                    }
+
+                    var hasCluster = false
+                    for (i in spatialRecords.indices) {
+                        val a = spatialRecords[i]
+                        for (j in (i + 1) until spatialRecords.size) {
+                            val b = spatialRecords[j]
+                            if (hypot(a.x!! - b.x!!, a.y!! - b.y!!) < zoneConfig.clusterDistance) {
+                                hasCluster = true
+                                break
+                            }
+                        }
+                        if (hasCluster) break
+                    }
+                    if (hasCluster) castsWithClusterCount++
+
+                    val sortedByRadius = spatialRecords.sortedBy { hypot(it.x!!, it.y!!) }
+                    val pivotTake = if (entity.spreadId == LithomancySpreadType.YES_NO.id) 1 else 3
+                    sortedByRadius.take(pivotTake).forEach { rec ->
+                        val stone = LithomancyStone.fromId(rec.symbolId) ?: return@forEach
+                        pivotCounts[stone] = (pivotCounts[stone] ?: 0) + 1
+                    }
+                } else {
+                    records.forEach { rec ->
+                        val stone = LithomancyStone.fromId(rec.symbolId) ?: return@forEach
+                        stone.elementWeights().forEach { (el, w) ->
+                            elementCounts[el] = (elementCounts[el] ?: 0f) + w
+                        }
+                        pivotCounts[stone] = (pivotCounts[stone] ?: 0) + 1
+                    }
+                }
+            }
+        } else {
+            lithomancyLogs.forEach { log ->
+                val parts = log.result.split(':')
+                val spreadId = parts.getOrNull(0)?.trim().orEmpty()
+                if (spreadId.isNotEmpty()) {
+                    spreadCounts[spreadId] = (spreadCounts[spreadId] ?: 0) + 1
+                }
+                val stones = parts.getOrNull(1)
+                    ?.split(',')
+                    ?.mapNotNull { LithomancyStone.fromId(it.trim()) }
+                    .orEmpty()
+                stones.forEach { stone ->
+                    stone.elementWeights().forEach { (el, w) ->
+                        elementCounts[el] = (elementCounts[el] ?: 0f) + w
+                    }
+                }
+                val pivotTake = when (spreadId) {
+                    LithomancySpreadType.CAST_MAT.id -> 3
+                    LithomancySpreadType.YES_NO.id -> 1
+                    else -> stones.size
+                }
+                stones.take(pivotTake).forEach { stone ->
+                    pivotCounts[stone] = (pivotCounts[stone] ?: 0) + 1
+                }
+            }
+        }
+
+        val maxElement = elementCounts.values.maxOrNull()?.coerceAtLeast(1f) ?: 1f
+        val elementRadar = RadarChartData(
+            axes = listOf(
+                LithomancyElement.FIRE,
+                LithomancyElement.AIR,
+                LithomancyElement.WATER,
+                LithomancyElement.EARTH
+            ).map { el ->
+                RadarAxisValue(el.name, el.name, elementCounts[el] ?: 0f)
+            },
+            maxValue = maxElement
+        )
+
+        val zoneRadar = if (spatialCastsCount > 0) {
+            val maxZone = zoneCounts.values.maxOrNull()?.toFloat()?.coerceAtLeast(1f) ?: 1f
+            RadarChartData(
+                axes = listOf(
+                    MatZone.HEART,
+                    MatZone.ACTIVE,
+                    MatZone.PERIPHERY,
+                    MatZone.OUTSIDE
+                ).map { zone ->
+                    RadarAxisValue(zone.name, zone.name, (zoneCounts[zone] ?: 0).toFloat())
+                },
+                maxValue = maxZone
+            )
+        } else {
+            null
+        }
+
+        val clusterRateBar = if (spatialCastsCount > 0) {
+            val dispersed = (spatialCastsCount - castsWithClusterCount).coerceAtLeast(0)
+            StackedBarData(
+                listOf(
+                    StackedBarSegment(
+                        key = "WITH_CLUSTER",
+                        label = "WITH_CLUSTER",
+                        count = castsWithClusterCount,
+                        percentage = (castsWithClusterCount.toFloat() / spatialCastsCount.toFloat()) * 100f
+                    ),
+                    StackedBarSegment(
+                        key = "WITHOUT_CLUSTER",
+                        label = "WITHOUT_CLUSTER",
+                        count = dispersed,
+                        percentage = (dispersed.toFloat() / spatialCastsCount.toFloat()) * 100f
+                    )
+                )
+            )
+        } else {
+            null
+        }
+
+        val totalPivots = pivotCounts.values.sum().coerceAtLeast(1)
+        val topPivotStonesBar = pivotCounts.entries
+            .sortedWith(compareByDescending<Map.Entry<LithomancyStone, Int>> { it.value }.thenBy { it.key.order })
+            .take(6)
+            .map { (stone, count) ->
+                HorizontalBarItem(
+                    key = stone.id,
+                    label = stone.id,
+                    count = count,
+                    percentage = (count.toFloat() / totalPivots) * 100f
+                )
+            }
+
+        val totalSpreads = spreadCounts.values.sum().coerceAtLeast(1)
+        val spreadFormatBar = spreadCounts.entries
+            .sortedByDescending { it.value }
+            .map { (spreadId, count) ->
+                HorizontalBarItem(
+                    key = spreadId,
+                    label = spreadId,
+                    count = count,
+                    percentage = (count.toFloat() / totalSpreads) * 100f
+                )
+            }
+
+        return LithomancyAdvancedStats(
+            elementRadar = elementRadar,
+            zoneRadar = zoneRadar,
+            clusterRateBar = clusterRateBar,
+            topPivotStonesBar = topPivotStonesBar,
+            spreadFormatBar = spreadFormatBar
+        )
+    }
+
+    private fun classifyLithomancyZone(
+        radius: Float,
+        config: MatZoneConfig = MatZoneConfig()
+    ): MatZone = when {
+        radius <= config.heartRadius -> MatZone.HEART
+        radius <= config.activeRadius -> MatZone.ACTIVE
+        radius <= config.outerRadius -> MatZone.PERIPHERY
+        else -> MatZone.OUTSIDE
     }
 
     private fun computeMagicBallStats(logs: List<LaunchLog>): MagicBallAdvancedStats? {

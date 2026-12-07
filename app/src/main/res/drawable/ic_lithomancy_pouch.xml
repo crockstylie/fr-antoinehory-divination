@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Velvet pouch neck & tie -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M22,12 L27,20 L37,20 L42,12 L36,14 L32,10 L28,14 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,22 L40,22"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+    <!-- Pouch body -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M26,22 C16,28 12,42 18,51 C23,56 41,56 46,51 C52,42 48,28 38,22"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.8" />
+    <!-- Central gemstone emblem -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,31 L39,38 L32,46 L25,38 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.2" />
+</vector>

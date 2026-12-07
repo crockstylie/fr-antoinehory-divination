@@ -8,5 +8,6 @@ package fr.antoinehory.divination.domain.divination.model
 enum class DivinationSystem {
     RUNES,
     TAROT,
-    YIJING
+    YIJING,
+    LITHOMANCY
 }

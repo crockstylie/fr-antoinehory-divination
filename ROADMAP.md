@@ -10,15 +10,15 @@
 | Lot | Système Divinatoire | Référentiel (Symboles & Assets) | Tirages / Calculs & Synthèse |
 | :---: | :--- | :--- | :--- |
 | **Livré (`v2.7.0`)** | **Runes Vikings (Ancien Futhark)** | [`RUNES_FUTHARK_REFERENCE.md`](./docs/runes/RUNES_FUTHARK_REFERENCE.md) | [`RUNES_TIRAGES_ET_SYNTHESE.md`](./docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md) |
-| **D1** | **Tarot de Marseille (78 lames)** | [`TAROT_MARSEILLE_REFERENCE.md`](./docs/tarot/TAROT_MARSEILLE_REFERENCE.md) | [`TAROT_TIRAGES_ET_SYNTHESE.md`](./docs/tarot/TAROT_TIRAGES_ET_SYNTHESE.md) |
-| **D2** | **Yi Jing (64 hexagrammes)** | [`YIJING_HEXAGRAMMES_REFERENCE.md`](./docs/yijing/YIJING_HEXAGRAMMES_REFERENCE.md) | [`YIJING_TIRAGES_ET_SYNTHESE.md`](./docs/yijing/YIJING_TIRAGES_ET_SYNTHESE.md) |
-| **D3** | **Lithomancie (13/18 pierres)** | [`LITHOMANCIE_PIERRES_REFERENCE.md`](./docs/lithomancy/LITHOMANCIE_PIERRES_REFERENCE.md) | [`LITHOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/lithomancy/LITHOMANCIE_TIRAGES_ET_SYNTHESE.md) |
+| **D1 (Livré)** | **Tarot de Marseille (78 lames)** | [`TAROT_MARSEILLE_REFERENCE.md`](./docs/tarot/TAROT_MARSEILLE_REFERENCE.md) | [`TAROT_TIRAGES_ET_SYNTHESE.md`](./docs/tarot/TAROT_TIRAGES_ET_SYNTHESE.md) |
+| **D2 (Livré)** | **Yi Jing (64 hexagrammes)** | [`YIJING_HEXAGRAMMES_REFERENCE.md`](./docs/yijing/YIJING_HEXAGRAMMES_REFERENCE.md) | [`YIJING_TIRAGES_ET_SYNTHESE.md`](./docs/yijing/YIJING_TIRAGES_ET_SYNTHESE.md) |
+| **D3 (Livré)** | **Lithomancie (13/18 pierres)** | [`LITHOMANCIE_PIERRES_REFERENCE.md`](./docs/lithomancy/LITHOMANCIE_PIERRES_REFERENCE.md) | [`LITHOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/lithomancy/LITHOMANCIE_TIRAGES_ET_SYNTHESE.md) |
+| **D7** | **Charm Casting (Magpie Oracle)** | [`CHARM_CASTING_REFERENCE.md`](./docs/charm_casting/CHARM_CASTING_REFERENCE.md) | [`CHARM_CASTING_TIRAGES_ET_SYNTHESE.md`](./docs/charm_casting/CHARM_CASTING_TIRAGES_ET_SYNTHESE.md) |
+| **D9** | **Conchyomancie (Cauris)** | [`CONCHYOMANCIE_REFERENCE.md`](./docs/conchyomancy/CONCHYOMANCIE_REFERENCE.md) | [`CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/conchyomancy/CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md) |
 | **D4** | **Astragalomancie (Osselets)** | [`ASTRAGALOMANCIE_REFERENCE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_REFERENCE.md) | [`ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md) |
+| **D8** | **Bâtonnets Taoïstes (Kau Cim)** | [`KAU_CIM_REFERENCE.md`](./docs/kau_cim/KAU_CIM_REFERENCE.md) | [`KAU_CIM_TIRAGES_ET_SYNTHESE.md`](./docs/kau_cim/KAU_CIM_TIRAGES_ET_SYNTHESE.md) |
 | **D5** | **Astrologie Complète** | [`ASTROLOGIE_REFERENTIEL.md`](./docs/astrology/ASTROLOGIE_REFERENTIEL.md) | [`ASTROLOGIE_CALCULS_ET_SYNTHESE.md`](./docs/astrology/ASTROLOGIE_CALCULS_ET_SYNTHESE.md) |
 | **D6** | **Numérologie Pythagoricienne** | [`NUMEROLOGIE_REFERENCE.md`](./docs/numerology/NUMEROLOGIE_REFERENCE.md) | [`NUMEROLOGIE_CALCULS_ET_SYNTHESE.md`](./docs/numerology/NUMEROLOGIE_CALCULS_ET_SYNTHESE.md) |
-| **D7** | **Charm Casting (Magpie Oracle)** | [`CHARM_CASTING_REFERENCE.md`](./docs/charm_casting/CHARM_CASTING_REFERENCE.md) | [`CHARM_CASTING_TIRAGES_ET_SYNTHESE.md`](./docs/charm_casting/CHARM_CASTING_TIRAGES_ET_SYNTHESE.md) |
-| **D8** | **Bâtonnets Taoïstes (Kau Cim)** | [`KAU_CIM_REFERENCE.md`](./docs/kau_cim/KAU_CIM_REFERENCE.md) | [`KAU_CIM_TIRAGES_ET_SYNTHESE.md`](./docs/kau_cim/KAU_CIM_TIRAGES_ET_SYNTHESE.md) |
-| **D9** | **Conchyomancie (Cauris)** | [`CONCHYOMANCIE_REFERENCE.md`](./docs/conchyomancy/CONCHYOMANCIE_REFERENCE.md) | [`CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/conchyomancy/CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md) |
 
 ---
 
@@ -214,22 +214,53 @@ flowchart TB
 
 ---
 
-### Lot D3 — Lithomancie (Pierres & Cristaux)
+### Lot D3 — Lithomancie (Pierres & Cristaux) — **[Livré]**
 **Specs :** [`LITHOMANCIE_PIERRES_REFERENCE.md`](./docs/lithomancy/LITHOMANCIE_PIERRES_REFERENCE.md) • [`LITHOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/lithomancy/LITHOMANCIE_TIRAGES_ET_SYNTHESE.md)
 
-- [ ] **D3.1 — Domaine Pur Kotlin (`domain/divination/lithomancy/`)** :
-  - `LithomancyStone` (13 pierres traditionnelles Doreen Valiente + 5 optionnelles), couleurs et éléments.
+- [x] **D3.1 — Domaine Pur Kotlin (`domain/divination/lithomancy/` + `domain/divination/spatial/`)** :
+  - `LithomancyStone` (13 pierres traditionnelles Doreen Valiente + 5 optionnelles `CLASSIC_13` / `EXTENDED_18`), couleurs et éléments pondérés.
   - `CastObjectsOnMatUseCase` générique (réutilisable pour D7 et D9 !) : projection spatiale `(x, y)` par `EntropySeedGenerator`, calcul des zones (*Cœur, Cercle actif, Périphérie, Hors-cercle*) et détection de **clusters** ($d < 0.28$).
-  - `InterpretLithomancyUseCase` (pierre pivot, clusters dont *Nouvelles*, dominante élémentaire pondérée).
-- [ ] **D3.2 — Assets & Localisation** :
-  - `OrakniumStoneCanvas` (galets/cabochons polygonaux organiques avec reflets minéraux), `LithomancyMatCanvas` (3 cercles concentriques + boussole éléments), `ic_lithomancy_menu.xml`.
+  - `InterpretLithomancyUseCase` (pierres pivots, clusters dont *Nouvelles*, dominante élémentaire pondérée, verdict Soleil vs Saturne).
+- [x] **D3.2 — Assets & Localisation** :
+  - `OrakniumStoneCanvas` (galets/cabochons polygonaux organiques avec reflets minéraux), `LithomancyMatCanvas` (3 cercles concentriques + boussole éléments), `ic_lithomancy_menu.xml`, `ic_lithomancy_pouch.xml`.
   - `strings_lithomancy.xml` dans les 5 locales.
-- [ ] **D3.3 — UI, Codex, Stats & Recette** :
-  - Modes *Jet sur tapis (13 pierres)*, *Pioche au sac (3 pierres)*, *Pierre du jour*, *Oui/Non*.
-  - `GameType.LITHOMANCY`, sauvegarde des coordonnées dans `drawnItemsJson` pour relecture fidèle du tapis.
+- [x] **D3.3 — UI, Codex, Stats & Recette** :
+  - Modes *Jet sur tapis (13/18 pierres)*, *Pioche au sac (3 pierres)*, *Pierre du jour*, *Oui/Non* avec `OracleIntentionGuidanceCard` (`UX-5`).
+  - `GameType.LITHOMANCY`, sauvegarde des coordonnées `(x, y, zone)` dans `drawnItemsJson` pour relecture fidèle du tapis.
   - **Codex & Lore (`UX-3`)** : vitrine des 13 + 5 pierres (filtre *Planétaires / Thématiques / Extension*), pop-up minéral (astre, élément, lumière/ombre) + guide *Histoire & Lecture sur Tapis*.
-  - **Stats (`UX-4`)** : *Graphe Araignée* des 4 Éléments & Zones du tapis (*Cœur / Actif / Périphérie / Hors-cercle*), *Histogramme* des pierres pivots les plus fréquentes, *Barre* fréquence des clusters.
-  - Tests JVM + `lintDebug`.
+  - **Stats (`UX-4`)** : *Graphe Araignée* des 4 Éléments & Zones du tapis (*Cœur / Actif / Périphérie / Hors-cercle*), *Barres* pierres pivots les plus fréquentes & formats, *Barre* fréquence des clusters.
+  - Tests `LithomancyDomainTest`, `LithomancyDrawViewModelTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `lintDebug`, `assembleRelease`.
+
+---
+
+### Lot D7 — Charm Casting (Magpie Oracle)
+**Specs :** [`CHARM_CASTING_REFERENCE.md`](./docs/charm_casting/CHARM_CASTING_REFERENCE.md) • [`CHARM_CASTING_TIRAGES_ET_SYNTHESE.md`](./docs/charm_casting/CHARM_CASTING_TIRAGES_ET_SYNTHESE.md)
+
+- [ ] **D7.1 — Domaine Pur Kotlin (`domain/divination/charms/`)** :
+  - `CharmSymbol` (26 breloques équilibrées + `SIGNIFIER_RING` + directionnalité & face cachée).
+  - Réutilisation de `CastObjectsOnMatUseCase` (introduit en D3) avec angle d'orientation `0..360°`, chevauchements (`above/below`) et 4 tapis (`SELF_CONCENTRIC`, `TIMELINE_BANDS`, `LIFE_QUADRANTS`, `ZODIAC_WHEEL_12`).
+  - `InterpretCharmCastUseCase` (proximité Significateur, clusters, influence de superposition, cônes directionnels `±30°`).
+- [ ] **D7.2 — Assets, UI, Codex, Stats & Recette** :
+  - 26 VectorDrawables `ic_charm_*.xml`, `CharmCastingMatCanvas` (4 tapis interactifs avec zoom/sélection), `strings_charm_casting.xml` (5 locales).
+  - **Codex & Lore (`UX-3`)** : grille des 26 breloques (filtre par catégorie & directionnalité), pop-up avec bascule *Face Visible / Face Cachée* + guide *Histoire du Magpie Oracle & Lecture spatiale*.
+  - **Stats (`UX-4`)** : *Graphe Araignée* des **Domaines de Vie** / Zones de chute, *Histogramme* des charmes les plus proches du Significateur, *Barre empilée* Face Visible vs Cachée.
+  - `GameType.CHARM_CASTING`, support `Tap/Shake` + `SHA-256`, tests JVM + `lintDebug`.
+
+---
+
+### Lot D9 — Conchyomancie (Cauris & Coquillages)
+**Specs :** [`CONCHYOMANCIE_REFERENCE.md`](./docs/conchyomancy/CONCHYOMANCIE_REFERENCE.md) • [`CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/conchyomancy/CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md)
+
+- [ ] **D9.1 — Domaine Pur Kotlin (`domain/divination/conchyomancy/`)** :
+  - `ObiFigure` (5 figures à 4 cauris + règle de confirmation sur *Alafia* / *Etawa*), `OduSign` (16 *Odu* du *Merindinlogun* + *Opira*, mode simple & double 256 chemins), `ShellSymbol` (tirage intuitif 3 coquillages).
+  - Réutilisation de `CastObjectsOnMatUseCase` (D3/D7) sur la natte *Ate* pour le lancer à 16 cauris (détection *Iré* vs *Osogbo* et *Dedans vs Dehors*).
+  - `InterpretConchyomancyUseCase`.
+- [ ] **D9.2 — Assets, UI, Codex, Stats & Recette** :
+  - `ic_cowrie_open.xml`, `ic_cowrie_closed.xml`, `CowrieMatCanvas`, 6 VectorDrawables coquillages intuitifs, `ic_conchyomancy_menu.xml`.
+  - `strings_conchyomancy.xml` (5 locales).
+  - **Codex & Lore (`UX-3`)** : encyclopédie des **5 figures *Obi***, **16+1 *Odu* du *Merindinlogun*** et **6 Coquillages intuitifs** avec pop-up détaillé + guide *Histoire des cauris & Systèmes divinatoires*.
+  - **Stats (`UX-4`)** : *Histogramme* des **16 Odu** / **5 figures Obi**, *Barres empilées* **Iré vs Osogbo** et **Cauris Ouverts vs Fermés**, *Courbe* de tendance *Oui / Nuancé / Non*.
+  - `GameType.CONCHYOMANCY`, `ConchyomancyScreen` (`Tap/Shake` + `SHA-256`), tests JVM + `lintDebug`, R8 Release.
 
 ---
 
@@ -248,6 +279,22 @@ flowchart TB
   - **Codex & Lore (`UX-3`)** : catalogue complet des 4 faces d'osselet, des 35 coups de Boura, des 56 oracles d'Asie Mineure et des 24 lettres grecques avec pop-up de sentence & mythologie + guide *Histoire & Probabilités antiques*.
   - **Stats (`UX-4`)** : *Histogramme comparatif* des faces obtenues (`1, 3, 4, 6`) **Observé vs Théorique (`10/40/40/10 %`)**, *Courbe* du degré d'augure, *Barres horizontales* des combinaisons/divinités les plus fréquentes.
   - Tests JVM vérifiant l'exhaustivité exacte des 35 et 56 combinaisons, `lintDebug`.
+
+---
+
+### Lot D8 — Bâtonnets Taoïstes (Kau Cim / Qiu Qian + Jiaobei)
+**Specs :** [`KAU_CIM_REFERENCE.md`](./docs/kau_cim/KAU_CIM_REFERENCE.md) • [`KAU_CIM_TIRAGES_ET_SYNTHESE.md`](./docs/kau_cim/KAU_CIM_TIRAGES_ET_SYNTHESE.md)
+
+- [ ] **D8.1 — Domaine Pur Kotlin (`domain/divination/kaucim/`)** :
+  - `KauCimLot` (`1..100` lots), `KauCimFortuneGrade` (`SHANG_SHANG` .. `XIA_XIA`), `JiaobeiResult` (`SHENG_JIAO`, `XIAO_JIAO`, `YIN_JIAO`).
+  - `DrawKauCimStickUseCase` & `ThrowJiaobeiUseCase` (machine à états rituelle 2 temps avec écartement des bâtonnets refusés en session).
+  - `InterpretKauCimUseCase` (sceau de fortune + poème + allusion + grille thématique *Jieqian* ciblée).
+- [ ] **D8.2 — Assets, UI, Codex, Stats & Recette** :
+  - `QiantongCanvas` (tube de bambou secouable animé), `ic_kau_cim_jiaobei_yang/yin.xml`, `QianshiPaperCard`, `ic_kau_cim_menu.xml`.
+  - `strings_kau_cim.xml` (corpus complet des 100 poèmes & grilles *Jieqian* dans les 5 locales).
+  - **Codex & Lore (`UX-3`)** : recueil consultable des **100 Bâtonnets *Qianshi*** (filtre par niveau de fortune *Shang-Shang → Xia-Xia* ou recherche par numéro) avec pop-up poème + *Jieqian*, + guide *Histoire des temples taoïstes & Rituel Jiaobei*.
+  - **Stats (`UX-4`)** : *Histogramme* des **5 Niveaux de Fortune** tirés, *Barre empilée* du taux de validation **Jiaobei** (*Sheng / Xiao / Yin Jiao*), *Courbe* d'évolution de la fortune.
+  - `GameType.KAU_CIM`, `KauCimDrawScreen` (`Tap/Shake` + `SHA-256`), tests JVM + `lintDebug`.
 
 ---
 
@@ -286,60 +333,13 @@ flowchart TB
 
 ---
 
-### Lot D7 — Charm Casting (Magpie Oracle)
-**Specs :** [`CHARM_CASTING_REFERENCE.md`](./docs/charm_casting/CHARM_CASTING_REFERENCE.md) • [`CHARM_CASTING_TIRAGES_ET_SYNTHESE.md`](./docs/charm_casting/CHARM_CASTING_TIRAGES_ET_SYNTHESE.md)
-
-- [ ] **D7.1 — Domaine Pur Kotlin (`domain/divination/charms/`)** :
-  - `CharmSymbol` (26 breloques équilibrées + `SIGNIFIER_RING` + directionnalité & face cachée).
-  - Réutilisation de `CastObjectsOnMatUseCase` (introduit en D3) avec angle d'orientation `0..360°`, chevauchements (`above/below`) et 4 tapis (`SELF_CONCENTRIC`, `TIMELINE_BANDS`, `LIFE_QUADRANTS`, `ZODIAC_WHEEL_12`).
-  - `InterpretCharmCastUseCase` (proximité Significateur, clusters, influence de superposition, cônes directionnels `±30°`).
-- [ ] **D7.2 — Assets, UI, Codex, Stats & Recette** :
-  - 26 VectorDrawables `ic_charm_*.xml`, `CharmCastingMatCanvas` (4 tapis interactifs avec zoom/sélection), `strings_charm_casting.xml` (5 locales).
-  - **Codex & Lore (`UX-3`)** : grille des 26 breloques (filtre par catégorie & directionnalité), pop-up avec bascule *Face Visible / Face Cachée* + guide *Histoire du Magpie Oracle & Lecture spatiale*.
-  - **Stats (`UX-4`)** : *Graphe Araignée* des **Domaines de Vie** / Zones de chute, *Histogramme* des charmes les plus proches du Significateur, *Barre empilée* Face Visible vs Cachée.
-  - `GameType.CHARM_CASTING`, support `Tap/Shake` + `SHA-256`, tests JVM + `lintDebug`.
-
----
-
-### Lot D8 — Bâtonnets Taoïstes (Kau Cim / Qiu Qian + Jiaobei)
-**Specs :** [`KAU_CIM_REFERENCE.md`](./docs/kau_cim/KAU_CIM_REFERENCE.md) • [`KAU_CIM_TIRAGES_ET_SYNTHESE.md`](./docs/kau_cim/KAU_CIM_TIRAGES_ET_SYNTHESE.md)
-
-- [ ] **D8.1 — Domaine Pur Kotlin (`domain/divination/kaucim/`)** :
-  - `KauCimLot` (`1..100` lots), `KauCimFortuneGrade` (`SHANG_SHANG` .. `XIA_XIA`), `JiaobeiResult` (`SHENG_JIAO`, `XIAO_JIAO`, `YIN_JIAO`).
-  - `DrawKauCimStickUseCase` & `ThrowJiaobeiUseCase` (machine à états rituelle 2 temps avec écartement des bâtonnets refusés en session).
-  - `InterpretKauCimUseCase` (sceau de fortune + poème + allusion + grille thématique *Jieqian* ciblée).
-- [ ] **D8.2 — Assets, UI, Codex, Stats & Recette** :
-  - `QiantongCanvas` (tube de bambou secouable animé), `ic_kau_cim_jiaobei_yang/yin.xml`, `QianshiPaperCard`, `ic_kau_cim_menu.xml`.
-  - `strings_kau_cim.xml` (corpus complet des 100 poèmes & grilles *Jieqian* dans les 5 locales).
-  - **Codex & Lore (`UX-3`)** : recueil consultable des **100 Bâtonnets *Qianshi*** (filtre par niveau de fortune *Shang-Shang → Xia-Xia* ou recherche par numéro) avec pop-up poème + *Jieqian*, + guide *Histoire des temples taoïstes & Rituel Jiaobei*.
-  - **Stats (`UX-4`)** : *Histogramme* des **5 Niveaux de Fortune** tirés, *Barre empilée* du taux de validation **Jiaobei** (*Sheng / Xiao / Yin Jiao*), *Courbe* d'évolution de la fortune.
-  - `GameType.KAU_CIM`, `KauCimDrawScreen` (`Tap/Shake` + `SHA-256`), tests JVM + `lintDebug`.
-
----
-
-### Lot D9 — Conchyomancie (Cauris & Coquillages)
-**Specs :** [`CONCHYOMANCIE_REFERENCE.md`](./docs/conchyomancy/CONCHYOMANCIE_REFERENCE.md) • [`CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/conchyomancy/CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md)
-
-- [ ] **D9.1 — Domaine Pur Kotlin (`domain/divination/conchyomancy/`)** :
-  - `ObiFigure` (5 figures à 4 cauris + règle de confirmation sur *Alafia* / *Etawa*), `OduSign` (16 *Odu* du *Merindinlogun* + *Opira*, mode simple & double 256 chemins), `ShellSymbol` (tirage intuitif 3 coquillages).
-  - Réutilisation de `CastObjectsOnMatUseCase` (D3/D7) sur la natte *Ate* pour le lancer à 16 cauris (détection *Iré* vs *Osogbo* et *Dedans vs Dehors*).
-  - `InterpretConchyomancyUseCase`.
-- [ ] **D9.2 — Assets, UI, Codex, Stats & Recette** :
-  - `ic_cowrie_open.xml`, `ic_cowrie_closed.xml`, `CowrieMatCanvas`, 6 VectorDrawables coquillages intuitifs, `ic_conchyomancy_menu.xml`.
-  - `strings_conchyomancy.xml` (5 locales).
-  - **Codex & Lore (`UX-3`)** : encyclopédie des **5 figures *Obi***, **16+1 *Odu* du *Merindinlogun*** et **6 Coquillages intuitifs** avec pop-up détaillé + guide *Histoire des cauris & Systèmes divinatoires*.
-  - **Stats (`UX-4`)** : *Histogramme* des **16 Odu** / **5 figures Obi**, *Barres empilées* **Iré vs Osogbo** et **Cauris Ouverts vs Fermés**, *Courbe* de tendance *Oui / Nuancé / Non*.
-  - `GameType.CONCHYOMANCY`, `ConchyomancyScreen` (`Tap/Shake` + `SHA-256`), tests JVM + `lintDebug`, R8 Release.
-
----
-
 ## 6. Ordre d'Exécution Recommandé
 
 > **Règle de cadence :** Pause obligatoire à la fin de chaque lot livré (tests, Lint, Release R8 et documentation à jour) afin que l'utilisateur puisse tester sur téléphone et valider avant de lancer le lot suivant.
 
 1. **Phase A — Fondation UX/UI (`Lot UX-1` + `Lot UX-2`)** : assainir le menu principal, la navigation basse et l'ergonomie des dés *avant* d'ajouter de nouveaux écrans pour éviter de propager la dette UX *(Livré)*.
 2. **Phase B — Socles Transverses Immédiats (`Lot UX-3` + `Lot UX-4` + `Lot UX-5`)** : livrer le **Codex + Pop-ups + Guide Histoire/Utilisation**, déployer la **bibliothèque de graphiques (`Barres, Courbes, Araignée, Histogrammes`) + Stats avancées** et ajouter la **guidance d'intention pendant la pioche (`OracleIntentionGuidanceCard`)** *(Livré)*.
-3. **Phase C — Socles Textuels & Visuels (`Lot D1 Tarot` [Livré] → `Lot D2 Yi Jing`)** : les deux grands classiques les plus attendus, qui réutilisent directement l'architecture `divination_readings`, `UX-3`, `UX-4` et `UX-5` sans migration Room.
-4. **Phase D — Socle Spatial 2D (`Lot D3 Lithomancie` → `Lot D7 Charm Casting` → `Lot D9 Conchyomancie`)** : création du moteur partagé `CastObjectsOnMatUseCase` en D3, amorti immédiatement sur D7 et D9.
+3. **Phase C — Socles Textuels & Visuels (`Lot D1 Tarot` [Livré] → `Lot D2 Yi Jing` [Livré])** : les deux grands classiques les plus attendus, qui réutilisent directement l'architecture `divination_readings`, `UX-3`, `UX-4` et `UX-5` sans migration Room.
+4. **Phase D — Socle Spatial 2D (`Lot D3 Lithomancie` [Livré] → `Lot D7 Charm Casting` → `Lot D9 Conchyomancie`)** : création du moteur partagé `CastObjectsOnMatUseCase` en D3, amorti immédiatement sur D7 et D9.
 5. **Phase E — Rituels & Cléromancie (`Lot D4 Astragalomancie` → `Lot D8 Kau Cim`)** : mécaniques de lancer pondéré / rituel en 2 temps.
 6. **Phase F — Moteurs Analytiques & Profils (`Lot D5 Astrologie` → `Lot D6 Numérologie`)** : introduction unique de `MIGRATION_4_5` (`user_profiles`), amortie entre les deux modules.

@@ -29,6 +29,10 @@ import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
+import fr.antoinehory.divination.ui.divination.lithomancy.labelRes
+import fr.antoinehory.divination.ui.divination.lithomancy.nameRes
+import fr.antoinehory.divination.ui.divination.lithomancy.parseLithomancyLaunchLogResult
+import fr.antoinehory.divination.ui.divination.lithomancy.titleRes
 import fr.antoinehory.divination.ui.divination.runes.nameRes
 import fr.antoinehory.divination.ui.divination.runes.parseRuneLaunchLogResult
 import fr.antoinehory.divination.ui.divination.runes.titleRes
@@ -132,6 +136,20 @@ fun defaultLogResultFormatter(): LogResultFormatter {
                         initLabel
                     }
                     if (methodLabel != null) "$methodLabel: $hexPart" else hexPart
+                } else {
+                    logResult
+                }
+            }
+            GameType.LITHOMANCY -> {
+                val parsed = parseLithomancyLaunchLogResult(logResult)
+                if (parsed.spread != null && parsed.stones.isNotEmpty()) {
+                    val spreadTitle = resources.getString(parsed.spread.titleRes)
+                    val shownStones = parsed.stones.take(3).joinToString(", ") { stone ->
+                        resources.getString(stone.nameRes)
+                    }
+                    val suffix = if (parsed.stones.size > 3) " (+${parsed.stones.size - 3})" else ""
+                    val verdictSuffix = parsed.verdict?.let { " — ${resources.getString(it.labelRes)}" }.orEmpty()
+                    "$spreadTitle: $shownStones$suffix$verdictSuffix"
                 } else {
                     logResult
                 }

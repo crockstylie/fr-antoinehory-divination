@@ -11,5 +11,8 @@ data class DrawnSymbol<out T : OracleSymbol>(
     val slot: SpreadSlot,
     val isReversed: Boolean,
     val drawOrder: Int,
-    val entropySnapshot: EntropySnapshot
+    val entropySnapshot: EntropySnapshot,
+    val spatialX: Float? = null,
+    val spatialY: Float? = null,
+    val spatialZone: String? = null
 )

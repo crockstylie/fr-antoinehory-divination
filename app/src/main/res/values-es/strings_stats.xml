@@ -85,4 +85,8 @@
     <string name="stats_dice_sum_trend_title">Sumas recientes</string>
     <string name="stats_dice_top_sets_title">Sets más jugados</string>
     <string name="stats_dice_types_title">Tipos de dados lanzados</string>
+
+    <!-- Paginated History -->
+    <string name="stats_history_count_fmt">%1$d / %2$d</string>
+    <string name="stats_history_load_more">Cargar más</string>
 </resources>

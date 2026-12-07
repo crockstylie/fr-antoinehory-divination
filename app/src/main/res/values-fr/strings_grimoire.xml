@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Grimoire Personnel -->
+    <string name="grimoire_question_title">Question / Intention (Optionnel)</string>
+    <string name="grimoire_question_hint">Formulez votre question ou intention à enregistrer avec ce tirage…</string>
+    <string name="grimoire_question_clear_desc">Effacer la question</string>
+    <string name="grimoire_entry_title">Grimoire Personnel</string>
+    <string name="grimoire_favorite_toggle_desc">Marquer comme favori</string>
+    <string name="grimoire_favorite_badge">Favori</string>
+    <string name="grimoire_note_label">Notes &amp; Ressenti</string>
+    <string name="grimoire_note_hint">Notez vos impressions, synchronicités ou retours après tirage…</string>
+    <string name="grimoire_save_button">Enregistrer</string>
+    <string name="grimoire_saved_badge">Enregistré dans le Grimoire</string>
+
+    <!-- Journal Unifié des Tirages -->
+    <string name="journal_screen_title">Journal des Tirages</string>
+    <string name="journal_open_desc">Ouvrir le Journal des Tirages</string>
+    <string name="journal_search_placeholder">Rechercher question, note, tirage ou graine…</string>
+    <string name="journal_filter_all">Tous les Oracles</string>
+    <string name="journal_filter_favorites">Favoris</string>
+    <string name="journal_count_fmt">%1$d / %2$d tirages</string>
+    <string name="journal_empty_title">Votre Grimoire est vide</string>
+    <string name="journal_empty_message">Vos tirages d\'oracles et réflexions personnelles apparaîtront ici pour être rejoués hors ligne.</string>
+    <string name="journal_open_reading_cta">Revoir le tirage</string>
+    <string name="journal_delete_desc">Supprimer le tirage</string>
+    <string name="journal_delete_dialog_title">Supprimer ce tirage ?</string>
+    <string name="journal_delete_dialog_message">Cette action supprime définitivement le tirage et ses notes de votre journal local.</string>
+    <string name="journal_delete_confirm">Supprimer</string>
+    <string name="journal_load_more">Charger plus</string>
+    <string name="journal_view_all_link">Voir tout le journal</string>
+    <string name="journal_question_prefix_fmt">Q : %1$s</string>
+
+    <!-- Sauvegarde & Restauration Hors-Ligne -->
+    <string name="settings_section_backup">Sauvegarde &amp; Restauration Hors-Ligne</string>
+    <string name="settings_backup_desc">Exportez ou restaurez vos tirages, notes de grimoire, historiques, sets de dés, profils de naissance et préférences dans un fichier JSON local.</string>
+    <string name="settings_backup_export_button">Exporter en JSON</string>
+    <string name="settings_backup_import_button">Restaurer depuis JSON</string>
+    <string name="settings_backup_working">Traitement de la sauvegarde locale…</string>
+    <string name="settings_backup_export_success">Sauvegarde exportée (%1$d tirages, %2$d entrées).</string>
+    <string name="settings_backup_export_error">Impossible d\'écrire le fichier de sauvegarde.</string>
+    <string name="settings_backup_import_invalid">Le fichier sélectionné n\'est pas une sauvegarde JSON Oraknium valide.</string>
+    <string name="settings_backup_import_unsupported_version">Cette sauvegarde utilise une version de schéma plus récente (%1$d).</string>
+    <string name="settings_backup_import_dialog_title">Restaurer une sauvegarde</string>
+    <string name="settings_backup_import_dialog_summary_fmt">L\'archive contient %1$d tirages, %2$d entrées d\'historique, %3$d sets de dés et %4$d profils de naissance.</string>
+    <string name="settings_backup_import_mode_label">Mode de restauration :</string>
+    <string name="settings_backup_mode_merge">Fusionner avec les données actuelles</string>
+    <string name="settings_backup_mode_merge_desc">Conserve vos données existantes et ajoute les éléments absents de la base locale.</string>
+    <string name="settings_backup_mode_replace">Remplacer toutes les données locales</string>
+    <string name="settings_backup_mode_replace_desc">Efface l\'historique, les tirages, les sets personnalisés et les profils existants avant restauration.</string>
+    <string name="settings_backup_import_confirm">Restaurer</string>
+    <string name="settings_backup_import_success_fmt">Restauration réussie : %1$d tirages, %2$d entrées, %3$d sets et %4$d profils.</string>
+</resources>

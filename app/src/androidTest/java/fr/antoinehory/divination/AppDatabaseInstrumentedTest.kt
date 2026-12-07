@@ -204,7 +204,8 @@ class AppDatabaseInstrumentedTest {
                 AppDatabase.MIGRATION_1_2,
                 AppDatabase.MIGRATION_2_3,
                 AppDatabase.MIGRATION_3_4,
-                AppDatabase.MIGRATION_4_5
+                AppDatabase.MIGRATION_4_5,
+                AppDatabase.MIGRATION_5_6
             )
             .allowMainThreadQueries()
             .build()
@@ -402,5 +403,109 @@ class AppDatabaseInstrumentedTest {
             assertEquals(0, cursor.getInt(0))
         }
         migrated.close()
+    }
+
+    @Test
+    fun migrate_5_to_6_preservesDataAndAddsGrimoireColumns() {
+        val dbName = "oraknium_migration_5_to_6.db"
+        migrationHelper.createDatabase(dbName, 5).apply {
+            execSQL(
+                """
+                INSERT INTO divination_readings (systemType, spreadId, allowReversals, drawnItemsJson, dominantGroup, fluidityLevel, seedHex, timestamp)
+                VALUES ('TAROT', 'THREE_LINE', 1, '[]', 'FIRE', 'BALANCED', 'BEEF9999', 1730000000000)
+                """.trimIndent()
+            )
+            close()
+        }
+
+        val migrated = migrationHelper.runMigrationsAndValidate(
+            dbName,
+            6,
+            true,
+            AppDatabase.MIGRATION_5_6
+        )
+
+        migrated.query(
+            "SELECT systemType, spreadId, questionText, personalNote, isFavorite FROM divination_readings"
+        ).use { cursor ->
+            assertTrue(cursor.moveToFirst())
+            assertEquals("TAROT", cursor.getString(0))
+            assertEquals("THREE_LINE", cursor.getString(1))
+            assertEquals("", cursor.getString(2))
+            assertEquals("", cursor.getString(3))
+            assertEquals(0, cursor.getInt(4))
+        }
+        migrated.close()
+    }
+
+    @Test
+    fun daoPagination_andGrimoireUpdatesWorkAcrossPages() = runBlocking {
+        val logDao = database.launchLogDao()
+        repeat(5) { idx ->
+            logDao.insertLog(
+                LaunchLog(
+                    gameType = GameType.COIN_FLIP,
+                    result = if (idx % 2 == 0) "HEADS" else "TAILS",
+                    timestamp = Date(1000L * (idx + 1))
+                )
+            )
+        }
+        assertEquals(5, logDao.observeLogsCountByGameType(GameType.COIN_FLIP).first())
+        val page1 = logDao.getLogsByGameTypePaged(GameType.COIN_FLIP, limit = 2, offset = 0)
+        val page2 = logDao.getLogsByGameTypePaged(GameType.COIN_FLIP, limit = 2, offset = 2)
+        val page3 = logDao.getLogsByGameTypePaged(GameType.COIN_FLIP, limit = 2, offset = 4)
+        assertEquals(2, page1.size)
+        assertEquals(2, page2.size)
+        assertEquals(1, page3.size)
+        assertTrue(page1.first().timestamp.time >= page2.first().timestamp.time)
+        assertTrue(page2.first().timestamp.time >= page3.first().timestamp.time)
+
+        val readingDao = database.divinationReadingDao()
+        val id1 = readingDao.insertReading(
+            DivinationReadingEntity(
+                systemType = "RUNES",
+                spreadId = "DAILY_ONE",
+                allowReversals = true,
+                drawnItemsJson = "[]",
+                dominantGroup = "FREYR",
+                fluidityLevel = "FLOWING",
+                seedHex = "AA01",
+                timestamp = Date(1000L),
+                questionText = "Career path?",
+                personalNote = "Clear sign",
+                isFavorite = true
+            )
+        )
+        val id2 = readingDao.insertReading(
+            DivinationReadingEntity(
+                systemType = "TAROT",
+                spreadId = "THREE_LINE",
+                allowReversals = false,
+                drawnItemsJson = "[]",
+                dominantGroup = "WATER",
+                fluidityLevel = "BALANCED",
+                seedHex = "BB02",
+                timestamp = Date(2000L)
+            )
+        )
+
+        readingDao.updateQuestionAndNote(id2, "Love outlook?", "Felt hopeful")
+        readingDao.updateFavorite(id2, true)
+        val updated2 = readingDao.getReadingById(id2)
+        assertEquals("Love outlook?", updated2?.questionText)
+        assertEquals("Felt hopeful", updated2?.personalNote)
+        assertEquals(true, updated2?.isFavorite)
+
+        assertEquals(2, readingDao.observeReadingsCount(null, true, "").first())
+        assertEquals(1, readingDao.observeReadingsCount(null, true, "Career").first())
+        val filteredPage = readingDao.getReadingsPaged(
+            systemType = "TAROT",
+            favoritesOnly = true,
+            query = "hopeful",
+            limit = 10,
+            offset = 0
+        )
+        assertEquals(listOf(id2), filteredPage.map { it.id })
+        assertNotNull(readingDao.getReadingById(id1))
     }
 }

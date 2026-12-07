@@ -26,6 +26,15 @@ interface DiceSetDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(diceSet: DiceSet): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(diceSets: List<DiceSet>)
+
+    @Query("SELECT * FROM dice_sets ORDER BY is_favorite DESC, name ASC, id ASC")
+    suspend fun getAllDiceSetsOnce(): List<DiceSet>
+
+    @Query("DELETE FROM dice_sets")
+    suspend fun deleteAllDiceSets()
+
     /**
      * Updates an existing [DiceSet] in the database.
      *

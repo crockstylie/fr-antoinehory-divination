@@ -2,12 +2,19 @@ package fr.antoinehory.divination.viewmodels
 
 import androidx.lifecycle.SavedStateHandle
 import fr.antoinehory.divination.R
+import fr.antoinehory.divination.data.backup.BackupRestoreMode
+import fr.antoinehory.divination.data.backup.ORAKNIUM_BACKUP_FORMAT_ID
+import fr.antoinehory.divination.data.backup.OrakniumBackupBundle
+import fr.antoinehory.divination.data.backup.OrakniumBackupCodec
 import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.DiceConfig
 import fr.antoinehory.divination.data.model.DiceSet
 import fr.antoinehory.divination.data.model.DiceType
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.data.repository.BackupExportPayload
+import fr.antoinehory.divination.data.repository.BackupRepository
+import fr.antoinehory.divination.data.repository.BackupRestoreSummary
 import fr.antoinehory.divination.di.AppDispatchers
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.stats.ComputeAdvancedStatsUseCase
@@ -27,6 +34,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -391,5 +399,89 @@ class ManagementAndStatsViewModelsTest {
         vm.saveDiceSet()
         assertEquals(1, dao.currentSets.size)
         assertEquals(listOf(DiceType.D6 to 5), dao.currentSets.first().diceConfigs.map { it.diceType to it.count })
+    }
+
+    @Test
+    fun settingsViewModel_backupExportAndRestoreFlow() = runTest {
+        val dispatcher = mainDispatcherRule.testDispatcher
+        val dispatchers = AppDispatchers(dispatcher, dispatcher, dispatcher)
+        val logRepo = FakeLaunchLogRepository()
+        val readingRepo = FakeDivinationReadingRepository()
+
+        val sampleBundle = OrakniumBackupBundle(
+            exportedAtEpochMs = 123_456L,
+            launchLogs = listOf(LaunchLog(1L, GameType.COIN_FLIP, "HEADS", Date(1000L))),
+            divinationReadings = listOf(
+                DivinationReadingEntity(
+                    id = 5L,
+                    systemType = DivinationSystem.RUNES.name,
+                    spreadId = "DAILY_ONE",
+                    allowReversals = true,
+                    drawnItemsJson = "[]",
+                    dominantGroup = "FREYR",
+                    fluidityLevel = "FLOWING",
+                    seedHex = "BEEF",
+                    timestamp = Date(2000L),
+                    questionText = "Backup Q"
+                )
+            )
+        )
+        val encodedJson = OrakniumBackupCodec.encode(sampleBundle)
+        var lastRestoredMode: BackupRestoreMode? = null
+        val fakeBackupRepo = object : BackupRepository {
+            override suspend fun exportBackup(): BackupExportPayload =
+                BackupExportPayload(json = encodedJson, readingsCount = 1, logsCount = 1)
+
+            override suspend fun restoreBackup(
+                bundle: OrakniumBackupBundle,
+                mode: BackupRestoreMode
+            ): BackupRestoreSummary {
+                lastRestoredMode = mode
+                return BackupRestoreSummary(
+                    mode = mode,
+                    launchLogsRestored = bundle.launchLogs.size,
+                    divinationReadingsRestored = bundle.divinationReadings.size,
+                    diceSetsRestored = bundle.diceSets.size,
+                    userProfilesRestored = bundle.userProfiles.size
+                )
+            }
+        }
+
+        val vm = SettingsViewModel(
+            launchLogRepository = logRepo,
+            divinationReadingRepository = readingRepo,
+            backupRepository = fakeBackupRepo,
+            dispatchers = dispatchers
+        )
+
+        var exportedContent = ""
+        vm.exportBackup { json ->
+            exportedContent = json
+            true
+        }
+        assertEquals(encodedJson, exportedContent)
+        assertEquals(BackupUiStatus.ExportSuccess(readingsCount = 1, logsCount = 1), vm.backupStatus.value)
+
+        vm.inspectBackupJson("not-json")
+        assertEquals(BackupUiStatus.ImportInvalid, vm.backupStatus.value)
+        assertNull(vm.pendingBackupRestore.value)
+
+        vm.inspectBackupJson("""{"format":"$ORAKNIUM_BACKUP_FORMAT_ID","schemaVersion":99}""")
+        assertEquals(BackupUiStatus.ImportUnsupportedVersion(99), vm.backupStatus.value)
+
+        vm.inspectBackupJson(encodedJson)
+        assertEquals(BackupRestoreMode.MERGE, vm.pendingBackupRestore.value?.selectedMode)
+
+        vm.selectRestoreMode(BackupRestoreMode.REPLACE)
+        vm.confirmPendingRestore()
+
+        assertNull(vm.pendingBackupRestore.value)
+        assertEquals(BackupRestoreMode.REPLACE, lastRestoredMode)
+        val status = vm.backupStatus.value as BackupUiStatus.ImportSuccess
+        assertEquals(1, status.summary.divinationReadingsRestored)
+        assertEquals(1, status.summary.launchLogsRestored)
+
+        vm.clearBackupStatus()
+        assertEquals(BackupUiStatus.Idle, vm.backupStatus.value)
     }
 }

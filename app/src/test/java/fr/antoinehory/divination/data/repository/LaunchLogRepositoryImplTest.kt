@@ -21,10 +21,36 @@ class LaunchLogRepositoryImplTest {
         private val logs = MutableStateFlow<List<LaunchLog>>(emptyList())
 
         override suspend fun insertLog(log: LaunchLog) {
-            logs.value = listOf(log.copy(id = nextId++)) + logs.value
+            val assignedId = if (log.id == 0L) nextId++ else log.id
+            logs.value = listOf(log.copy(id = assignedId)) + logs.value.filterNot { it.id == assignedId }
+        }
+
+        override suspend fun insertLogs(logs: List<LaunchLog>) {
+            logs.forEach { insertLog(it) }
         }
 
         override fun getAllLogs(): Flow<List<LaunchLog>> = logs
+
+        override suspend fun getAllLogsOnce(): List<LaunchLog> =
+            logs.value.sortedWith(compareByDescending<LaunchLog> { it.timestamp.time }.thenByDescending { it.id })
+
+        override suspend fun getLogsPaged(limit: Int, offset: Int): List<LaunchLog> =
+            getAllLogsOnce().drop(offset.coerceAtLeast(0)).take(limit.coerceAtLeast(0))
+
+        override suspend fun getLogsByGameTypePaged(
+            gameType: GameType,
+            limit: Int,
+            offset: Int
+        ): List<LaunchLog> =
+            getAllLogsOnce()
+                .filter { it.gameType == gameType }
+                .drop(offset.coerceAtLeast(0))
+                .take(limit.coerceAtLeast(0))
+
+        override fun observeTotalLogsCount(): Flow<Int> = logs.map { it.size }
+
+        override fun observeLogsCountByGameType(gameType: GameType): Flow<Int> =
+            logs.map { list -> list.count { it.gameType == gameType } }
 
         override fun getLogsByGameType(gameType: GameType): Flow<List<LaunchLog>> =
             logs.map { list -> list.filter { it.gameType == gameType } }

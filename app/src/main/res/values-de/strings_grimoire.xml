@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Persönliches Grimoire -->
+    <string name="grimoire_question_title">Frage / Intention (Optional)</string>
+    <string name="grimoire_question_hint">Formuliere deine Frage oder deinen Fokus für diese Legung…</string>
+    <string name="grimoire_question_clear_desc">Frage löschen</string>
+    <string name="grimoire_entry_title">Persönliches Grimoire</string>
+    <string name="grimoire_favorite_toggle_desc">Als Favorit markieren</string>
+    <string name="grimoire_favorite_badge">Favorit</string>
+    <string name="grimoire_note_label">Persönliche Notizen &amp; Eindrücke</string>
+    <string name="grimoire_note_hint">Notiere Gedanken, Synchronizitäten oder spätere Beobachtungen…</string>
+    <string name="grimoire_save_button">Notizen speichern</string>
+    <string name="grimoire_saved_badge">Im Grimoire gespeichert</string>
+
+    <!-- Einheitliches Orakel-Journal -->
+    <string name="journal_screen_title">Orakel-Journal</string>
+    <string name="journal_open_desc">Orakel-Journal öffnen</string>
+    <string name="journal_search_placeholder">Frage, Notizen, Legung oder Seed suchen…</string>
+    <string name="journal_filter_all">Alle Orakel</string>
+    <string name="journal_filter_favorites">Favoriten</string>
+    <string name="journal_count_fmt">%1$d / %2$d Legungen</string>
+    <string name="journal_empty_title">Dein Grimoire ist leer</string>
+    <string name="journal_empty_message">Abgeschlossene Orakellegungen und Notizen erscheinen hier für die Offline-Wiedergabe.</string>
+    <string name="journal_open_reading_cta">Legung öffnen</string>
+    <string name="journal_delete_desc">Legung löschen</string>
+    <string name="journal_delete_dialog_title">Legung löschen?</string>
+    <string name="journal_delete_dialog_message">Dadurch werden die Legung und ihre Notizen aus deinem lokalen Journal entfernt.</string>
+    <string name="journal_delete_confirm">Löschen</string>
+    <string name="journal_load_more">Mehr laden</string>
+    <string name="journal_view_all_link">Gesamtes Journal ansehen</string>
+    <string name="journal_question_prefix_fmt">F: %1$s</string>
+
+    <!-- Offline-Sicherung & Wiederherstellung -->
+    <string name="settings_section_backup">Offline-Sicherung &amp; Wiederherstellung</string>
+    <string name="settings_backup_desc">Exportiere oder sichere Legungen, Grimoire-Notizen, Verlauf, Würfelsets, Geburtsprofile und Einstellungen als lokale JSON-Datei.</string>
+    <string name="settings_backup_export_button">JSON-Sicherung exportieren</string>
+    <string name="settings_backup_import_button">Aus JSON wiederherstellen</string>
+    <string name="settings_backup_working">Lokale Sicherung wird verarbeitet…</string>
+    <string name="settings_backup_export_success">Sicherung exportiert (%1$d Legungen, %2$d Einträge).</string>
+    <string name="settings_backup_export_error">Sicherungsdatei konnte nicht geschrieben werden.</string>
+    <string name="settings_backup_import_invalid">Die ausgewählte Datei ist keine gültige Oraknium-JSON-Sicherung.</string>
+    <string name="settings_backup_import_unsupported_version">Diese Sicherung wurde mit einer neueren Schemaversion (%1$d) erstellt.</string>
+    <string name="settings_backup_import_dialog_title">Oraknium-Sicherung wiederherstellen</string>
+    <string name="settings_backup_import_dialog_summary_fmt">Das Archiv enthält %1$d Legungen, %2$d Verlaufseinträge, %3$d Würfelsets und %4$d Geburtsprofile.</string>
+    <string name="settings_backup_import_mode_label">Wiederherstellungsmodus:</string>
+    <string name="settings_backup_mode_merge">Mit aktuellen Daten zusammenführen</string>
+    <string name="settings_backup_mode_merge_desc">Behält vorhandene Einträge bei und fügt fehlende Datensätze aus dem Archiv hinzu.</string>
+    <string name="settings_backup_mode_replace">Alle lokalen Daten ersetzen</string>
+    <string name="settings_backup_mode_replace_desc">Löscht vorhandenen Verlauf, Legungen, eigene Würfelsets und Profile vor der Wiederherstellung.</string>
+    <string name="settings_backup_import_confirm">Jetzt wiederherstellen</string>
+    <string name="settings_backup_import_success_fmt">Wiederhergestellt: %1$d Legungen, %2$d Einträge, %3$d Würfelsets und %4$d Profile.</string>
+</resources>

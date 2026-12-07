@@ -37,7 +37,9 @@ data class ConchyomancyDrawUiState(
     val drawnShells: List<DrawnSymbol<ShellSymbol>> = emptyList(),
     val isAnimatingReveal: Boolean = false,
     val lastEntropySnapshot: EntropySnapshot? = null,
-    val recentReadings: List<DivinationReadingEntity> = emptyList()
+    val recentReadings: List<DivinationReadingEntity> = emptyList(),
+    val pendingQuestionText: String = "",
+    val activeReadingId: Long? = null
 ) {
     val awaitingSecondOdu: Boolean
         get() = selectedSpread == ConchyomancySpreadType.CONCHY_ODU_SIXTEEN &&

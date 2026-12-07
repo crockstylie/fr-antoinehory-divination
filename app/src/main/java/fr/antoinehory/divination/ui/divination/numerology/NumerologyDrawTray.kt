@@ -659,7 +659,8 @@ fun NumerologyGuideTapArena(
 fun RecentNumerologyReadingsSection(
     readings: List<DivinationReadingEntity>,
     onOpenReading: (DivinationReadingEntity) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onViewAllInJournal: (() -> Unit)? = null
 ) {
     MysticCard(
         modifier = modifier.fillMaxWidth(),
@@ -667,12 +668,30 @@ fun RecentNumerologyReadingsSection(
         borderColor = OrakniumGold.copy(alpha = 0.25f),
         contentPadding = PaddingValues(16.dp)
     ) {
-        Text(
-            text = stringResource(id = R.string.num_recent_readings_title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = OrakniumGold
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = stringResource(id = R.string.num_recent_readings_title),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = OrakniumGold
+            )
+            if (onViewAllInJournal != null) {
+                androidx.compose.material3.TextButton(
+                    onClick = onViewAllInJournal,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.journal_view_all_link),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = OrakniumCyan
+                    )
+                }
+            }
+        }
         Spacer(modifier = Modifier.height(10.dp))
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

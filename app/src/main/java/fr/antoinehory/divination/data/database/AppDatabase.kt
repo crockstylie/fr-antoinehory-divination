@@ -22,8 +22,9 @@ import fr.antoinehory.divination.data.model.DiceSet
 /**
  * The main Room database class for the application.
  *
- * Includes non-destructive migrations from v1 -> v2 -> v3 -> v4 -> v5 to preserve user launch logs,
- * custom dice sets, divination readings, and local birth profiles.
+ * Includes non-destructive migrations from v1 -> v2 -> v3 -> v4 -> v5 -> v6 to preserve user
+ * launch logs, custom dice sets, divination readings (with Grimoire notes/favorites), and local
+ * birth profiles.
  */
 @Database(
     entities = [
@@ -32,7 +33,7 @@ import fr.antoinehory.divination.data.model.DiceSet
         DivinationReadingEntity::class,
         UserProfileEntity::class,
     ],
-    version = 5,
+    version = 6,
     exportSchema = true,
 )
 @TypeConverters(
@@ -123,6 +124,20 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE `divination_readings` ADD COLUMN `questionText` TEXT NOT NULL DEFAULT ''"
+                )
+                db.execSQL(
+                    "ALTER TABLE `divination_readings` ADD COLUMN `personalNote` TEXT NOT NULL DEFAULT ''"
+                )
+                db.execSQL(
+                    "ALTER TABLE `divination_readings` ADD COLUMN `isFavorite` INTEGER NOT NULL DEFAULT 0"
+                )
+            }
+        }
+
         fun getDatabase(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -130,7 +145,13 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "divination_database",
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    .addMigrations(
+                        MIGRATION_1_2,
+                        MIGRATION_2_3,
+                        MIGRATION_3_4,
+                        MIGRATION_4_5,
+                        MIGRATION_5_6,
+                    )
                     .build()
                 INSTANCE = instance
                 instance

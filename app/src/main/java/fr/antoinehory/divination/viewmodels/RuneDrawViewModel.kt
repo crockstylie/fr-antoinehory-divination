@@ -122,6 +122,16 @@ class RuneDrawViewModel internal constructor(
         }
     }
 
+    fun updatePendingQuestion(question: String) {
+        _uiState.update { state ->
+            if (state.phase is RuneDrawPhase.ChoosingSpread) {
+                state.copy(pendingQuestionText = question)
+            } else {
+                state
+            }
+        }
+    }
+
     fun startDraw() {
         _uiState.update { state ->
             state.copy(
@@ -130,7 +140,8 @@ class RuneDrawViewModel internal constructor(
                 drawnRunes = emptyList(),
                 drawnStoneIndices = emptySet(),
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                activeReadingId = null
             )
         }
     }
@@ -212,10 +223,12 @@ class RuneDrawViewModel internal constructor(
                         drawn = updatedDrawn.map { it.symbol to it.isReversed }
                     )
                 )
-                divinationReadingRepository.saveReading(
+                val savedId = divinationReadingRepository.saveReading(
                     reading = reading,
-                    seedHex = seedOutcome.snapshot.shortHashHex
+                    seedHex = seedOutcome.snapshot.shortHashHex,
+                    questionText = state.pendingQuestionText.trim()
                 )
+                _uiState.update { it.copy(activeReadingId = savedId) }
             }
         }
     }
@@ -281,8 +294,17 @@ class RuneDrawViewModel internal constructor(
                 allowReversals = entity.allowReversals,
                 phase = RuneDrawPhase.ReadingComplete(reading = reading, selectedSlotIndex = 0),
                 drawnRunes = drawnSymbols,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = entity.questionText,
+                activeReadingId = entity.id
             )
+        }
+    }
+
+    fun loadReadingById(readingId: Long) {
+        if (readingId <= 0L || _uiState.value.activeReadingId == readingId) return
+        viewModelScope.launch {
+            divinationReadingRepository.getReadingById(readingId)?.let(::openRecentReading)
         }
     }
 
@@ -294,7 +316,9 @@ class RuneDrawViewModel internal constructor(
                 drawnRunes = emptyList(),
                 drawnStoneIndices = emptySet(),
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = "",
+                activeReadingId = null
             )
         }
     }

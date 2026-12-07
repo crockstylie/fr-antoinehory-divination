@@ -19,7 +19,10 @@ class DivinationReadingRepositoryImpl @Inject constructor(
 
     override suspend fun <T : OracleSymbol> saveReading(
         reading: DivinationReading<T>,
-        seedHex: String
+        seedHex: String,
+        questionText: String,
+        personalNote: String,
+        isFavorite: Boolean
     ): Long {
         val entity = DivinationReadingEntity(
             systemType = reading.system.name,
@@ -29,7 +32,10 @@ class DivinationReadingRepositoryImpl @Inject constructor(
             dominantGroup = reading.synthesis.dominantGroupKey,
             fluidityLevel = reading.synthesis.fluidityLevel.name,
             seedHex = seedHex,
-            timestamp = Date()
+            timestamp = Date(),
+            questionText = questionText,
+            personalNote = personalNote,
+            isFavorite = isFavorite
         )
         return divinationReadingDao.insertReading(entity)
     }
@@ -49,8 +55,60 @@ class DivinationReadingRepositoryImpl @Inject constructor(
         return divinationReadingDao.getAllReadings()
     }
 
+    override suspend fun getReadingsPaged(
+        system: DivinationSystem?,
+        favoritesOnly: Boolean,
+        query: String,
+        limit: Int,
+        offset: Int
+    ): List<DivinationReadingEntity> {
+        return divinationReadingDao.getReadingsPaged(
+            systemType = system?.name,
+            favoritesOnly = favoritesOnly,
+            query = query.trim(),
+            limit = limit,
+            offset = offset
+        )
+    }
+
+    override fun observeReadingsCount(
+        system: DivinationSystem?,
+        favoritesOnly: Boolean,
+        query: String
+    ): Flow<Int> {
+        return divinationReadingDao.observeReadingsCount(
+            systemType = system?.name,
+            favoritesOnly = favoritesOnly,
+            query = query.trim()
+        )
+    }
+
     override suspend fun getReadingById(id: Long): DivinationReadingEntity? {
         return divinationReadingDao.getReadingById(id)
+    }
+
+    override fun observeReadingById(id: Long): Flow<DivinationReadingEntity?> {
+        return divinationReadingDao.observeReadingById(id)
+    }
+
+    override suspend fun updateQuestionAndNote(
+        id: Long,
+        questionText: String,
+        personalNote: String
+    ) {
+        divinationReadingDao.updateQuestionAndNote(
+            id = id,
+            questionText = questionText,
+            personalNote = personalNote
+        )
+    }
+
+    override suspend fun updateFavorite(id: Long, isFavorite: Boolean) {
+        divinationReadingDao.updateFavorite(id = id, isFavorite = isFavorite)
+    }
+
+    override suspend fun deleteReadingById(id: Long) {
+        divinationReadingDao.deleteReadingById(id)
     }
 
     override suspend fun deleteReadingsBySystem(system: DivinationSystem) {

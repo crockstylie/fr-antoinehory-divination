@@ -123,6 +123,16 @@ class AstragalomancyDrawViewModel internal constructor(
         }
     }
 
+    fun updatePendingQuestion(question: String) {
+        _uiState.update { state ->
+            if (state.phase is AstragalomancyDrawPhase.ChoosingSpread) {
+                state.copy(pendingQuestionText = question)
+            } else {
+                state
+            }
+        }
+    }
+
     fun startConsultation() {
         val state = _uiState.value
         if (state.phase !is AstragalomancyDrawPhase.ChoosingSpread) return
@@ -131,7 +141,8 @@ class AstragalomancyDrawViewModel internal constructor(
             it.copy(
                 phase = AstragalomancyDrawPhase.Casting,
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                activeReadingId = null
             )
         }
     }
@@ -179,10 +190,12 @@ class AstragalomancyDrawViewModel internal constructor(
                 gameType = GameType.ASTRAGALOMANCY,
                 result = formatAstragalLaunchLogResult(evaluation)
             )
-            divinationReadingRepository.saveReading(
+            val savedId = divinationReadingRepository.saveReading(
                 reading = evaluation.reading,
-                seedHex = seedOutcome.snapshot.shortHashHex
+                seedHex = seedOutcome.snapshot.shortHashHex,
+                questionText = state.pendingQuestionText.trim()
             )
+            _uiState.update { it.copy(activeReadingId = savedId) }
         }
     }
 
@@ -254,8 +267,17 @@ class AstragalomancyDrawViewModel internal constructor(
                     animateCast = false
                 ),
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = entity.questionText,
+                activeReadingId = entity.id
             )
+        }
+    }
+
+    fun loadReadingById(readingId: Long) {
+        if (readingId <= 0L || _uiState.value.activeReadingId == readingId) return
+        viewModelScope.launch {
+            divinationReadingRepository.getReadingById(readingId)?.let(::openRecentReading)
         }
     }
 
@@ -265,7 +287,9 @@ class AstragalomancyDrawViewModel internal constructor(
             state.copy(
                 phase = AstragalomancyDrawPhase.ChoosingSpread,
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = "",
+                activeReadingId = null
             )
         }
     }

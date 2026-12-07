@@ -128,6 +128,16 @@ class YiJingDrawViewModel internal constructor(
         }
     }
 
+    fun updatePendingQuestion(question: String) {
+        _uiState.update { state ->
+            if (state.phase is YiJingDrawPhase.ChoosingMethod) {
+                state.copy(pendingQuestionText = question)
+            } else {
+                state
+            }
+        }
+    }
+
     fun startConsultation(trigger: EntropyTrigger = EntropyTrigger()) {
         val snapshotState = _uiState.value
         if (snapshotState.phase !is YiJingDrawPhase.ChoosingMethod) return
@@ -141,7 +151,8 @@ class YiJingDrawViewModel internal constructor(
                 castOutcomes = emptyList(),
                 isAutoCasting = isLightning,
                 isTransitioning = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                activeReadingId = null
             )
         }
 
@@ -268,10 +279,12 @@ class YiJingDrawViewModel internal constructor(
                 lines = evaluation.lines
             )
         )
-        divinationReadingRepository.saveReading(
+        val savedId = divinationReadingRepository.saveReading(
             reading = evaluation.reading,
-            seedHex = snapshot.shortHashHex
+            seedHex = snapshot.shortHashHex,
+            questionText = _uiState.value.pendingQuestionText.trim()
         )
+        _uiState.update { it.copy(activeReadingId = savedId) }
     }
 
     fun selectLine(lineNumber: Int) {
@@ -337,8 +350,17 @@ class YiJingDrawViewModel internal constructor(
                 castOutcomes = emptyList(),
                 isAutoCasting = false,
                 isTransitioning = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = entity.questionText,
+                activeReadingId = entity.id
             )
+        }
+    }
+
+    fun loadReadingById(readingId: Long) {
+        if (readingId <= 0L || _uiState.value.activeReadingId == readingId) return
+        viewModelScope.launch {
+            divinationReadingRepository.getReadingById(readingId)?.let(::openRecentReading)
         }
     }
 
@@ -350,7 +372,9 @@ class YiJingDrawViewModel internal constructor(
                 castOutcomes = emptyList(),
                 isAutoCasting = false,
                 isTransitioning = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = "",
+                activeReadingId = null
             )
         }
     }

@@ -27,6 +27,19 @@ class FakeDiceSetDao(
         return assignedId
     }
 
+    override suspend fun insertAll(diceSets: List<DiceSet>) {
+        diceSets.forEach { insert(it) }
+    }
+
+    override suspend fun getAllDiceSetsOnce(): List<DiceSet> =
+        setsFlow.value.sortedWith(
+            compareByDescending<DiceSet> { it.isFavorite }.thenBy { it.name }.thenBy { it.id }
+        )
+
+    override suspend fun deleteAllDiceSets() {
+        setsFlow.value = emptyList()
+    }
+
     override suspend fun update(diceSet: DiceSet) {
         setsFlow.value = setsFlow.value.map { if (it.id == diceSet.id) diceSet else it }
     }

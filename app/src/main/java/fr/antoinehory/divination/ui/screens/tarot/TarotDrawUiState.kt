@@ -35,7 +35,9 @@ data class TarotDrawUiState(
     val drawnDeckIndices: Set<Int> = emptySet(),
     val isAnimatingReveal: Boolean = false,
     val lastEntropySnapshot: EntropySnapshot? = null,
-    val recentReadings: List<DivinationReadingEntity> = emptyList()
+    val recentReadings: List<DivinationReadingEntity> = emptyList(),
+    val pendingQuestionText: String = "",
+    val activeReadingId: Long? = null
 ) {
     val totalDeckSize: Int
         get() = TarotCard.deckFor(deckMode).size

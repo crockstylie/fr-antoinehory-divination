@@ -30,5 +30,7 @@ data class YiJingDrawUiState(
     val isAutoCasting: Boolean = false,
     val isTransitioning: Boolean = false,
     val lastEntropySnapshot: EntropySnapshot? = null,
-    val recentReadings: List<DivinationReadingEntity> = emptyList()
+    val recentReadings: List<DivinationReadingEntity> = emptyList(),
+    val pendingQuestionText: String = "",
+    val activeReadingId: Long? = null
 )

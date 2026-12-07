@@ -51,7 +51,10 @@ import fr.antoinehory.divination.domain.divination.astrology.AstrologyMode
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
+import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
+import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.OracleIntentionGuidanceCard
+import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
 import fr.antoinehory.divination.ui.divination.astrology.AstroDiceTapArena
 import fr.antoinehory.divination.ui.divination.astrology.AstroOptionsCard
 import fr.antoinehory.divination.ui.divination.astrology.AstroProfilePickerCard
@@ -81,12 +84,25 @@ fun AstrologyDrawScreen(
     onNavigateBack: () -> Unit,
     onNavigateToStats: (GameType) -> Unit,
     onNavigateToCodex: () -> Unit = {},
+    initialReadingId: Long = -1L,
+    onNavigateToJournal: (() -> Unit)? = null,
     interactionViewModel: InteractionDetectViewModel = hiltViewModel(),
-    astrologyViewModel: AstrologyDrawViewModel = hiltViewModel()
+    astrologyViewModel: AstrologyDrawViewModel = hiltViewModel(),
+    grimoireViewModel: GrimoireEntryViewModel = hiltViewModel()
 ) {
     val uiState by astrologyViewModel.uiState.collectAsStateWithLifecycle()
+    val grimoireState by grimoireViewModel.uiState.collectAsStateWithLifecycle()
     val interactionPrefs by interactionViewModel.interactionPreferences.collectAsStateWithLifecycle()
     val isShakeAvailable by interactionViewModel.isShakeAvailable.collectAsStateWithLifecycle()
+
+    LaunchedEffect(initialReadingId) {
+        if (initialReadingId > 0L) {
+            astrologyViewModel.loadReadingById(initialReadingId)
+        }
+    }
+    LaunchedEffect(uiState.activeReadingId) {
+        grimoireViewModel.bindReading(uiState.activeReadingId)
+    }
 
     var showProfileSheet by remember { mutableStateOf(false) }
     var showEntropyDialog by remember { mutableStateOf(false) }
@@ -278,6 +294,11 @@ fun AstrologyDrawScreen(
                                 guidanceKey = "ASTRO_SETUP_${uiState.selectedMode.id}"
                             )
 
+                            GrimoireQuestionInputCard(
+                                questionText = uiState.pendingQuestionText,
+                                onQuestionChange = astrologyViewModel::updatePendingQuestion
+                            )
+
                             val needsProfileCreation =
                                 uiState.selectedMode != AstrologyMode.ASTRO_DICE && uiState.profiles.isEmpty()
 
@@ -314,7 +335,8 @@ fun AstrologyDrawScreen(
                             if (uiState.recentReadings.isNotEmpty()) {
                                 RecentAstrologyReadingsSection(
                                     readings = uiState.recentReadings,
-                                    onOpenReading = astrologyViewModel::openRecentReading
+                                    onOpenReading = astrologyViewModel::openRecentReading,
+                                    onViewAllInJournal = onNavigateToJournal
                                 )
                             }
                         }
@@ -373,6 +395,14 @@ fun AstrologyDrawScreen(
                                 entropySnapshot = uiState.lastEntropySnapshot,
                                 onEntropyBadgeClick = { showEntropyDialog = true },
                                 onInspectCodexEntry = { entryId -> inspectedEntryId = entryId }
+                            )
+
+                            ReadingGrimoireCard(
+                                entryState = grimoireState,
+                                onToggleFavorite = grimoireViewModel::toggleFavorite,
+                                onQuestionChange = grimoireViewModel::updateQuestion,
+                                onNoteChange = grimoireViewModel::updateNote,
+                                onSaveEdits = grimoireViewModel::saveNoteAndQuestion
                             )
 
                             Button(

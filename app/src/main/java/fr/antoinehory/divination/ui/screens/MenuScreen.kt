@@ -40,6 +40,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.Casino
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Search
@@ -136,6 +137,7 @@ fun MenuScreen(
     onNavigateToKauCim: () -> Unit = {},
     onNavigateToAstrology: () -> Unit = {},
     onNavigateToNumerology: () -> Unit = {},
+    onNavigateToJournal: () -> Unit = {},
     onNavigateToHub: (HubDestination) -> Unit = {},
     menuViewModel: MenuViewModel = hiltViewModel()
 ) {
@@ -164,6 +166,7 @@ fun MenuScreen(
         onNavigateToKauCim = onNavigateToKauCim,
         onNavigateToAstrology = onNavigateToAstrology,
         onNavigateToNumerology = onNavigateToNumerology,
+        onNavigateToJournal = onNavigateToJournal,
         onNavigateToHub = onNavigateToHub
     )
 }
@@ -188,6 +191,7 @@ private fun MenuScreenContent(
     onNavigateToKauCim: () -> Unit,
     onNavigateToAstrology: () -> Unit,
     onNavigateToNumerology: () -> Unit,
+    onNavigateToJournal: () -> Unit,
     onNavigateToHub: (HubDestination) -> Unit
 ) {
     var selectedCategory by rememberSaveable { mutableStateOf(MenuCategory.ALL) }
@@ -404,6 +408,7 @@ private fun MenuScreenContent(
                     ) {
                         HubHeaderBar(
                             isSearchVisible = isSearchVisible,
+                            onNavigateToJournal = onNavigateToJournal,
                             onToggleSearch = {
                                 isSearchVisible = !isSearchVisible
                                 if (!isSearchVisible) {
@@ -566,6 +571,7 @@ private fun MenuScreenContent(
 @Composable
 private fun HubHeaderBar(
     isSearchVisible: Boolean,
+    onNavigateToJournal: () -> Unit,
     onToggleSearch: () -> Unit
 ) {
     Row(
@@ -595,6 +601,23 @@ private fun HubHeaderBar(
                 overflow = TextOverflow.Ellipsis
             )
         }
+        Surface(
+            onClick = onNavigateToJournal,
+            shape = CircleShape,
+            color = OrakniumSurfaceElevated.copy(alpha = 0.85f),
+            border = BorderStroke(1.dp, OrakniumGold.copy(alpha = 0.35f)),
+            modifier = Modifier.size(42.dp)
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = Icons.Outlined.AutoStories,
+                    contentDescription = stringResource(id = R.string.journal_open_desc),
+                    tint = OrakniumGold,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+        Spacer(modifier = Modifier.width(8.dp))
         Surface(
             onClick = onToggleSearch,
             shape = CircleShape,
@@ -808,6 +831,7 @@ fun MenuScreenPreviewPortrait() {
             onNavigateToKauCim = {},
             onNavigateToAstrology = {},
             onNavigateToNumerology = {},
+            onNavigateToJournal = {},
             onNavigateToHub = {}
         )
     }
@@ -836,6 +860,7 @@ fun MenuScreenPreviewLandscape() {
             onNavigateToKauCim = {},
             onNavigateToAstrology = {},
             onNavigateToNumerology = {},
+            onNavigateToJournal = {},
             onNavigateToHub = {}
         )
     }

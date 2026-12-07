@@ -67,6 +67,9 @@ import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
+import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
+import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
 import fr.antoinehory.divination.ui.divination.SpreadMiniDiagram
 import fr.antoinehory.divination.ui.divination.codex.OracleLoreSheet
 import fr.antoinehory.divination.ui.divination.codex.OracleSymbolDetailDialog
@@ -103,12 +106,25 @@ fun LithomancyDrawScreen(
     onNavigateBack: () -> Unit,
     onNavigateToStats: (GameType) -> Unit,
     onNavigateToCodex: () -> Unit = {},
+    initialReadingId: Long = -1L,
+    onNavigateToJournal: (() -> Unit)? = null,
     interactionViewModel: InteractionDetectViewModel = hiltViewModel(),
-    lithomancyViewModel: LithomancyDrawViewModel = hiltViewModel()
+    lithomancyViewModel: LithomancyDrawViewModel = hiltViewModel(),
+    grimoireViewModel: GrimoireEntryViewModel = hiltViewModel()
 ) {
     val uiState by lithomancyViewModel.uiState.collectAsStateWithLifecycle()
+    val grimoireState by grimoireViewModel.uiState.collectAsStateWithLifecycle()
     val interactionPrefs by interactionViewModel.interactionPreferences.collectAsStateWithLifecycle()
     val isShakeAvailable by interactionViewModel.isShakeAvailable.collectAsStateWithLifecycle()
+
+    LaunchedEffect(initialReadingId) {
+        if (initialReadingId > 0L) {
+            lithomancyViewModel.loadReadingById(initialReadingId)
+        }
+    }
+    LaunchedEffect(uiState.activeReadingId) {
+        grimoireViewModel.bindReading(uiState.activeReadingId)
+    }
 
     var showEntropyDialog by remember { mutableStateOf(false) }
     var showLoreSheet by remember { mutableStateOf(false) }
@@ -251,6 +267,11 @@ fun LithomancyDrawScreen(
                                 onSelectSet = lithomancyViewModel::selectStoneSet
                             )
 
+                            GrimoireQuestionInputCard(
+                                questionText = uiState.pendingQuestionText,
+                                onQuestionChange = lithomancyViewModel::updatePendingQuestion
+                            )
+
                             Button(
                                 onClick = lithomancyViewModel::startConsultation,
                                 modifier = Modifier
@@ -272,7 +293,8 @@ fun LithomancyDrawScreen(
                             if (uiState.recentReadings.isNotEmpty()) {
                                 RecentLithomancyReadingsSection(
                                     readings = uiState.recentReadings,
-                                    onOpenReading = lithomancyViewModel::openRecentReading
+                                    onOpenReading = lithomancyViewModel::openRecentReading,
+                                    onViewAllInJournal = onNavigateToJournal
                                 )
                             }
                         }
@@ -379,6 +401,13 @@ fun LithomancyDrawScreen(
                                     entropySnapshot = uiState.lastEntropySnapshot,
                                     onEntropyBadgeClick = { showEntropyDialog = true }
                                 )
+                                ReadingGrimoireCard(
+                                    entryState = grimoireState,
+                                    onToggleFavorite = grimoireViewModel::toggleFavorite,
+                                    onQuestionChange = grimoireViewModel::updateQuestion,
+                                    onNoteChange = grimoireViewModel::updateNote,
+                                    onSaveEdits = grimoireViewModel::saveNoteAndQuestion
+                                )
                             }
                         }
                     } else {
@@ -409,6 +438,13 @@ fun LithomancyDrawScreen(
                                 onInspectStone = { inspectedStone = it },
                                 entropySnapshot = uiState.lastEntropySnapshot,
                                 onEntropyBadgeClick = { showEntropyDialog = true }
+                            )
+                            ReadingGrimoireCard(
+                                entryState = grimoireState,
+                                onToggleFavorite = grimoireViewModel::toggleFavorite,
+                                onQuestionChange = grimoireViewModel::updateQuestion,
+                                onNoteChange = grimoireViewModel::updateNote,
+                                onSaveEdits = grimoireViewModel::saveNoteAndQuestion
                             )
                             Button(
                                 onClick = lithomancyViewModel::resetToSpreadSelection,
@@ -571,7 +607,8 @@ private fun StoneSetSelectorCard(
 @Composable
 private fun RecentLithomancyReadingsSection(
     readings: List<DivinationReadingEntity>,
-    onOpenReading: (DivinationReadingEntity) -> Unit
+    onOpenReading: (DivinationReadingEntity) -> Unit,
+    onViewAllInJournal: (() -> Unit)? = null
 ) {
     MysticCard(
         modifier = Modifier.fillMaxWidth(),
@@ -579,12 +616,30 @@ private fun RecentLithomancyReadingsSection(
         borderColor = OrakniumGold.copy(alpha = 0.25f),
         contentPadding = PaddingValues(16.dp)
     ) {
-        Text(
-            text = stringResource(id = R.string.lithomancy_recent_readings_title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = OrakniumGold
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = stringResource(id = R.string.lithomancy_recent_readings_title),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = OrakniumGold
+            )
+            if (onViewAllInJournal != null) {
+                androidx.compose.material3.TextButton(
+                    onClick = onViewAllInJournal,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.journal_view_all_link),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = OrakniumCyan
+                    )
+                }
+            }
+        }
         Spacer(modifier = Modifier.height(10.dp))
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

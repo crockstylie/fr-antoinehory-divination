@@ -4,10 +4,12 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import fr.antoinehory.divination.data.repository.BackupRepository
 import fr.antoinehory.divination.data.repository.DivinationReadingRepository
 import fr.antoinehory.divination.data.repository.DivinationReadingRepositoryImpl
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
 import fr.antoinehory.divination.data.repository.LaunchLogRepositoryImpl
+import fr.antoinehory.divination.data.repository.LocalBackupRepositoryImpl
 import fr.antoinehory.divination.data.repository.OfflineCityRepository
 import fr.antoinehory.divination.data.repository.OfflineCityRepositoryImpl
 import fr.antoinehory.divination.data.repository.UserPreferencesRepository
@@ -53,6 +55,12 @@ abstract class RepositoryModule {
     abstract fun bindOfflineCityRepository(
         offlineCityRepositoryImpl: OfflineCityRepositoryImpl
     ): OfflineCityRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindBackupRepository(
+        localBackupRepositoryImpl: LocalBackupRepositoryImpl
+    ): BackupRepository
 
     @Binds
     @Singleton

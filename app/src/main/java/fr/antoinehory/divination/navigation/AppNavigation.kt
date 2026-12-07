@@ -16,6 +16,7 @@ import fr.antoinehory.divination.ui.screens.DiceSetManagementScreen
 import fr.antoinehory.divination.ui.screens.GameStatsScreen
 import fr.antoinehory.divination.ui.screens.InfoScreen
 import fr.antoinehory.divination.ui.screens.MenuScreen
+import fr.antoinehory.divination.ui.screens.OracleJournalScreen
 import fr.antoinehory.divination.ui.screens.SettingsScreen
 import fr.antoinehory.divination.ui.screens.astragalomancy.AstragalomancyDrawScreen
 import fr.antoinehory.divination.ui.screens.astrology.AstrologyDrawScreen
@@ -101,7 +102,32 @@ object AppDestinations {
     const val ORACLE_CODEX_SYSTEM_ARG = "system"
     /** Route template for the universal Codex screen (e.g., "oracle_codex?system=RUNES"). */
     const val ORACLE_CODEX_ROUTE = "$ORACLE_CODEX_BASE_ROUTE?$ORACLE_CODEX_SYSTEM_ARG={$ORACLE_CODEX_SYSTEM_ARG}"
+
+    /** Route for the unified Oracle Journal screen (Lot R1.2). */
+    const val ORACLE_JOURNAL_ROUTE = "oracle_journal"
+    /** Optional navigation argument key for replaying a saved divination reading by ID. */
+    const val READING_ID_ARG = "readingId"
 }
+
+private fun DivinationSystem.toRoute(): String = when (this) {
+    DivinationSystem.RUNES -> AppDestinations.RUNES_ROUTE
+    DivinationSystem.TAROT -> AppDestinations.TAROT_ROUTE
+    DivinationSystem.YIJING -> AppDestinations.YIJING_ROUTE
+    DivinationSystem.LITHOMANCY -> AppDestinations.LITHOMANCY_ROUTE
+    DivinationSystem.CHARM_CASTING -> AppDestinations.CHARM_CASTING_ROUTE
+    DivinationSystem.CONCHYOMANCY -> AppDestinations.CONCHYOMANCY_ROUTE
+    DivinationSystem.ASTRAGALOMANCY -> AppDestinations.ASTRAGALOMANCY_ROUTE
+    DivinationSystem.KAU_CIM -> AppDestinations.KAU_CIM_ROUTE
+    DivinationSystem.ASTROLOGY -> AppDestinations.ASTROLOGY_ROUTE
+    DivinationSystem.NUMEROLOGY -> AppDestinations.NUMEROLOGY_ROUTE
+}
+
+private fun readingIdNavArguments() = listOf(
+    navArgument(AppDestinations.READING_ID_ARG) {
+        type = NavType.LongType
+        defaultValue = -1L
+    }
+)
 
 private fun navigateToHubDestination(
     navController: NavHostController,
@@ -155,7 +181,16 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateToKauCim = { navController.navigate(AppDestinations.KAU_CIM_ROUTE) },
                 onNavigateToAstrology = { navController.navigate(AppDestinations.ASTROLOGY_ROUTE) },
                 onNavigateToNumerology = { navController.navigate(AppDestinations.NUMEROLOGY_ROUTE) },
+                onNavigateToJournal = { navController.navigate(AppDestinations.ORACLE_JOURNAL_ROUTE) },
                 onNavigateToHub = onNavigateToHub
+            )
+        }
+        composable(AppDestinations.ORACLE_JOURNAL_ROUTE) {
+            OracleJournalScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onOpenReading = { system, readingId ->
+                    navController.navigate("${system.toRoute()}?${AppDestinations.READING_ID_ARG}=$readingId")
+                }
             )
         }
         composable(AppDestinations.MAGIC_BALL_ROUTE) {
@@ -191,7 +226,11 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateToDiceSetManagement = { navController.navigate(AppDestinations.DICE_SET_MANAGEMENT_ROUTE) }
             )
         }
-        composable(AppDestinations.RUNES_ROUTE) {
+        composable(
+            route = "${AppDestinations.RUNES_ROUTE}?${AppDestinations.READING_ID_ARG}={${AppDestinations.READING_ID_ARG}}",
+            arguments = readingIdNavArguments()
+        ) { navBackStackEntry ->
+            val readingId = navBackStackEntry.arguments?.getLong(AppDestinations.READING_ID_ARG) ?: -1L
             RuneDrawScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
@@ -199,10 +238,16 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.RUNES.name}")
-                }
+                },
+                initialReadingId = readingId,
+                onNavigateToJournal = { navController.navigate(AppDestinations.ORACLE_JOURNAL_ROUTE) }
             )
         }
-        composable(AppDestinations.TAROT_ROUTE) {
+        composable(
+            route = "${AppDestinations.TAROT_ROUTE}?${AppDestinations.READING_ID_ARG}={${AppDestinations.READING_ID_ARG}}",
+            arguments = readingIdNavArguments()
+        ) { navBackStackEntry ->
+            val readingId = navBackStackEntry.arguments?.getLong(AppDestinations.READING_ID_ARG) ?: -1L
             TarotDrawScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
@@ -210,10 +255,16 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.TAROT.name}")
-                }
+                },
+                initialReadingId = readingId,
+                onNavigateToJournal = { navController.navigate(AppDestinations.ORACLE_JOURNAL_ROUTE) }
             )
         }
-        composable(AppDestinations.YIJING_ROUTE) {
+        composable(
+            route = "${AppDestinations.YIJING_ROUTE}?${AppDestinations.READING_ID_ARG}={${AppDestinations.READING_ID_ARG}}",
+            arguments = readingIdNavArguments()
+        ) { navBackStackEntry ->
+            val readingId = navBackStackEntry.arguments?.getLong(AppDestinations.READING_ID_ARG) ?: -1L
             YiJingDrawScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
@@ -221,10 +272,16 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.YIJING.name}")
-                }
+                },
+                initialReadingId = readingId,
+                onNavigateToJournal = { navController.navigate(AppDestinations.ORACLE_JOURNAL_ROUTE) }
             )
         }
-        composable(AppDestinations.LITHOMANCY_ROUTE) {
+        composable(
+            route = "${AppDestinations.LITHOMANCY_ROUTE}?${AppDestinations.READING_ID_ARG}={${AppDestinations.READING_ID_ARG}}",
+            arguments = readingIdNavArguments()
+        ) { navBackStackEntry ->
+            val readingId = navBackStackEntry.arguments?.getLong(AppDestinations.READING_ID_ARG) ?: -1L
             LithomancyDrawScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
@@ -232,10 +289,16 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.LITHOMANCY.name}")
-                }
+                },
+                initialReadingId = readingId,
+                onNavigateToJournal = { navController.navigate(AppDestinations.ORACLE_JOURNAL_ROUTE) }
             )
         }
-        composable(AppDestinations.CHARM_CASTING_ROUTE) {
+        composable(
+            route = "${AppDestinations.CHARM_CASTING_ROUTE}?${AppDestinations.READING_ID_ARG}={${AppDestinations.READING_ID_ARG}}",
+            arguments = readingIdNavArguments()
+        ) { navBackStackEntry ->
+            val readingId = navBackStackEntry.arguments?.getLong(AppDestinations.READING_ID_ARG) ?: -1L
             CharmCastingDrawScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
@@ -243,10 +306,16 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.CHARM_CASTING.name}")
-                }
+                },
+                initialReadingId = readingId,
+                onNavigateToJournal = { navController.navigate(AppDestinations.ORACLE_JOURNAL_ROUTE) }
             )
         }
-        composable(AppDestinations.CONCHYOMANCY_ROUTE) {
+        composable(
+            route = "${AppDestinations.CONCHYOMANCY_ROUTE}?${AppDestinations.READING_ID_ARG}={${AppDestinations.READING_ID_ARG}}",
+            arguments = readingIdNavArguments()
+        ) { navBackStackEntry ->
+            val readingId = navBackStackEntry.arguments?.getLong(AppDestinations.READING_ID_ARG) ?: -1L
             ConchyomancyDrawScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
@@ -254,10 +323,16 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.CONCHYOMANCY.name}")
-                }
+                },
+                initialReadingId = readingId,
+                onNavigateToJournal = { navController.navigate(AppDestinations.ORACLE_JOURNAL_ROUTE) }
             )
         }
-        composable(AppDestinations.ASTRAGALOMANCY_ROUTE) {
+        composable(
+            route = "${AppDestinations.ASTRAGALOMANCY_ROUTE}?${AppDestinations.READING_ID_ARG}={${AppDestinations.READING_ID_ARG}}",
+            arguments = readingIdNavArguments()
+        ) { navBackStackEntry ->
+            val readingId = navBackStackEntry.arguments?.getLong(AppDestinations.READING_ID_ARG) ?: -1L
             AstragalomancyDrawScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
@@ -265,10 +340,16 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.ASTRAGALOMANCY.name}")
-                }
+                },
+                initialReadingId = readingId,
+                onNavigateToJournal = { navController.navigate(AppDestinations.ORACLE_JOURNAL_ROUTE) }
             )
         }
-        composable(AppDestinations.KAU_CIM_ROUTE) {
+        composable(
+            route = "${AppDestinations.KAU_CIM_ROUTE}?${AppDestinations.READING_ID_ARG}={${AppDestinations.READING_ID_ARG}}",
+            arguments = readingIdNavArguments()
+        ) { navBackStackEntry ->
+            val readingId = navBackStackEntry.arguments?.getLong(AppDestinations.READING_ID_ARG) ?: -1L
             KauCimDrawScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
@@ -276,10 +357,16 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.KAU_CIM.name}")
-                }
+                },
+                initialReadingId = readingId,
+                onNavigateToJournal = { navController.navigate(AppDestinations.ORACLE_JOURNAL_ROUTE) }
             )
         }
-        composable(AppDestinations.ASTROLOGY_ROUTE) {
+        composable(
+            route = "${AppDestinations.ASTROLOGY_ROUTE}?${AppDestinations.READING_ID_ARG}={${AppDestinations.READING_ID_ARG}}",
+            arguments = readingIdNavArguments()
+        ) { navBackStackEntry ->
+            val readingId = navBackStackEntry.arguments?.getLong(AppDestinations.READING_ID_ARG) ?: -1L
             AstrologyDrawScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
@@ -287,10 +374,16 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.ASTROLOGY.name}")
-                }
+                },
+                initialReadingId = readingId,
+                onNavigateToJournal = { navController.navigate(AppDestinations.ORACLE_JOURNAL_ROUTE) }
             )
         }
-        composable(AppDestinations.NUMEROLOGY_ROUTE) {
+        composable(
+            route = "${AppDestinations.NUMEROLOGY_ROUTE}?${AppDestinations.READING_ID_ARG}={${AppDestinations.READING_ID_ARG}}",
+            arguments = readingIdNavArguments()
+        ) { navBackStackEntry ->
+            val readingId = navBackStackEntry.arguments?.getLong(AppDestinations.READING_ID_ARG) ?: -1L
             NumerologyDrawScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToStats = { gameType ->
@@ -298,7 +391,9 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.NUMEROLOGY.name}")
-                }
+                },
+                initialReadingId = readingId,
+                onNavigateToJournal = { navController.navigate(AppDestinations.ORACLE_JOURNAL_ROUTE) }
             )
         }
         composable(

@@ -39,5 +39,7 @@ data class KauCimDrawUiState(
     val phase: KauCimDrawPhase = KauCimDrawPhase.ChoosingSpread,
     val isAnimatingReveal: Boolean = false,
     val lastEntropySnapshot: EntropySnapshot? = null,
-    val recentReadings: List<DivinationReadingEntity> = emptyList()
+    val recentReadings: List<DivinationReadingEntity> = emptyList(),
+    val pendingQuestionText: String = "",
+    val activeReadingId: Long? = null
 )

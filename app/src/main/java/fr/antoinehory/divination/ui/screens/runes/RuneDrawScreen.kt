@@ -62,8 +62,11 @@ import fr.antoinehory.divination.domain.divination.runes.RuneSpreadType
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
+import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.InteractiveDrawTray
 import fr.antoinehory.divination.ui.divination.ReadingDetailAndSynthesisSection
+import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
 import fr.antoinehory.divination.ui.divination.SpreadBoardLayout
 import fr.antoinehory.divination.ui.divination.SpreadSelectorPanel
 import fr.antoinehory.divination.ui.divination.codex.OracleLoreSheet
@@ -91,12 +94,25 @@ fun RuneDrawScreen(
     onNavigateBack: () -> Unit,
     onNavigateToStats: (GameType) -> Unit,
     onNavigateToCodex: () -> Unit = {},
+    initialReadingId: Long = -1L,
+    onNavigateToJournal: (() -> Unit)? = null,
     interactionViewModel: InteractionDetectViewModel = hiltViewModel(),
-    runeDrawViewModel: RuneDrawViewModel = hiltViewModel()
+    runeDrawViewModel: RuneDrawViewModel = hiltViewModel(),
+    grimoireViewModel: GrimoireEntryViewModel = hiltViewModel()
 ) {
     val uiState by runeDrawViewModel.uiState.collectAsStateWithLifecycle()
+    val grimoireState by grimoireViewModel.uiState.collectAsStateWithLifecycle()
     val interactionPrefs by interactionViewModel.interactionPreferences.collectAsStateWithLifecycle()
     val isShakeAvailable by interactionViewModel.isShakeAvailable.collectAsStateWithLifecycle()
+
+    LaunchedEffect(initialReadingId) {
+        if (initialReadingId > 0L) {
+            runeDrawViewModel.loadReadingById(initialReadingId)
+        }
+    }
+    LaunchedEffect(uiState.activeReadingId) {
+        grimoireViewModel.bindReading(uiState.activeReadingId)
+    }
     var showEntropyDialog by remember { mutableStateOf(false) }
     var showLoreSheet by remember { mutableStateOf(false) }
     var inspectedRuneState by remember { mutableStateOf<Triple<Rune, Boolean, Boolean>?>(null) }
@@ -226,13 +242,20 @@ fun RuneDrawScreen(
                                 onStartDraw = runeDrawViewModel::startDraw,
                                 titleResolver = { stringResource(id = it.titleRes) },
                                 levelResolver = { stringResource(id = it.levelRes) },
-                                descriptionResolver = { stringResource(id = it.descriptionRes) }
+                                descriptionResolver = { stringResource(id = it.descriptionRes) },
+                                preStartContent = {
+                                    GrimoireQuestionInputCard(
+                                        questionText = uiState.pendingQuestionText,
+                                        onQuestionChange = runeDrawViewModel::updatePendingQuestion
+                                    )
+                                }
                             )
 
                             if (uiState.recentReadings.isNotEmpty()) {
                                 RecentRuneReadingsSection(
                                     readings = uiState.recentReadings,
-                                    onOpenReading = runeDrawViewModel::openRecentReading
+                                    onOpenReading = runeDrawViewModel::openRecentReading,
+                                    onViewAllInJournal = onNavigateToJournal
                                 )
                             }
                         }
@@ -344,6 +367,13 @@ fun RuneDrawScreen(
                                         inspectedRuneState = Triple(rune, isReversed, true)
                                     }
                                 )
+                                ReadingGrimoireCard(
+                                    entryState = grimoireState,
+                                    onToggleFavorite = grimoireViewModel::toggleFavorite,
+                                    onQuestionChange = grimoireViewModel::updateQuestion,
+                                    onNoteChange = grimoireViewModel::updateNote,
+                                    onSaveEdits = grimoireViewModel::saveNoteAndQuestion
+                                )
                             }
                         }
                     } else {
@@ -380,6 +410,13 @@ fun RuneDrawScreen(
                                     inspectedRuneState = Triple(rune, isReversed, true)
                                 }
                             )
+                            ReadingGrimoireCard(
+                                entryState = grimoireState,
+                                onToggleFavorite = grimoireViewModel::toggleFavorite,
+                                onQuestionChange = grimoireViewModel::updateQuestion,
+                                onNoteChange = grimoireViewModel::updateNote,
+                                onSaveEdits = grimoireViewModel::saveNoteAndQuestion
+                            )
                             Button(
                                 onClick = runeDrawViewModel::resetToSpreadSelection,
                                 modifier = Modifier
@@ -408,7 +445,8 @@ fun RuneDrawScreen(
 @Composable
 private fun RecentRuneReadingsSection(
     readings: List<DivinationReadingEntity>,
-    onOpenReading: (DivinationReadingEntity) -> Unit
+    onOpenReading: (DivinationReadingEntity) -> Unit,
+    onViewAllInJournal: (() -> Unit)? = null
 ) {
     MysticCard(
         modifier = Modifier.fillMaxWidth(),
@@ -416,12 +454,30 @@ private fun RecentRuneReadingsSection(
         borderColor = OrakniumGold.copy(alpha = 0.25f),
         contentPadding = PaddingValues(16.dp)
     ) {
-        Text(
-            text = stringResource(id = R.string.runes_recent_readings_title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = OrakniumGold
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = stringResource(id = R.string.runes_recent_readings_title),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = OrakniumGold
+            )
+            if (onViewAllInJournal != null) {
+                androidx.compose.material3.TextButton(
+                    onClick = onViewAllInJournal,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.journal_view_all_link),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = OrakniumCyan
+                    )
+                }
+            }
+        }
         Spacer(modifier = Modifier.height(10.dp))
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

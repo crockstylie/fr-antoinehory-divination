@@ -134,6 +134,16 @@ class LithomancyDrawViewModel internal constructor(
         }
     }
 
+    fun updatePendingQuestion(question: String) {
+        _uiState.update { state ->
+            if (state.phase is LithomancyDrawPhase.ChoosingSpread) {
+                state.copy(pendingQuestionText = question)
+            } else {
+                state
+            }
+        }
+    }
+
     fun startConsultation() {
         val state = _uiState.value
         if (state.phase !is LithomancyDrawPhase.ChoosingSpread) return
@@ -145,7 +155,8 @@ class LithomancyDrawViewModel internal constructor(
                 availablePool = LithomancyStone.stonesForSet(state.selectedStoneSet),
                 drawnStones = emptyList(),
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                activeReadingId = null
             )
         }
     }
@@ -289,10 +300,12 @@ class LithomancyDrawViewModel internal constructor(
                 verdict = evaluation.yesNoVerdict
             )
         )
-        divinationReadingRepository.saveReading(
+        val savedId = divinationReadingRepository.saveReading(
             reading = evaluation.reading,
-            seedHex = snapshot.shortHashHex
+            seedHex = snapshot.shortHashHex,
+            questionText = _uiState.value.pendingQuestionText.trim()
         )
+        _uiState.update { it.copy(activeReadingId = savedId) }
     }
 
     fun selectStone(stone: LithomancyStone) {
@@ -396,8 +409,17 @@ class LithomancyDrawViewModel internal constructor(
                 ),
                 drawnStones = emptyList(),
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = entity.questionText,
+                activeReadingId = entity.id
             )
+        }
+    }
+
+    fun loadReadingById(readingId: Long) {
+        if (readingId <= 0L || _uiState.value.activeReadingId == readingId) return
+        viewModelScope.launch {
+            divinationReadingRepository.getReadingById(readingId)?.let(::openRecentReading)
         }
     }
 
@@ -409,7 +431,9 @@ class LithomancyDrawViewModel internal constructor(
                 availablePool = LithomancyStone.stonesForSet(state.selectedStoneSet),
                 drawnStones = emptyList(),
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = "",
+                activeReadingId = null
             )
         }
     }

@@ -35,6 +35,14 @@ interface LaunchLogRepository {
      */
     fun getLogsByGameType(gameType: GameType): Flow<List<LaunchLog>>
 
+    suspend fun getLogsPaged(limit: Int, offset: Int): List<LaunchLog>
+
+    suspend fun getLogsByGameTypePaged(gameType: GameType, limit: Int, offset: Int): List<LaunchLog>
+
+    fun observeTotalLogsCount(): Flow<Int>
+
+    fun observeLogsCountByGameType(gameType: GameType): Flow<Int>
+
     /**
      * Retrieves a specified number of recent launch logs for a specific [GameType], ordered by recency.
      *

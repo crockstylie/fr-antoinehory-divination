@@ -25,6 +25,9 @@ interface LaunchLogDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertLog(log: LaunchLog)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertLogs(logs: List<LaunchLog>)
+
     /**
      * Retrieves all [LaunchLog]s from the database, ordered by timestamp in descending order (most recent first).
      *
@@ -32,6 +35,21 @@ interface LaunchLogDao {
      */
     @Query("SELECT * FROM launch_logs ORDER BY timestamp DESC")
     fun getAllLogs(): Flow<List<LaunchLog>>
+
+    @Query("SELECT * FROM launch_logs ORDER BY timestamp DESC, id DESC")
+    suspend fun getAllLogsOnce(): List<LaunchLog>
+
+    @Query("SELECT * FROM launch_logs ORDER BY timestamp DESC, id DESC LIMIT :limit OFFSET :offset")
+    suspend fun getLogsPaged(limit: Int, offset: Int): List<LaunchLog>
+
+    @Query("SELECT * FROM launch_logs WHERE gameType = :gameType ORDER BY timestamp DESC, id DESC LIMIT :limit OFFSET :offset")
+    suspend fun getLogsByGameTypePaged(gameType: GameType, limit: Int, offset: Int): List<LaunchLog>
+
+    @Query("SELECT COUNT(*) FROM launch_logs")
+    fun observeTotalLogsCount(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM launch_logs WHERE gameType = :gameType")
+    fun observeLogsCountByGameType(gameType: GameType): Flow<Int>
 
     /**
      * Retrieves all [LaunchLog]s for a specific [GameType] from the database,

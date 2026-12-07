@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Personal Grimoire -->
+    <string name="grimoire_question_title">Question / Intention (Optional)</string>
+    <string name="grimoire_question_hint">Formulate the question or focus to save with this reading…</string>
+    <string name="grimoire_question_clear_desc">Clear question</string>
+    <string name="grimoire_entry_title">Personal Grimoire</string>
+    <string name="grimoire_favorite_toggle_desc">Toggle favorite reading</string>
+    <string name="grimoire_favorite_badge">Favorite</string>
+    <string name="grimoire_note_label">Personal Reflection &amp; Notes</string>
+    <string name="grimoire_note_hint">Record impressions, synchronicities, or follow-up observations…</string>
+    <string name="grimoire_save_button">Save Notes</string>
+    <string name="grimoire_saved_badge">Saved to Grimoire</string>
+
+    <!-- Unified Readings Journal -->
+    <string name="journal_screen_title">Oracle Journal</string>
+    <string name="journal_open_desc">Open Oracle Journal</string>
+    <string name="journal_search_placeholder">Search question, notes, spread, or seed…</string>
+    <string name="journal_filter_all">All Oracles</string>
+    <string name="journal_filter_favorites">Favorites</string>
+    <string name="journal_count_fmt">%1$d / %2$d readings</string>
+    <string name="journal_empty_title">Your Grimoire is Empty</string>
+    <string name="journal_empty_message">Completed oracle readings and saved reflections will appear here for offline replay.</string>
+    <string name="journal_open_reading_cta">Open Reading</string>
+    <string name="journal_delete_desc">Delete reading</string>
+    <string name="journal_delete_dialog_title">Delete Reading?</string>
+    <string name="journal_delete_dialog_message">This removes the reading and its personal notes from your local journal.</string>
+    <string name="journal_delete_confirm">Delete</string>
+    <string name="journal_load_more">Load more</string>
+    <string name="journal_view_all_link">View full journal</string>
+    <string name="journal_question_prefix_fmt">Q: %1$s</string>
+
+    <!-- Offline Backup & Restore (Settings) -->
+    <string name="settings_section_backup">Offline Backup &amp; Restore</string>
+    <string name="settings_backup_desc">Export or restore your readings, grimoire notes, logs, dice sets, birth profiles, and preferences as a local JSON file.</string>
+    <string name="settings_backup_export_button">Export JSON Backup</string>
+    <string name="settings_backup_import_button">Restore from JSON</string>
+    <string name="settings_backup_working">Processing local backup…</string>
+    <string name="settings_backup_export_success">Backup exported (%1$d readings, %2$d logs).</string>
+    <string name="settings_backup_export_error">Could not write backup file.</string>
+    <string name="settings_backup_import_invalid">Selected file is not a valid Oraknium JSON backup.</string>
+    <string name="settings_backup_import_unsupported_version">This backup was created with a newer Oraknium schema version (%1$d).</string>
+    <string name="settings_backup_import_dialog_title">Restore Oraknium Backup</string>
+    <string name="settings_backup_import_dialog_summary_fmt">Archive contains %1$d readings, %2$d logs, %3$d dice sets, and %4$d birth profiles.</string>
+    <string name="settings_backup_import_mode_label">Restore strategy:</string>
+    <string name="settings_backup_mode_merge">Merge with current data</string>
+    <string name="settings_backup_mode_merge_desc">Keep existing entries and add non-duplicate records from the archive.</string>
+    <string name="settings_backup_mode_replace">Replace all local data</string>
+    <string name="settings_backup_mode_replace_desc">Clear existing logs, readings, custom dice sets, and profiles before restoring.</string>
+    <string name="settings_backup_import_confirm">Restore Now</string>
+    <string name="settings_backup_import_success_fmt">Restored %1$d readings, %2$d logs, %3$d dice sets, and %4$d profiles.</string>
+</resources>

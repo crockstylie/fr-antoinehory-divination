@@ -117,6 +117,9 @@ fun GameStatsScreen(
     val statsData by viewModel.statsData.collectAsStateWithLifecycle()
     val globalGameShares by viewModel.globalGameSharesData.collectAsStateWithLifecycle()
     val fullHistory by viewModel.fullHistoryLogs.collectAsStateWithLifecycle()
+    val historyTotalCount by viewModel.historyTotalCount.collectAsStateWithLifecycle()
+    val hasMoreHistory by viewModel.hasMoreHistory.collectAsStateWithLifecycle()
+    val isLoadingMoreHistory by viewModel.isLoadingMoreHistory.collectAsStateWithLifecycle()
     val timeFilter by viewModel.timeFilter.collectAsStateWithLifecycle()
     val advancedStats by viewModel.advancedStats.collectAsStateWithLifecycle()
     val isHubRoot = specificGameType == null
@@ -139,6 +142,10 @@ fun GameStatsScreen(
             globalGameShares = globalGameShares,
             specificGameType = specificGameType,
             fullHistoryForSpecificGame = fullHistory,
+            historyTotalCount = historyTotalCount,
+            hasMoreHistory = hasMoreHistory,
+            isLoadingMoreHistory = isLoadingMoreHistory,
+            onLoadMoreHistory = viewModel::loadNextHistoryPage,
             timeFilter = timeFilter,
             onSelectTimeFilter = viewModel::selectTimeFilter,
             advancedStats = advancedStats,
@@ -155,6 +162,10 @@ fun GameStatsContent(
     specificGameType: GameType?,
     fullHistoryForSpecificGame: List<LaunchLog>,
     modifier: Modifier = Modifier,
+    historyTotalCount: Int = fullHistoryForSpecificGame.size,
+    hasMoreHistory: Boolean = false,
+    isLoadingMoreHistory: Boolean = false,
+    onLoadMoreHistory: () -> Unit = {},
     timeFilter: StatsTimeFilter = StatsTimeFilter.ALL,
     onSelectTimeFilter: (StatsTimeFilter) -> Unit = {},
     advancedStats: AdvancedStatsSummary? = null,
@@ -298,6 +309,10 @@ fun GameStatsContent(
                     FullGameHistoryList(
                         logs = fullHistoryForSpecificGame,
                         logResultFormatter = defaultLogResultFormatter(),
+                        totalCount = historyTotalCount,
+                        hasMore = hasMoreHistory,
+                        isLoadingMore = isLoadingMoreHistory,
+                        onLoadMore = onLoadMoreHistory,
                         modifier = Modifier.heightIn(max = 320.dp)
                     )
                     Spacer(modifier = Modifier.height(16.dp))
@@ -416,6 +431,10 @@ fun GameStatsContent(
                 FullGameHistoryList(
                     logs = fullHistoryForSpecificGame,
                     logResultFormatter = defaultLogResultFormatter(),
+                    totalCount = historyTotalCount,
+                    hasMore = hasMoreHistory,
+                    isLoadingMore = isLoadingMoreHistory,
+                    onLoadMore = onLoadMoreHistory,
                     modifier = Modifier.heightIn(max = 320.dp)
                 )
                 Spacer(modifier = Modifier.height(16.dp))

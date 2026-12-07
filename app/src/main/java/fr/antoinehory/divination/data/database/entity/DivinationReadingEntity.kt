@@ -1,5 +1,6 @@
 package fr.antoinehory.divination.data.database.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -23,7 +24,13 @@ data class DivinationReadingEntity(
     val dominantGroup: String,
     val fluidityLevel: String,
     val seedHex: String,
-    val timestamp: Date = Date()
+    val timestamp: Date = Date(),
+    @ColumnInfo(defaultValue = "''")
+    val questionText: String = "",
+    @ColumnInfo(defaultValue = "''")
+    val personalNote: String = "",
+    @ColumnInfo(defaultValue = "0")
+    val isFavorite: Boolean = false
 )
 
 /**

@@ -349,18 +349,18 @@ flowchart TB
 
 ## 7. Lots de Recettage Final (Post-D6)
 
-### Lot R1 — Scalabilité Stats, Pagination, Grimoire & Sauvegarde Locale
-- [ ] **R1.1 — Pagination de l'Historique & Calcul Stats Off-Main-Thread** :
+### Lot R1 — Scalabilité Stats, Pagination, Grimoire & Sauvegarde Locale — **[Livré]**
+- [x] **R1.1 — Pagination de l'Historique & Calcul Stats Off-Main-Thread** :
   - Déporter l'exécution de `ComputeGameStatsUseCase` et `ComputeAdvancedStatsUseCase` dans `GameStatsViewModel` sur `dispatchers.default` (`withContext`) pour garantir 0 jank sur le Main Thread même avec plusieurs milliers de tirages.
   - Remplacer le chargement brut complet de l'historique dans `FullGameHistoryList` / `GameStatsScreen` par une **pagination SQLite Room** (`LIMIT / OFFSET` ou `Paging 3` sur `LaunchLogDao` et `DivinationReadingDao`) permettant de **consulter 100 % de l'historique sans limite** tout en gardant une empreinte mémoire constante.
   - Ajouter des tests de non-régression JVM/DAO vérifiant le chargement multi-pages et le maintien de l'exactitude des agrégats globaux (`7j / 30j / Tout`).
-- [ ] **R1.2 — Explorateur / Journal Unifié des Tirages Rejouables (Paginé)** :
+- [x] **R1.2 — Explorateur / Journal Unifié des Tirages Rejouables (Paginé)** :
   - Compléter le tiroir rapide (`MAX_RECENT_ITEMS` récents) par un **Journal des Tirages Unifié** paginé et consultable sans limite, avec filtres par art divinatoire, statut favori et recherche texte.
   - Permettre de rouvrir et rejouer fidèlement **n'importe quel ancien tirage** (`divination_readings`, y compris les tapis 2D et thèmes astrologiques/numérologiques), quelle que soit son ancienneté.
-- [ ] **R1.3 — Grimoire Personnel : Questions, Notes & Favoris (`MIGRATION_5_6` Room)** :
+- [x] **R1.3 — Grimoire Personnel : Questions, Notes & Favoris (`MIGRATION_5_6` Room)** :
   - Ajouter de façon non destructive (`MIGRATION_5_6` + schéma `6.json` + test `AppDatabaseInstrumentedTest`) les colonnes `questionText`, `personalNote` et `isFavorite` sur `divination_readings`.
   - Permettre de saisir/éditer la question posée avant ou après le tirage, d'ajouter une note de ressenti post-tirage et de marquer un tirage en favori depuis la vue résultat ou le Journal.
-- [ ] **R1.4 — Sauvegarde & Restauration Locale JSON (100 % Hors-Ligne)** :
+- [x] **R1.4 — Sauvegarde & Restauration Locale JSON (100 % Hors-Ligne)** :
   - Ajouter dans `SettingsScreen` un export / import complet en JSON versionné (`launch_logs`, `divination_readings`, `dice_sets`, `user_profiles`, préférences utiles) via le Storage Access Framework Android (`ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`, **zéro permission stockage requise**).
   - Validation stricte du schéma à l'import, gestion fusion ou remplacement avec confirmation explicite, et tests unitaires de sérialisation/désérialisation R8-safe (sans réflexion).
 

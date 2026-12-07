@@ -41,6 +41,29 @@ class FakeLaunchLogRepository(
             list.filter { it.gameType == gameType }.sortedByDescending { it.timestamp }
         }
 
+    override suspend fun getLogsPaged(limit: Int, offset: Int): List<LaunchLog> =
+        logsFlow.value
+            .sortedWith(compareByDescending<LaunchLog> { it.timestamp.time }.thenByDescending { it.id })
+            .drop(offset.coerceAtLeast(0))
+            .take(limit.coerceAtLeast(0))
+
+    override suspend fun getLogsByGameTypePaged(
+        gameType: GameType,
+        limit: Int,
+        offset: Int
+    ): List<LaunchLog> =
+        logsFlow.value
+            .filter { it.gameType == gameType }
+            .sortedWith(compareByDescending<LaunchLog> { it.timestamp.time }.thenByDescending { it.id })
+            .drop(offset.coerceAtLeast(0))
+            .take(limit.coerceAtLeast(0))
+
+    override fun observeTotalLogsCount(): Flow<Int> =
+        logsFlow.map { it.size }
+
+    override fun observeLogsCountByGameType(gameType: GameType): Flow<Int> =
+        logsFlow.map { list -> list.count { it.gameType == gameType } }
+
     override fun getRecentLogsByGameType(gameType: GameType, count: Int): Flow<List<LaunchLog>> =
         logsFlow.map { list ->
             list.filter { it.gameType == gameType }

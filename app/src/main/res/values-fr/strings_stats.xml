@@ -85,4 +85,8 @@
     <string name="stats_dice_sum_trend_title">Évolution des sommes</string>
     <string name="stats_dice_top_sets_title">Sets les plus joués</string>
     <string name="stats_dice_types_title">Types de dés lancés</string>
+
+    <!-- Paginated History -->
+    <string name="stats_history_count_fmt">%1$d / %2$d</string>
+    <string name="stats_history_load_more">Charger plus</string>
 </resources>

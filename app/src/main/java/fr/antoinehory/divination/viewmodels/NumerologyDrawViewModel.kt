@@ -224,6 +224,16 @@ class NumerologyDrawViewModel internal constructor(
         _uiState.update { it.copy(reduceMastersInCycles = enabled) }
     }
 
+    fun updatePendingQuestion(question: String) {
+        _uiState.update { state ->
+            if (state.phase is NumerologyDrawPhase.ChoosingMode) {
+                state.copy(pendingQuestionText = question)
+            } else {
+                state
+            }
+        }
+    }
+
     fun searchCities(query: String) {
         citySearchJob?.cancel()
         if (query.isBlank()) {
@@ -296,7 +306,8 @@ class NumerologyDrawViewModel internal constructor(
                             validationErrorRes = null,
                             phase = NumerologyDrawPhase.DrawingGuideNumber,
                             isAnimatingReveal = false,
-                            lastEntropySnapshot = null
+                            lastEntropySnapshot = null,
+                            activeReadingId = null
                         )
                     }
                     return
@@ -422,10 +433,12 @@ class NumerologyDrawViewModel internal constructor(
                 gameType = GameType.NUMEROLOGY,
                 result = NumerologyReadingCodec.formatLaunchLogResult(result)
             )
-            divinationReadingRepository.saveReading(
+            val savedId = divinationReadingRepository.saveReading(
                 reading = persistable,
-                seedHex = seedOutcome.snapshot.shortHashHex
+                seedHex = seedOutcome.snapshot.shortHashHex,
+                questionText = current.pendingQuestionText.trim()
             )
+            _uiState.update { it.copy(activeReadingId = savedId) }
         }
     }
 
@@ -460,7 +473,9 @@ class NumerologyDrawViewModel internal constructor(
                     validationErrorRes = null,
                     phase = NumerologyDrawPhase.ResultComplete(result = result, animateReveal = false),
                     isAnimatingReveal = false,
-                    lastEntropySnapshot = null
+                    lastEntropySnapshot = null,
+                    pendingQuestionText = entity.questionText,
+                    activeReadingId = entity.id
                 )
                 payload.primaryInput?.let { p ->
                     nextState = nextState.copy(
@@ -483,6 +498,13 @@ class NumerologyDrawViewModel internal constructor(
         }
     }
 
+    fun loadReadingById(readingId: Long) {
+        if (readingId <= 0L || _uiState.value.activeReadingId == readingId) return
+        viewModelScope.launch {
+            divinationReadingRepository.getReadingById(readingId)?.let(::openRecentReading)
+        }
+    }
+
     fun resetToModeSelection() {
         activeActionJob?.cancel()
         _uiState.update {
@@ -490,7 +512,9 @@ class NumerologyDrawViewModel internal constructor(
                 phase = NumerologyDrawPhase.ChoosingMode,
                 isAnimatingReveal = false,
                 validationErrorRes = null,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = "",
+                activeReadingId = null
             )
         }
     }
@@ -533,7 +557,8 @@ class NumerologyDrawViewModel internal constructor(
                     validationErrorRes = null,
                     phase = NumerologyDrawPhase.ResultComplete(result = result, animateReveal = true),
                     isAnimatingReveal = false,
-                    lastEntropySnapshot = entropySnapshot
+                    lastEntropySnapshot = entropySnapshot,
+                    activeReadingId = null
                 )
             }
 
@@ -541,10 +566,12 @@ class NumerologyDrawViewModel internal constructor(
                 gameType = GameType.NUMEROLOGY,
                 result = NumerologyReadingCodec.formatLaunchLogResult(result)
             )
-            divinationReadingRepository.saveReading(
+            val savedId = divinationReadingRepository.saveReading(
                 reading = persistable,
-                seedHex = entropySnapshot?.shortHashHex ?: "OFFLINE"
+                seedHex = entropySnapshot?.shortHashHex ?: "OFFLINE",
+                questionText = _uiState.value.pendingQuestionText.trim()
             )
+            _uiState.update { it.copy(activeReadingId = savedId) }
         }
     }
 

@@ -18,11 +18,17 @@ interface UserProfileDao {
     @Query("SELECT * FROM user_profiles ORDER BY isPrimary DESC, displayName ASC, id ASC")
     fun getAllProfiles(): Flow<List<UserProfileEntity>>
 
+    @Query("SELECT * FROM user_profiles ORDER BY isPrimary DESC, displayName ASC, id ASC")
+    suspend fun getAllProfilesOnce(): List<UserProfileEntity>
+
     @Query("SELECT * FROM user_profiles WHERE id = :id")
     suspend fun getProfileById(id: Long): UserProfileEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertProfile(profile: UserProfileEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertProfiles(profiles: List<UserProfileEntity>)
 
     @Update
     suspend fun updateProfile(profile: UserProfileEntity)

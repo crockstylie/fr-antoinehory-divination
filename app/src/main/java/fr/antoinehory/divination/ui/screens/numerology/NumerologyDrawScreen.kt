@@ -53,7 +53,10 @@ import fr.antoinehory.divination.domain.divination.numerology.NumerologyCodexPro
 import fr.antoinehory.divination.domain.divination.numerology.NumerologyMode
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
+import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
+import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.OracleIntentionGuidanceCard
+import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
 import fr.antoinehory.divination.ui.divination.astrology.AstroProfileSheet
 import fr.antoinehory.divination.ui.divination.codex.OracleLoreSheet
 import fr.antoinehory.divination.ui.divination.codex.OracleSymbolDetailDialog
@@ -85,12 +88,25 @@ fun NumerologyDrawScreen(
     onNavigateBack: () -> Unit,
     onNavigateToStats: (GameType) -> Unit,
     onNavigateToCodex: () -> Unit = {},
+    initialReadingId: Long = -1L,
+    onNavigateToJournal: (() -> Unit)? = null,
     interactionViewModel: InteractionDetectViewModel = hiltViewModel(),
-    numerologyViewModel: NumerologyDrawViewModel = hiltViewModel()
+    numerologyViewModel: NumerologyDrawViewModel = hiltViewModel(),
+    grimoireViewModel: GrimoireEntryViewModel = hiltViewModel()
 ) {
     val uiState by numerologyViewModel.uiState.collectAsStateWithLifecycle()
+    val grimoireState by grimoireViewModel.uiState.collectAsStateWithLifecycle()
     val interactionPrefs by interactionViewModel.interactionPreferences.collectAsStateWithLifecycle()
     val isShakeAvailable by interactionViewModel.isShakeAvailable.collectAsStateWithLifecycle()
+
+    LaunchedEffect(initialReadingId) {
+        if (initialReadingId > 0L) {
+            numerologyViewModel.loadReadingById(initialReadingId)
+        }
+    }
+    LaunchedEffect(uiState.activeReadingId) {
+        grimoireViewModel.bindReading(uiState.activeReadingId)
+    }
 
     var showProfileSheet by remember { mutableStateOf(false) }
     var showEntropyDialog by remember { mutableStateOf(false) }
@@ -302,6 +318,11 @@ fun NumerologyDrawScreen(
                                 guidanceKey = "NUM_SETUP_${uiState.selectedMode.id}"
                             )
 
+                            GrimoireQuestionInputCard(
+                                questionText = uiState.pendingQuestionText,
+                                onQuestionChange = numerologyViewModel::updatePendingQuestion
+                            )
+
                             uiState.validationErrorRes?.let { errorRes ->
                                 Surface(
                                     shape = RoundedCornerShape(12.dp),
@@ -340,7 +361,8 @@ fun NumerologyDrawScreen(
                             if (uiState.recentReadings.isNotEmpty()) {
                                 RecentNumerologyReadingsSection(
                                     readings = uiState.recentReadings,
-                                    onOpenReading = numerologyViewModel::openRecentReading
+                                    onOpenReading = numerologyViewModel::openRecentReading,
+                                    onViewAllInJournal = onNavigateToJournal
                                 )
                             }
                         }
@@ -400,6 +422,14 @@ fun NumerologyDrawScreen(
                                 entropySnapshot = uiState.lastEntropySnapshot,
                                 onEntropyBadgeClick = { showEntropyDialog = true },
                                 onInspectCodexEntry = { entryId -> inspectedEntryId = entryId }
+                            )
+
+                            ReadingGrimoireCard(
+                                entryState = grimoireState,
+                                onToggleFavorite = grimoireViewModel::toggleFavorite,
+                                onQuestionChange = grimoireViewModel::updateQuestion,
+                                onNoteChange = grimoireViewModel::updateNote,
+                                onSaveEdits = grimoireViewModel::saveNoteAndQuestion
                             )
 
                             Button(

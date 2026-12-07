@@ -148,6 +148,16 @@ class AstrologyDrawViewModel internal constructor(
         _uiState.update { it.copy(includeSecondaryPoints = enabled) }
     }
 
+    fun updatePendingQuestion(question: String) {
+        _uiState.update { state ->
+            if (state.phase is AstrologyDrawPhase.ChoosingMode) {
+                state.copy(pendingQuestionText = question)
+            } else {
+                state
+            }
+        }
+    }
+
     fun searchCities(query: String) {
         citySearchJob?.cancel()
         if (query.isBlank()) {
@@ -204,7 +214,8 @@ class AstrologyDrawViewModel internal constructor(
                 it.copy(
                     phase = AstrologyDrawPhase.RollingAstroDice,
                     isAnimatingReveal = false,
-                    lastEntropySnapshot = null
+                    lastEntropySnapshot = null,
+                    activeReadingId = null
                 )
             }
             return
@@ -251,7 +262,8 @@ class AstrologyDrawViewModel internal constructor(
                 it.copy(
                     phase = AstrologyDrawPhase.ChartComplete(result = result, animateReveal = true),
                     isAnimatingReveal = false,
-                    lastEntropySnapshot = null
+                    lastEntropySnapshot = null,
+                    activeReadingId = null
                 )
             }
 
@@ -259,10 +271,12 @@ class AstrologyDrawViewModel internal constructor(
                 gameType = GameType.ASTROLOGY,
                 result = formatAstroLaunchLogResult(result)
             )
-            divinationReadingRepository.saveReading(
+            val savedId = divinationReadingRepository.saveReading(
                 reading = persistable,
-                seedHex = "OFFLINE"
+                seedHex = "OFFLINE",
+                questionText = state.pendingQuestionText.trim()
             )
+            _uiState.update { it.copy(activeReadingId = savedId) }
         }
     }
 
@@ -323,10 +337,12 @@ class AstrologyDrawViewModel internal constructor(
                 gameType = GameType.ASTROLOGY,
                 result = formatAstroLaunchLogResult(result)
             )
-            divinationReadingRepository.saveReading(
+            val savedId = divinationReadingRepository.saveReading(
                 reading = persistable,
-                seedHex = seedOutcome.snapshot.shortHashHex
+                seedHex = seedOutcome.snapshot.shortHashHex,
+                questionText = current.pendingQuestionText.trim()
             )
+            _uiState.update { it.copy(activeReadingId = savedId) }
         }
     }
 
@@ -375,9 +391,18 @@ class AstrologyDrawViewModel internal constructor(
                     includeSecondaryPoints = payload.includeSecondaryPoints,
                     phase = AstrologyDrawPhase.ChartComplete(result = finalResult, animateReveal = false),
                     isAnimatingReveal = false,
-                    lastEntropySnapshot = null
+                    lastEntropySnapshot = null,
+                    pendingQuestionText = entity.questionText,
+                    activeReadingId = entity.id
                 )
             }
+        }
+    }
+
+    fun loadReadingById(readingId: Long) {
+        if (readingId <= 0L || _uiState.value.activeReadingId == readingId) return
+        viewModelScope.launch {
+            divinationReadingRepository.getReadingById(readingId)?.let(::openRecentReading)
         }
     }
 
@@ -387,7 +412,9 @@ class AstrologyDrawViewModel internal constructor(
             it.copy(
                 phase = AstrologyDrawPhase.ChoosingMode,
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = "",
+                activeReadingId = null
             )
         }
     }

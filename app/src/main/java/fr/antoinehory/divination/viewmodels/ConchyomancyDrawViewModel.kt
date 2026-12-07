@@ -143,6 +143,16 @@ class ConchyomancyDrawViewModel internal constructor(
         }
     }
 
+    fun updatePendingQuestion(question: String) {
+        _uiState.update { state ->
+            if (state.phase is ConchyomancyDrawPhase.ChoosingSpread) {
+                state.copy(pendingQuestionText = question)
+            } else {
+                state
+            }
+        }
+    }
+
     fun startConsultation() {
         val state = _uiState.value
         if (state.phase !is ConchyomancyDrawPhase.ChoosingSpread) return
@@ -157,7 +167,8 @@ class ConchyomancyDrawViewModel internal constructor(
                 availableShells = ShellSymbol.ALL_SHELLS,
                 drawnShells = emptyList(),
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                activeReadingId = null
             )
         }
     }
@@ -456,10 +467,12 @@ class ConchyomancyDrawViewModel internal constructor(
             gameType = GameType.CONCHYOMANCY,
             result = formatConchyLaunchLogResult(evaluation)
         )
-        divinationReadingRepository.saveReading(
+        val savedId = divinationReadingRepository.saveReading(
             reading = evaluation.reading,
-            seedHex = seedHex
+            seedHex = seedHex,
+            questionText = _uiState.value.pendingQuestionText.trim()
         )
+        _uiState.update { it.copy(activeReadingId = savedId) }
     }
 
     fun selectCowrieSlot(slotIndex: Int) {
@@ -629,8 +642,17 @@ class ConchyomancyDrawViewModel internal constructor(
                 firstOduPreview = null,
                 drawnShells = emptyList(),
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = entity.questionText,
+                activeReadingId = entity.id
             )
+        }
+    }
+
+    fun loadReadingById(readingId: Long) {
+        if (readingId <= 0L || _uiState.value.activeReadingId == readingId) return
+        viewModelScope.launch {
+            divinationReadingRepository.getReadingById(readingId)?.let(::openRecentReading)
         }
     }
 
@@ -677,7 +699,9 @@ class ConchyomancyDrawViewModel internal constructor(
                 availableShells = ShellSymbol.ALL_SHELLS,
                 drawnShells = emptyList(),
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = "",
+                activeReadingId = null
             )
         }
     }

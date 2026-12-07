@@ -85,4 +85,8 @@
     <string name="stats_dice_sum_trend_title">Recent Roll Sums</string>
     <string name="stats_dice_top_sets_title">Most Played Sets</string>
     <string name="stats_dice_types_title">Dice Types Rolled</string>
+
+    <!-- Paginated History -->
+    <string name="stats_history_count_fmt">%1$d / %2$d</string>
+    <string name="stats_history_load_more">Load more</string>
 </resources>

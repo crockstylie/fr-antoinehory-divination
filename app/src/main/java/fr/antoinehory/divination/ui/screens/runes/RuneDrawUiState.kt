@@ -33,5 +33,7 @@ data class RuneDrawUiState(
     val isAnimatingReveal: Boolean = false,
     val lastEntropySnapshot: EntropySnapshot? = null,
     val recentLogs: List<LaunchLog> = emptyList(),
-    val recentReadings: List<DivinationReadingEntity> = emptyList()
+    val recentReadings: List<DivinationReadingEntity> = emptyList(),
+    val pendingQuestionText: String = "",
+    val activeReadingId: Long? = null
 )

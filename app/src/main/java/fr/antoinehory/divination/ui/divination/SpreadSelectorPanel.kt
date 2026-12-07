@@ -71,7 +71,8 @@ fun <T : SpreadDefinition> SpreadSelectorPanel(
     @StringRes allowReversalsTitleRes: Int = R.string.runes_allow_reversals_title,
     @StringRes allowReversalsSubtitleRes: Int = R.string.runes_allow_reversals_subtitle,
     @StringRes startDrawButtonRes: Int = R.string.runes_start_draw_button,
-    extraOptionsContent: (@Composable ColumnScope.() -> Unit)? = null
+    extraOptionsContent: (@Composable ColumnScope.() -> Unit)? = null,
+    preStartContent: (@Composable ColumnScope.() -> Unit)? = null
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -201,6 +202,8 @@ fun <T : SpreadDefinition> SpreadSelectorPanel(
                 )
             }
         }
+
+        preStartContent?.invoke(this)
 
         Spacer(modifier = Modifier.height(4.dp))
 

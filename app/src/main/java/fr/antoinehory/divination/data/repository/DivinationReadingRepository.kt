@@ -14,7 +14,10 @@ interface DivinationReadingRepository {
 
     suspend fun <T : OracleSymbol> saveReading(
         reading: DivinationReading<T>,
-        seedHex: String
+        seedHex: String,
+        questionText: String = "",
+        personalNote: String = "",
+        isFavorite: Boolean = false
     ): Long
 
     fun getRecentReadings(system: DivinationSystem, limit: Int): Flow<List<DivinationReadingEntity>>
@@ -23,7 +26,29 @@ interface DivinationReadingRepository {
 
     fun getAllReadingsAllSystems(): Flow<List<DivinationReadingEntity>>
 
+    suspend fun getReadingsPaged(
+        system: DivinationSystem? = null,
+        favoritesOnly: Boolean = false,
+        query: String = "",
+        limit: Int,
+        offset: Int
+    ): List<DivinationReadingEntity>
+
+    fun observeReadingsCount(
+        system: DivinationSystem? = null,
+        favoritesOnly: Boolean = false,
+        query: String = ""
+    ): Flow<Int>
+
     suspend fun getReadingById(id: Long): DivinationReadingEntity?
+
+    fun observeReadingById(id: Long): Flow<DivinationReadingEntity?>
+
+    suspend fun updateQuestionAndNote(id: Long, questionText: String, personalNote: String)
+
+    suspend fun updateFavorite(id: Long, isFavorite: Boolean)
+
+    suspend fun deleteReadingById(id: Long)
 
     suspend fun deleteReadingsBySystem(system: DivinationSystem)
 

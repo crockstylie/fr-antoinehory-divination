@@ -119,4 +119,27 @@ class RuneDrawViewModelTest {
             replayed.reading.drawnSymbols.map { it.symbol }
         )
     }
+
+    @Test
+    fun pendingQuestionIsSavedWithReadingAndLoadReadingByIdReplaysIt() = runTest {
+        val launchRepo = FakeLaunchLogRepository()
+        val readingRepo = FakeDivinationReadingRepository()
+        val vm = createViewModel(launchRepo, readingRepo, seed = 99)
+
+        vm.selectSpread(RuneSpreadType.DAILY_ONE)
+        vm.updatePendingQuestion("  Focus for today  ")
+        vm.startDraw()
+        vm.drawNextAvailableStone(EntropyTrigger(triggeredByShake = true))
+
+        val savedId = vm.uiState.value.activeReadingId
+        assertNotNull(savedId)
+        assertEquals("Focus for today", readingRepo.getReadingById(savedId!!)?.questionText)
+
+        val replayVm = createViewModel(launchRepo, readingRepo, seed = 100)
+        replayVm.loadReadingById(savedId)
+        val replayed = replayVm.uiState.value.phase as? RuneDrawPhase.ReadingComplete
+        assertNotNull(replayed)
+        assertEquals(savedId, replayVm.uiState.value.activeReadingId)
+        assertEquals(RuneSpreadType.DAILY_ONE, replayed!!.reading.spread)
+    }
 }

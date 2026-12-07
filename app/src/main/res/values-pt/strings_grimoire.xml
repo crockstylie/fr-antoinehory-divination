@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Grimório Pessoal -->
+    <string name="grimoire_question_title">Pergunta / Intenção (Opcional)</string>
+    <string name="grimoire_question_hint">Formule a pergunta ou foco para guardar com esta leitura…</string>
+    <string name="grimoire_question_clear_desc">Limpar pergunta</string>
+    <string name="grimoire_entry_title">Grimório Pessoal</string>
+    <string name="grimoire_favorite_toggle_desc">Alternar leitura favorita</string>
+    <string name="grimoire_favorite_badge">Favorita</string>
+    <string name="grimoire_note_label">Reflexões e Notas Pessoais</string>
+    <string name="grimoire_note_hint">Registe impressões, sincronicidades ou observações futuras…</string>
+    <string name="grimoire_save_button">Guardar notas</string>
+    <string name="grimoire_saved_badge">Guardado no Grimório</string>
+
+    <!-- Diário Unificado de Leituras -->
+    <string name="journal_screen_title">Diário dos Oráculos</string>
+    <string name="journal_open_desc">Abrir Diário dos Oráculos</string>
+    <string name="journal_search_placeholder">Pesquisar pergunta, notas, tiragem ou semente…</string>
+    <string name="journal_filter_all">Todos</string>
+    <string name="journal_filter_favorites">Favoritas</string>
+    <string name="journal_count_fmt">%1$d / %2$d leituras</string>
+    <string name="journal_empty_title">O seu Grimório está vazio</string>
+    <string name="journal_empty_message">As leituras concluídas e notas guardadas aparecerão aqui para consulta offline.</string>
+    <string name="journal_open_reading_cta">Abrir leitura</string>
+    <string name="journal_delete_desc">Eliminar leitura</string>
+    <string name="journal_delete_dialog_title">Eliminar leitura?</string>
+    <string name="journal_delete_dialog_message">Isto remove a leitura e as suas notas pessoais do seu diário local.</string>
+    <string name="journal_delete_confirm">Eliminar</string>
+    <string name="journal_load_more">Carregar mais</string>
+    <string name="journal_view_all_link">Ver todo o diário</string>
+    <string name="journal_question_prefix_fmt">P: %1$s</string>
+
+    <!-- Cópia de Segurança e Restauro Offline -->
+    <string name="settings_section_backup">Cópia de Segurança Offline</string>
+    <string name="settings_backup_desc">Exporte ou restaure as suas leituras, notas do grimório, histórico, conjuntos de dados, perfis natais e preferências num ficheiro JSON local.</string>
+    <string name="settings_backup_export_button">Exportar cópia JSON</string>
+    <string name="settings_backup_import_button">Restaurar de JSON</string>
+    <string name="settings_backup_working">A processar cópia local…</string>
+    <string name="settings_backup_export_success">Cópia exportada (%1$d leituras, %2$d registos).</string>
+    <string name="settings_backup_export_error">Não foi possível escrever o ficheiro de cópia.</string>
+    <string name="settings_backup_import_invalid">O ficheiro selecionado não é uma cópia JSON válida do Oraknium.</string>
+    <string name="settings_backup_import_unsupported_version">Esta cópia foi criada com uma versão de esquema mais recente (%1$d).</string>
+    <string name="settings_backup_import_dialog_title">Restaurar cópia do Oraknium</string>
+    <string name="settings_backup_import_dialog_summary_fmt">O arquivo contém %1$d leituras, %2$d registos, %3$d conjuntos de dados e %4$d perfis natais.</string>
+    <string name="settings_backup_import_mode_label">Estratégia de restauro:</string>
+    <string name="settings_backup_mode_merge">Fundir com os dados atuais</string>
+    <string name="settings_backup_mode_merge_desc">Mantém os registos existentes e adiciona itens não duplicados do arquivo.</string>
+    <string name="settings_backup_mode_replace">Substituir todos os dados locais</string>
+    <string name="settings_backup_mode_replace_desc">Limpa o histórico, leituras, conjuntos personalizados e perfis atuais antes de restaurar.</string>
+    <string name="settings_backup_import_confirm">Restaurar agora</string>
+    <string name="settings_backup_import_success_fmt">Restaurado: %1$d leituras, %2$d registos, %3$d conjuntos e %4$d perfis.</string>
+</resources>

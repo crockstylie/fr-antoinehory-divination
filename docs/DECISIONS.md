@@ -227,6 +227,18 @@
   3. **Canvas dédiés, Codex 16 fiches (`UX-3`) & Analytics (`UX-4`)** : `NumerologyMandalaCanvas` (mandala sacré à 9 sommets animés), `InclusionGridCard` (carré `3×3` interactif avec codes couleur *Manquant / Équilibré / Excès* et flèches actives), `NumerologyNumberBadgeCanvas` dans `OracleCodexScreen`/`OracleSymbolDetailDialog`/`ZoomableOracleAssetDialog` (9 Nombres + 3 Maîtres Nombres + 4 Dettes Karmiques dans `NumerologyCodexProvider`), `strings_numerology.xml` dans les 5 locales et graphiques dédiés (*Radar & Histogramme Grille d'Inclusion 1–9*, *Courbe 12 mois Année Personnelle*, *Top Nombres Clés*, *Modes*) dans `ComputeAdvancedStatsUseCase` & `GameStatsScreen`.
 - **Conséquences** : Clôture de la Phase F (tous les arts divinatoires D1→D9 livrés hors-ligne sans dette Room), couverture JVM complète (`NumerologyDomainTest`, `NumerologyDrawViewModelTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `ManagementAndStatsViewModelsTest`), 0 erreur `lintDebug` et build R8 Release validé.
 
+---
+
+## ADR-028 : Scalabilité Stats/Pagination, Journal Unifié, Grimoire Personnel (Room v6) & Sauvegarde Locale JSON (`Lot R1`)
+- **Date** : 2026-12-07
+- **Contexte** : Préparer l'application à plusieurs milliers de tirages sans jank UI ni plafond de rétention, offrir un explorateur complet des consultations rejouables, permettre d'associer question, notes et favoris à chaque lecture, et garantir la portabilité locale des données 100 % hors-ligne via JSON.
+- **Décision** :
+  1. **Calculs Stats Off-Main-Thread & Pagination SQLite `LIMIT / OFFSET` (`R1.1`)** : exécution de `ComputeGameStatsUseCase` et `ComputeAdvancedStatsUseCase` sur `dispatchers.default` dans `GameStatsViewModel`, et remplacement de l'historique tronqué par une pagination incrémentielle SQLite (`LaunchLogDao.getLogsPaged` / `getLogsByGameTypePaged` + `observeTotalLogsCount` / `observeLogsCountByGameType`) dans `FullGameHistoryList`.
+  2. **Journal Unifié Paginé & Rejouabilité Complète (`R1.2`)** : ajout d'`OracleJournalViewModel` et `OracleJournalScreen` (accessible depuis l'en-tête de `MenuScreen` et les tiroirs récents) s'appuyant sur `DivinationReadingDao.getReadingsPaged` et `observeReadingsCount` (filtres par `DivinationSystem`, favoris, recherche plein texte). Navigation de relecture unifiée via l'argument optionnel `?readingId={readingId}` sur les 10 routes divinatoires et `loadReadingById(readingId)` sur chacun des 10 ViewModels.
+  3. **Grimoire Personnel via `MIGRATION_5_6` non-destructive (`R1.3`)** : passage d'`AppDatabase` en `version = 6` (`schema 6.json`) ajoutant `questionText`, `personalNote` et `isFavorite` sur `divination_readings`, piloté par `GrimoireEntryViewModel` et `GrimoireComponents` (`GrimoireQuestionInputCard` en préparation, `ReadingGrimoireCard` en résultat/relecture) sans modifier le comportement des 4 mini-jeux ni des modes Tap/Shake.
+  4. **Sauvegarde & Restauration Locale JSON via SAF + Codec Pur Kotlin (`R1.4`)** : création d'`OrakniumBackupCodec` (sérialiseur et parseur JSON récursif-descendant pur Kotlin, zéro réflexion, R8-safe, schéma `schemaVersion = 1`) et `LocalBackupRepositoryImpl` (`AppDatabase.withTransaction`, stratégies `MERGE` dédupliquée et `REPLACE` atomique), exposés dans `SettingsScreen` via Storage Access Framework (`CreateDocument` / `OpenDocument`) avec zéro permission stockage.
+- **Conséquences** : Application scalable sans blocage UI, 100 % des lectures consultables/annotables/rejouables hors-ligne, archive JSON portable validée par `OrakniumBackupCodecTest`, `OracleJournalViewModelTest`, `GrimoireEntryViewModelTest`, `RuneDrawViewModelTest`, `ManagementAndStatsViewModelsTest`, 0 erreur `lintDebug` et build R8 Release validé.
+
 
 
 

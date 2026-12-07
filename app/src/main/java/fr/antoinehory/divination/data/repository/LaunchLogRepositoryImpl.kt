@@ -54,6 +54,30 @@ class LaunchLogRepositoryImpl @Inject constructor(
         return launchLogDao.getLogsByGameType(gameType)
     }
 
+    override suspend fun getLogsPaged(limit: Int, offset: Int): List<LaunchLog> {
+        return launchLogDao.getLogsPaged(limit = limit, offset = offset)
+    }
+
+    override suspend fun getLogsByGameTypePaged(
+        gameType: GameType,
+        limit: Int,
+        offset: Int
+    ): List<LaunchLog> {
+        return launchLogDao.getLogsByGameTypePaged(
+            gameType = gameType,
+            limit = limit,
+            offset = offset
+        )
+    }
+
+    override fun observeTotalLogsCount(): Flow<Int> {
+        return launchLogDao.observeTotalLogsCount()
+    }
+
+    override fun observeLogsCountByGameType(gameType: GameType): Flow<Int> {
+        return launchLogDao.observeLogsCountByGameType(gameType)
+    }
+
     /**
      * Retrieves a specified number of recent launch logs for a specific [GameType]
      * from the database via the [LaunchLogDao].

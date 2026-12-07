@@ -137,6 +137,16 @@ class KauCimDrawViewModel internal constructor(
         }
     }
 
+    fun updatePendingQuestion(question: String) {
+        _uiState.update { state ->
+            if (state.phase is KauCimDrawPhase.ChoosingSpread) {
+                state.copy(pendingQuestionText = question)
+            } else {
+                state
+            }
+        }
+    }
+
     fun startConsultation() {
         val state = _uiState.value
         if (state.phase !is KauCimDrawPhase.ChoosingSpread) return
@@ -152,7 +162,8 @@ class KauCimDrawViewModel internal constructor(
                 lastJiaobeiOutcome = null,
                 consecutiveShengCount = 0,
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                activeReadingId = null
             )
         }
     }
@@ -374,8 +385,17 @@ class KauCimDrawViewModel internal constructor(
                     animateReveal = false
                 ),
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = entity.questionText,
+                activeReadingId = entity.id
             )
+        }
+    }
+
+    fun loadReadingById(readingId: Long) {
+        if (readingId <= 0L || _uiState.value.activeReadingId == readingId) return
+        viewModelScope.launch {
+            divinationReadingRepository.getReadingById(readingId)?.let(::openRecentReading)
         }
     }
 
@@ -392,7 +412,9 @@ class KauCimDrawViewModel internal constructor(
                 consecutiveShengCount = 0,
                 phase = KauCimDrawPhase.ChoosingSpread,
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = "",
+                activeReadingId = null
             )
         }
     }
@@ -433,9 +455,11 @@ class KauCimDrawViewModel internal constructor(
             gameType = GameType.KAU_CIM,
             result = formatKauCimLaunchLogResult(evaluation)
         )
-        divinationReadingRepository.saveReading(
+        val savedId = divinationReadingRepository.saveReading(
             reading = evaluation.reading,
-            seedHex = entropySnapshot.shortHashHex
+            seedHex = entropySnapshot.shortHashHex,
+            questionText = _uiState.value.pendingQuestionText.trim()
         )
+        _uiState.update { it.copy(activeReadingId = savedId) }
     }
 }

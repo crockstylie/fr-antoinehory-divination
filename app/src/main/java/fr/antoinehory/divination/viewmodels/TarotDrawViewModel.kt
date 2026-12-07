@@ -142,6 +142,16 @@ class TarotDrawViewModel internal constructor(
         }
     }
 
+    fun updatePendingQuestion(question: String) {
+        _uiState.update { state ->
+            if (state.phase is TarotDrawPhase.ChoosingSpread) {
+                state.copy(pendingQuestionText = question)
+            } else {
+                state
+            }
+        }
+    }
+
     fun startDraw() {
         _uiState.update { state ->
             state.copy(
@@ -150,7 +160,8 @@ class TarotDrawViewModel internal constructor(
                 drawnCards = emptyList(),
                 drawnDeckIndices = emptySet(),
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                activeReadingId = null
             )
         }
     }
@@ -249,10 +260,12 @@ class TarotDrawViewModel internal constructor(
                         drawn = finalDrawn.map { it.symbol to it.isReversed }
                     )
                 )
-                divinationReadingRepository.saveReading(
+                val savedId = divinationReadingRepository.saveReading(
                     reading = evaluation.reading,
-                    seedHex = seedOutcome.snapshot.shortHashHex
+                    seedHex = seedOutcome.snapshot.shortHashHex,
+                    questionText = state.pendingQuestionText.trim()
                 )
+                _uiState.update { it.copy(activeReadingId = savedId) }
             }
         }
     }
@@ -331,8 +344,17 @@ class TarotDrawViewModel internal constructor(
                     selectedSlotIndex = 0
                 ),
                 drawnCards = drawnCards,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = entity.questionText,
+                activeReadingId = entity.id
             )
+        }
+    }
+
+    fun loadReadingById(readingId: Long) {
+        if (readingId <= 0L || _uiState.value.activeReadingId == readingId) return
+        viewModelScope.launch {
+            divinationReadingRepository.getReadingById(readingId)?.let(::openRecentReading)
         }
     }
 
@@ -344,7 +366,9 @@ class TarotDrawViewModel internal constructor(
                 drawnCards = emptyList(),
                 drawnDeckIndices = emptySet(),
                 isAnimatingReveal = false,
-                lastEntropySnapshot = null
+                lastEntropySnapshot = null,
+                pendingQuestionText = "",
+                activeReadingId = null
             )
         }
     }

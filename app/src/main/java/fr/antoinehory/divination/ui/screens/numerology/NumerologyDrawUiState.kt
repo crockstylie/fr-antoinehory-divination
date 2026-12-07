@@ -39,5 +39,7 @@ data class NumerologyDrawUiState(
     @param:StringRes val validationErrorRes: Int? = null,
     val phase: NumerologyDrawPhase = NumerologyDrawPhase.ChoosingMode,
     val isAnimatingReveal: Boolean = false,
-    val lastEntropySnapshot: EntropySnapshot? = null
+    val lastEntropySnapshot: EntropySnapshot? = null,
+    val pendingQuestionText: String = "",
+    val activeReadingId: Long? = null
 )

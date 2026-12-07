@@ -29,7 +29,9 @@ data class AstrologyDrawUiState(
     val recentReadings: List<DivinationReadingEntity> = emptyList(),
     val phase: AstrologyDrawPhase = AstrologyDrawPhase.ChoosingMode,
     val isAnimatingReveal: Boolean = false,
-    val lastEntropySnapshot: EntropySnapshot? = null
+    val lastEntropySnapshot: EntropySnapshot? = null,
+    val pendingQuestionText: String = "",
+    val activeReadingId: Long? = null
 ) {
     val selectedPrimaryProfile: UserProfileEntity?
         get() = profiles.firstOrNull { it.id == selectedPrimaryProfileId }

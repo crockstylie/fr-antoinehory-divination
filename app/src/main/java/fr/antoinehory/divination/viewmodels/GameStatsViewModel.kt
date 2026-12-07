@@ -10,6 +10,7 @@ import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.displayNameResourceId
 import fr.antoinehory.divination.data.repository.DivinationReadingRepository
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
+import fr.antoinehory.divination.di.AppDispatchers
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalAuguryGrade
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalDeity
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalFace
@@ -81,12 +82,14 @@ import fr.antoinehory.divination.ui.divination.tarot.localizedName
 import fr.antoinehory.divination.ui.divination.tarot.titleRes
 import fr.antoinehory.divination.ui.divination.yijing.nameRes as yiJingNameRes
 import fr.antoinehory.divination.ui.divination.yijing.titleRes as yiJingTitleRes
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.ZoneId
 import javax.inject.Inject
 
@@ -134,8 +137,34 @@ class GameStatsViewModel internal constructor(
     private val computeAdvancedStatsUseCase: ComputeAdvancedStatsUseCase,
     savedStateHandle: SavedStateHandle,
     private val nowProvider: () -> Long,
-    private val zoneId: ZoneId
+    private val zoneId: ZoneId,
+    private val dispatchers: AppDispatchers
 ) : ViewModel() {
+
+    internal constructor(
+        stringProvider: StringProvider,
+        launchLogRepository: LaunchLogRepository,
+        divinationReadingRepository: DivinationReadingRepository,
+        computeGameStatsUseCase: ComputeGameStatsUseCase,
+        computeAdvancedStatsUseCase: ComputeAdvancedStatsUseCase,
+        savedStateHandle: SavedStateHandle,
+        nowProvider: () -> Long = { System.currentTimeMillis() },
+        zoneId: ZoneId = ZoneId.systemDefault()
+    ) : this(
+        stringProvider = stringProvider,
+        launchLogRepository = launchLogRepository,
+        divinationReadingRepository = divinationReadingRepository,
+        computeGameStatsUseCase = computeGameStatsUseCase,
+        computeAdvancedStatsUseCase = computeAdvancedStatsUseCase,
+        savedStateHandle = savedStateHandle,
+        nowProvider = nowProvider,
+        zoneId = zoneId,
+        dispatchers = AppDispatchers(
+            io = Dispatchers.Main.immediate,
+            default = Dispatchers.Main.immediate,
+            main = Dispatchers.Main.immediate
+        )
+    )
 
     @Inject
     constructor(
@@ -144,7 +173,8 @@ class GameStatsViewModel internal constructor(
         divinationReadingRepository: DivinationReadingRepository,
         computeGameStatsUseCase: ComputeGameStatsUseCase,
         computeAdvancedStatsUseCase: ComputeAdvancedStatsUseCase,
-        savedStateHandle: SavedStateHandle
+        savedStateHandle: SavedStateHandle,
+        dispatchers: AppDispatchers
     ) : this(
         stringProvider = stringProvider,
         launchLogRepository = launchLogRepository,
@@ -153,7 +183,8 @@ class GameStatsViewModel internal constructor(
         computeAdvancedStatsUseCase = computeAdvancedStatsUseCase,
         savedStateHandle = savedStateHandle,
         nowProvider = { System.currentTimeMillis() },
-        zoneId = ZoneId.systemDefault()
+        zoneId = ZoneId.systemDefault(),
+        dispatchers = dispatchers
     )
 
     private val specificGameType: GameType? = savedStateHandle
@@ -172,15 +203,74 @@ class GameStatsViewModel internal constructor(
     private val _fullHistoryLogs = MutableStateFlow<List<LaunchLog>>(emptyList())
     val fullHistoryLogs: StateFlow<List<LaunchLog>> = _fullHistoryLogs.asStateFlow()
 
+    private val _historyTotalCount = MutableStateFlow(0)
+    val historyTotalCount: StateFlow<Int> = _historyTotalCount.asStateFlow()
+
+    private val _hasMoreHistory = MutableStateFlow(false)
+    val hasMoreHistory: StateFlow<Boolean> = _hasMoreHistory.asStateFlow()
+
+    private val _isLoadingMoreHistory = MutableStateFlow(false)
+    val isLoadingMoreHistory: StateFlow<Boolean> = _isLoadingMoreHistory.asStateFlow()
+
     private val _advancedStats = MutableStateFlow<AdvancedStatsSummary?>(null)
     val advancedStats: StateFlow<AdvancedStatsSummary?> = _advancedStats.asStateFlow()
 
     init {
         loadStats()
+        observePaginatedHistory()
     }
 
     fun selectTimeFilter(filter: StatsTimeFilter) {
         _timeFilter.value = filter
+    }
+
+    fun loadNextHistoryPage() {
+        val gameType = specificGameType ?: return
+        if (_isLoadingMoreHistory.value || !_hasMoreHistory.value) return
+        val offset = _fullHistoryLogs.value.size
+        viewModelScope.launch {
+            _isLoadingMoreHistory.value = true
+            try {
+                val nextPage = withContext(dispatchers.io) {
+                    launchLogRepository.getLogsByGameTypePaged(
+                        gameType = gameType,
+                        limit = HISTORY_PAGE_SIZE,
+                        offset = offset
+                    )
+                }
+                val existingIds = _fullHistoryLogs.value.asSequence().map { it.id }.toHashSet()
+                val merged = _fullHistoryLogs.value + nextPage.filter { it.id !in existingIds }
+                _fullHistoryLogs.value = merged
+                _hasMoreHistory.value = merged.size < _historyTotalCount.value && nextPage.isNotEmpty()
+            } finally {
+                _isLoadingMoreHistory.value = false
+            }
+        }
+    }
+
+    private fun observePaginatedHistory() {
+        val gameType = specificGameType ?: return
+        viewModelScope.launch {
+            launchLogRepository.observeLogsCountByGameType(gameType).collectLatest { total ->
+                _historyTotalCount.value = total
+                if (total <= 0) {
+                    _fullHistoryLogs.value = emptyList()
+                    _hasMoreHistory.value = false
+                    return@collectLatest
+                }
+                val currentLoadedTarget = maxOf(HISTORY_PAGE_SIZE, _fullHistoryLogs.value.size)
+                    .coerceAtMost(total)
+                val firstSlice = withContext(dispatchers.io) {
+                    launchLogRepository.getLogsByGameTypePaged(
+                        gameType = gameType,
+                        limit = currentLoadedTarget,
+                        offset = 0
+                    )
+                }
+                _fullHistoryLogs.value = firstSlice
+                _hasMoreHistory.value = firstSlice.size < total
+            }
+        }
     }
 
     private fun loadStats() {
@@ -202,60 +292,66 @@ class GameStatsViewModel internal constructor(
             ) { allLogs, allReadings, activeFilter ->
                 Triple(allLogs, allReadings, activeFilter)
             }.collectLatest { (allLogs, allReadings, activeFilter) ->
-                val nowMillis = nowProvider()
-                val cutoffMillis = activeFilter.daysWindow?.let { days ->
-                    nowMillis - (days * MILLIS_PER_DAY)
-                }
-                val filteredLogs = if (cutoffMillis != null) {
-                    allLogs.filter { it.timestamp.time >= cutoffMillis }
-                } else {
-                    allLogs
-                }
+                val computedPayload = withContext(dispatchers.default) {
+                    val nowMillis = nowProvider()
+                    val cutoffMillis = activeFilter.daysWindow?.let { days ->
+                        nowMillis - (days * MILLIS_PER_DAY)
+                    }
+                    val filteredLogs = if (cutoffMillis != null) {
+                        allLogs.filter { it.timestamp.time >= cutoffMillis }
+                    } else {
+                        allLogs
+                    }
 
-                val computed = computeGameStatsUseCase(
-                    allLogs = filteredLogs,
-                    specificGameType = specificGameType,
-                    unknownDiceSetLabel = unknownSetLabel
-                )
+                    val computed = computeGameStatsUseCase(
+                        allLogs = filteredLogs,
+                        specificGameType = specificGameType,
+                        unknownDiceSetLabel = unknownSetLabel
+                    )
 
-                val localizedStatItems = computed.statEntries
-                    .map { entry ->
-                        StatItem(
-                            gameType = entry.gameType,
-                            resultKey = entry.resultKey,
-                            displayResult = getDisplayStringForResult(entry.gameType, entry.resultKey),
-                            count = entry.count,
-                            percentage = entry.percentage
+                    val localizedStatItems = computed.statEntries
+                        .map { entry ->
+                            StatItem(
+                                gameType = entry.gameType,
+                                resultKey = entry.resultKey,
+                                displayResult = getDisplayStringForResult(entry.gameType, entry.resultKey),
+                                count = entry.count,
+                                percentage = entry.percentage
+                            )
+                        }
+                        .sortedWith(compareBy({ it.gameType.name }, { -it.count }, { it.displayResult }))
+
+                    val statsData = GameStatsData(
+                        title = screenTitle,
+                        totalPlays = computed.totalPlays,
+                        statItems = localizedStatItems
+                    )
+
+                    val shares = computed.globalShares.map { share ->
+                        GameGlobalShareEntry(
+                            gameType = share.gameType,
+                            gameDisplayName = stringProvider.getString(share.gameType.displayNameResourceId),
+                            totalPlaysForGame = share.totalPlaysForGame,
+                            sharePercentage = share.sharePercentage
                         )
                     }
-                    .sortedWith(compareBy({ it.gameType.name }, { -it.count }, { it.displayResult }))
 
-                _statsData.value = GameStatsData(
-                    title = screenTitle,
-                    totalPlays = computed.totalPlays,
-                    statItems = localizedStatItems
-                )
-
-                _globalGameSharesData.value = computed.globalShares.map { share ->
-                    GameGlobalShareEntry(
-                        gameType = share.gameType,
-                        gameDisplayName = stringProvider.getString(share.gameType.displayNameResourceId),
-                        totalPlaysForGame = share.totalPlaysForGame,
-                        sharePercentage = share.sharePercentage
+                    val rawAdvanced = computeAdvancedStatsUseCase(
+                        allLogs = allLogs,
+                        allReadings = allReadings,
+                        timeFilter = activeFilter,
+                        unknownDiceSetLabel = unknownSetLabel,
+                        nowMillis = nowMillis,
+                        zoneId = zoneId
                     )
+                    val localizedAdvanced = localizeAdvancedStats(rawAdvanced)
+
+                    Triple(statsData, shares, localizedAdvanced)
                 }
 
-                _fullHistoryLogs.value = computed.fullHistoryLogs
-
-                val rawAdvanced = computeAdvancedStatsUseCase(
-                    allLogs = allLogs,
-                    allReadings = allReadings,
-                    timeFilter = activeFilter,
-                    unknownDiceSetLabel = unknownSetLabel,
-                    nowMillis = nowMillis,
-                    zoneId = zoneId
-                )
-                _advancedStats.value = localizeAdvancedStats(rawAdvanced)
+                _statsData.value = computedPayload.first
+                _globalGameSharesData.value = computedPayload.second
+                _advancedStats.value = computedPayload.third
             }
         }
     }
@@ -782,5 +878,6 @@ class GameStatsViewModel internal constructor(
 
     companion object {
         private const val MILLIS_PER_DAY = 86_400_000L
+        const val HISTORY_PAGE_SIZE = 50
     }
 }

@@ -5,6 +5,10 @@ import fr.antoinehory.divination.data.database.entity.DrawnItemRecord
 import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.domain.divination.charms.CharmElement
+import fr.antoinehory.divination.domain.divination.charms.CharmMatZone
+import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
+import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
@@ -477,5 +481,108 @@ class ComputeAdvancedStatsUseCaseTest {
         val globalElAxes = requireNotNull(summary.globalStats.elementRadar?.axes?.associateBy { it.key })
         // SUN_TIGER_EYE (3x1 + 1) + LIFE_CARNELIAN (3x1) = 7 FIRE
         assertEquals(7f, requireNotNull(globalElAxes[RuneElement.FIRE.name]?.value), 0.01f)
+    }
+
+    @Test
+    fun charmCastingStats_computesWeightedElementsZonesFaceRatioAndCastingPole() {
+        val spatialReading = DivinationReadingEntity(
+            id = 50L,
+            systemType = DivinationSystem.CHARM_CASTING.name,
+            spreadId = CharmSpreadType.SELF_CONCENTRIC.id,
+            allowReversals = true,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                listOf(
+                    DrawnItemRecord(
+                        symbolId = CharmSymbol.SIGNIFIER_RING.id,
+                        slotIndex = 0,
+                        isReversed = false,
+                        x = 0.05f,
+                        y = 0.05f,
+                        zone = CharmMatZone.SELF_HEART.name,
+                        angleDeg = 0f,
+                        layerIndex = 0
+                    ),
+                    DrawnItemRecord(
+                        symbolId = CharmSymbol.KEY.id,
+                        slotIndex = 1,
+                        isReversed = false,
+                        x = 0.15f,
+                        y = 0.10f,
+                        zone = CharmMatZone.SELF_HEART.name,
+                        angleDeg = 45f,
+                        layerIndex = 1
+                    ),
+                    DrawnItemRecord(
+                        symbolId = CharmSymbol.SCISSORS.id,
+                        slotIndex = 2,
+                        isReversed = true,
+                        x = 0.55f,
+                        y = 0.00f,
+                        zone = CharmMatZone.SELF_ACTIVE.name,
+                        angleDeg = 90f,
+                        layerIndex = 2
+                    )
+                )
+            ),
+            dominantGroup = CharmElement.AIR.name,
+            fluidityLevel = FluidityLevel.BALANCED.name,
+            seedHex = "CHRM01",
+            timestamp = dateAt(1)
+        )
+        val bagReading = DivinationReadingEntity(
+            id = 51L,
+            systemType = DivinationSystem.CHARM_CASTING.name,
+            spreadId = CharmSpreadType.BAG_THREE.id,
+            allowReversals = true,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                listOf(
+                    DrawnItemRecord(CharmSymbol.KEY.id, 0, isReversed = false),
+                    DrawnItemRecord(CharmSymbol.ANCHOR.id, 1, isReversed = false),
+                    DrawnItemRecord(CharmSymbol.HEART.id, 2, isReversed = true)
+                )
+            ),
+            dominantGroup = CharmElement.AIR.name,
+            fluidityLevel = FluidityLevel.FLOWING.name,
+            seedHex = "CHRM02",
+            timestamp = dateAt(0)
+        )
+
+        val summary = useCase(
+            allLogs = listOf(
+                LaunchLog(50, GameType.CHARM_CASTING, "${CharmSpreadType.SELF_CONCENTRIC.id}:SIGNIFIER_RING+,KEY+,SCISSORS-", dateAt(1)),
+                LaunchLog(51, GameType.CHARM_CASTING, "${CharmSpreadType.BAG_THREE.id}:KEY+,ANCHOR+,HEART-", dateAt(0))
+            ),
+            allReadings = listOf(spatialReading, bagReading),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+
+        val charms = requireNotNull(summary.charmCastingStats)
+        // 4 face-up (SIGNIFIER_RING, KEY x2, ANCHOR), 2 face-down (SCISSORS, HEART)
+        val faceBar = requireNotNull(charms.faceOrientationBar)
+        assertEquals(4, faceBar.segments.first { it.key == "FACE_UP" }.count)
+        assertEquals(2, faceBar.segments.first { it.key == "FACE_DOWN" }.count)
+
+        val zonesByKey = charms.zoneBar.associateBy { it.key }
+        assertEquals(2, zonesByKey[CharmMatZone.SELF_HEART.name]?.count)
+        assertEquals(1, zonesByKey[CharmMatZone.SELF_ACTIVE.name]?.count)
+
+        // SIGNIFIER_RING excluded from top charms because non-signifier charms exist
+        assertEquals(CharmSymbol.KEY.id, charms.topCharmsBar.first().key)
+        assertEquals(2, charms.topCharmsBar.first().count)
+        assertEquals(2, charms.spreadFormatBar.size)
+
+        val poleAxes = summary.globalStats.hubPoleRadar.axes.associateBy { it.key }
+        assertEquals(2f, poleAxes["CASTING"]?.value)
+        assertEquals(2, summary.globalStats.categoryMixBar.segments.first { it.key == "DIVINATION" }.count)
+
+        // Global element radar: AIR = KEY(3) + SCISSORS(2) + KEY(1) = 6; FIRE = SIGNIFIER_RING(3); EARTH = ANCHOR(1); WATER = HEART(1)
+        val globalElAxes = requireNotNull(summary.globalStats.elementRadar?.axes?.associateBy { it.key })
+        assertEquals(6f, requireNotNull(globalElAxes[RuneElement.AIR.name]?.value), 0.01f)
+        assertEquals(3f, requireNotNull(globalElAxes[RuneElement.FIRE.name]?.value), 0.01f)
+        assertEquals(1f, requireNotNull(globalElAxes[RuneElement.EARTH.name]?.value), 0.01f)
+        assertEquals(1f, requireNotNull(globalElAxes[RuneElement.WATER.name]?.value), 0.01f)
     }
 }

@@ -341,6 +341,62 @@ fun SpreadMiniDiagram(
                 drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.67f, h * 0.73f))
                 drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.24f, h * 0.72f))
             }
+            SpreadLayoutType.TIMELINE_BANDS -> {
+                val bandW = w * 0.22f
+                val top = h * 0.16f
+                val bandH = h * 0.68f
+                val corner = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+                drawRoundRect(
+                    color = accentColor.copy(alpha = 0.22f),
+                    topLeft = Offset(w * 0.11f, top),
+                    size = Size(bandW, bandH),
+                    cornerRadius = corner
+                )
+                drawRoundRect(
+                    color = OrakniumGold.copy(alpha = 0.28f),
+                    topLeft = Offset(w * 0.39f, top),
+                    size = Size(bandW, bandH),
+                    cornerRadius = corner
+                )
+                drawRoundRect(
+                    color = accentColor.copy(alpha = 0.22f),
+                    topLeft = Offset(w * 0.67f, top),
+                    size = Size(bandW, bandH),
+                    cornerRadius = corner
+                )
+                val dotR = w * 0.055f
+                drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.22f, h * 0.38f))
+                drawCircle(color = OrakniumGold, radius = dotR, center = Offset(w * 0.50f, h * 0.52f))
+                drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.78f, h * 0.64f))
+            }
+            SpreadLayoutType.LIFE_QUADRANTS -> {
+                val cx = w / 2f
+                val cy = h / 2f
+                drawCircle(
+                    color = accentColor.copy(alpha = 0.45f),
+                    radius = w * 0.42f,
+                    center = Offset(cx, cy),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.4.dp.toPx())
+                )
+                drawLine(
+                    color = accentColor.copy(alpha = 0.45f),
+                    start = Offset(cx, h * 0.08f),
+                    end = Offset(cx, h * 0.92f),
+                    strokeWidth = 1.1.dp.toPx()
+                )
+                drawLine(
+                    color = accentColor.copy(alpha = 0.45f),
+                    start = Offset(w * 0.08f, cy),
+                    end = Offset(w * 0.92f, cy),
+                    strokeWidth = 1.1.dp.toPx()
+                )
+                val dotR = w * 0.055f
+                drawCircle(color = OrakniumGold, radius = dotR, center = Offset(cx, cy))
+                drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.30f, h * 0.30f))
+                drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.70f, h * 0.30f))
+                drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.30f, h * 0.70f))
+                drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.70f, h * 0.70f))
+            }
             SpreadLayoutType.BINARY_TWO -> {
                 drawCircle(
                     color = OrakniumGold,

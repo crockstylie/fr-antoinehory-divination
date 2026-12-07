@@ -1,0 +1,41 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Outer sigil circle -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,8 A24,24 0 1,1 31.99,8 Z"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2" />
+    <!-- Top charm bail ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,12 A4,4 0 1,1 31.99,12 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.4" />
+    <!-- Key / direction charm silhouette -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,22 A8,8 0 1,1 23.99,22 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.6" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,38 L24,52 M24,46 L30,46 M24,51 L29,51"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+    <!-- Crescent & Star charm -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M43,24 A9,9 0 1,0 48,40 A7,7 0 1,1 43,24 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M46,43 L47.5,46.5 L51,48 L47.5,49.5 L46,53 L44.5,49.5 L41,48 L44.5,46.5 Z" />
+</vector>

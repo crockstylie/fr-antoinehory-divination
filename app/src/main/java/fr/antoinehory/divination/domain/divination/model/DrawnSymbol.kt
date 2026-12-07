@@ -14,5 +14,7 @@ data class DrawnSymbol<out T : OracleSymbol>(
     val entropySnapshot: EntropySnapshot,
     val spatialX: Float? = null,
     val spatialY: Float? = null,
-    val spatialZone: String? = null
+    val spatialZone: String? = null,
+    val spatialAngleDeg: Float? = null,
+    val spatialLayerIndex: Int? = null
 )

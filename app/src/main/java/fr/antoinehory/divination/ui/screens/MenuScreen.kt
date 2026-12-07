@@ -130,6 +130,7 @@ fun MenuScreen(
     onNavigateToTarot: () -> Unit = {},
     onNavigateToYiJing: () -> Unit = {},
     onNavigateToLithomancy: () -> Unit = {},
+    onNavigateToCharmCasting: () -> Unit = {},
     onNavigateToHub: (HubDestination) -> Unit = {},
     menuViewModel: MenuViewModel = hiltViewModel()
 ) {
@@ -152,6 +153,7 @@ fun MenuScreen(
         onNavigateToTarot = onNavigateToTarot,
         onNavigateToYiJing = onNavigateToYiJing,
         onNavigateToLithomancy = onNavigateToLithomancy,
+        onNavigateToCharmCasting = onNavigateToCharmCasting,
         onNavigateToHub = onNavigateToHub
     )
 }
@@ -170,6 +172,7 @@ private fun MenuScreenContent(
     onNavigateToTarot: () -> Unit,
     onNavigateToYiJing: () -> Unit,
     onNavigateToLithomancy: () -> Unit,
+    onNavigateToCharmCasting: () -> Unit,
     onNavigateToHub: (HubDestination) -> Unit
 ) {
     var selectedCategory by rememberSaveable { mutableStateOf(MenuCategory.ALL) }
@@ -216,6 +219,16 @@ private fun MenuScreenContent(
             drawableRes = R.drawable.ic_lithomancy_menu,
             tintDrawableWithAccent = true,
             onOpen = onNavigateToLithomancy
+        ),
+        MenuModuleSpec(
+            gameType = GameType.CHARM_CASTING,
+            category = MenuCategory.CASTING,
+            title = stringResource(id = R.string.menu_button_charm_casting),
+            subtitle = stringResource(id = R.string.menu_subtitle_charm_casting),
+            accentColor = OrakniumCyan,
+            drawableRes = R.drawable.ic_charm_casting_menu,
+            tintDrawableWithAccent = true,
+            onOpen = onNavigateToCharmCasting
         ),
         MenuModuleSpec(
             gameType = GameType.MAGIC_EIGHT_BALL,
@@ -724,6 +737,7 @@ fun MenuScreenPreviewPortrait() {
             onNavigateToTarot = {},
             onNavigateToYiJing = {},
             onNavigateToLithomancy = {},
+            onNavigateToCharmCasting = {},
             onNavigateToHub = {}
         )
     }
@@ -746,6 +760,7 @@ fun MenuScreenPreviewLandscape() {
             onNavigateToTarot = {},
             onNavigateToYiJing = {},
             onNavigateToLithomancy = {},
+            onNavigateToCharmCasting = {},
             onNavigateToHub = {}
         )
     }

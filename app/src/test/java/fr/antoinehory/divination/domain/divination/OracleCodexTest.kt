@@ -1,6 +1,9 @@
 package fr.antoinehory.divination.domain.divination
 
 import androidx.lifecycle.SavedStateHandle
+import fr.antoinehory.divination.domain.divination.charms.CharmCategory
+import fr.antoinehory.divination.domain.divination.charms.CharmCodexProvider
+import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
 import fr.antoinehory.divination.domain.divination.codex.GetOracleCodexCatalogUseCase
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyGroup
@@ -174,6 +177,39 @@ class OracleCodexTest {
         assertEquals(7, useCaseCatalog.entries.count { it.categoryId == LithomancyGroup.PLANETARY.name })
         assertEquals(6, useCaseCatalog.entries.count { it.categoryId == LithomancyGroup.THEMATIC.name })
         assertEquals(5, useCaseCatalog.entries.count { it.categoryId == LithomancyGroup.EXTENDED.name })
+        assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.tipsResKey.isNotBlank())
+    }
+
+    @Test
+    fun charmCodexProvider_andUseCase_returnComplete26CharmCatalogWithDirectionalTags() {
+        val directCatalog = CharmCodexProvider.buildCatalog()
+        val useCaseCatalog = GetOracleCodexCatalogUseCase().invoke(DivinationSystem.CHARM_CASTING)
+
+        assertEquals(directCatalog, useCaseCatalog)
+        assertEquals(DivinationSystem.CHARM_CASTING, useCaseCatalog.system)
+        assertEquals("codex_charms_title", useCaseCatalog.titleResKey)
+        assertEquals(5, useCaseCatalog.categories.size)
+        assertEquals(
+            listOf(
+                CharmCategory.CORE_AND_SPIRIT.name,
+                CharmCategory.ACTION_AND_LUCK.name,
+                CharmCategory.HEART_AND_FOUNDATION.name,
+                CharmCategory.CHALLENGE.name,
+                CharmCodexProvider.CATEGORY_DIRECTIONAL
+            ),
+            useCaseCatalog.categories.map { it.id }
+        )
+        assertEquals(26, useCaseCatalog.entries.size)
+        assertEquals((1..26).toList(), useCaseCatalog.entries.map { it.order })
+        assertEquals(
+            CharmSymbol.DIRECTIONAL_CHARMS.size,
+            useCaseCatalog.entries.count { CharmCodexProvider.CATEGORY_DIRECTIONAL in it.filterTags }
+        )
+        assertEquals(8, useCaseCatalog.entries.count { CharmCodexProvider.CATEGORY_DIRECTIONAL in it.filterTags })
+        assertTrue(useCaseCatalog.entries.all { it.canBeReversed })
         assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())

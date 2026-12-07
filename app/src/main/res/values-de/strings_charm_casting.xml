@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu & Screen Header -->
+    <string name="charm_casting_screen_title">Charm Casting</string>
+    <string name="menu_button_charm_casting">Charm Casting</string>
+    <string name="menu_subtitle_charm_casting">26 Talismane • 4 Tücher &amp; Beutel</string>
+
+    <!-- Spread Selection & Options -->
+    <string name="charm_choose_spread_title">Wähle dein Charm-Tuch</string>
+    <string name="charm_choose_spread_subtitle">Wirf eine Handvoll symbolischer Talismane auf ein Zonentuch oder ziehe gezielt aus dem Beutel.</string>
+
+    <string name="charm_spread_self_title">Kreis des Selbst</string>
+    <string name="charm_spread_self_level">Räumlich • 9 + Signifikator</string>
+    <string name="charm_spread_self_desc">Drei konzentrische Ringe um den Signifikator-Ring: Innenwelt, aktive Beziehungen und äußeres Umfeld.</string>
+
+    <string name="charm_spread_timeline_title">Tuch der 3 Zeiten</string>
+    <string name="charm_spread_timeline_level">Räumlich • 7 Charms</string>
+    <string name="charm_spread_timeline_desc">Drei vertikale Bänder für Vergangenheit, Gegenwart und Zukunft.</string>
+
+    <string name="charm_spread_quadrants_title">Rose der 4 Bereiche</string>
+    <string name="charm_spread_quadrants_level">Räumlich • 9 Charms</string>
+    <string name="charm_spread_quadrants_desc">Vier Lebensquadranten (Herz, Arbeit, Energie, Geist) um eine unmittelbare Zentrumssynthese.</string>
+
+    <string name="charm_spread_zodiac_title">Rad der 12 Häuser</string>
+    <string name="charm_spread_zodiac_level">Räumlich • 12 Charms</string>
+    <string name="charm_spread_zodiac_desc">Vollständiges 12-Sektoren-Rad über alle zwölf Lebensbereiche von Identität bis Unbewusstes.</string>
+
+    <string name="charm_spread_bag_3_title">Beutelzug (3 Charms)</string>
+    <string name="charm_spread_bag_3_level">Gezielt • 3 Charms</string>
+    <string name="charm_spread_bag_3_desc">Folgezug: Aktuelle Lage, Herausforderung oder Reibung und leitende Ressource.</string>
+
+    <string name="charm_spread_bag_5_title">Beutelkreuz (5 Charms)</string>
+    <string name="charm_spread_bag_5_level">Gezielt • 5 Charms</string>
+    <string name="charm_spread_bag_5_desc">Kreuzlegung für Kern, Hindernis, Stütze, Wurzeln und Horizont.</string>
+
+    <string name="charm_spread_bag_7_title">Sieben der Elster (7 Charms)</string>
+    <string name="charm_spread_bag_7_level">Tief • 7 Charms</string>
+    <string name="charm_spread_bag_7_desc">Sieben Talismane in Folge über Gegenwart, Wurzeln, Blockaden, Helfer und Synthese.</string>
+
+    <string name="charm_allow_facedown_title">Verdeckte Charms erlauben</string>
+    <string name="charm_allow_facedown_subtitle" formatted="false">Verdeckt landende Talismane (15 %) deuten auf verborgene, latente oder blockierte Energien hin.</string>
+    <string name="charm_start_draw_button">Charms bereitlegen</string>
+
+    <!-- Intention Guidance (UX-5) -->
+    <string name="charm_intention_self">Richte deine Aufmerksamkeit ruhig auf den Signifikator-Ring als persönlichen Anker. Die nächsten Charms zeigen das Dringendste.</string>
+    <string name="charm_intention_timeline">Stelle dir deine Zeitlinie von links nach rechts vor und wirf, um zu sehen, was nachwirkt, wirkt und naht.</string>
+    <string name="charm_intention_quadrants">Spüre vor dem Wurf, welcher Lebensbereich — Herz, Arbeit, Energie oder Geist — nach Ausgleich verlangt.</string>
+    <string name="charm_intention_zodiac">Atme tief durch und überblicke das ganze Rad: leere Häuser ruhen, dicht besetzte rufen zum Handeln.</string>
+    <string name="charm_intention_bag_3">Formuliere eine klare Frage und ziehe nacheinander drei Charms aus dem Samtbeutel.</string>
+    <string name="charm_intention_bag_5">Fokussiere dich auf die aktuelle Weggabelung, während du fünf Charms rund um den Kern ziehst.</string>
+    <string name="charm_intention_bag_7">Finde einen ruhigen Rhythmus, um die sieben Fäden deines aktuellen Zyklus aufzudecken.</string>
+
+    <!-- Interactive Cast / Draw Tray -->
+    <string name="charm_drawing_cast_tap_instruction">Tippe auf den Samtbeutel, um die Charms zu werfen</string>
+    <string name="charm_drawing_cast_shake_instruction">Schüttle dein Gerät oder tippe auf den Beutel</string>
+    <string name="charm_drawing_cast_pouch_title">%1$d Charms werfen</string>
+    <string name="charm_drawing_cast_pouch_subtitle_fmt">Loslassen für Nähe, Gruppen, Überlagerungen und Richtungen</string>
+    <string name="charm_drawing_bag_tap_instruction">Tippe auf den Beutel für den nächsten Charm</string>
+    <string name="charm_drawing_bag_shake_instruction">Schüttle dein Gerät oder tippe auf den Beutel</string>
+    <string name="charm_drawing_bag_progress_fmt">Charm %1$d / %2$d</string>
+
+    <!-- Spread Slots -->
+    <string name="charm_slot_mat">Tuchposition</string>
+    <string name="charm_slot_mat_desc">Gedeutet nach Zone, Überlagerung, Richtung und Nähe zum Zentrum.</string>
+    <string name="charm_slot_bag_1_title">1. Gegenwartsfokus</string>
+    <string name="charm_slot_bag_1_desc">Das Hauptthema deiner aktuellen Situation.</string>
+    <string name="charm_slot_bag_2_title">2. Herausforderung</string>
+    <string name="charm_slot_bag_2_desc">Was widersteht, warnt oder achtsame Anpassung verlangt.</string>
+    <string name="charm_slot_bag_3_title">3. Verbündeter / Rat</string>
+    <string name="charm_slot_bag_3_desc">Die konstruktive Kraft für deinen nächsten Schritt.</string>
+    <string name="charm_slot_bag_5_1_title">1. Kern</string>
+    <string name="charm_slot_bag_5_1_desc">Die zentrale Frage im Blickpunkt.</string>
+    <string name="charm_slot_bag_5_2_title">2. Hindernis</string>
+    <string name="charm_slot_bag_5_2_desc">Spannung oder notwendige Vorsicht.</string>
+    <string name="charm_slot_bag_5_3_title">3. Ressource</string>
+    <string name="charm_slot_bag_5_3_desc">Tragende Stärke, auf die du bauen kannst.</string>
+    <string name="charm_slot_bag_5_4_title">4. Wurzeln</string>
+    <string name="charm_slot_bag_5_4_desc">Jüngstes Fundament bis heute.</string>
+    <string name="charm_slot_bag_5_5_title">5. Horizont</string>
+    <string name="charm_slot_bag_5_5_desc">Wahrscheinliche Entwicklung bei aktuellem Kurs.</string>
+    <string name="charm_slot_bag_7_1_title">1. Gegenwart</string>
+    <string name="charm_slot_bag_7_1_desc">Was den jetzigen Augenblick prägt.</string>
+    <string name="charm_slot_bag_7_2_title">2. Jüngste Wurzel</string>
+    <string name="charm_slot_bag_7_2_desc">Nachwirkende Einflüsse der letzten Zeit.</string>
+    <string name="charm_slot_bag_7_3_title">3. Innere Wachsamkeit</string>
+    <string name="charm_slot_bag_7_3_desc">Subtile Falle, Zweifel oder Bremse.</string>
+    <string name="charm_slot_bag_7_4_title">4. Praktischer Hebel</string>
+    <string name="charm_slot_bag_7_4_desc">Konkreter Schritt in Reichweite.</string>
+    <string name="charm_slot_bag_7_5_title">5. Äußerer Helfer</string>
+    <string name="charm_slot_bag_7_5_desc">Unterstützende Person oder Fügung.</string>
+    <string name="charm_slot_bag_7_6_title">6. Wendepunkt</string>
+    <string name="charm_slot_bag_7_6_desc">Was geklärt oder losgelassen werden muss.</string>
+    <string name="charm_slot_bag_7_7_title">7. Synthese der Elster</string>
+    <string name="charm_slot_bag_7_7_desc">Übergeordnete Richtung und Leitrat.</string>
+
+    <!-- Zones & Mat Visuals -->
+    <string name="charm_zone_self_heart">Innenkreis (r ≤ 0,42)</string>
+    <string name="charm_zone_self_active">Mittelring (0,42–0,78)</string>
+    <string name="charm_zone_self_periphery">Außenring (0,78–1,0)</string>
+    <string name="charm_zone_timeline_past">Vergangenheit (x &lt; -0,33)</string>
+    <string name="charm_zone_timeline_present">Gegenwart (-0,33–0,33)</string>
+    <string name="charm_zone_timeline_future">Zukunft (x &gt; 0,33)</string>
+    <string name="charm_zone_quadrant_center">Zentrumssynthese</string>
+    <string name="charm_zone_quadrant_heart">Herz &amp; Beziehungen</string>
+    <string name="charm_zone_quadrant_work">Arbeit &amp; Projekte</string>
+    <string name="charm_zone_quadrant_energy">Energie &amp; Körper</string>
+    <string name="charm_zone_quadrant_spirit">Geist &amp; Intuition</string>
+    <string name="charm_zone_house_1">Haus I • Identität</string>
+    <string name="charm_zone_house_2">Haus II • Ressourcen</string>
+    <string name="charm_zone_house_3">Haus III • Austausch</string>
+    <string name="charm_zone_house_4">Haus IV • Heim &amp; Wurzeln</string>
+    <string name="charm_zone_house_5">Haus V • Freude &amp; Schöpfung</string>
+    <string name="charm_zone_house_6">Haus VI • Alltag &amp; Werk</string>
+    <string name="charm_zone_house_7">Haus VII • Partnerschaften</string>
+    <string name="charm_zone_house_8">Haus VIII • Wandlung</string>
+    <string name="charm_zone_house_9">Haus IX • Horizonte</string>
+    <string name="charm_zone_house_10">Haus X • Berufung</string>
+    <string name="charm_zone_house_11">Haus XI • Gemeinschaft</string>
+    <string name="charm_zone_house_12">Haus XII • Unbewusstes</string>
+    <string name="charm_zone_outside">Außerhalb (r &gt; 1,0)</string>
+
+    <string name="charm_mat_tap_hint">Tippe auf einen Charm auf dem Tuch, um Lage, Verbindungen und Deutung zu prüfen</string>
+    <string name="charm_mat_band_past">VERGANGEN</string>
+    <string name="charm_mat_band_present">JETZT</string>
+    <string name="charm_mat_band_future">ZUKUNFT</string>
+    <string name="charm_mat_quad_heart">HERZ</string>
+    <string name="charm_mat_quad_work">ARBEIT</string>
+    <string name="charm_mat_quad_energy">KÖRPER</string>
+    <string name="charm_mat_quad_spirit">GEIST</string>
+    <string name="charm_mat_quad_center">KERN</string>
+
+    <!-- Reading Result & Synthesis -->
+    <string name="charm_reading_complete_title">Charm-Casting-Deutung</string>
+    <string name="charm_new_reading_button">Neuer Wurf</string>
+    <string name="charm_recent_readings_title">Letzte Würfe</string>
+    <string name="charm_dominant_themes_title">Dominante Themen-Charms</string>
+    <string name="charm_spatial_insights_title">Überlagerungen, Pfeile &amp; Gruppen</string>
+    <string name="charm_zones_summary_title">Verteilung nach Zonen</string>
+    <string name="charm_synthesis_title">Elster-Synthese</string>
+    <string name="charm_details_title">Detail der Charms</string>
+    <string name="charm_dominant_element_fmt">Dominantes Element: %1$s</string>
+    <string name="charm_balance_summary_fmt">Ressourcen: %1$d  •  Herausforderungen: %2$d  •  Verdeckt: %3$d</string>
+    <string name="charm_most_populated_zone_fmt">Dichteste Zone: %1$s (%2$d)</string>
+    <string name="charm_empty_zones_fmt">Ruhige Zonen: %1$s</string>
+
+    <string name="charm_face_up_badge">Offen</string>
+    <string name="charm_face_down_badge">Verdeckt (Verschleiert)</string>
+    <string name="charm_directional_badge">Gerichtet</string>
+    <string name="charm_challenge_badge">Herausforderung</string>
+    <string name="charm_signifier_badge">Signifikator</string>
+    <string name="charm_inspect_charm_desc">%1$s im Kodex ansehen</string>
+
+    <string name="charm_insight_overlap_fmt">Überlagerung: %1$s liegt auf %2$s und prägt dessen Wirkung.</string>
+    <string name="charm_insight_overlap_facedown_fmt">Überlagerung: Verdecktes %1$s bedeckt %2$s — zuerst eine verborgene Ebene klären.</string>
+    <string name="charm_insight_directional_fmt">%1$s weist direkt auf %2$s (%3$s) und zeigt den Energiefluss.</string>
+    <string name="charm_insight_cluster_fmt">Gruppe (%1$d Charms, d = %2$.2f): %3$s und %4$s verweben ein gemeinsames Thema.</string>
+
+    <string name="charm_archetype_fire">Funke &amp; Initiative</string>
+    <string name="charm_archetype_earth">Verankerung &amp; Konkretes</string>
+    <string name="charm_archetype_air">Klarheit &amp; Botschaften</string>
+    <string name="charm_archetype_water">Intuition &amp; Resonanz</string>
+
+    <string name="charm_narrative_outside_dispersion">Viele Charms fielen über den Rand: manche Faktoren liegen außerhalb direkter Kontrolle und mahnen zur Geduld.</string>
+    <string name="charm_narrative_overlap_synergy">Überlagerungen setzen klare Prioritäten: lies zuerst den oberen Charm, um den darunter zu lösen.</string>
+    <string name="charm_narrative_directional_flow">Gerichtete Charms zeichnen eine klare Bahn über das Tuch direkt auf ein Ziel.</string>
+    <string name="charm_narrative_challenging_shift">Herausfordernde oder verdeckte Charms raten zu klaren Grenzen vor festen Zusagen.</string>
+    <string name="charm_narrative_flowing">Harmonische Verteilung auf dem Tuch: stütze dich auf deine beiden dominanten Charms.</string>
+    <string name="charm_narrative_challenging">Dichte, fordernde Lage: Tempo drosseln, Unwesentliches streichen und Punkt für Punkt klären.</string>
+    <string name="charm_narrative_balanced">Ausgewogenes Maß zwischen Stützen und Wachsamkeit: Intuition und Struktur verbinden.</string>
+    <string name="charm_narrative_bag_flowing">Die gezogenen Charms greifen stimmig ineinander und verbinden Schwung mit Halt.</string>
+    <string name="charm_narrative_bag_challenging">Der Zug zeigt einen Wendepunkt, der Disziplin oder einen klaren Schnitt erfordert.</string>
+    <string name="charm_narrative_bag_balanced">Deine Ziehung vereint Einsicht, Timing und greifbare Unterstützung.</string>
+
+    <!-- Codex & Lore (UX-3) -->
+    <string name="codex_charms_title">Charm-Casting-Kodex</string>
+    <string name="codex_charms_cat_spirit">Geist &amp; Pivote</string>
+    <string name="codex_charms_cat_action">Impuls &amp; Glück</string>
+    <string name="codex_charms_cat_foundation">Herz &amp; Wurzeln</string>
+    <string name="codex_charms_cat_challenge">Herausforderungen</string>
+    <string name="codex_charms_cat_directional">Gerichtet (8)</string>
+    <string name="codex_charms_face_up_section">Offene Seite (Licht)</string>
+    <string name="codex_charms_face_down_section">Verdeckte Seite / Schatten</string>
+    <string name="codex_charms_lore_history">Verwurzelt in volkstümlicher Osteomantie und europäischen Glücksbringern verwandelt das Charm Casting (Elster-Orakel) kleine Alltagsgegenstände in eine räumliche Symbolsprache.</string>
+    <string name="codex_charms_lore_usage">1. Wähle ein Tuch (Kreis des Selbst, 3 Zeiten, 4 Bereiche oder 12 Häuser) oder einen Beutelzug.\n2. Halte deine Frage klar bereit.\n3. Schüttle oder tippe zum Werfen.\n4. Prüfe Nähe zum Signifikator-Ring, verdeckte Stücke, Überlagerungen und Zeigerichtungen.</string>
+    <string name="codex_charms_lore_rules" formatted="false">Gespeist durch SHA-256-Hardware-Entropie erhält jeder Charm Koordinaten (x, y), Winkel (0–360°), Ebenenindex und 15 % Chance, verdeckt zu landen. Überlagerung ab d &lt; 0,12, Gruppen ab d &lt; 0,28, Richtungskegel ±30°.</string>
+    <string name="codex_charms_lore_tips">Lies zuerst die zwei Charms am nächsten zum Signifikator oder Zentrum und folge dann Pfeil, Schlüssel oder Vogel.</string>
+
+    <!-- Stats (UX-4) -->
+    <string name="stats_charms_elements_radar_title">Elementares Gleichgewicht</string>
+    <string name="stats_charms_zones_radar_title">Tuchzonen-Verteilung</string>
+    <string name="stats_charms_top_charms_title">Häufigste Charms</string>
+    <string name="stats_charms_face_ratio_title">Offen vs Verdeckt</string>
+    <string name="stats_charms_face_up_short">Offen</string>
+    <string name="stats_charms_face_down_short">Verdeckt</string>
+    <string name="stats_charms_spreads_title">Tuch- &amp; Beutelformate</string>
+
+    <!-- 26 Charms Catalog -->
+    <string name="charm_signifier_ring_name">Signifikator-Ring</string>
+    <string name="charm_signifier_ring_theme">Pivot • Der Fragende</string>
+    <string name="charm_signifier_ring_keywords">Selbst • Zentrum • Dringlichkeit</string>
+    <string name="charm_signifier_ring_upright">Steht für den Fragenden; die nächstgelegenen Charms tragen die größte Dringlichkeit.</string>
+    <string name="charm_signifier_ring_shadow">Bedarf an innerer Sammlung vor entschlossenem Handeln.</string>
+
+    <string name="charm_key_name">Schlüssel</string>
+    <string name="charm_key_theme">Chance • Gerichtet</string>
+    <string name="charm_key_keywords">Lösung • Zugang • Enthüllung</string>
+    <string name="charm_key_upright">Lösung gefunden, Zugang geöffnet, Geheimnis gelüftet in gezeigter Richtung.</string>
+    <string name="charm_key_shadow">Tür noch verschlossen; Geduld oder ein anderer Ansatz nötig.</string>
+
+    <string name="charm_anchor_name">Anker</string>
+    <string name="charm_anchor_theme">Stabilität • Erdung</string>
+    <string name="charm_anchor_keywords">Sicherheit • Ausdauer • Treue</string>
+    <string name="charm_anchor_upright">Sicheres Fundament, Verankerung, Ausdauer und verlässliche Treue.</string>
+    <string name="charm_anchor_shadow">Stillstand, Angst den Anker zu lichten oder schweres Festhalten.</string>
+
+    <string name="charm_heart_name">Herz</string>
+    <string name="charm_heart_theme">Beziehung • Zuneigung</string>
+    <string name="charm_heart_keywords">Liebe • Versöhnung • Leidenschaft</string>
+    <string name="charm_heart_upright">Aufrichtige Zuneigung, Nähe, Versöhnung und schöpferische Hingabe.</string>
+    <string name="charm_heart_shadow">Emotionale Verletzlichkeit, Verschlossenheit oder enttäuschte Erwartung.</string>
+
+    <string name="charm_star_name">Stern</string>
+    <string name="charm_star_theme">Führung • Hoffnung</string>
+    <string name="charm_star_keywords">Inspiration • Wunsch • Leuchtender Kurs</string>
+    <string name="charm_star_upright">Hoffnung, Inspiration, geschützter Wunsch und klarer Leitstern.</string>
+    <string name="charm_star_shadow">Zweifel an der eigenen Richtung oder flüchtiger Vertrauensverlust.</string>
+
+    <string name="charm_moon_name">Mondsichel</string>
+    <string name="charm_moon_theme">Intuition • Gerichtet</string>
+    <string name="charm_moon_keywords">Träume • Zyklen • Feinfühligkeit</string>
+    <string name="charm_moon_upright">Träume, emotionale Zyklen, tiefe Intuition und fruchtbares Reifen.</string>
+    <string name="charm_moon_shadow">Illusion, nächtliche Unruhe oder getrübte Wahrnehmung.</string>
+
+    <string name="charm_sun_name">Sonne</string>
+    <string name="charm_sun_theme">Erfolg • Klarheit</string>
+    <string name="charm_sun_keywords">Vitalität • Freude • Gelingen</string>
+    <string name="charm_sun_upright">Volle Klarheit, Lebenskraft, geteilte Freude und strahlender Erfolg.</string>
+    <string name="charm_sun_shadow">Strahlkraft gedämpft durch Stolz oder Erschöpfung.</string>
+
+    <string name="charm_arrow_name">Pfeil</string>
+    <string name="charm_arrow_theme">Richtung • Gerichtet</string>
+    <string name="charm_arrow_keywords">Schwung • Ziel • Entscheidung</string>
+    <string name="charm_arrow_upright">Klarer Schwung, fokussiertes Ziel und rasche Entscheidung auf das Ziel zu.</string>
+    <string name="charm_arrow_shadow">Verzettelung, überstürzter Schuss oder nötiger Zielwechsel.</string>
+
+    <string name="charm_owl_name">Eule</string>
+    <string name="charm_owl_theme">Weisheit • Weitblick</string>
+    <string name="charm_owl_keywords">Urteilskraft • Rat • Studium</string>
+    <string name="charm_owl_upright">Scharfe Urteilskraft, Sehen im Dunkeln, weiser Rat und ruhige Prüfung.</string>
+    <string name="charm_owl_shadow">Verborgenes Geheimnis, übermäßiges Misstrauen oder Grübelei.</string>
+
+    <string name="charm_butterfly_name">Schmetterling</string>
+    <string name="charm_butterfly_theme">Wandlung • Leichtigkeit</string>
+    <string name="charm_butterfly_keywords">Transformation • Aufbruch • Neues Kapitel</string>
+    <string name="charm_butterfly_upright">Glückliche Wandlung, neue Leichtigkeit und frischer Lebensabschnitt.</string>
+    <string name="charm_butterfly_shadow">Unsteter Übergang oder Zögern, den Kokon zu verlassen.</string>
+
+    <string name="charm_feather_name">Feder</string>
+    <string name="charm_feather_theme">Spiritualität • Gerichtet</string>
+    <string name="charm_feather_keywords">Subtiles Zeichen • Frieden • Leichte Wahrheit</string>
+    <string name="charm_feather_upright">Sanftes Zeichen, Beruhigung, milder Schutz und leichte Wahrheit.</string>
+    <string name="charm_feather_shadow">Fehlende Erdung oder Flucht in Luftschlösser.</string>
+
+    <string name="charm_coin_name">Goldmünze</string>
+    <string name="charm_coin_theme">Fülle • Wert</string>
+    <string name="charm_coin_keywords">Wohlstand • Gewinn • Fairer Tausch</string>
+    <string name="charm_coin_upright">Wohlstand, konkreter Gewinn, anerkannter Wert und gerechte Wahl.</string>
+    <string name="charm_coin_shadow">Unbedachte Ausgabe, finanzieller Engpass oder Selbstzweifel.</string>
+
+    <string name="charm_tree_name">Lebensbaum</string>
+    <string name="charm_tree_theme">Wurzeln • Wachstum</string>
+    <string name="charm_tree_keywords">Familie • Gesundheit • Erbe</string>
+    <string name="charm_tree_upright">Organisches Wachstum, Familie, stabile Gesundheit und tragendes Erbe.</string>
+    <string name="charm_tree_shadow">Schwere familiäre Lasten oder verlangsamtes Wachstum.</string>
+
+    <string name="charm_bird_name">Vogel</string>
+    <string name="charm_bird_theme">Nachrichten • Gerichtet</string>
+    <string name="charm_bird_keywords">Botschaft • Reise • Freiheit</string>
+    <string name="charm_bird_upright">Nahe Nachricht, Reise, Geistesfreiheit und froher Austausch zum Ziel.</string>
+    <string name="charm_bird_shadow">Gerüchte, verzögerte Nachricht oder gedankliche Unruhe.</string>
+
+    <string name="charm_bear_name">Bär</string>
+    <string name="charm_bear_theme">Stärke • Schutz</string>
+    <string name="charm_bear_keywords">Mut • Führung • Territorium</string>
+    <string name="charm_bear_upright">Schützender Mut, ruhige Führung und klare Wahrung der eigenen Grenzen.</string>
+    <string name="charm_bear_shadow">Starrsinn, gestauter Zorn oder Rückzug in die Höhle.</string>
+
+    <string name="charm_bee_name">Biene</string>
+    <string name="charm_bee_theme">Arbeit • Kooperation</string>
+    <string name="charm_bee_keywords">Fleiß • Team • Organisation</string>
+    <string name="charm_bee_upright">Belohnter Fleiß, fruchtbare Zusammenarbeit und wirksame Ordnung.</string>
+    <string name="charm_bee_shadow">Überarbeitung, undankbare Mühe oder Verzettelung.</string>
+
+    <string name="charm_cat_name">Katze</string>
+    <string name="charm_cat_theme">Unabhängigkeit • Instinkt</string>
+    <string name="charm_cat_keywords">Freiheit • Spürsinn • Autonomie</string>
+    <string name="charm_cat_upright">Freiheit, feiner Instinkt, gelassene Eigenständigkeit und Geheimnis.</string>
+    <string name="charm_cat_shadow">Übertriebene Distanz, ungewollte Einsamkeit oder Launenhaftigkeit.</string>
+
+    <string name="charm_turtle_name">Schildkröte</string>
+    <string name="charm_turtle_theme">Geduld • Gerichtet</string>
+    <string name="charm_turtle_keywords">Sicherer Schritt • Schutz • Langlebigkeit</string>
+    <string name="charm_turtle_upright">Langsamer, aber sicherer Fortschritt, Selbstschutz und Beständigkeit.</string>
+    <string name="charm_turtle_shadow">Frustrierende Verzögerung oder Rückzug in den Panzer.</string>
+
+    <string name="charm_acorn_name">Eichel</string>
+    <string name="charm_acorn_theme">Potenzial • Keim</string>
+    <string name="charm_acorn_keywords">Projekt • Geduld • Zukunftsversprechen</string>
+    <string name="charm_acorn_upright">Keim eines großen Projekts, fruchtbare Geduld und reiche Zukunft.</string>
+    <string name="charm_acorn_shadow">Schlummerndes Potenzial, das auf den ersten Schritt wartet.</string>
+
+    <string name="charm_wishbone_name">Wunschknochen</string>
+    <string name="charm_wishbone_theme">Glück • Synchronizität</string>
+    <string name="charm_wishbone_keywords">Wunsch • Glückliche Wahl • Fügung</string>
+    <string name="charm_wishbone_upright">Erfüllter Wunsch, glückliche Wahl und stimmige Synchronizität.</string>
+    <string name="charm_wishbone_shadow">Realitätsferner Wunsch oder passives Abwarten ohne Tat.</string>
+
+    <string name="charm_phoenix_name">Phönix</string>
+    <string name="charm_phoenix_theme">Wiedergeburt • Resilienz</string>
+    <string name="charm_phoenix_keywords">Aufschwung • Erneuerte Kraft • Wandel</string>
+    <string name="charm_phoenix_upright">Kraftvoller Aufschwung nach einer Prüfung und erneuerte Stärke.</string>
+    <string name="charm_phoenix_shadow">Erschöpfung vor der Wandlung oder Festhalten am Alten.</string>
+
+    <string name="charm_fish_name">Fisch</string>
+    <string name="charm_fish_theme">Fluss • Gerichtet</string>
+    <string name="charm_fish_keywords">Fluss • Fruchtbarkeit • Fülle</string>
+    <string name="charm_fish_upright">Materieller und emotionaler Fluss, Fruchtbarkeit und lebendige Fülle.</string>
+    <string name="charm_fish_shadow">Entgleiten der Kontrolle oder emotionale Verwirrung.</string>
+
+    <string name="charm_scissors_name">Schere</string>
+    <string name="charm_scissors_theme">Herausforderung • Gerichtet</string>
+    <string name="charm_scissors_keywords">Klarer Schnitt • Befreiung • Entscheidung</string>
+    <string name="charm_scissors_upright">Sauberes Abtrennen von Überholtem; entschiedene Trennung entlang der Achse.</string>
+    <string name="charm_scissors_shadow">Harter Bruch, Konflikt oder vorschneller Schnitt.</string>
+
+    <string name="charm_broken_chain_name">Gebrochene Kette</string>
+    <string name="charm_broken_chain_theme">Herausforderung • Befreiung</string>
+    <string name="charm_broken_chain_keywords">Bruch • Freiheit • Loslösung</string>
+    <string name="charm_broken_chain_upright">Ende eines Zwangs oder toxischen Bandes; befreiende Selbstbestimmung.</string>
+    <string name="charm_broken_chain_shadow">Brüchige Verbindung oder fehlender Zusammenhalt.</string>
+
+    <string name="charm_thorn_name">Dorn</string>
+    <string name="charm_thorn_theme">Herausforderung • Wachsamkeit</string>
+    <string name="charm_thorn_keywords">Grenze • Warnung • Spitzer Punkt</string>
+    <string name="charm_thorn_upright">Notwendige Grenze und rechtzeitige Warnung vor einer stillen Falle.</string>
+    <string name="charm_thorn_shadow">Kleine Reizung, verletzter Stolz oder stechendes Hindernis.</string>
+
+    <string name="charm_hourglass_name">Sanduhr</string>
+    <string name="charm_hourglass_theme">Herausforderung • Zeit</string>
+    <string name="charm_hourglass_keywords">Timing • Dringlichkeit • Frist</string>
+    <string name="charm_hourglass_upright">Das Timing entscheidet: Zeitfenster nutzen oder Frist wahren.</string>
+    <string name="charm_hourglass_shadow">Zeitdruck, Verzögerung oder unkluges Tempo.</string>
+</resources>

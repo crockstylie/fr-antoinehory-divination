@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Wings -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M30,27 C21,17 12,19 14,27 C16,33 24,33 30,31 Z M34,27 C43,17 52,19 50,27 C48,33 40,33 34,31 Z" />
+    <!-- Striped body -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,19 C26,19 23,26 23,35 C23,44 27,51 32,53 C37,51 41,44 41,35 C41,26 38,19 32,19 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,31 L40,31 M24,38 L40,38 M26,45 L38,45"
+        android:strokeColor="#251146"
+        android:strokeWidth="2.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M28,14 L30,20 M36,14 L34,20"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+</vector>

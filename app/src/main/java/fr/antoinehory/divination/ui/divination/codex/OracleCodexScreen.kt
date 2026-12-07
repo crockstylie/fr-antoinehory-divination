@@ -100,7 +100,8 @@ fun OracleCodexScreen(
     ) {
         searchableEntries.filter { item ->
             val matchesCategory = (uiState.selectedCategoryId == null) ||
-                (item.entry.categoryId == uiState.selectedCategoryId)
+                (item.entry.categoryId == uiState.selectedCategoryId) ||
+                (uiState.selectedCategoryId in item.entry.filterTags)
             if (!matchesCategory) return@filter false
             if (normalizedQuery.isEmpty()) return@filter true
 

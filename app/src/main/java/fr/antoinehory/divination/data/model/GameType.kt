@@ -22,7 +22,9 @@ enum class GameType {
     /** Represents the Yi Jing (Book of Changes) 64-hexagram divination. */
     YIJING,
     /** Represents the Lithomancy stones & crystals divination. */
-    LITHOMANCY
+    LITHOMANCY,
+    /** Represents the Charm Casting (Magpie Oracle) divination. */
+    CHARM_CASTING
 }
 
 /**
@@ -39,4 +41,5 @@ val GameType.displayNameResourceId: Int
         GameType.TAROT -> R.string.tarot_screen_title
         GameType.YIJING -> R.string.yijing_screen_title
         GameType.LITHOMANCY -> R.string.lithomancy_screen_title
+        GameType.CHARM_CASTING -> R.string.charm_casting_screen_title
     }

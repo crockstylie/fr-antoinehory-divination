@@ -28,7 +28,7 @@ data class DivinationReadingEntity(
 
 /**
  * Serializable entry representing a single drawn symbol inside a persisted reading.
- * Optional spatial coordinates `(x, y, zone)` enable exact replay of 2D mat throws
+ * Optional spatial coordinates `(x, y, zone, angleDeg, layerIndex)` enable exact replay of 2D mat throws
  * (Lithomancy, Charm Casting, Conchyomancy) without extra Room migrations.
  */
 data class DrawnItemRecord(
@@ -37,7 +37,9 @@ data class DrawnItemRecord(
     val isReversed: Boolean,
     val x: Float? = null,
     val y: Float? = null,
-    val zone: String? = null
+    val zone: String? = null,
+    val angleDeg: Float? = null,
+    val layerIndex: Int? = null
 )
 
 /**
@@ -52,6 +54,8 @@ object DrawnItemsJsonCodec {
     private val xRegex = Regex(""""x"\s*:\s*(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)""")
     private val yRegex = Regex(""""y"\s*:\s*(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)""")
     private val zoneRegex = Regex(""""zone"\s*:\s*"((?:[^"\\]|\\.)*)"""")
+    private val angleDegRegex = Regex(""""angleDeg"\s*:\s*(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)""")
+    private val layerIndexRegex = Regex(""""layerIndex"\s*:\s*(-?\d+)""")
 
     fun encode(items: List<DrawnItemRecord>): String {
         if (items.isEmpty()) return "[]"
@@ -64,6 +68,12 @@ object DrawnItemsJsonCodec {
             }
             if (item.zone != null) {
                 sb.append(""","zone":"${escapeJson(item.zone)}"""")
+            }
+            if (item.angleDeg != null) {
+                sb.append(""","angleDeg":${item.angleDeg}""")
+            }
+            if (item.layerIndex != null) {
+                sb.append(""","layerIndex":${item.layerIndex}""")
             }
             sb.append("}")
             sb.toString()
@@ -83,13 +93,17 @@ object DrawnItemsJsonCodec {
                 val x = xRegex.find(body)?.groupValues?.get(1)?.toFloatOrNull()
                 val y = yRegex.find(body)?.groupValues?.get(1)?.toFloatOrNull()
                 val zone = zoneRegex.find(body)?.groupValues?.get(1)?.let(::unescapeJson)
+                val angleDeg = angleDegRegex.find(body)?.groupValues?.get(1)?.toFloatOrNull()
+                val layerIndex = layerIndexRegex.find(body)?.groupValues?.get(1)?.toIntOrNull()
                 DrawnItemRecord(
                     symbolId = symbolId,
                     slotIndex = slotIndex,
                     isReversed = isReversed,
                     x = x,
                     y = y,
-                    zone = zone
+                    zone = zone,
+                    angleDeg = angleDeg,
+                    layerIndex = layerIndex
                 )
             }.toList()
         }.getOrDefault(emptyList())

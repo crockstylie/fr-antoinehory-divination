@@ -23,7 +23,8 @@ class CastObjectsOnMatUseCase @Inject constructor() {
         entropySnapshot: EntropySnapshot,
         config: MatZoneConfig = MatZoneConfig(),
         allowFaceDown: Boolean = false,
-        allowPartialOverlap: Boolean = true
+        allowPartialOverlap: Boolean = true,
+        faceDownProbability: Float = 0.25f
     ): CastMatOutcome<T> {
         require(objects.isNotEmpty()) { "Cannot cast an empty list of objects onto the mat." }
 
@@ -42,7 +43,7 @@ class CastObjectsOnMatUseCase @Inject constructor() {
             xs[i] = (r * cos(theta)).coerceIn(-config.maxCoord, config.maxCoord)
             ys[i] = (r * sin(theta)).coerceIn(-config.maxCoord, config.maxCoord)
             angles[i] = random.nextFloat() * 360f
-            faceDowns[i] = allowFaceDown && random.nextFloat() < 0.25f
+            faceDowns[i] = allowFaceDown && random.nextFloat() < faceDownProbability
         }
 
         // Gentle deterministic relaxation so items remain distinct while still forming natural clusters.

@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Bird flying UP (0 deg): beak at top, wings spread, tail at bottom -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M32,10 L35,17 L32,19 L29,17 Z" />
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,17 C36,21 37,25 36,29 L52,23 C50,31 43,36 36,36 L35,45 L40,53 L32,49 L24,53 L29,45 L28,36 C21,36 14,31 12,23 L28,29 C27,25 28,21 32,17 Z" />
+</vector>

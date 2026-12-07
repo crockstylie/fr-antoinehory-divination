@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Upper wings -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M31,30 C23,16 11,15 12,26 C13,34 22,36 31,33 Z M33,30 C41,16 53,15 52,26 C51,34 42,36 33,33 Z" />
+    <!-- Lower wings -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M31,34 C22,36 16,44 21,49 C26,53 31,46 31,38 Z M33,34 C42,36 48,44 43,49 C38,53 33,46 33,38 Z" />
+    <!-- Body & antennae -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,20 L32,48 M27,14 L32,21 L37,14"
+        android:strokeColor="#251146"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M27,14 L32,21 L37,14"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+</vector>

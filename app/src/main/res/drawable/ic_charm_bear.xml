@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Bear paw / head emblem -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M21,16 A4.5,4.5 0 1,1 20.99,16 Z M43,16 A4.5,4.5 0 1,1 42.99,16 Z" />
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,20 C22,20 17,27 17,36 C17,45 23,51 32,51 C41,51 47,45 47,36 C47,27 42,20 32,20 Z" />
+    <path
+        android:fillColor="#251146"
+        android:pathData="M26,31 A2.2,2.2 0 1,1 25.99,31 Z M38,31 A2.2,2.2 0 1,1 37.99,31 Z" />
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M32,35 C27,35 25,39 27,43 C29,46 35,46 37,43 C39,39 37,35 32,35 Z" />
+    <path
+        android:fillColor="#251146"
+        android:pathData="M29,37 L35,37 L32,41 Z" />
+</vector>

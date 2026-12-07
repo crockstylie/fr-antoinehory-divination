@@ -204,6 +204,14 @@ data class LithomancyAdvancedStats(
     val spreadFormatBar: List<HorizontalBarItem>
 )
 
+data class CharmCastingAdvancedStats(
+    val elementRadar: RadarChartData,
+    val faceOrientationBar: StackedBarData?,
+    val zoneBar: List<HorizontalBarItem>,
+    val topCharmsBar: List<HorizontalBarItem>,
+    val spreadFormatBar: List<HorizontalBarItem>
+)
+
 /**
  * Complete domain-level analytics output across global hub and individual modules.
  */
@@ -214,6 +222,7 @@ data class AdvancedStatsSummary(
     val tarotStats: TarotAdvancedStats? = null,
     val yijingStats: YiJingAdvancedStats? = null,
     val lithomancyStats: LithomancyAdvancedStats? = null,
+    val charmCastingStats: CharmCastingAdvancedStats? = null,
     val magicBallStats: MagicBallAdvancedStats?,
     val coinFlipStats: CoinFlipAdvancedStats?,
     val rpsStats: RpsAdvancedStats?,

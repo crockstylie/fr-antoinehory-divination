@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Crescent horns pointing UP (0 deg) -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M14,25 A18,18 0 0,0 50,25 A14,13 0 0,1 14,25 Z" />
+    <!-- Guiding pointer star above crescent -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M32,11 L34.5,17 L40.5,19.5 L34.5,22 L32,28 L29.5,22 L23.5,19.5 L29.5,17 Z" />
+</vector>

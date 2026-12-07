@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Canopy -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M32,12 C22,12 16,20 18,28 C19,33 24,36 32,36 C40,36 45,33 46,28 C48,20 42,12 32,12 Z" />
+    <!-- Trunk, branches & roots -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,21 L32,47 M25,27 L32,32 L39,27 M32,47 L22,52 M32,47 L42,52 M32,47 L32,54"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+</vector>

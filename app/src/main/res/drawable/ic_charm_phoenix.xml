@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Rising flame wings -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,12 L35,20 C40,18 47,15 51,19 C49,27 42,32 36,34 L34,44 L41,51 L32,47 L23,51 L30,44 L28,34 C22,32 15,27 13,19 C17,15 24,18 29,20 Z" />
+    <!-- Cyan crest & core flame -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M32,18 L36,27 L32,36 L28,27 Z" />
+</vector>

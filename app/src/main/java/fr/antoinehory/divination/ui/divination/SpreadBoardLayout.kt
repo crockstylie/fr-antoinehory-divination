@@ -191,6 +191,8 @@ fun SpreadBoardLayout(
             SpreadLayoutType.CELTIC_CROSS_10,
             SpreadLayoutType.ASTRO_WHEEL_12,
             SpreadLayoutType.SPATIAL_MAT,
+            SpreadLayoutType.TIMELINE_BANDS,
+            SpreadLayoutType.LIFE_QUADRANTS,
             SpreadLayoutType.BINARY_TWO -> Unit
         }
     }

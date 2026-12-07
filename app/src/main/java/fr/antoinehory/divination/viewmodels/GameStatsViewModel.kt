@@ -10,6 +10,10 @@ import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.displayNameResourceId
 import fr.antoinehory.divination.data.repository.DivinationReadingRepository
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
+import fr.antoinehory.divination.domain.divination.charms.CharmElement
+import fr.antoinehory.divination.domain.divination.charms.CharmMatZone
+import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
+import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
@@ -33,6 +37,9 @@ import fr.antoinehory.divination.domain.stats.StatsTimeFilter
 import fr.antoinehory.divination.domain.usecase.ComputeGameStatsUseCase
 import fr.antoinehory.divination.navigation.AppDestinations
 import fr.antoinehory.divination.ui.common.StringProvider
+import fr.antoinehory.divination.ui.divination.charms.labelRes as charmZoneLabelRes
+import fr.antoinehory.divination.ui.divination.charms.nameRes as charmNameRes
+import fr.antoinehory.divination.ui.divination.charms.titleRes as charmTitleRes
 import fr.antoinehory.divination.ui.divination.lithomancy.labelRes as lithoZoneLabelRes
 import fr.antoinehory.divination.ui.divination.lithomancy.nameRes as lithoStoneNameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.titleRes as lithoTitleRes
@@ -415,12 +422,43 @@ class GameStatsViewModel internal constructor(
             )
         }
 
+        val localizedCharmCasting = raw.charmCastingStats?.let { charms ->
+            charms.copy(
+                elementRadar = charms.elementRadar.localize { key ->
+                    when (key) {
+                        CharmElement.FIRE.name -> stringProvider.getString(R.string.oracle_element_fire)
+                        CharmElement.AIR.name -> stringProvider.getString(R.string.oracle_element_air)
+                        CharmElement.WATER.name -> stringProvider.getString(R.string.oracle_element_water)
+                        CharmElement.EARTH.name -> stringProvider.getString(R.string.oracle_element_earth)
+                        else -> key
+                    }
+                },
+                faceOrientationBar = charms.faceOrientationBar?.localize { key ->
+                    when (key) {
+                        "FACE_UP" -> stringProvider.getString(R.string.stats_charms_face_up_short)
+                        "FACE_DOWN" -> stringProvider.getString(R.string.stats_charms_face_down_short)
+                        else -> key
+                    }
+                },
+                zoneBar = charms.zoneBar.localize { key ->
+                    CharmMatZone.fromName(key)?.let { stringProvider.getString(it.charmZoneLabelRes) } ?: key
+                },
+                topCharmsBar = charms.topCharmsBar.localize { key ->
+                    CharmSymbol.fromId(key)?.let { stringProvider.getString(it.charmNameRes) } ?: key
+                },
+                spreadFormatBar = charms.spreadFormatBar.localize { key ->
+                    CharmSpreadType.fromId(key)?.let { stringProvider.getString(it.charmTitleRes) } ?: key
+                }
+            )
+        }
+
         return raw.copy(
             globalStats = localizedGlobal,
             runesStats = localizedRunes,
             tarotStats = localizedTarot,
             yijingStats = localizedYiJing,
             lithomancyStats = localizedLithomancy,
+            charmCastingStats = localizedCharmCasting,
             magicBallStats = localizedMagicBall,
             coinFlipStats = localizedCoinFlip,
             rpsStats = localizedRps
@@ -490,6 +528,14 @@ class GameStatsViewModel internal constructor(
                 val spread = LithomancySpreadType.fromId(resultKey)
                 if (spread != null) {
                     stringProvider.getString(spread.lithoTitleRes)
+                } else {
+                    resultKey
+                }
+            }
+            GameType.CHARM_CASTING -> {
+                val spread = CharmSpreadType.fromId(resultKey)
+                if (spread != null) {
+                    stringProvider.getString(spread.charmTitleRes)
                 } else {
                     resultKey
                 }

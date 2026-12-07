@@ -4,6 +4,10 @@ import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.domain.divination.charms.CharmElement
+import fr.antoinehory.divination.domain.divination.charms.CharmMatZone
+import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
+import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
@@ -92,6 +96,11 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             lithomancyReadings = filteredReadings.filter { it.systemType == DivinationSystem.LITHOMANCY.name }
         )
 
+        val charmCastingStats = computeCharmCastingStats(
+            charmLogs = filteredLogs.filter { it.gameType == GameType.CHARM_CASTING },
+            charmReadings = filteredReadings.filter { it.systemType == DivinationSystem.CHARM_CASTING.name }
+        )
+
         val magicBallStats = computeMagicBallStats(
             logs = filteredLogs.filter { it.gameType == GameType.MAGIC_EIGHT_BALL }
         )
@@ -116,6 +125,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             tarotStats = tarotStats,
             yijingStats = yijingStats,
             lithomancyStats = lithomancyStats,
+            charmCastingStats = charmCastingStats,
             magicBallStats = magicBallStats,
             coinFlipStats = coinFlipStats,
             rpsStats = rpsStats,
@@ -155,7 +165,8 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             it.gameType == GameType.RUNES ||
                 it.gameType == GameType.TAROT ||
                 it.gameType == GameType.YIJING ||
-                it.gameType == GameType.LITHOMANCY
+                it.gameType == GameType.LITHOMANCY ||
+                it.gameType == GameType.CHARM_CASTING
         }
         val miniGameCount = filteredLogs.size - divinationCount
         val total = filteredLogs.size.coerceAtLeast(1)
@@ -184,7 +195,9 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
         val oraclesCount = filteredLogs.count {
             it.gameType == GameType.RUNES || it.gameType == GameType.TAROT || it.gameType == GameType.YIJING
         }.toFloat()
-        val castingCount = filteredLogs.count { it.gameType == GameType.LITHOMANCY }.toFloat()
+        val castingCount = filteredLogs.count {
+            it.gameType == GameType.LITHOMANCY || it.gameType == GameType.CHARM_CASTING
+        }.toFloat()
         val starsNumbersCount = 0f
         val miniGamesCount = miniGameCount.toFloat()
         val maxPole = maxOf(oraclesCount, castingCount, starsNumbersCount, miniGamesCount, 1f)
@@ -372,6 +385,26 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                                 }
                                 elementCounts[mapped] = (elementCounts[mapped] ?: 0f) + (w * zoneMultiplier)
                             }
+                            totalSymbols++
+                        }
+                    }
+                }
+                DivinationSystem.CHARM_CASTING.name -> {
+                    DrawnItemsJsonCodec.decode(entity.drawnItemsJson).forEach { record ->
+                        val charm = CharmSymbol.fromId(record.symbolId) ?: return@forEach
+                        val zoneMultiplier = if (record.x != null && record.y != null) {
+                            CharmMatZone.fromName(record.zone)?.weight?.toFloat() ?: 1f
+                        } else {
+                            1f
+                        }
+                        if (zoneMultiplier > 0f) {
+                            val mapped = when (charm.primaryElement) {
+                                CharmElement.FIRE -> RuneElement.FIRE
+                                CharmElement.EARTH -> RuneElement.EARTH
+                                CharmElement.AIR -> RuneElement.AIR
+                                CharmElement.WATER -> RuneElement.WATER
+                            }
+                            elementCounts[mapped] = (elementCounts[mapped] ?: 0f) + zoneMultiplier
                             totalSymbols++
                         }
                     }
@@ -1008,6 +1041,182 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
         radius <= config.activeRadius -> MatZone.ACTIVE
         radius <= config.outerRadius -> MatZone.PERIPHERY
         else -> MatZone.OUTSIDE
+    }
+
+    private fun computeCharmCastingStats(
+        charmLogs: List<LaunchLog>,
+        charmReadings: List<DivinationReadingEntity>
+    ): CharmCastingAdvancedStats? {
+        if (charmLogs.isEmpty() && charmReadings.isEmpty()) return null
+
+        val elementCounts = mutableMapOf(
+            CharmElement.FIRE to 0f,
+            CharmElement.AIR to 0f,
+            CharmElement.WATER to 0f,
+            CharmElement.EARTH to 0f
+        )
+        val zoneCounts = mutableMapOf<CharmMatZone, Int>()
+        val charmCounts = mutableMapOf<CharmSymbol, Int>()
+        val spreadCounts = mutableMapOf<String, Int>()
+        var faceUpCount = 0
+        var faceDownCount = 0
+
+        if (charmReadings.isNotEmpty()) {
+            charmReadings.forEach { entity ->
+                spreadCounts[entity.spreadId] = (spreadCounts[entity.spreadId] ?: 0) + 1
+                val spread = CharmSpreadType.fromId(entity.spreadId)
+                val matType = spread?.matType
+                val records = DrawnItemsJsonCodec.decode(entity.drawnItemsJson).sortedBy { it.slotIndex }
+                val hasNonSignifier = records.any {
+                    val charm = CharmSymbol.fromId(it.symbolId)
+                    charm != null && !charm.isSignifier
+                }
+                var hasWeightedElement = false
+                records.forEach { rec ->
+                    val charm = CharmSymbol.fromId(rec.symbolId) ?: return@forEach
+                    if (!charm.isSignifier || !hasNonSignifier) {
+                        charmCounts[charm] = (charmCounts[charm] ?: 0) + 1
+                    }
+                    if (rec.isReversed) faceDownCount++ else faceUpCount++
+
+                    if (rec.x != null && rec.y != null) {
+                        val zone = CharmMatZone.fromName(rec.zone)
+                            ?: matType?.let { CharmMatZone.classify(it, rec.x, rec.y) }
+                        if (zone != null) {
+                            zoneCounts[zone] = (zoneCounts[zone] ?: 0) + 1
+                            val weight = zone.weight.toFloat()
+                            if (weight > 0f) {
+                                hasWeightedElement = true
+                                elementCounts[charm.primaryElement] =
+                                    (elementCounts[charm.primaryElement] ?: 0f) + weight
+                            }
+                        } else {
+                            hasWeightedElement = true
+                            elementCounts[charm.primaryElement] =
+                                (elementCounts[charm.primaryElement] ?: 0f) + 1f
+                        }
+                    } else {
+                        hasWeightedElement = true
+                        elementCounts[charm.primaryElement] =
+                            (elementCounts[charm.primaryElement] ?: 0f) + 1f
+                    }
+                }
+                if (!hasWeightedElement) {
+                    records.forEach { rec ->
+                        val charm = CharmSymbol.fromId(rec.symbolId) ?: return@forEach
+                        elementCounts[charm.primaryElement] =
+                            (elementCounts[charm.primaryElement] ?: 0f) + 1f
+                    }
+                }
+            }
+        } else {
+            charmLogs.forEach { log ->
+                val parts = log.result.split(':')
+                val spreadId = parts.getOrNull(0)?.trim().orEmpty()
+                if (spreadId.isNotEmpty()) {
+                    spreadCounts[spreadId] = (spreadCounts[spreadId] ?: 0) + 1
+                }
+                val tokens = parts.getOrNull(1)?.split(',').orEmpty()
+                val parsed = tokens.mapNotNull { rawToken ->
+                    val token = rawToken.trim()
+                    if (token.isEmpty()) return@mapNotNull null
+                    val isFaceDown = token.endsWith("-")
+                    val id = token.removeSuffix("+").removeSuffix("-")
+                    CharmSymbol.fromId(id)?.let { it to isFaceDown }
+                }
+                val hasNonSignifier = parsed.any { !it.first.isSignifier }
+                parsed.forEach { (charm, isFaceDown) ->
+                    if (!charm.isSignifier || !hasNonSignifier) {
+                        charmCounts[charm] = (charmCounts[charm] ?: 0) + 1
+                    }
+                    if (isFaceDown) faceDownCount++ else faceUpCount++
+                    elementCounts[charm.primaryElement] =
+                        (elementCounts[charm.primaryElement] ?: 0f) + 1f
+                }
+            }
+        }
+
+        val maxElement = elementCounts.values.maxOrNull()?.coerceAtLeast(1f) ?: 1f
+        val elementRadar = RadarChartData(
+            axes = listOf(
+                CharmElement.FIRE,
+                CharmElement.AIR,
+                CharmElement.WATER,
+                CharmElement.EARTH
+            ).map { el ->
+                RadarAxisValue(el.name, el.name, elementCounts[el] ?: 0f)
+            },
+            maxValue = maxElement
+        )
+
+        val totalOrientation = faceUpCount + faceDownCount
+        val faceOrientationBar = if (totalOrientation > 0) {
+            StackedBarData(
+                listOf(
+                    StackedBarSegment(
+                        key = "FACE_UP",
+                        label = "FACE_UP",
+                        count = faceUpCount,
+                        percentage = (faceUpCount.toFloat() / totalOrientation.toFloat()) * 100f
+                    ),
+                    StackedBarSegment(
+                        key = "FACE_DOWN",
+                        label = "FACE_DOWN",
+                        count = faceDownCount,
+                        percentage = (faceDownCount.toFloat() / totalOrientation.toFloat()) * 100f
+                    )
+                )
+            )
+        } else {
+            null
+        }
+
+        val totalZones = zoneCounts.values.sum().coerceAtLeast(1)
+        val zoneBar = zoneCounts.entries
+            .filter { it.value > 0 }
+            .sortedWith(compareByDescending<Map.Entry<CharmMatZone, Int>> { it.value }.thenBy { it.key.ordinal })
+            .take(8)
+            .map { (zone, count) ->
+                HorizontalBarItem(
+                    key = zone.name,
+                    label = zone.name,
+                    count = count,
+                    percentage = (count.toFloat() / totalZones.toFloat()) * 100f
+                )
+            }
+
+        val totalCharms = charmCounts.values.sum().coerceAtLeast(1)
+        val topCharmsBar = charmCounts.entries
+            .sortedWith(compareByDescending<Map.Entry<CharmSymbol, Int>> { it.value }.thenBy { it.key.order })
+            .take(6)
+            .map { (charm, count) ->
+                HorizontalBarItem(
+                    key = charm.id,
+                    label = charm.id,
+                    count = count,
+                    percentage = (count.toFloat() / totalCharms.toFloat()) * 100f
+                )
+            }
+
+        val totalSpreads = spreadCounts.values.sum().coerceAtLeast(1)
+        val spreadFormatBar = spreadCounts.entries
+            .sortedByDescending { it.value }
+            .map { (spreadId, count) ->
+                HorizontalBarItem(
+                    key = spreadId,
+                    label = spreadId,
+                    count = count,
+                    percentage = (count.toFloat() / totalSpreads.toFloat()) * 100f
+                )
+            }
+
+        return CharmCastingAdvancedStats(
+            elementRadar = elementRadar,
+            faceOrientationBar = faceOrientationBar,
+            zoneBar = zoneBar,
+            topCharmsBar = topCharmsBar,
+            spreadFormatBar = spreadFormatBar
+        )
     }
 
     private fun computeMagicBallStats(logs: List<LaunchLog>): MagicBallAdvancedStats? {

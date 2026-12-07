@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Frame bars -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18,14 L46,14 M18,50 L46,50"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.6" />
+    <!-- Glass outline -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M21,15 C21,24 27,29 32,32 C27,35 21,40 21,49 M43,15 C43,24 37,29 32,32 C37,35 43,40 43,49"
+        android:strokeColor="#FFC947"
+        android:strokeWidth="2.8" />
+    <!-- Flowing sand -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M25,21 L39,21 L32,29 Z M32,39 L40,48 L24,48 Z" />
+</vector>

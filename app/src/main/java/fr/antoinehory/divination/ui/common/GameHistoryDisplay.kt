@@ -29,6 +29,9 @@ import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
+import fr.antoinehory.divination.ui.divination.charms.nameRes as charmNameRes
+import fr.antoinehory.divination.ui.divination.charms.parseCharmLaunchLogResult
+import fr.antoinehory.divination.ui.divination.charms.titleRes as charmTitleRes
 import fr.antoinehory.divination.ui.divination.lithomancy.labelRes
 import fr.antoinehory.divination.ui.divination.lithomancy.nameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.parseLithomancyLaunchLogResult
@@ -150,6 +153,20 @@ fun defaultLogResultFormatter(): LogResultFormatter {
                     val suffix = if (parsed.stones.size > 3) " (+${parsed.stones.size - 3})" else ""
                     val verdictSuffix = parsed.verdict?.let { " — ${resources.getString(it.labelRes)}" }.orEmpty()
                     "$spreadTitle: $shownStones$suffix$verdictSuffix"
+                } else {
+                    logResult
+                }
+            }
+            GameType.CHARM_CASTING -> {
+                val parsed = parseCharmLaunchLogResult(logResult)
+                if (parsed.spread != null && parsed.charms.isNotEmpty()) {
+                    val spreadTitle = resources.getString(parsed.spread.charmTitleRes)
+                    val shownCharms = parsed.charms.take(3).joinToString(", ") { (charm, isFaceDown) ->
+                        val name = resources.getString(charm.charmNameRes)
+                        if (isFaceDown) "$name ↓" else name
+                    }
+                    val suffix = if (parsed.charms.size > 3) " (+${parsed.charms.size - 3})" else ""
+                    "$spreadTitle: $shownCharms$suffix"
                 } else {
                     logResult
                 }

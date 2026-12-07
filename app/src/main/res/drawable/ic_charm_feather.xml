@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Feather pointing UP (0 deg) -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,10 C40,18 42,31 35,43 L32,46 L29,43 C22,31 24,18 32,10 Z" />
+    <!-- Quill shaft & barbs -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,13 L32,53 M27,23 L32,27 L37,23 M26,32 L32,36 L38,32"
+        android:strokeColor="#5CE1E6"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+</vector>

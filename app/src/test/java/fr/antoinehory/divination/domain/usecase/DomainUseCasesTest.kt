@@ -170,6 +170,22 @@ class DomainUseCasesTest {
     }
 
     @Test
+    fun computeGameStats_aggregatesCharmCastingBySpreadId() {
+        val useCase = ComputeGameStatsUseCase()
+        val logs = listOf(
+            LaunchLog(1, GameType.CHARM_CASTING, "CHARM_SELF_CONCENTRIC:SIGNIFIER_RING+,KEY+", Date(1000L)),
+            LaunchLog(2, GameType.CHARM_CASTING, "CHARM_BAG_THREE:KEY+,ANCHOR-,HEART+", Date(2000L)),
+            LaunchLog(3, GameType.CHARM_CASTING, "CHARM_BAG_THREE:STAR+,OWL+,SUN+", Date(3000L))
+        )
+
+        val charmStats = useCase(logs, specificGameType = GameType.CHARM_CASTING, unknownDiceSetLabel = "Unknown")
+        assertEquals(3, charmStats.totalPlays)
+        val bySpread = charmStats.statEntries.associate { it.resultKey to it.count }
+        assertEquals(1, bySpread["CHARM_SELF_CONCENTRIC"])
+        assertEquals(2, bySpread["CHARM_BAG_THREE"])
+    }
+
+    @Test
     fun drawnItemsJsonCodec_andLaunchLogFormatter_roundTripCleanly() {
         val records = listOf(
             DrawnItemRecord(symbolId = "FEHU", slotIndex = 0, isReversed = false),

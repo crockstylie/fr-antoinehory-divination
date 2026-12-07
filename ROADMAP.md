@@ -13,7 +13,7 @@
 | **D1 (Livré)** | **Tarot de Marseille (78 lames)** | [`TAROT_MARSEILLE_REFERENCE.md`](./docs/tarot/TAROT_MARSEILLE_REFERENCE.md) | [`TAROT_TIRAGES_ET_SYNTHESE.md`](./docs/tarot/TAROT_TIRAGES_ET_SYNTHESE.md) |
 | **D2 (Livré)** | **Yi Jing (64 hexagrammes)** | [`YIJING_HEXAGRAMMES_REFERENCE.md`](./docs/yijing/YIJING_HEXAGRAMMES_REFERENCE.md) | [`YIJING_TIRAGES_ET_SYNTHESE.md`](./docs/yijing/YIJING_TIRAGES_ET_SYNTHESE.md) |
 | **D3 (Livré)** | **Lithomancie (13/18 pierres)** | [`LITHOMANCIE_PIERRES_REFERENCE.md`](./docs/lithomancy/LITHOMANCIE_PIERRES_REFERENCE.md) | [`LITHOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/lithomancy/LITHOMANCIE_TIRAGES_ET_SYNTHESE.md) |
-| **D7** | **Charm Casting (Magpie Oracle)** | [`CHARM_CASTING_REFERENCE.md`](./docs/charm_casting/CHARM_CASTING_REFERENCE.md) | [`CHARM_CASTING_TIRAGES_ET_SYNTHESE.md`](./docs/charm_casting/CHARM_CASTING_TIRAGES_ET_SYNTHESE.md) |
+| **D7 (Livré)** | **Charm Casting (Magpie Oracle)** | [`CHARM_CASTING_REFERENCE.md`](./docs/charm_casting/CHARM_CASTING_REFERENCE.md) | [`CHARM_CASTING_TIRAGES_ET_SYNTHESE.md`](./docs/charm_casting/CHARM_CASTING_TIRAGES_ET_SYNTHESE.md) |
 | **D9** | **Conchyomancie (Cauris)** | [`CONCHYOMANCIE_REFERENCE.md`](./docs/conchyomancy/CONCHYOMANCIE_REFERENCE.md) | [`CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/conchyomancy/CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md) |
 | **D4** | **Astragalomancie (Osselets)** | [`ASTRAGALOMANCIE_REFERENCE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_REFERENCE.md) | [`ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md) |
 | **D8** | **Bâtonnets Taoïstes (Kau Cim)** | [`KAU_CIM_REFERENCE.md`](./docs/kau_cim/KAU_CIM_REFERENCE.md) | [`KAU_CIM_TIRAGES_ET_SYNTHESE.md`](./docs/kau_cim/KAU_CIM_TIRAGES_ET_SYNTHESE.md) |
@@ -233,18 +233,18 @@ flowchart TB
 
 ---
 
-### Lot D7 — Charm Casting (Magpie Oracle)
+### Lot D7 — Charm Casting (Magpie Oracle) — **[Livré]**
 **Specs :** [`CHARM_CASTING_REFERENCE.md`](./docs/charm_casting/CHARM_CASTING_REFERENCE.md) • [`CHARM_CASTING_TIRAGES_ET_SYNTHESE.md`](./docs/charm_casting/CHARM_CASTING_TIRAGES_ET_SYNTHESE.md)
 
-- [ ] **D7.1 — Domaine Pur Kotlin (`domain/divination/charms/`)** :
-  - `CharmSymbol` (26 breloques équilibrées + `SIGNIFIER_RING` + directionnalité & face cachée).
-  - Réutilisation de `CastObjectsOnMatUseCase` (introduit en D3) avec angle d'orientation `0..360°`, chevauchements (`above/below`) et 4 tapis (`SELF_CONCENTRIC`, `TIMELINE_BANDS`, `LIFE_QUADRANTS`, `ZODIAC_WHEEL_12`).
-  - `InterpretCharmCastUseCase` (proximité Significateur, clusters, influence de superposition, cônes directionnels `±30°`).
-- [ ] **D7.2 — Assets, UI, Codex, Stats & Recette** :
-  - 26 VectorDrawables `ic_charm_*.xml`, `CharmCastingMatCanvas` (4 tapis interactifs avec zoom/sélection), `strings_charm_casting.xml` (5 locales).
-  - **Codex & Lore (`UX-3`)** : grille des 26 breloques (filtre par catégorie & directionnalité), pop-up avec bascule *Face Visible / Face Cachée* + guide *Histoire du Magpie Oracle & Lecture spatiale*.
-  - **Stats (`UX-4`)** : *Graphe Araignée* des **Domaines de Vie** / Zones de chute, *Histogramme* des charmes les plus proches du Significateur, *Barre empilée* Face Visible vs Cachée.
-  - `GameType.CHARM_CASTING`, support `Tap/Shake` + `SHA-256`, tests JVM + `lintDebug`.
+- [x] **D7.1 — Domaine Pur Kotlin (`domain/divination/charms/`)** :
+  - `CharmSymbol` (26 breloques équilibrées + `SIGNIFIER_RING` + directionnalité & face cachée `15 %`).
+  - Réutilisation et extension de `CastObjectsOnMatUseCase` (introduit en D3) avec angle d'orientation `0..360°`, ordre de couche (`spatialLayerIndex`), chevauchements (`d < 0.12`), clusters (`d < 0.28`), cônes directionnels (`±30°`) et 7 tirages (`4` tapis : `SELF_CONCENTRIC`, `TIMELINE_BANDS`, `LIFE_QUADRANTS`, `ZODIAC_WHEEL_12` + `3` pioches au sac : 3, 5, 7 charmes).
+  - `InterpretCharmCastUseCase` (proximité Significateur, clusters, influence de superposition, cônes directionnels `±30°`, synthèse et conseil final).
+- [x] **D7.2 — Assets, UI, Codex, Stats & Recette** :
+  - 26 VectorDrawables `ic_charm_*.xml` + `ic_charm_casting_menu.xml`, `CharmCastingMatCanvas` (4 tapis interactifs avec sélection/superposition/flèches directionnelles), `CharmCastingDrawTray`, `CharmCastingResultSection`, `strings_charm_casting.xml` (5 locales).
+  - **Codex & Lore (`UX-3`)** : grille des 26 breloques (filtre par catégorie & tag directionnel `filterTags`), pop-up avec bascule *Face Visible / Face Cachée* + guide *Histoire du Magpie Oracle & Lecture spatiale*.
+  - **Stats (`UX-4`)** : *Graphe Araignée* des **Éléments / Domaines**, *Barres* Zones de chute, Top Charmes & Formats, *Barre empilée* Face Visible vs Cachée.
+  - `GameType.CHARM_CASTING`, support `Tap/Shake` + `SHA-256`, tests JVM (`CharmCastingDomainTest`, `CharmCastingDrawViewModelTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`), `lintDebug`, `assembleRelease`.
 
 ---
 
@@ -340,6 +340,6 @@ flowchart TB
 1. **Phase A — Fondation UX/UI (`Lot UX-1` + `Lot UX-2`)** : assainir le menu principal, la navigation basse et l'ergonomie des dés *avant* d'ajouter de nouveaux écrans pour éviter de propager la dette UX *(Livré)*.
 2. **Phase B — Socles Transverses Immédiats (`Lot UX-3` + `Lot UX-4` + `Lot UX-5`)** : livrer le **Codex + Pop-ups + Guide Histoire/Utilisation**, déployer la **bibliothèque de graphiques (`Barres, Courbes, Araignée, Histogrammes`) + Stats avancées** et ajouter la **guidance d'intention pendant la pioche (`OracleIntentionGuidanceCard`)** *(Livré)*.
 3. **Phase C — Socles Textuels & Visuels (`Lot D1 Tarot` [Livré] → `Lot D2 Yi Jing` [Livré])** : les deux grands classiques les plus attendus, qui réutilisent directement l'architecture `divination_readings`, `UX-3`, `UX-4` et `UX-5` sans migration Room.
-4. **Phase D — Socle Spatial 2D (`Lot D3 Lithomancie` [Livré] → `Lot D7 Charm Casting` → `Lot D9 Conchyomancie`)** : création du moteur partagé `CastObjectsOnMatUseCase` en D3, amorti immédiatement sur D7 et D9.
+4. **Phase D — Socle Spatial 2D (`Lot D3 Lithomancie` [Livré] → `Lot D7 Charm Casting` [Livré] → `Lot D9 Conchyomancie`)** : création du moteur partagé `CastObjectsOnMatUseCase` en D3, amorti immédiatement sur D7 et D9.
 5. **Phase E — Rituels & Cléromancie (`Lot D4 Astragalomancie` → `Lot D8 Kau Cim`)** : mécaniques de lancer pondéré / rituel en 2 temps.
 6. **Phase F — Moteurs Analytiques & Profils (`Lot D5 Astrologie` → `Lot D6 Numérologie`)** : introduction unique de `MIGRATION_4_5` (`user_profiles`), amortie entre les deux modules.

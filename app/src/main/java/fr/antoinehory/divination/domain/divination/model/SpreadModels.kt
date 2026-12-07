@@ -23,6 +23,8 @@ enum class SpreadLayoutType {
     CELTIC_CROSS_10,
     ASTRO_WHEEL_12,
     SPATIAL_MAT,
+    TIMELINE_BANDS,
+    LIFE_QUADRANTS,
     BINARY_TWO
 }
 

@@ -41,6 +41,8 @@ fun <T : OracleSymbol> DivinationReading<T>.toDrawnItemRecords(): List<DrawnItem
             isReversed = drawn.isReversed,
             x = drawn.spatialX,
             y = drawn.spatialY,
-            zone = drawn.spatialZone
+            zone = drawn.spatialZone,
+            angleDeg = drawn.spatialAngleDeg,
+            layerIndex = drawn.spatialLayerIndex
         )
     }

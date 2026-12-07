@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Shaft pointing UP (0 deg) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,52 L32,15"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.6" />
+    <!-- Arrowhead -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M32,10 L42,24 L32,20 L22,24 Z" />
+    <!-- Fletching -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,48 L32,41 L40,48 M25,53 L32,47 L39,53"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.8" />
+</vector>

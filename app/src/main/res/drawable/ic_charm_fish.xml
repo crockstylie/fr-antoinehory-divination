@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Fish pointing UP (0 deg): nose at top, body vertical, tail at bottom -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,10 C40,17 42,29 36,41 L42,51 L32,46 L22,51 L28,41 C22,29 24,17 32,10 Z" />
+    <!-- Side fins & scales -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M24,27 L16,32 L25,34 Z M40,27 L48,32 L39,34 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M28,22 C31,24 33,24 36,22 M27,29 C31,31 33,31 37,29"
+        android:strokeColor="#251146"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+</vector>

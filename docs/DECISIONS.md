@@ -161,5 +161,16 @@
   3. **Rendu minéral procédural & Codex/Stats intégrés** : `OrakniumStoneCanvas` (`drawWithCache`) dessine des galets polygonaux organiques sans multiplier les XML, associé au tapis concentrique `LithomancyMatCanvas` (`AIR/FIRE/EARTH/WATER`), à `OracleIntentionGuidanceCard` (`UX-5`), au catalogue 18 pierres dans `OracleCodexScreen` (`UX-3`), au pôle *Jets & Sorts* du Hub (`MenuCategory.CASTING`) et aux graphiques dédiés dans `ComputeAdvancedStatsUseCase` / `GameStatsScreen` (`UX-4`).
 - **Conséquences** : Base Room stable en `version = 4`, moteur spatial 2D immédiatement réutilisable pour **D7 (Charm Casting)** et **D9 (Conchyomancie 16 cauris)**, et réordonnancement de la roadmap sur la séquence `D3 → D7 → D9 → D4 → D8 → D5 → D6`.
 
+---
+
+## ADR-022 : Module Charm Casting / Magpie Oracle (26 Breloques + Significateur), Extension Spatiale 2D & Tags Codex Multi-Filtres (`Lot D7`)
+- **Date** : 2026-12-07
+- **Contexte** : Déployer le Charm Casting (26 breloques métalliques + Anneau Significateur, 4 tapis à géométries distinctes + 3 pioches au sac, orientation `0..360°`, face cachée optionnelle `15 %`, superpositions et cônes directionnels `±30°`) sans migration Room et en amortissant `CastObjectsOnMatUseCase` introduit en D3.
+- **Décision** :
+  1. **Extension rétrocompatible du socle spatial & JSON (`DrawnItemsJsonCodec`, Room `v4`)** : ajout de `spatialAngleDeg` et `spatialLayerIndex` (avec `faceDownProbability` dans `CastObjectsOnMatUseCase`) et de `SpreadLayoutType.TIMELINE_BANDS` / `LIFE_QUADRANTS` pour supporter les 4 tapis (`SELF_CONCENTRIC`, `TIMELINE_BANDS`, `LIFE_QUADRANTS`, `ZODIAC_WHEEL_12`) et rejouer fidèlement les tirages depuis `divination_readings` (`systemType = "CHARM_CASTING"`).
+  2. **Analyse directionnelle et de superposition (`domain/divination/charms/`)** : `CastCharmsUseCase` et `InterpretCharmCastUseCase` calculent les paires superposées (`d < 0.12`), les clusters (`d < 0.28`), les cônes directionnels `±30°` des charmes orientés (*Arrow, Key, Bird, Eye, Anchor, Compass, Feather, Sword, Lantern, Ship*) ainsi que la proximité au Significateur.
+  3. **Filtrage Codex multi-critères (`filterTags`)** : ajout de `filterTags` sur `OracleCodexEntry` et `ResolvedCodexEntry` afin de filtrer les breloques à la fois par catégorie principale (*Fortune, Action, Obstacle, Relation, Mystique*) et par attribut transversal (*Directionnels*), avec conservation des couleurs métalliques natives (`useOriginalColors = true`).
+- **Conséquences** : Aucune migration Room supplémentaire (`version = 4` inchangée), réutilisation directe du socle spatial pour le dernier lot spatial **D9 (Conchyomancie)**, et couverture complète par `CharmCastingDomainTest`, `CharmCastingDrawViewModelTest`, `OracleCodexTest` et `ComputeAdvancedStatsUseCaseTest` avec 0 erreur Lint et build R8 validé.
+
 
 

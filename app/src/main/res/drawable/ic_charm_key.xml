@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Key pointing UP (0 deg) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,37 A8.5,8.5 0 1,1 31.99,37 Z"
+        android:strokeColor="#FFC947"
+        android:strokeWidth="3.6" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,37 L32,11"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.8" />
+    <!-- Key tip & teeth at top -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M32,9 L36,14 L32,17 L28,14 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,18 L41,18 M32,24 L39,24"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+</vector>

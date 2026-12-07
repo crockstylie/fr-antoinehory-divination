@@ -38,7 +38,8 @@ data class OracleCodexEntry(
     val keywordsResKey: String,
     val uprightResKey: String,
     val reversedResKey: String? = null,
-    val canBeReversed: Boolean = false
+    val canBeReversed: Boolean = false,
+    val filterTags: List<String> = emptyList()
 )
 
 /**

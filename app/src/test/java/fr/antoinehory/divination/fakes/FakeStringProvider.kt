@@ -58,7 +58,25 @@ class FakeStringProvider(
         R.string.stats_astro_dynamic_short to "Dynamic",
         R.string.astro_sign_cancer to "Cancer",
         R.string.astro_sign_leo to "Leo",
-        R.string.astro_sign_aries to "Aries"
+        R.string.astro_sign_aries to "Aries",
+        R.string.num_screen_title to "Numerology",
+        R.string.num_mode_full_title to "Full Profile",
+        R.string.num_mode_weather_title to "Personal Weather",
+        R.string.num_mode_compat_title to "Compatibility",
+        R.string.num_mode_word_title to "Word Vibration",
+        R.string.num_num_1_title to "Number 1",
+        R.string.num_num_2_title to "Number 2",
+        R.string.num_num_3_title to "Number 3",
+        R.string.num_num_4_title to "Number 4",
+        R.string.num_num_5_title to "Number 5",
+        R.string.num_num_6_title to "Number 6",
+        R.string.num_num_7_title to "Number 7",
+        R.string.num_num_8_title to "Number 8",
+        R.string.num_num_9_title to "Number 9",
+        R.string.num_num_11_title to "Master 11/2",
+        R.string.num_num_22_title to "Master 22/4",
+        R.string.num_num_33_title to "Master 33/6",
+        R.string.num_cycles_month_short_1 to "Jan"
     )
 
     override fun getString(@StringRes resId: Int): String =

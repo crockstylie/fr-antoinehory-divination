@@ -30,6 +30,9 @@ import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalSpreadType
 import fr.antoinehory.divination.domain.divination.astrology.AstrologyMode
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyMode
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyNumber
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyReadingCodec
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.ui.divination.astragalomancy.astragalTitleRes
 import fr.antoinehory.divination.ui.divination.astragalomancy.parseAstragalLaunchLogResult
@@ -54,6 +57,7 @@ import fr.antoinehory.divination.ui.divination.lithomancy.labelRes
 import fr.antoinehory.divination.ui.divination.lithomancy.nameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.parseLithomancyLaunchLogResult
 import fr.antoinehory.divination.ui.divination.lithomancy.titleRes
+import fr.antoinehory.divination.ui.divination.numerology.modeTitleRes as numModeTitleRes
 import fr.antoinehory.divination.ui.divination.runes.nameRes
 import fr.antoinehory.divination.ui.divination.runes.parseRuneLaunchLogResult
 import fr.antoinehory.divination.ui.divination.runes.titleRes
@@ -294,6 +298,31 @@ fun defaultLogResultFormatter(): LogResultFormatter {
                                 " • ASC ${resources.getString(it.astroSymbolTitleRes)}"
                             }.orEmpty()
                             "$modeTitle: ☉ $sunName • ☽ $moonName$ascPart"
+                        }
+                        else -> modeTitle
+                    }
+                } else {
+                    logResult
+                }
+            }
+            GameType.NUMEROLOGY -> {
+                val parsed = NumerologyReadingCodec.parseLaunchLogResult(logResult)
+                if (parsed.mode != null) {
+                    val modeTitle = resources.getString(parsed.mode.numModeTitleRes)
+                    val p1 = parsed.primaryNumberValue
+                    val p2 = parsed.secondaryNumberValue
+                    when {
+                        parsed.mode == NumerologyMode.COMPATIBILITY && p1 != null -> {
+                            "$modeTitle: $p1%"
+                        }
+                        p1 != null && p2 != null -> {
+                            val n1 = NumerologyNumber.fromValue(p1).formattedLabel
+                            val n2 = NumerologyNumber.fromValue(p2).formattedLabel
+                            "$modeTitle: $n1 • $n2"
+                        }
+                        p1 != null -> {
+                            val n1 = NumerologyNumber.fromValue(p1).formattedLabel
+                            "$modeTitle: $n1"
                         }
                         else -> modeTitle
                     }

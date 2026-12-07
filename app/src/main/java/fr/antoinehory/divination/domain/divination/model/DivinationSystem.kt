@@ -14,5 +14,6 @@ enum class DivinationSystem {
     CONCHYOMANCY,
     ASTRAGALOMANCY,
     KAU_CIM,
-    ASTROLOGY
+    ASTROLOGY,
+    NUMEROLOGY
 }

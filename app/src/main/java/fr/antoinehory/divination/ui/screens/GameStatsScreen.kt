@@ -68,6 +68,7 @@ import fr.antoinehory.divination.domain.stats.GlobalAdvancedStats
 import fr.antoinehory.divination.domain.stats.KauCimAdvancedStats
 import fr.antoinehory.divination.domain.stats.LithomancyAdvancedStats
 import fr.antoinehory.divination.domain.stats.MagicBallAdvancedStats
+import fr.antoinehory.divination.domain.stats.NumerologyAdvancedStats
 import fr.antoinehory.divination.domain.stats.RpsAdvancedStats
 import fr.antoinehory.divination.domain.stats.RunesAdvancedStats
 import fr.antoinehory.divination.domain.stats.StatsTimeFilter
@@ -625,6 +626,7 @@ private fun SpecificGameAdvancedChartsSection(
             GameType.ASTRAGALOMANCY -> summary.astragalomancyStats?.let { AstragalomancyChartsBlock(it) }
             GameType.KAU_CIM -> summary.kauCimStats?.let { KauCimChartsBlock(it) }
             GameType.ASTROLOGY -> summary.astrologyStats?.let { AstrologyChartsBlock(it) }
+            GameType.NUMEROLOGY -> summary.numerologyStats?.let { NumerologyChartsBlock(it) }
             GameType.MAGIC_EIGHT_BALL -> summary.magicBallStats?.let { MagicBallChartsBlock(it) }
             GameType.COIN_FLIP -> summary.coinFlipStats?.let { CoinFlipChartsBlock(it) }
             GameType.ROCK_PAPER_SCISSORS -> summary.rpsStats?.let { RpsChartsBlock(it) }
@@ -1022,6 +1024,58 @@ private fun AstrologyChartsBlock(stats: AstrologyAdvancedStats) {
     }
     if (stats.modeBar.isNotEmpty()) {
         ChartCard(title = stringResource(id = R.string.stats_astro_modes_title)) {
+            MysticHorizontalBarChart(items = stats.modeBar, accentColor = OrakniumCyan)
+        }
+    }
+}
+
+@Composable
+private fun NumerologyChartsBlock(stats: NumerologyAdvancedStats) {
+    if (stats.inclusionRadar.axes.any { it.value > 0f }) {
+        ChartCard(title = stringResource(id = R.string.stats_num_inclusion_radar_title)) {
+            MysticRadarChart(data = stats.inclusionRadar, accentColor = OrakniumCyan)
+        }
+    }
+    if (stats.inclusionHistogram.bins.any { it.count > 0 }) {
+        ChartCard(title = stringResource(id = R.string.stats_num_inclusion_hist_title)) {
+            Text(
+                text = stringResource(id = R.string.stats_num_inclusion_hist_hint),
+                style = MaterialTheme.typography.labelSmall,
+                color = OrakniumCyan,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+            MysticHistogramChart(data = stats.inclusionHistogram, accentColor = OrakniumGold)
+        }
+    }
+    if (stats.personalYearMonthlyTrend.points.size >= 2) {
+        ChartCard(title = stringResource(id = R.string.stats_num_year_curve_title)) {
+            stats.latestPersonalYear?.let { py ->
+                Text(
+                    text = stringResource(
+                        id = R.string.stats_num_year_curve_fmt,
+                        py,
+                        stats.dominantHouse?.toString() ?: "-"
+                    ),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = OrakniumGold,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+            }
+            MysticTrendLineChart(
+                data = stats.personalYearMonthlyTrend,
+                accentColor = OrakniumEmerald,
+                valueFormatter = { v -> v.toInt().toString() }
+            )
+        }
+    }
+    if (stats.topKeyNumbersBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_num_top_numbers_title)) {
+            MysticHorizontalBarChart(items = stats.topKeyNumbersBar, accentColor = OrakniumGold)
+        }
+    }
+    if (stats.modeBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_num_modes_title)) {
             MysticHorizontalBarChart(items = stats.modeBar, accentColor = OrakniumCyan)
         }
     }

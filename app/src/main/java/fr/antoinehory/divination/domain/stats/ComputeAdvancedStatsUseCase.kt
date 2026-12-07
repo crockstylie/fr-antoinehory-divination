@@ -32,6 +32,9 @@ import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadTy
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.divination.model.FluidityLevel
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyNumber
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyReadingCodec
+import fr.antoinehory.divination.domain.divination.numerology.PythagoreanTable
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneElement
@@ -140,6 +143,11 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             astroReadings = filteredReadings.filter { it.systemType == DivinationSystem.ASTROLOGY.name }
         )
 
+        val numerologyStats = computeNumerologyStats(
+            numerologyLogs = filteredLogs.filter { it.gameType == GameType.NUMEROLOGY },
+            numerologyReadings = filteredReadings.filter { it.systemType == DivinationSystem.NUMEROLOGY.name }
+        )
+
         val magicBallStats = computeMagicBallStats(
             logs = filteredLogs.filter { it.gameType == GameType.MAGIC_EIGHT_BALL }
         )
@@ -169,6 +177,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             astragalomancyStats = astragalomancyStats,
             kauCimStats = kauCimStats,
             astrologyStats = astrologyStats,
+            numerologyStats = numerologyStats,
             magicBallStats = magicBallStats,
             coinFlipStats = coinFlipStats,
             rpsStats = rpsStats,
@@ -213,7 +222,8 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                 it.gameType == GameType.CONCHYOMANCY ||
                 it.gameType == GameType.ASTRAGALOMANCY ||
                 it.gameType == GameType.KAU_CIM ||
-                it.gameType == GameType.ASTROLOGY
+                it.gameType == GameType.ASTROLOGY ||
+                it.gameType == GameType.NUMEROLOGY
         }
         val miniGameCount = filteredLogs.size - divinationCount
         val total = filteredLogs.size.coerceAtLeast(1)
@@ -252,7 +262,8 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                 it.gameType == GameType.ASTRAGALOMANCY
         }.toFloat()
         val starsNumbersCount = filteredLogs.count {
-            it.gameType == GameType.ASTROLOGY
+            it.gameType == GameType.ASTROLOGY ||
+                it.gameType == GameType.NUMEROLOGY
         }.toFloat()
         val miniGamesCount = miniGameCount.toFloat()
         val maxPole = maxOf(oraclesCount, castingCount, starsNumbersCount, miniGamesCount, 1f)
@@ -494,6 +505,21 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                             AstroElement.EARTH -> RuneElement.EARTH
                             AstroElement.AIR -> RuneElement.AIR
                             AstroElement.WATER -> RuneElement.WATER
+                        }
+                        elementCounts[mapped] = (elementCounts[mapped] ?: 0f) + 1f
+                        totalSymbols++
+                    }
+                }
+                DivinationSystem.NUMEROLOGY.name -> {
+                    val num = DrawnItemsJsonCodec.decode(entity.drawnItemsJson).firstOrNull()?.let {
+                        NumerologyNumber.fromId(it.symbolId)
+                    }
+                    if (num != null) {
+                        val mapped = when (num.baseValue) {
+                            1, 9 -> RuneElement.FIRE
+                            2, 6 -> RuneElement.WATER
+                            3, 5, 7 -> RuneElement.AIR
+                            else -> RuneElement.EARTH
                         }
                         elementCounts[mapped] = (elementCounts[mapped] ?: 0f) + 1f
                         totalSymbols++
@@ -2134,6 +2160,177 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             topSignsBar = topSignsBar,
             modeBar = modeBar,
             totalCharts = totalCharts
+        )
+    }
+
+    private fun computeNumerologyStats(
+        numerologyLogs: List<LaunchLog>,
+        numerologyReadings: List<DivinationReadingEntity>
+    ): NumerologyAdvancedStats? {
+        if (numerologyLogs.isEmpty() && numerologyReadings.isEmpty()) return null
+
+        val houseTotals = (1..9).associateWith { 0 }.toMutableMap()
+        var houseSamples = 0
+        val keyNumberCounts = mutableMapOf<NumerologyNumber, Int>()
+        val modeCounts = mutableMapOf<String, Int>()
+        var latestPersonalYear: Int? = null
+        var latestReduceMastersInCycles = true
+        var totalReadings = 0
+
+        numerologyReadings.forEach { entity ->
+            val records = DrawnItemsJsonCodec.decode(entity.drawnItemsJson)
+            val payload = NumerologyReadingCodec.decodeRecords(records)
+            if (payload != null) {
+                if (payload.inclusionCounts.values.any { it > 0 }) {
+                    houseSamples++
+                    (1..9).forEach { digit ->
+                        houseTotals[digit] = (houseTotals[digit] ?: 0) + (payload.inclusionCounts[digit] ?: 0)
+                    }
+                }
+                if (payload.personalYearValue != null) {
+                    latestPersonalYear = payload.personalYearValue
+                    latestReduceMastersInCycles = payload.reduceMastersInCycles
+                }
+                listOfNotNull(
+                    payload.lifePathValue,
+                    payload.expressionValue,
+                    payload.soulUrgeValue,
+                    payload.personalityValue,
+                    payload.personalYearValue,
+                    payload.guideNumber?.value
+                ).forEach { value ->
+                    val num = NumerologyNumber.fromValue(value)
+                    keyNumberCounts[num] = (keyNumberCounts[num] ?: 0) + 1
+                }
+            } else {
+                records.firstOrNull()?.let { rec ->
+                    NumerologyNumber.fromId(rec.symbolId)?.let { num ->
+                        keyNumberCounts[num] = (keyNumberCounts[num] ?: 0) + 1
+                    }
+                }
+            }
+        }
+
+        if (numerologyLogs.isNotEmpty()) {
+            numerologyLogs.forEach { log ->
+                totalReadings++
+                val parsed = NumerologyReadingCodec.parseLaunchLogResult(log.result)
+                val modeId = parsed.mode?.id ?: log.result.substringBefore(':').trim()
+                if (modeId.isNotEmpty()) {
+                    modeCounts[modeId] = (modeCounts[modeId] ?: 0) + 1
+                }
+                if (numerologyReadings.isEmpty()) {
+                    parsed.primaryNumberValue?.let { v ->
+                        if (v in 1..33) {
+                            val num = NumerologyNumber.fromValue(v)
+                            keyNumberCounts[num] = (keyNumberCounts[num] ?: 0) + 1
+                        }
+                    }
+                    parsed.secondaryNumberValue?.let { v ->
+                        if (v in 1..33) {
+                            val num = NumerologyNumber.fromValue(v)
+                            keyNumberCounts[num] = (keyNumberCounts[num] ?: 0) + 1
+                        }
+                    }
+                    if (parsed.mode?.name == "PERSONAL_WEATHER" && parsed.primaryNumberValue != null) {
+                        latestPersonalYear = parsed.primaryNumberValue
+                    }
+                }
+            }
+        } else {
+            numerologyReadings.forEach { entity ->
+                totalReadings++
+                modeCounts[entity.spreadId] = (modeCounts[entity.spreadId] ?: 0) + 1
+            }
+        }
+
+        val maxHouseVal = houseTotals.values.maxOrNull()?.toFloat()?.coerceAtLeast(1f) ?: 1f
+        val inclusionRadar = RadarChartData(
+            axes = (1..9).map { digit ->
+                RadarAxisValue(
+                    key = digit.toString(),
+                    label = digit.toString(),
+                    value = (houseTotals[digit] ?: 0).toFloat()
+                )
+            },
+            maxValue = maxHouseVal
+        )
+
+        val totalLetters = houseTotals.values.sum()
+        val meanPerHouse = if (houseSamples > 0 && totalLetters > 0) totalLetters.toFloat() / 9f else null
+        val inclusionHistogram = HistogramData(
+            bins = (1..9).map { digit ->
+                HistogramBin(
+                    key = digit.toString(),
+                    label = digit.toString(),
+                    count = houseTotals[digit] ?: 0,
+                    theoreticalCount = meanPerHouse
+                )
+            },
+            mean = meanPerHouse
+        )
+
+        val monthlyPoints = latestPersonalYear?.let { pyValue ->
+            val pyBase = NumerologyNumber.fromValue(pyValue).baseValue
+            (1..12).map { month ->
+                val pm = PythagoreanTable.reduceNumber(
+                    input = pyBase + month,
+                    preserveMasterNumbers = !latestReduceMastersInCycles
+                ).number.baseValue
+                TrendPoint(
+                    key = "pm_$month",
+                    label = month.toString(),
+                    value = pm.toFloat()
+                )
+            }
+        }.orEmpty()
+
+        val personalYearMonthlyTrend = TrendSeriesData(
+            points = monthlyPoints,
+            minValue = 1f,
+            maxValue = 9f,
+            referenceLineValue = 5f
+        )
+
+        val totalNumbers = keyNumberCounts.values.sum().coerceAtLeast(1)
+        val topKeyNumbersBar = keyNumberCounts.entries
+            .sortedWith(compareByDescending<Map.Entry<NumerologyNumber, Int>> { it.value }.thenBy { it.key.value })
+            .take(5)
+            .map { (num, count) ->
+                HorizontalBarItem(
+                    key = num.id,
+                    label = num.formattedLabel,
+                    count = count,
+                    percentage = (count.toFloat() / totalNumbers.toFloat()) * 100f
+                )
+            }
+
+        val totalModes = modeCounts.values.sum().coerceAtLeast(1)
+        val modeBar = modeCounts.entries
+            .sortedByDescending { it.value }
+            .map { (modeId, count) ->
+                HorizontalBarItem(
+                    key = modeId,
+                    label = modeId,
+                    count = count,
+                    percentage = (count.toFloat() / totalModes.toFloat()) * 100f
+                )
+            }
+
+        val dominantHouse = houseTotals.entries
+            .filter { it.value > 0 }
+            .maxByOrNull { it.value }
+            ?.key
+
+        return NumerologyAdvancedStats(
+            inclusionRadar = inclusionRadar,
+            inclusionHistogram = inclusionHistogram,
+            personalYearMonthlyTrend = personalYearMonthlyTrend,
+            topKeyNumbersBar = topKeyNumbersBar,
+            modeBar = modeBar,
+            dominantHouse = dominantHouse,
+            latestPersonalYear = latestPersonalYear,
+            totalReadings = totalReadings
         )
     }
 

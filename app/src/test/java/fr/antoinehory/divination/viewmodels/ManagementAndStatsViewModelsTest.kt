@@ -162,7 +162,8 @@ class ManagementAndStatsViewModelsTest {
             listOf(
                 LaunchLog(1, GameType.RUNES, "DAILY_ONE:FEHU+", Date(1000L)),
                 LaunchLog(2, GameType.RUNES, "NORNS_THREE:FEHU+,GEBO+,OTHALA-", Date(2000L)),
-                LaunchLog(3, GameType.ASTROLOGY, "NATAL_CHART:SUN=CANCER,MOON=LEO,HS=PLACIDUS,ELEM=WATER,MOD=CARDINAL,HARM=4,DYN=2", Date(3000L))
+                LaunchLog(3, GameType.ASTROLOGY, "NATAL_CHART:SUN=CANCER,MOON=LEO,HS=PLACIDUS,ELEM=WATER,MOD=CARDINAL,HARM=4,DYN=2", Date(3000L)),
+                LaunchLog(4, GameType.NUMEROLOGY, "FULL_PROFILE:LP=7,EX=11,PY=5", Date(4000L))
             )
         )
         val runesVm = GameStatsViewModel(
@@ -195,6 +196,22 @@ class ManagementAndStatsViewModelsTest {
         val astroAdvanced = astroVm.advancedStats.value?.astrologyStats
         assertEquals(1, astroAdvanced?.totalCharts)
         assertEquals("Cancer", astroAdvanced?.topSignsBar?.first()?.label)
+
+        val numVm = GameStatsViewModel(
+            stringProvider = FakeStringProvider(),
+            launchLogRepository = runeRepo,
+            divinationReadingRepository = readingRepo,
+            computeGameStatsUseCase = ComputeGameStatsUseCase(),
+            computeAdvancedStatsUseCase = ComputeAdvancedStatsUseCase(),
+            savedStateHandle = SavedStateHandle(mapOf(AppDestinations.STATS_GAME_TYPE_ARG to GameType.NUMEROLOGY.name))
+        )
+        assertEquals("Numerology Stats", numVm.statsData.value?.title)
+        assertEquals(1, numVm.statsData.value?.totalPlays)
+        assertEquals("Full Profile", numVm.statsData.value?.statItems?.first()?.displayResult)
+        val numAdvanced = numVm.advancedStats.value?.numerologyStats
+        assertEquals(1, numAdvanced?.totalReadings)
+        assertEquals("Full Profile", numAdvanced?.modeBar?.first()?.label)
+        assertTrue(numAdvanced?.topKeyNumbersBar?.any { it.label == "Number 7" } == true)
     }
 
     @Test
@@ -204,7 +221,8 @@ class ManagementAndStatsViewModelsTest {
                 LaunchLog(1, GameType.COIN_FLIP, "HEADS", Date(1000L)),
                 LaunchLog(2, GameType.DICE_ROLL, "Rolled Quick. Total: 4.", Date(2000L)),
                 LaunchLog(3, GameType.RUNES, "DAILY_ONE:FEHU+", Date(3000L)),
-                LaunchLog(4, GameType.ASTROLOGY, "NATAL_CHART:SUN=ARIES", Date(4000L))
+                LaunchLog(4, GameType.ASTROLOGY, "NATAL_CHART:SUN=ARIES", Date(4000L)),
+                LaunchLog(5, GameType.NUMEROLOGY, "FULL_PROFILE:LP=7,EX=11,PY=5", Date(5000L))
             )
         )
         val readingRepo = FakeDivinationReadingRepository(
@@ -230,6 +248,17 @@ class ManagementAndStatsViewModelsTest {
                     fluidityLevel = "FLOWING",
                     seedHex = "OFFLINE",
                     timestamp = Date(4000L)
+                ),
+                DivinationReadingEntity(
+                    id = 12L,
+                    systemType = DivinationSystem.NUMEROLOGY.name,
+                    spreadId = "FULL_PROFILE",
+                    allowReversals = true,
+                    drawnItemsJson = "[]",
+                    dominantGroup = "FUNDAMENTAL",
+                    fluidityLevel = "FLOWING",
+                    seedHex = "OFFLINE",
+                    timestamp = Date(5000L)
                 )
             )
         )
@@ -245,16 +274,22 @@ class ManagementAndStatsViewModelsTest {
         vm.onConfirmClearSelectedStats()
         assertFalse(vm.showClearConfirmationDialog.value)
         assertEquals(ClearStatsTarget.None, vm.selectedClearTarget.value)
+        assertEquals(4, repo.currentLogs.size)
+        assertEquals(3, readingRepo.currentReadings.size)
+
+        vm.onClearTargetSelected(ClearStatsTarget.SpecificGame(GameType.RUNES))
+        vm.onClearSelectedStatsClicked()
+        vm.onConfirmClearSelectedStats()
         assertEquals(3, repo.currentLogs.size)
         assertEquals(2, readingRepo.currentReadings.size)
 
-        vm.onClearTargetSelected(ClearStatsTarget.SpecificGame(GameType.RUNES))
+        vm.onClearTargetSelected(ClearStatsTarget.SpecificGame(GameType.ASTROLOGY))
         vm.onClearSelectedStatsClicked()
         vm.onConfirmClearSelectedStats()
         assertEquals(2, repo.currentLogs.size)
         assertEquals(1, readingRepo.currentReadings.size)
 
-        vm.onClearTargetSelected(ClearStatsTarget.SpecificGame(GameType.ASTROLOGY))
+        vm.onClearTargetSelected(ClearStatsTarget.SpecificGame(GameType.NUMEROLOGY))
         vm.onClearSelectedStatsClicked()
         vm.onConfirmClearSelectedStats()
         assertEquals(1, repo.currentLogs.size)

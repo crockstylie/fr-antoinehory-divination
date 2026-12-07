@@ -135,6 +135,7 @@ fun MenuScreen(
     onNavigateToAstragalomancy: () -> Unit = {},
     onNavigateToKauCim: () -> Unit = {},
     onNavigateToAstrology: () -> Unit = {},
+    onNavigateToNumerology: () -> Unit = {},
     onNavigateToHub: (HubDestination) -> Unit = {},
     menuViewModel: MenuViewModel = hiltViewModel()
 ) {
@@ -162,6 +163,7 @@ fun MenuScreen(
         onNavigateToAstragalomancy = onNavigateToAstragalomancy,
         onNavigateToKauCim = onNavigateToKauCim,
         onNavigateToAstrology = onNavigateToAstrology,
+        onNavigateToNumerology = onNavigateToNumerology,
         onNavigateToHub = onNavigateToHub
     )
 }
@@ -185,6 +187,7 @@ private fun MenuScreenContent(
     onNavigateToAstragalomancy: () -> Unit,
     onNavigateToKauCim: () -> Unit,
     onNavigateToAstrology: () -> Unit,
+    onNavigateToNumerology: () -> Unit,
     onNavigateToHub: (HubDestination) -> Unit
 ) {
     var selectedCategory by rememberSaveable { mutableStateOf(MenuCategory.ALL) }
@@ -281,6 +284,16 @@ private fun MenuScreenContent(
             drawableRes = R.drawable.ic_astro_menu,
             tintDrawableWithAccent = true,
             onOpen = onNavigateToAstrology
+        ),
+        MenuModuleSpec(
+            gameType = GameType.NUMEROLOGY,
+            category = MenuCategory.STARS_NUMBERS,
+            title = stringResource(id = R.string.menu_button_numerology),
+            subtitle = stringResource(id = R.string.menu_subtitle_numerology),
+            accentColor = OrakniumCyan,
+            drawableRes = R.drawable.ic_numerology_menu,
+            tintDrawableWithAccent = true,
+            onOpen = onNavigateToNumerology
         ),
         MenuModuleSpec(
             gameType = GameType.MAGIC_EIGHT_BALL,
@@ -794,6 +807,7 @@ fun MenuScreenPreviewPortrait() {
             onNavigateToAstragalomancy = {},
             onNavigateToKauCim = {},
             onNavigateToAstrology = {},
+            onNavigateToNumerology = {},
             onNavigateToHub = {}
         )
     }
@@ -821,6 +835,7 @@ fun MenuScreenPreviewLandscape() {
             onNavigateToAstragalomancy = {},
             onNavigateToKauCim = {},
             onNavigateToAstrology = {},
+            onNavigateToNumerology = {},
             onNavigateToHub = {}
         )
     }

@@ -32,7 +32,9 @@ enum class GameType {
     /** Represents the Kau Cim / Qiu Qian (Taoist Fortune Sticks + Jiaobei) divination. */
     KAU_CIM,
     /** Represents the Western Tropical Astrology module. */
-    ASTROLOGY
+    ASTROLOGY,
+    /** Represents the Pythagorean Numerology module. */
+    NUMEROLOGY
 }
 
 /**
@@ -54,4 +56,5 @@ val GameType.displayNameResourceId: Int
         GameType.ASTRAGALOMANCY -> R.string.astragal_screen_title
         GameType.KAU_CIM -> R.string.kau_cim_screen_title
         GameType.ASTROLOGY -> R.string.astro_screen_title
+        GameType.NUMEROLOGY -> R.string.num_screen_title
     }

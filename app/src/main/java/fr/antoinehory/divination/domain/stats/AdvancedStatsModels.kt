@@ -253,6 +253,17 @@ data class AstrologyAdvancedStats(
     val totalCharts: Int
 )
 
+data class NumerologyAdvancedStats(
+    val inclusionRadar: RadarChartData,
+    val inclusionHistogram: HistogramData,
+    val personalYearMonthlyTrend: TrendSeriesData,
+    val topKeyNumbersBar: List<HorizontalBarItem>,
+    val modeBar: List<HorizontalBarItem>,
+    val dominantHouse: Int?,
+    val latestPersonalYear: Int?,
+    val totalReadings: Int
+)
+
 /**
  * Complete domain-level analytics output across global hub and individual modules.
  */
@@ -268,6 +279,7 @@ data class AdvancedStatsSummary(
     val astragalomancyStats: AstragalomancyAdvancedStats? = null,
     val kauCimStats: KauCimAdvancedStats? = null,
     val astrologyStats: AstrologyAdvancedStats? = null,
+    val numerologyStats: NumerologyAdvancedStats? = null,
     val magicBallStats: MagicBallAdvancedStats?,
     val coinFlipStats: CoinFlipAdvancedStats?,
     val rpsStats: RpsAdvancedStats?,

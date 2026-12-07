@@ -60,6 +60,7 @@ import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.divination.conchyomancy.ObiPatternCanvas
 import fr.antoinehory.divination.ui.divination.conchyomancy.OduPatternCanvas
 import fr.antoinehory.divination.ui.divination.lithomancy.OrakniumStoneCanvas
+import fr.antoinehory.divination.ui.divination.numerology.NumerologyNumberBadgeCanvas
 import fr.antoinehory.divination.ui.divination.tarot.TarotMinorCardCanvas
 import fr.antoinehory.divination.ui.divination.yijing.YiJingPolarityLinesCanvas
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
@@ -395,6 +396,13 @@ private fun CodexSymbolTile(
                 linesYang = entry.yijingLines,
                 accentColor = OrakniumGold,
                 modifier = Modifier.size(width = 40.dp, height = 40.dp)
+            )
+        } else if (entry.numerologyBadge != null) {
+            NumerologyNumberBadgeCanvas(
+                label = entry.numerologyBadge,
+                accentColor = if (entry.numerologyIsMasterOrKarmic) OrakniumCyan else OrakniumGold,
+                isMasterOrKarmic = entry.numerologyIsMasterOrKarmic,
+                modifier = Modifier.size(44.dp)
             )
         } else if (entry.tarotMinorSuit != null && entry.tarotMinorRank != null) {
             TarotMinorCardCanvas(

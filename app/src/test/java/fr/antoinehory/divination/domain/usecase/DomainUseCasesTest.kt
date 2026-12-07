@@ -26,6 +26,8 @@ import fr.antoinehory.divination.domain.divination.kaucim.JiaobeiResult
 import fr.antoinehory.divination.domain.divination.kaucim.KauCimFortuneGrade
 import fr.antoinehory.divination.domain.divination.kaucim.KauCimSpreadType
 import fr.antoinehory.divination.domain.divination.kaucim.KauCimTopic
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyMode
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyReadingCodec
 import fr.antoinehory.divination.ui.divination.astragalomancy.parseAstragalLaunchLogResult
 import fr.antoinehory.divination.ui.divination.astrology.parseAstroLaunchLogResult
 import fr.antoinehory.divination.ui.divination.conchyomancy.parseConchyLaunchLogResult
@@ -362,5 +364,31 @@ class DomainUseCasesTest {
         assertEquals(CelestialBody.JUPITER, parsedDice.dicePlanet)
         assertEquals(ZodiacSign.LEO, parsedDice.diceSign)
         assertEquals(9, parsedDice.diceHouse)
+    }
+
+    @Test
+    fun computeGameStats_aggregatesNumerologyByModeAndParsesLogs() {
+        val useCase = ComputeGameStatsUseCase()
+        val logs = listOf(
+            LaunchLog(1, GameType.NUMEROLOGY, "FULL_PROFILE:LP=7,EX=11,PY=5", Date(1000L)),
+            LaunchLog(2, GameType.NUMEROLOGY, "WORD_VIBRATION:WORD=9,GUIDE=22", Date(2000L)),
+            LaunchLog(3, GameType.NUMEROLOGY, "FULL_PROFILE:LP=3,EX=6,PY=8", Date(3000L))
+        )
+
+        val numStats = useCase(logs, specificGameType = GameType.NUMEROLOGY, unknownDiceSetLabel = "Unknown")
+        assertEquals(3, numStats.totalPlays)
+        val byMode = numStats.statEntries.associate { it.resultKey to it.count }
+        assertEquals(2, byMode[NumerologyMode.FULL_PROFILE.id])
+        assertEquals(1, byMode[NumerologyMode.WORD_VIBRATION.id])
+
+        val parsedFull = NumerologyReadingCodec.parseLaunchLogResult(logs[0].result)
+        assertEquals(NumerologyMode.FULL_PROFILE, parsedFull.mode)
+        assertEquals(7, parsedFull.primaryNumberValue)
+        assertEquals(11, parsedFull.secondaryNumberValue)
+
+        val parsedWord = NumerologyReadingCodec.parseLaunchLogResult(logs[1].result)
+        assertEquals(NumerologyMode.WORD_VIBRATION, parsedWord.mode)
+        assertEquals(9, parsedWord.primaryNumberValue)
+        assertEquals(22, parsedWord.secondaryNumberValue)
     }
 }

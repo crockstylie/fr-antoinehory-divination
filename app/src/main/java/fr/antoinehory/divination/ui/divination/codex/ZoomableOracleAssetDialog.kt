@@ -66,6 +66,7 @@ import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.ui.divination.conchyomancy.ObiPatternCanvas
 import fr.antoinehory.divination.ui.divination.conchyomancy.OduPatternCanvas
 import fr.antoinehory.divination.ui.divination.lithomancy.OrakniumStoneCanvas
+import fr.antoinehory.divination.ui.divination.numerology.NumerologyNumberBadgeCanvas
 import fr.antoinehory.divination.ui.divination.tarot.TarotCardFace
 import fr.antoinehory.divination.ui.divination.yijing.YiJingPolarityLinesCanvas
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
@@ -356,6 +357,15 @@ fun ZoomableOracleAssetDialog(
                                         modifier = Modifier
                                             .widthIn(max = 270.dp)
                                             .fillMaxWidth(0.70f)
+                                    )
+                                }
+
+                                entry.numerologyBadge != null -> {
+                                    NumerologyNumberBadgeCanvas(
+                                        label = entry.numerologyBadge,
+                                        accentColor = if (entry.numerologyIsMasterOrKarmic) OrakniumCyan else OrakniumGold,
+                                        isMasterOrKarmic = entry.numerologyIsMasterOrKarmic,
+                                        modifier = Modifier.size(240.dp)
                                     )
                                 }
 

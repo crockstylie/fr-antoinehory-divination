@@ -32,6 +32,8 @@ import fr.antoinehory.divination.domain.divination.kaucim.KauCimTopic
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyMode
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyNumber
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneElement
@@ -69,6 +71,9 @@ import fr.antoinehory.divination.ui.divination.kaucim.labelRes as kauCimTopicLab
 import fr.antoinehory.divination.ui.divination.lithomancy.labelRes as lithoZoneLabelRes
 import fr.antoinehory.divination.ui.divination.lithomancy.nameRes as lithoStoneNameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.titleRes as lithoTitleRes
+import fr.antoinehory.divination.ui.divination.numerology.modeTitleRes as numModeTitleRes
+import fr.antoinehory.divination.ui.divination.numerology.numerologyMonthShortRes
+import fr.antoinehory.divination.ui.divination.numerology.titleRes as numTitleRes
 import fr.antoinehory.divination.ui.divination.runes.nameRes
 import fr.antoinehory.divination.ui.divination.runes.runeAettLabelRes
 import fr.antoinehory.divination.ui.divination.runes.titleRes
@@ -615,6 +620,27 @@ class GameStatsViewModel internal constructor(
             )
         }
 
+        val localizedNumerology = raw.numerologyStats?.let { num ->
+            num.copy(
+                personalYearMonthlyTrend = num.personalYearMonthlyTrend.copy(
+                    points = num.personalYearMonthlyTrend.points.map { pt ->
+                        val month = pt.key.removePrefix("pm_").toIntOrNull()
+                        if (month != null) {
+                            pt.copy(label = stringProvider.getString(numerologyMonthShortRes(month)))
+                        } else {
+                            pt
+                        }
+                    }
+                ),
+                topKeyNumbersBar = num.topKeyNumbersBar.localize { key ->
+                    NumerologyNumber.fromId(key)?.let { stringProvider.getString(it.numTitleRes) } ?: key
+                },
+                modeBar = num.modeBar.localize { key ->
+                    NumerologyMode.fromId(key)?.let { stringProvider.getString(it.numModeTitleRes) } ?: key
+                }
+            )
+        }
+
         return raw.copy(
             globalStats = localizedGlobal,
             runesStats = localizedRunes,
@@ -626,6 +652,7 @@ class GameStatsViewModel internal constructor(
             astragalomancyStats = localizedAstragalomancy,
             kauCimStats = localizedKauCim,
             astrologyStats = localizedAstrology,
+            numerologyStats = localizedNumerology,
             magicBallStats = localizedMagicBall,
             coinFlipStats = localizedCoinFlip,
             rpsStats = localizedRps
@@ -738,6 +765,14 @@ class GameStatsViewModel internal constructor(
                 val mode = AstrologyMode.fromId(resultKey)
                 if (mode != null) {
                     stringProvider.getString(mode.astroModeTitleRes)
+                } else {
+                    resultKey
+                }
+            }
+            GameType.NUMEROLOGY -> {
+                val mode = NumerologyMode.fromId(resultKey)
+                if (mode != null) {
+                    stringProvider.getString(mode.numModeTitleRes)
                 } else {
                     resultKey
                 }

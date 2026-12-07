@@ -147,6 +147,7 @@ class SettingsViewModel @Inject constructor(
                         GameType.ASTRAGALOMANCY -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.ASTRAGALOMANCY)
                         GameType.KAU_CIM -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.KAU_CIM)
                         GameType.ASTROLOGY -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.ASTROLOGY)
+                        GameType.NUMEROLOGY -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.NUMEROLOGY)
                         else -> Unit
                     }
                 }

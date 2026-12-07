@@ -13,6 +13,7 @@ import fr.antoinehory.divination.domain.divination.kaucim.KauCimFortuneGrade
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyGroup
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyCodexProvider
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneCodexProvider
@@ -326,6 +327,34 @@ class OracleCodexTest {
         assertEquals(14, useCaseCatalog.entries.count { it.categoryId == AstrologyCodexProvider.CAT_PLANETS })
         assertEquals(12, useCaseCatalog.entries.count { it.categoryId == AstrologyCodexProvider.CAT_HOUSES })
         assertEquals(11, useCaseCatalog.entries.count { it.categoryId == AstrologyCodexProvider.CAT_ASPECTS })
+        assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.tipsResKey.isNotBlank())
+    }
+
+    @Test
+    fun numerologyCodexProvider_andUseCase_returnComplete16EntryCatalog() {
+        val directCatalog = NumerologyCodexProvider.buildCatalog()
+        val useCaseCatalog = GetOracleCodexCatalogUseCase().invoke(DivinationSystem.NUMEROLOGY)
+
+        assertEquals(directCatalog, useCaseCatalog)
+        assertEquals(DivinationSystem.NUMEROLOGY, useCaseCatalog.system)
+        assertEquals("codex_num_title", useCaseCatalog.titleResKey)
+        assertEquals(3, useCaseCatalog.categories.size)
+        assertEquals(
+            listOf(
+                NumerologyCodexProvider.CAT_FUNDAMENTAL,
+                NumerologyCodexProvider.CAT_MASTERS,
+                NumerologyCodexProvider.CAT_KARMIC
+            ),
+            useCaseCatalog.categories.map { it.id }
+        )
+        assertEquals(16, useCaseCatalog.entries.size)
+        assertEquals((1..16).toList(), useCaseCatalog.entries.map { it.order })
+        assertEquals(9, useCaseCatalog.entries.count { it.categoryId == NumerologyCodexProvider.CAT_FUNDAMENTAL })
+        assertEquals(3, useCaseCatalog.entries.count { it.categoryId == NumerologyCodexProvider.CAT_MASTERS })
+        assertEquals(4, useCaseCatalog.entries.count { it.categoryId == NumerologyCodexProvider.CAT_KARMIC })
         assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())

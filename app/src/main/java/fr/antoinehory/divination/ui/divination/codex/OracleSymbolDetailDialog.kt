@@ -69,6 +69,7 @@ import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.divination.conchyomancy.ObiPatternCanvas
 import fr.antoinehory.divination.ui.divination.conchyomancy.OduPatternCanvas
 import fr.antoinehory.divination.ui.divination.lithomancy.OrakniumStoneCanvas
+import fr.antoinehory.divination.ui.divination.numerology.NumerologyNumberBadgeCanvas
 import fr.antoinehory.divination.ui.divination.tarot.TarotCardFace
 import fr.antoinehory.divination.ui.divination.yijing.YiJingPolarityLinesCanvas
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
@@ -344,6 +345,13 @@ private fun OracleSymbolDetailPageBody(
                     showTitleFooter = false,
                     compact = false,
                     modifier = Modifier.width(108.dp)
+                )
+            } else if (entry.numerologyBadge != null) {
+                NumerologyNumberBadgeCanvas(
+                    label = entry.numerologyBadge,
+                    accentColor = if (entry.numerologyIsMasterOrKarmic) OrakniumCyan else OrakniumGold,
+                    isMasterOrKarmic = entry.numerologyIsMasterOrKarmic,
+                    modifier = Modifier.size(116.dp)
                 )
             } else {
                 Box(

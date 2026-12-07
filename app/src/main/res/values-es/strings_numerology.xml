@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu & Screen Header -->
+    <string name="num_screen_title">Numerología</string>
+    <string name="menu_button_numerology">Numerología</string>
+    <string name="menu_subtitle_numerology">Tema Pitagórico, Ciclos e Inclusión</string>
+
+    <!-- Setup & Modes -->
+    <string name="num_choose_mode_title">Resonancia Pitagórica</string>
+    <string name="num_choose_mode_subtitle">Descifra tu identidad natal, tu ciclo anual, la sinergia entre dos almas o la vibración de una palabra.</string>
+
+    <string name="num_mode_full_title">Tema Numerológico Completo</string>
+    <string name="num_mode_full_level">Identidad</string>
+    <string name="num_mode_full_desc">Camino de Vida, Expresión, Impulso del Alma, Personalidad, Cuadrícula 1–9, Flechas y 4 Pináculos.</string>
+    <string name="num_intention_full">Ancla tu identidad completa tal como figura en tu partida de nacimiento antes de revelar los números.</string>
+
+    <string name="num_mode_weather_title">Ciclos Personales y Clima</string>
+    <string name="num_mode_weather_level">Ciclos</string>
+    <string name="num_mode_weather_desc">Año, Mes y Día Personales, curva de vibración de 12 meses y Pináculo activo.</string>
+    <string name="num_intention_weather">Concéntrate en la estación actual y observa qué ciclo impulsa naturalmente tu ritmo hoy.</string>
+
+    <string name="num_mode_compat_title">Compatibilidad de Dos Perfiles</string>
+    <string name="num_mode_compat_level">Dúo</string>
+    <string name="num_mode_compat_desc">Compara la resonancia de Camino de Vida, Expresión e Impulso del Alma entre dos perfiles.</string>
+    <string name="num_intention_compat">Ten presentes a ambas personas con claridad y observa dónde sus ritmos armonizan o se desafían.</string>
+
+    <string name="num_mode_word_title">Vibración de Palabra / Proyecto</string>
+    <string name="num_mode_word_level">Rápido</string>
+    <string name="num_mode_word_desc">Cálculo gemátrico de un nombre, marca o intención con un Número Guía SHA-256 opcional.</string>
+    <string name="num_intention_word">Escribe la palabra, proyecto o lugar que deseas sopesar y, si quieres, extrae tu Número Guía intuitivo.</string>
+
+    <!-- Identity & Input Controls -->
+    <string name="num_identity_section_title">Identidad y Fecha de Nacimiento</string>
+    <string name="num_identity_profile_a_label">Perfil A</string>
+    <string name="num_identity_profile_b_label">Perfil B</string>
+    <string name="num_field_first_names">Nombres de pila</string>
+    <string name="num_field_usual_name">Nombre habitual (opcional)</string>
+    <string name="num_field_birth_last_name">Apellido de nacimiento</string>
+    <string name="num_field_birth_date">Fecha de nacimiento (AAAA-MM-DD)</string>
+    <string name="num_field_first_names_hint">ej., María Clara</string>
+    <string name="num_field_birth_last_name_hint">ej., García</string>
+    <string name="num_sync_from_profile_button">Cargar perfil</string>
+    <string name="num_manage_profiles_button">Gestionar perfiles</string>
+
+    <string name="num_options_title">Opciones de cálculo</string>
+    <string name="num_option_y_vowel_title">Tratar la Y como vocal</string>
+    <string name="num_option_y_vowel_desc">Cuenta la Y en el Impulso del Alma (vocales) en lugar de la Personalidad (consonantes).</string>
+    <string name="num_option_reduce_masters_cycles_title">Reducir Números Maestros en Ciclos</string>
+    <string name="num_option_reduce_masters_cycles_desc">Reducción estándar de 1–9 para Año, Mes y Día Personales.</string>
+
+    <string name="num_word_section_title">Palabra, Nombre o Proyecto</string>
+    <string name="num_word_input_label">Palabra o frase</string>
+    <string name="num_word_input_hint">ej., Oraknium, Nova Studio, Atenas</string>
+    <string name="num_word_guide_toggle_title">Añadir Número Guía SHA-256</string>
+    <string name="num_word_guide_toggle_desc">Captura una extracción por entropía Toque/Agitación (1–9, 11, 22, 33) junto al cálculo.</string>
+    <string name="num_word_guide_tap_prompt">Toca el eneagrama sagrado para extraer tu Número Guía.</string>
+    <string name="num_word_guide_shake_prompt">Agita tu dispositivo o toca el eneagrama para extraer tu Número Guía.</string>
+    <string name="num_word_guide_animating">Alineando números…</string>
+
+    <string name="num_calculate_button">Calcular Numerología</string>
+    <string name="num_new_reading_button">Nuevo cálculo</string>
+    <string name="num_recent_readings_title">Lecturas numerológicas recientes</string>
+    <string name="num_validation_error_identity">Introduce al menos un nombre y una fecha de nacimiento válida (AAAA-MM-DD).</string>
+    <string name="num_validation_error_word">Introduce una palabra con al menos una letra (A–Z).</string>
+
+    <!-- Results Tabs & Cards -->
+    <string name="num_tab_identity">Pilares</string>
+    <string name="num_tab_inclusion">Inclusión</string>
+    <string name="num_tab_cycles">Ciclos</string>
+    <string name="num_tab_synthesis">Síntesis</string>
+
+    <string name="num_badge_master">Maestro</string>
+    <string name="num_badge_karmic_debt_fmt">Deuda %1$s</string>
+    <string name="num_raw_sum_fmt">Suma bruta: %1$d</string>
+    <string name="num_tap_medallion_hint">Toca cualquier medallón numérico para abrir su significado completo en el Códice.</string>
+
+    <string name="num_pillar_life_path">Camino de Vida</string>
+    <string name="num_pillar_life_path_sub">Ruta y Destino</string>
+    <string name="num_pillar_expression">Expresión</string>
+    <string name="num_pillar_expression_sub">Talentos y Potencial</string>
+    <string name="num_pillar_soul_urge">Impulso del Alma</string>
+    <string name="num_pillar_soul_urge_sub">Deseos Íntimos (Vocales)</string>
+    <string name="num_pillar_personality">Personalidad</string>
+    <string name="num_pillar_personality_sub">Imagen Exterior (Consonantes)</string>
+    <string name="num_pillar_active">Número Activo</string>
+    <string name="num_pillar_hereditary">Número Hereditario</string>
+    <string name="num_pillar_maturity">Número de Madurez</string>
+
+    <string name="num_cycles_personal_year">Año Personal</string>
+    <string name="num_cycles_personal_month">Mes Personal</string>
+    <string name="num_cycles_personal_day">Día Personal</string>
+    <string name="num_cycles_curve_title">Curva de 12 Meses del Año Personal</string>
+    <string name="num_cycles_month_short_1">Ene</string>
+    <string name="num_cycles_month_short_2">Feb</string>
+    <string name="num_cycles_month_short_3">Mar</string>
+    <string name="num_cycles_month_short_4">Abr</string>
+    <string name="num_cycles_month_short_5">May</string>
+    <string name="num_cycles_month_short_6">Jun</string>
+    <string name="num_cycles_month_short_7">Jul</string>
+    <string name="num_cycles_month_short_8">Ago</string>
+    <string name="num_cycles_month_short_9">Sep</string>
+    <string name="num_cycles_month_short_10">Oct</string>
+    <string name="num_cycles_month_short_11">Nov</string>
+    <string name="num_cycles_month_short_12">Dic</string>
+
+    <string name="num_pinnacles_title">4 Pináculos y Desafíos</string>
+    <string name="num_pinnacle_item_fmt">Pináculo %1$d: %2$s</string>
+    <string name="num_pinnacle_age_fmt">%1$d – %2$d años</string>
+    <string name="num_pinnacle_age_open_fmt">%1$d+ años</string>
+    <string name="num_challenge_fmt">Desafío %1$d</string>
+    <string name="num_active_badge">Activo</string>
+
+    <string name="num_inclusion_title">Cuadrícula de Inclusión Pitagórica (1–9)</string>
+    <string name="num_inclusion_subtitle">Frecuencia de cada vibración de letra en tus nombres de nacimiento. Toca una casa para ver su lección.</string>
+    <string name="num_inclusion_legend_empty">0 • Lección Kármica</string>
+    <string name="num_inclusion_legend_balanced">1–2 • Equilibrada</string>
+    <string name="num_inclusion_legend_excess">3+ • Exceso</string>
+    <string name="num_inclusion_house_count_fmt">×%1$d</string>
+    <string name="num_inclusion_karmic_lessons_title">Lecciones Kármicas (Casas Vacías)</string>
+    <string name="num_inclusion_excess_title">Casas en Exceso</string>
+    <string name="num_inclusion_none">Ninguna — distribución equilibrada</string>
+
+    <string name="num_arrows_title">Flechas de Pitágoras</string>
+    <string name="num_arrow_present_badge">Presente</string>
+    <string name="num_arrow_missing_badge">Flecha Vacía</string>
+
+    <string name="num_compat_score_title">Armonía Numerológica Global</string>
+    <string name="num_compat_life_path_axis">Sinergia de Camino de Vida</string>
+    <string name="num_compat_expression_axis">Sinergia de Expresión</string>
+    <string name="num_compat_soul_axis">Sinergia del Alma</string>
+    <string name="num_compat_tone_harmonic">Armónica</string>
+    <string name="num_compat_tone_complementary">Complementaria</string>
+    <string name="num_compat_tone_dynamic">Tensión Dinámica</string>
+
+    <string name="num_word_total_label">Vibración Total</string>
+    <string name="num_word_vowels_label">Esencia Interior (Vocales)</string>
+    <string name="num_word_consonants_label">Impacto Exterior (Consonantes)</string>
+    <string name="num_word_guide_label">Número Guía SHA-256</string>
+    <string name="num_word_breakdown_title">Desglose Letra por Letra</string>
+
+    <string name="num_synthesis_title">Síntesis Pitagórica</string>
+    <string name="num_synthesis_fluidity_label">Fluidez Global</string>
+    <string name="num_synthesis_axis_label">Eje Camino de Vida × Expresión</string>
+    <string name="num_synthesis_inner_outer_label">Equilibrio Alma × Personalidad</string>
+    <string name="num_synthesis_dominant_house_label">Casa de Inclusión Dominante</string>
+    <string name="num_synthesis_debts_label">Deudas Kármicas Activas</string>
+    <string name="num_axis_synergistic">Sinérgica — dirección y talentos se amplifican mutuamente con naturalidad.</string>
+    <string name="num_axis_complementary">Complementaria — camino y expresión se enriquecen mediante el contraste.</string>
+    <string name="num_axis_creative_tension">Tensión Creativa — la disciplina consciente transforma la fricción en maestría.</string>
+    <string name="num_inner_aligned">Alineada — tus aspiraciones íntimas coinciden con la presencia que proyectas.</string>
+    <string name="num_inner_complementary">Complementaria — tu sensibilidad privada sostiene tu postura social.</string>
+    <string name="num_inner_contrasted">Contrastada — los demás perciben una fuerza o reserva distinta de tu impulso interior.</string>
+
+    <!-- Numbers 1..9 & Master Numbers 11, 22, 33 -->
+    <string name="num_num_1_title">1 • El Pionero</string>
+    <string name="num_num_1_archetype">Unidad, Iniciativa y Autonomía</string>
+    <string name="num_num_1_keywords">Liderazgo • Originalidad • Voluntad • Valentía • Independencia</string>
+    <string name="num_num_1_strengths">Chispa decisiva, visión pionera, autosuficiencia y capacidad de abrir nuevos caminos sin esperar permiso.</string>
+    <string name="num_num_1_challenges">Impaciencia, terquedad, aislamiento o reticencia a delegar y escuchar a los demás.</string>
+
+    <string name="num_num_2_title">2 • El Diplomático</string>
+    <string name="num_num_2_archetype">Dualidad, Receptividad y Unión</string>
+    <string name="num_num_2_keywords">Armonía • Empatía • Cooperación • Tacto • Intuición</string>
+    <string name="num_num_2_strengths">Inteligencia emocional refinada, arte de la mediación, paciencia y profundo talento para nutrir alianzas leales.</string>
+    <string name="num_num_2_challenges">Hipersensibilidad, indecisión, autoanulación o miedo al conflicto constructivo.</string>
+
+    <string name="num_num_3_title">3 • El Creador</string>
+    <string name="num_num_3_archetype">Expresión, Alegría y Fecundidad</string>
+    <string name="num_num_3_keywords">Comunicación • Creatividad • Optimismo • Sociabilidad • Arte</string>
+    <string name="num_num_3_strengths">Elocuencia espontánea, humor, sensibilidad artística y entusiasmo contagioso que inspira a su entorno.</string>
+    <string name="num_num_3_challenges">Dispersión, superficialidad, exageración o evitar la calma emocional profunda.</string>
+
+    <string name="num_num_4_title">4 • El Constructor</string>
+    <string name="num_num_4_archetype">Estructura, Orden y Cimientos</string>
+    <string name="num_num_4_keywords">Método • Disciplina • Fiabilidad • Oficio • Perseverancia</string>
+    <string name="num_num_4_strengths">Ética de trabajo inquebrantable, claridad pragmática, lealtad y destreza para dar forma duradera a las ideas.</string>
+    <string name="num_num_4_challenges">Rigidez, perfeccionismo, resistencia al cambio súbito o exceso de trabajo a costa del disfrute.</string>
+
+    <string name="num_num_5_title">5 • El Explorador</string>
+    <string name="num_num_5_archetype">Libertad, Movimiento y Experiencia</string>
+    <string name="num_num_5_keywords">Adaptabilidad • Curiosidad • Viaje • Cambio • Magnetismo</string>
+    <string name="num_num_5_strengths">Agudeza mental, versatilidad, audacia ante lo nuevo y don para prosperar en horizontes cambiantes.</string>
+    <string name="num_num_5_challenges">Inquietud, impulsividad, dificultad para sostener compromisos rutinarios o exceso de estímulos.</string>
+
+    <string name="num_num_6_title">6 • El Armonizador</string>
+    <string name="num_num_6_archetype">Responsabilidad, Cuidado y Belleza</string>
+    <string name="num_num_6_keywords">Hogar • Protección • Justicia • Estética • Devoción</string>
+    <string name="num_num_6_strengths">Cálido sentido del deber, presencia sanadora, gusto estético y compromiso con el bienestar común.</string>
+    <string name="num_num_6_challenges">Intromisión, autosacrificio por culpa, perfeccionismo hacia los seres queridos o preocupación excesiva.</string>
+
+    <string name="num_num_7_title">7 • El Sabio</string>
+    <string name="num_num_7_archetype">Sabiduría, Indagación e Interioridad</string>
+    <string name="num_num_7_keywords">Análisis • Espiritualidad • Soledad • Verdad • Misterio</string>
+    <string name="num_num_7_strengths">Intelecto penetrante, profundidad contemplativa, rigor investigador y discernimiento más allá de las apariencias.</string>
+    <string name="num_num_7_challenges">Cinismo, desapego emocional, hermetismo o distanciamiento excesivo de la intimidad cotidiana.</string>
+
+    <string name="num_num_8_title">8 • El Soberano</string>
+    <string name="num_num_8_archetype">Poder, Maestría y Equilibrio</string>
+    <string name="num_num_8_keywords">Ambición • Autoridad • Abundancia • Estrategia • Justicia</string>
+    <string name="num_num_8_strengths">Visión ejecutiva, temple bajo presión, competencia material y gestión ética de los recursos.</string>
+    <string name="num_num_8_challenges">Luchas de control, materialismo, agotamiento o medir la valía propia solo por logros externos.</string>
+
+    <string name="num_num_9_title">9 • El Humanista</string>
+    <string name="num_num_9_archetype">Compasión, Culminación y Universalismo</string>
+    <string name="num_num_9_keywords">Altruismo • Sabiduría • Idealismo • Generosidad • Elevación</string>
+    <string name="num_num_9_strengths">Empatía amplia, perdón, madurez filosófica y entrega a causas que trascienden el ego.</string>
+    <string name="num_num_9_challenges">Desilusión, dificultad para poner límites o aferrarse a ciclos listos para cerrarse.</string>
+
+    <string name="num_num_11_title">11/2 • El Iluminado</string>
+    <string name="num_num_11_archetype">Número Maestro de Inspiración y Visión</string>
+    <string name="num_num_11_keywords">Intuición • Revelación • Carisma • Idealismo • Sensibilidad</string>
+    <string name="num_num_11_strengths">Canaliza intuiciones fulgurantes, inspira con su presencia y une lo práctico con una visión elevada.</string>
+    <string name="num_num_11_challenges">Tensión nerviosa, duda de sí mismo o repliegue en la pasividad del 2 ante altas exigencias.</string>
+
+    <string name="num_num_22_title">22/4 • El Gran Constructor</string>
+    <string name="num_num_22_archetype">Número Maestro de Arquitectura Colectiva</string>
+    <string name="num_num_22_keywords">Manifestación • Legado • Escala • Visión Pragmática • Maestría</string>
+    <string name="num_num_22_strengths">Rara síntesis de ambición visionaria y ejecución sólida del 4 capaz de erigir obras duraderas.</string>
+    <string name="num_num_22_challenges">Presión interior abrumadora, miedo al fracaso o caída en la rutina rígida del 4 sin horizonte.</string>
+
+    <string name="num_num_33_title">33/6 • El Guía Maestro</string>
+    <string name="num_num_33_archetype">Número Maestro de Compasión Radiante</string>
+    <string name="num_num_33_keywords">Servicio • Sanación • Enseñanza • Amor Incondicional • Elevación</string>
+    <string name="num_num_33_strengths">Enseña con el ejemplo, posee gracia terapéutica o artística desinteresada y eleva comunidades con serenidad.</string>
+    <string name="num_num_33_challenges">Martirio, cargar con pesos ajenos o descuidar la propia recuperación.</string>
+
+    <!-- Karmic Debts -->
+    <string name="num_karmic_13_title">Deuda Kármica 13/4</string>
+    <string name="num_karmic_13_subtitle">Disciplina y Transformación del Esfuerzo</string>
+    <string name="num_karmic_13_keywords">Paciencia • Método • Enfoque • Renovación</string>
+    <string name="num_karmic_13_meaning">Señala la tentación de buscar atajos o frustrarse ante tareas repetitivas. El progreso florece cuando el oficio paciente sustituye la prisa.</string>
+    <string name="num_karmic_13_advice">Honra los ladrillos diarios, concluye lo iniciado y trata cada obstáculo como entrenamiento de precisión.</string>
+
+    <string name="num_karmic_14_title">Deuda Kármica 14/5</string>
+    <string name="num_karmic_14_subtitle">Templanza y Libertad Responsable</string>
+    <string name="num_karmic_14_keywords">Moderación • Adaptabilidad • Claridad • Anclaje</string>
+    <string name="num_karmic_14_meaning">Invita a equilibrar la sed de cambio y aventura sensorial con firmeza interior para que la libertad no disperse tu energía.</string>
+    <string name="num_karmic_14_advice">Ancla tu curiosidad en compromisos claros y cultiva una moderación consciente.</string>
+
+    <string name="num_karmic_16_title">Deuda Kármica 16/7</string>
+    <string name="num_karmic_16_subtitle">Humildad y Despertar Auténtico</string>
+    <string name="num_karmic_16_keywords">Lucidez • Desapego • Verdad • Renacimiento</string>
+    <string name="num_karmic_16_meaning">Llama a soltar el orgullo del ego y las ilusiones mediante una autoevaluación honesta para que nazca la sabiduría real.</string>
+    <string name="num_karmic_16_advice">Practica la apertura, escucha con humildad y construye vínculos transparentes.</string>
+
+    <string name="num_karmic_19_title">Deuda Kármica 19/1</string>
+    <string name="num_karmic_19_subtitle">Autonomía y Liderazgo Compartido</string>
+    <string name="num_karmic_19_keywords">Autosuficiencia • Reciprocidad • Valentía • Gracia</string>
+    <string name="num_karmic_19_meaning">Pone a prueba el equilibrio entre una firme independencia y aceptar ayuda ajena sin temer vulnerabilidad ni dominio.</string>
+    <string name="num_karmic_19_advice">Sostente sobre tus pies mientras acoges la reciprocidad genuina y la victoria compartida.</string>
+
+    <!-- Inclusion Houses 1..9 -->
+    <string name="num_house_1_title">Casa 1 • Ego e Iniciativa</string>
+    <string name="num_house_1_empty">Lección Kármica 1: Aprender a afirmar tu voz e iniciar con confianza sin esperar validación externa.</string>
+    <string name="num_house_1_balanced">Autonomía equilibrada: sana confianza en ti mismo y toma de decisiones clara.</string>
+    <string name="num_house_1_excess">Fuerte impulso e independencia; vigila la impaciencia o actuar en solitario demasiado rápido.</string>
+
+    <string name="num_house_2_title">Casa 2 • Sensibilidad y Unión</string>
+    <string name="num_house_2_empty">Lección Kármica 2: Cultivar la paciencia, la escucha activa y la confianza en la cooperación.</string>
+    <string name="num_house_2_balanced">Receptividad equilibrada: tacto natural, empatía y facilidad para colaborar.</string>
+    <string name="num_house_2_excess">Radar emocional muy intenso; cuida no absorber estados de ánimo ajenos ni dudar en exceso.</string>
+
+    <string name="num_house_3_title">Casa 3 • Expresión y Alegría</string>
+    <string name="num_house_3_empty">Lección Kármica 3: Atreverte a compartir tus ideas de forma creativa en lugar de reprimir tu expresión.</string>
+    <string name="num_house_3_balanced">Elocuencia equilibrada: comunicación cálida, humor y claridad creativa.</string>
+    <string name="num_house_3_excess">Abundante energía verbal y artística; mantén el enfoque para culminar tus proyectos.</string>
+
+    <string name="num_house_4_title">Casa 4 • Trabajo y Estructura</string>
+    <string name="num_house_4_empty">Lección Kármica 4: Construir organización constante, rutina y seguimiento práctico.</string>
+    <string name="num_house_4_balanced">Arraigo equilibrado: disciplina fiable, paciencia y ejecución sólida.</string>
+    <string name="num_house_4_excess">Ética laboral y precisión intensas; recuerda dejar espacio para la espontaneidad.</string>
+
+    <string name="num_house_5_title">Casa 5 • Libertad y Movimiento</string>
+    <string name="num_house_5_empty">Lección Kármica 5: Abrazar la novedad, el riesgo medido y la adaptabilidad al cambio.</string>
+    <string name="num_house_5_balanced">Agilidad equilibrada: mente curiosa, sana adaptabilidad y presencia magnética.</string>
+    <string name="num_house_5_excess">Alta inquietud y sed de variedad; ancla tus elecciones en prioridades claras.</string>
+
+    <string name="num_house_6_title">Casa 6 • Familia y Armonía</string>
+    <string name="num_house_6_empty">Lección Kármica 6: Asumir responsabilidades con serenidad y nutrir un cuidado doméstico equilibrado.</string>
+    <string name="num_house_6_balanced">Devoción equilibrada: protección cálida, sentido estético y justicia serena.</string>
+    <string name="num_house_6_excess">Profundo sentido del deber; evita cargar con las preocupaciones de todos o buscar la perfección.</string>
+
+    <string name="num_house_7_title">Casa 7 • Reflexión y Fe</string>
+    <string name="num_house_7_empty">Lección Kármica 7: Hacer espacio para la introspección tranquila, el análisis profundo y la confianza interior.</string>
+    <string name="num_house_7_balanced">Sabiduría equilibrada: síntesis reflexiva, curiosidad por la verdad e intuición calma.</string>
+    <string name="num_house_7_excess">Intenso escrutinio mental y necesidad de soledad; mantente conectado con el afecto cotidiano.</string>
+
+    <string name="num_house_8_title">Casa 8 • Poder y Materia</string>
+    <string name="num_house_8_empty">Lección Kármica 8: Reclamar claridad financiera, autoridad sana y ambición confiada.</string>
+    <string name="num_house_8_balanced">Maestría equilibrada: criterio pragmático, integridad y liderazgo constructivo.</string>
+    <string name="num_house_8_excess">Fuerte intensidad ejecutiva; equilibra el impulso material con descanso y desapego.</string>
+
+    <string name="num_house_9_title">Casa 9 • Altruismo y Horizontes</string>
+    <string name="num_house_9_empty">Lección Kármica 9: Ampliar la empatía, practicar el perdón y abrazar ideales más vastos.</string>
+    <string name="num_house_9_balanced">Humanismo equilibrado: mirada generosa, idealismo y amplitud emocional.</string>
+    <string name="num_house_9_excess">Idealismo emocional desbordante; protege tu energía con límites claros.</string>
+
+    <!-- Pythagorean Arrows -->
+    <string name="num_arrow_planning_123_title">Flecha de Planificación (1–2–3)</string>
+    <string name="num_arrow_planning_123_present">Mente estratégica natural capaz de ordenar ideas en pasos secuenciales.</string>
+    <string name="num_arrow_planning_123_missing">Prefiere la espontaneidad a los esquemas rígidos; le ayudan listas sencillas.</string>
+
+    <string name="num_arrow_willpower_456_title">Flecha de Voluntad (4–5–6)</string>
+    <string name="num_arrow_willpower_456_present">Determinación resiliente que une estructura, adaptabilidad y responsabilidad.</string>
+    <string name="num_arrow_willpower_456_missing">La motivación oscila con el ánimo; prospera cuando las metas tienen hitos claros.</string>
+
+    <string name="num_arrow_activity_789_title">Flecha de Actividad (7–8–9)</string>
+    <string name="num_arrow_activity_789_present">Fuerte impulso que convierte la reflexión y la visión en acción concreta.</string>
+    <string name="num_arrow_activity_789_missing">Puede dudar antes de actuar; gana confianza con pequeños saltos deliberados.</string>
+
+    <string name="num_arrow_action_147_title">Flecha de Acción Práctica (1–4–7)</string>
+    <string name="num_arrow_action_147_present">Realismo práctico que combina iniciativa, método y discernimiento.</string>
+    <string name="num_arrow_action_147_missing">Más contemplativo que manual; prospera apoyado en rutinas firmes.</string>
+
+    <string name="num_arrow_emotion_258_title">Flecha de Emoción (2–5–8)</string>
+    <string name="num_arrow_emotion_258_present">Profunda resonancia emocional e intuición magnética que guía las relaciones.</string>
+    <string name="num_arrow_emotion_258_missing">Expresión controlada o reservada; invita a confiar en la vulnerabilidad.</string>
+
+    <string name="num_arrow_intellect_369_title">Flecha del Intelecto (3–6–9)</string>
+    <string name="num_arrow_intellect_369_present">Memoria ágil, síntesis conceptual e imaginación expresiva.</string>
+    <string name="num_arrow_intellect_369_missing">Aprende mejor mediante la experiencia vivida que mediante teoría abstracta.</string>
+
+    <string name="num_arrow_determination_159_title">Flecha de Determinación (1–5–9)</string>
+    <string name="num_arrow_determination_159_present">Eje diagonal de perseverancia que impulsa ambiciones a largo plazo.</string>
+    <string name="num_arrow_determination_159_missing">Necesita paciencia consciente cuando los proyectos largos toman desvíos.</string>
+
+    <string name="num_arrow_spirituality_357_title">Flecha de Sensibilidad e Intuición (3–5–7)</string>
+    <string name="num_arrow_spirituality_357_present">Diagonal intuitiva que une creatividad, libertad y sabiduría interior.</string>
+    <string name="num_arrow_spirituality_357_missing">Se apoya primero en pruebas tangibles antes de confiar en corazonadas sutiles.</string>
+
+    <!-- Codex Numerology -->
+    <string name="codex_num_title">Códice de Numerología</string>
+    <string name="codex_num_cat_fundamental">Fundamentales (1–9)</string>
+    <string name="codex_num_cat_masters">Números Maestros</string>
+    <string name="codex_num_cat_karmic">Deudas Kármicas</string>
+    <string name="codex_num_lore_history">Arraigada en la tradición pitagórica, donde los números son arquetipos cualitativos que estructuran el cosmos, la música y el carácter humano.</string>
+    <string name="codex_num_lore_usage">Usa tus nombres de nacimiento y fecha natal para el Tema Completo, consulta los Ciclos Personales para el momento actual o mide el nombre de un proyecto.</string>
+    <string name="codex_num_lore_rules">Las letras A–Z se asignan cíclicamente del 1 al 9. Las sumas se reducen teosóficamente del 1 al 9 preservando los Maestros (11, 22, 33) y señalando Deudas Kármicas (13, 14, 16, 19).</string>
+    <string name="codex_num_lore_tips">Una casa de Inclusión vacía nunca es un defecto: simplemente nombra una cualidad que estás invitado a cultivar conscientemente.</string>
+    <string name="codex_num_strengths_section">Luz y Talentos</string>
+    <string name="codex_num_challenges_section">Desafíos e Integración</string>
+
+    <!-- Advanced Stats Numerology -->
+    <string name="stats_num_inclusion_radar_title">Cuadrícula de Inclusión Acumulada (1–9)</string>
+    <string name="stats_num_inclusion_hist_title">Equilibrio de Casas vs Objetivo</string>
+    <string name="stats_num_inclusion_hist_hint">Puntos cian = objetivo de equilibrio uniforme 1–9</string>
+    <string name="stats_num_year_curve_title">Última Curva de Año Personal (12 Meses)</string>
+    <string name="stats_num_year_curve_fmt">Año Personal activo: %1$d • Casa dominante: %2$s</string>
+    <string name="stats_num_top_numbers_title">Números Clave Más Frecuentes</string>
+    <string name="stats_num_modes_title">Modos de Numerología</string>
+</resources>

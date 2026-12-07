@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Outer sacred enneagram ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.3" />
+    <!-- Pythagorean equilateral triangle (3-6-9 / Mind-Heart-Action) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,10 L51.05,43 L12.95,43 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.1" />
+    <!-- Inverted triangle forming sacred hexagram + 9-house harmony -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,54 L12.95,21 L51.05,21 Z"
+        android:strokeAlpha="0.58"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.6" />
+    <!-- 9 perimeter vertex dots -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M32,6 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M48.7,12.1 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M57.6,27.5 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M54.5,45 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M40.9,56.4 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M23.1,56.4 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M9.5,45 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M6.4,27.5 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M15.3,12.1 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
+    <!-- Center unit point -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M32,32 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+</vector>

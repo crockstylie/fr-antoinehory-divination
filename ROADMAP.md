@@ -317,19 +317,19 @@ flowchart TB
 
 ---
 
-### Lot D6 — Numérologie Pythagoricienne
+### Lot D6 — Numérologie Pythagoricienne — **[Livré]**
 **Specs :** [`NUMEROLOGIE_REFERENCE.md`](./docs/numerology/NUMEROLOGIE_REFERENCE.md) • [`NUMEROLOGIE_CALCULS_ET_SYNTHESE.md`](./docs/numerology/NUMEROLOGIE_CALCULS_ET_SYNTHESE.md)
 
-- [ ] **D6.1 — Domaine Pur Kotlin (`domain/divination/numerology/`)** :
+- [x] **D6.1 — Domaine Pur Kotlin (`domain/divination/numerology/`)** :
   - `PythagoreanTable`, normalisation Unicode NFD sans accents, réduction théosophique préservant `11/2`, `22/4`, `33/6` et dettes karmiques `13, 14, 16, 19`.
   - `CalculateNumerologyProfileUseCase` : Chemin de vie, Expression, Intime, Réalisation, Actif, Héréditaire, Maturité, Année/Mois/Jour personnels, 4 Réalisations/Défis, **Grille d'Inclusion (1–9)** et **Flèches de Pythagore**.
   - `InterpretNumerologyProfileUseCase` (synthèse croisée + compatibilité 2 profils + vibration de mot/projet + Nombre Guide du jour SHA-256).
-- [ ] **D6.2 — Assets, UI, Codex, Stats & Recette** :
+- [x] **D6.2 — Assets, UI, Codex, Stats & Recette** :
   - Réutilisation directe de `user_profiles` (D5).
   - `InclusionGridCard` (carré `3×3` interactif) & `NumerologyMandalaCanvas`, `ic_numerology_menu.xml`, `strings_numerology.xml` (5 locales).
   - **Codex & Lore (`UX-3`)** : galerie des **9 Nombres + 3 Maîtres Nombres (`11, 22, 33`) + 4 Dettes Karmiques (`13, 14, 16, 19`)** avec pop-up forces/défis/mots-clés + guide *Histoire pythagoricienne & Méthodes de calcul*.
   - **Stats (`UX-4`)** : *Graphe Araignée* & *Histogramme* de la **Grille d'Inclusion (`1..9`)** du profil actif (avec seuil d'équilibre), *Courbe* de vibration des 12 mois de l'Année Personnelle.
-  - `GameType.NUMEROLOGY`, tests JVM complets sur cas réels connus, `lintDebug`, R8.
+  - `GameType.NUMEROLOGY`, tests JVM complets sur cas réels connus (`NumerologyDomainTest`, `NumerologyDrawViewModelTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `ManagementAndStatsViewModelsTest`), `lintDebug`, R8.
 
 ---
 
@@ -342,4 +342,40 @@ flowchart TB
 3. **Phase C — Socles Textuels & Visuels (`Lot D1 Tarot` [Livré] → `Lot D2 Yi Jing` [Livré])** : les deux grands classiques les plus attendus, qui réutilisent directement l'architecture `divination_readings`, `UX-3`, `UX-4` et `UX-5` sans migration Room.
 4. **Phase D — Socle Spatial 2D (`Lot D3 Lithomancie` [Livré] → `Lot D7 Charm Casting` [Livré] → `Lot D9 Conchyomancie` [Livré])** : création du moteur partagé `CastObjectsOnMatUseCase` en D3, amorti immédiatement sur D7 et D9.
 5. **Phase E — Rituels & Cléromancie (`Lot D4 Astragalomancie` [Livré] → `Lot D8 Kau Cim` [Livré])** : mécaniques de lancer pondéré / rituel en 2 temps.
-6. **Phase F — Moteurs Analytiques & Profils (`Lot D5 Astrologie` [Livré] → `Lot D6 Numérologie`)** : introduction unique de `MIGRATION_4_5` (`user_profiles`), amortie entre les deux modules.
+6. **Phase F — Moteurs Analytiques & Profils (`Lot D5 Astrologie` [Livré] → `Lot D6 Numérologie` [Livré])** : introduction unique de `MIGRATION_4_5` (`user_profiles`), amortie entre les deux modules.
+7. **Phase G — Recettage Final (`Lots R1 & R2` — Post-D6)** : scalabilité stats/pagination, grimoire/sauvegarde locale, moteur audio natif chill & haptique, et passe qualité/accessibilité avant release majeure.
+
+---
+
+## 7. Lots de Recettage Final (Post-D6)
+
+### Lot R1 — Scalabilité Stats, Pagination, Grimoire & Sauvegarde Locale
+- [ ] **R1.1 — Pagination de l'Historique & Calcul Stats Off-Main-Thread** :
+  - Déporter l'exécution de `ComputeGameStatsUseCase` et `ComputeAdvancedStatsUseCase` dans `GameStatsViewModel` sur `dispatchers.default` (`withContext`) pour garantir 0 jank sur le Main Thread même avec plusieurs milliers de tirages.
+  - Remplacer le chargement brut complet de l'historique dans `FullGameHistoryList` / `GameStatsScreen` par une **pagination SQLite Room** (`LIMIT / OFFSET` ou `Paging 3` sur `LaunchLogDao` et `DivinationReadingDao`) permettant de **consulter 100 % de l'historique sans limite** tout en gardant une empreinte mémoire constante.
+  - Ajouter des tests de non-régression JVM/DAO vérifiant le chargement multi-pages et le maintien de l'exactitude des agrégats globaux (`7j / 30j / Tout`).
+- [ ] **R1.2 — Explorateur / Journal Unifié des Tirages Rejouables (Paginé)** :
+  - Compléter le tiroir rapide (`MAX_RECENT_ITEMS` récents) par un **Journal des Tirages Unifié** paginé et consultable sans limite, avec filtres par art divinatoire, statut favori et recherche texte.
+  - Permettre de rouvrir et rejouer fidèlement **n'importe quel ancien tirage** (`divination_readings`, y compris les tapis 2D et thèmes astrologiques/numérologiques), quelle que soit son ancienneté.
+- [ ] **R1.3 — Grimoire Personnel : Questions, Notes & Favoris (`MIGRATION_5_6` Room)** :
+  - Ajouter de façon non destructive (`MIGRATION_5_6` + schéma `6.json` + test `AppDatabaseInstrumentedTest`) les colonnes `questionText`, `personalNote` et `isFavorite` sur `divination_readings`.
+  - Permettre de saisir/éditer la question posée avant ou après le tirage, d'ajouter une note de ressenti post-tirage et de marquer un tirage en favori depuis la vue résultat ou le Journal.
+- [ ] **R1.4 — Sauvegarde & Restauration Locale JSON (100 % Hors-Ligne)** :
+  - Ajouter dans `SettingsScreen` un export / import complet en JSON versionné (`launch_logs`, `divination_readings`, `dice_sets`, `user_profiles`, préférences utiles) via le Storage Access Framework Android (`ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`, **zéro permission stockage requise**).
+  - Validation stricte du schéma à l'import, gestion fusion ou remplacement avec confirmation explicite, et tests unitaires de sérialisation/désérialisation R8-safe (sans réflexion).
+
+### Lot R2 — Moteur Audio Natif *Chill*, Haptique & Passe Qualité Transverse
+- [ ] **R2.1 — Moteur Audio Natif Procédural *Chill* (`AudioTrack` PCM pur Kotlin, zéro asset lourd)** :
+  - Créer un synthétiseur audio natif 100 % Kotlin basé sur `android.media.AudioTrack` (synthèse PCM temps réel / pré-calculée en mémoire en coroutines `Dispatchers.Default`, **0 fichier `.mp3`/`.wav`** pour préserver le poids minimal de l'APK et zéro dépendance externe).
+  - Concevoir une palette sonore douce, apaisante et *chill* (enveloppes ADSR sans clic, harmoniques chaudes de bol chantant / carillon cristallin / bois taoïste / parchemin / pierre minérale / dés) adaptée aux gestes clés :
+    - Ouverture / révélation d'oracle (carillon harmonique pentatonique doux / bol tibétain subtil),
+    - Pioche ou retournement de lame / rune / hexagramme,
+    - Secousse & impact feutré (dés, osselets, cauris, tube *Qiantong*, pierres/charmes sur tapis).
+  - Respecter le focus audio système / mode silencieux (`AudioAttributes.USAGE_GAME` / `CONTENT_TYPE_SONIFICATION`) et libérer proprement les buffers à l'arrêt (`DefaultLifecycleObserver` / `DisposableEffect`).
+- [ ] **R2.2 — Retour Haptique & Préférences Sensorielles (`SettingsScreen` + `DataStore`)** :
+  - Ajouter dans `UserPreferencesRepository` et la section *Gestes & Retours* de `SettingsScreen` deux interrupteurs dédiés (**Vibrations haptiques** et **Sons chill** + contrôle/aperçu rapide), persistés dans `user_settings`.
+  - Câbler les micro-retours haptiques natifs (`HapticFeedbackConstants`) sur les moments clés (secousse détectée, sélection de symbole, révélation finale) sans gêner l'interaction `Tap` / `Shake`.
+- [ ] **R2.3 — Passe Transverse Qualité : Adaptatif, Accessibilité TalkBack, Compose 60 fps & 5 Locales** :
+  - Audit complet *Edge-to-Edge* et dispositions adaptatives paysage / tablette / pliable (`WindowSizeClass`) sur les 14 modules, le Codex et les Stats.
+  - Passe accessibilité TalkBack : `contentDescription` et sémantique claire sur les `Canvas` interactifs (`NatalChartWheelCanvas`, tapis 2D, `YiJingHexagramCanvas`, graphiques `Charts.kt`) et vérification des contrastes.
+  - Audit `jetpack-compose-performance` (stabilité des états, `drawWithCache`, zéro allocation en phase draw pendant les animations de lancer) et revue anti-troncature UI dans les **5 locales (`EN, FR, ES, DE, PT`)**.

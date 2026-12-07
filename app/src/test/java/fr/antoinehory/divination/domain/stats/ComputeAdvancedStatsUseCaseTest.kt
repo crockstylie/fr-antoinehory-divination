@@ -935,4 +935,66 @@ class ComputeAdvancedStatsUseCaseTest {
         val globalElemAxes = requireNotNull(readingOnly.globalStats.elementRadar).axes.associateBy { it.key }
         assertEquals(1f, globalElemAxes["FIRE"]?.value)
     }
+
+    @Test
+    fun numerologyStats_computesInclusionGridMonthlyTrendAndStarsNumbersPole() {
+        val zonePayload = "m=FULL_PROFILE;yv=1;rm=1;ry=2026;rmt=5;rd=1;pN=Alice;pF=Alice;pU=Alice;pL=Lovelace;pY=1992;pM=7;pD=18;lp=7;ex=11;su=3;pe=8;py=5;inc=2,0,3,0,4,1,1,0,2"
+        val summary = useCase(
+            allLogs = listOf(
+                LaunchLog(100, GameType.NUMEROLOGY, "FULL_PROFILE:LP=7,EX=11,PY=5", dateAt(1)),
+                LaunchLog(101, GameType.NUMEROLOGY, "WORD_VIBRATION:WORD=9,GUIDE=22", dateAt(0))
+            ),
+            allReadings = listOf(
+                DivinationReadingEntity(
+                    id = 100L,
+                    systemType = DivinationSystem.NUMEROLOGY.name,
+                    spreadId = "FULL_PROFILE",
+                    allowReversals = true,
+                    drawnItemsJson = DrawnItemsJsonCodec.encode(
+                        listOf(DrawnItemRecord("NUM_7", 0, isReversed = false, zone = zonePayload))
+                    ),
+                    dominantGroup = "FUNDAMENTAL",
+                    fluidityLevel = FluidityLevel.FLOWING.name,
+                    seedHex = "OFFLINE",
+                    timestamp = dateAt(1)
+                )
+            ),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+
+        val num = requireNotNull(summary.numerologyStats)
+        assertEquals(2, num.totalReadings)
+        assertEquals(5, num.dominantHouse)
+        assertEquals(5, num.latestPersonalYear)
+        assertEquals(9, num.inclusionRadar.axes.size)
+        assertEquals(9, num.inclusionHistogram.bins.size)
+        assertEquals(4, num.inclusionHistogram.bins.first { it.key == "5" }.count)
+        assertEquals(12, num.personalYearMonthlyTrend.points.size)
+        assertEquals(2, num.modeBar.size)
+        assertTrue(num.topKeyNumbersBar.any { it.key == "NUM_7" })
+        assertTrue(num.topKeyNumbersBar.any { it.key == "NUM_11" })
+
+        val poleAxes = summary.globalStats.hubPoleRadar.axes.associateBy { it.key }
+        assertEquals(2f, poleAxes["STARS_NUMBERS"]?.value)
+
+        // Fallback path when only LaunchLogs exist
+        val logOnly = useCase(
+            allLogs = listOf(
+                LaunchLog(102, GameType.NUMEROLOGY, "PERSONAL_WEATHER:PY=8,PM=2,PD=7", dateAt(0))
+            ),
+            allReadings = emptyList(),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+        val fallback = requireNotNull(logOnly.numerologyStats)
+        assertEquals(1, fallback.totalReadings)
+        assertEquals(8, fallback.latestPersonalYear)
+        assertEquals(12, fallback.personalYearMonthlyTrend.points.size)
+        assertTrue(fallback.topKeyNumbersBar.any { it.key == "NUM_8" })
+    }
 }

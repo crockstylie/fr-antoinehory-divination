@@ -22,7 +22,8 @@
   - **Astragalomancie (`AstragalomancyDrawScreen`)** : Oracle antique aux osselets (4 faces anatomiques `Chios 1 / Hyptios 3 / Pranes 4 / Koos 6` avec bascule physique réaliste `10/40/40/10 %` vs uniforme `25 %`) proposant 3 méthodes (**Oracle d'Héraclès à Boura** : 35 combinaisons à 4 osselets ; **Piliers d'Asie Mineure** : 56 combinaisons à 5 osselets + domaine conseillé ; **Acrostiche Grec** : 24 lettres `Α–Ω` indexées par ordre de lancer), table de marbre gravé interactive `AstragalTableCanvas` (`Tap`/`Shake` + `SHA-256`), carte d'intention (`OracleIntentionGuidanceCard`) et relecture fidèle depuis `divination_readings` (`systemType = "ASTRAGALOMANCY"`).
   - **Kau Cim / Bâtonnets Taoïstes (`KauCimDrawScreen`)** : Oracle des 100 bâtonnets *Qianshi* (`第一籤..第一百籤`) avec répartition traditionnelle (`6% 上上 / 24% 上吉 / 30% 中吉 / 26% 中平 / 14% 下下`), cylindre de bambou secouable (`QiantongCanvas`), 2 modes (*Rituel du Temple* en 2 temps avec validation par blocs lunaires **Jiaobei** `Sheng/Xiao/Yin Jiao` + mode puriste 3 *Sheng Jiao* et contournement direct, ou *Tirage Direct*), focalisation thématique *Jieqian* (`Général, Carrière, Amour, Finances, Santé & Voyage`), parchemin à sceau vermillon `QianshiPaperCard`, carte d'intention (`OracleIntentionGuidanceCard`) et relecture fidèle depuis `divination_readings` (`systemType = "KAU_CIM"`).
   - **Astrologie Complète (`AstrologyDrawScreen`)** : Moteur astronomique 100 % hors-ligne (Meeus & JPL Standish pur Kotlin : Soleil → Pluton, Nœuds Lunaires Vrais, Chiron, Lilith Moyenne, détection rétrograde, nutation & Temps Sidéral Local) avec **4 systèmes de domification** (**Placidus** avec repli automatique en **Porphyry** au-delà de `|lat| ≥ 66,5°`, **Signes Entiers**, **Maisons Égales**, **Porphyry**), gestion complète de l'heure de naissance inconnue, **4 modes** (*Thème Natal*, *Transits du jour*, *Synastrie* en bi-roue, *Dés Astrologiques SHA-256*), roue interactive `NatalChartWheelCanvas` (`360°`), carte d'intention (`OracleIntentionGuidanceCard`), profils locaux (`user_profiles`, Room `v5`) avec recherche hors-ligne dans le gazetteer embarqué (`assets/cities_offline.bin`) via `AstroProfileSheet` et relecture exacte depuis `divination_readings` (`systemType = "ASTROLOGY"`).
-  - **Codex & Lore Universel (`OracleCodexScreen`, `OracleSymbolDetailDialog`, `ZoomableOracleAssetDialog`, `OracleLoreSheet`)** : Catalogue filtrable et recherchable des symboles (24 Runes, 78 Lames de Tarot, 8 Trigrammes + 64 Hexagrammes Yi Jing avec recherche par numéro Roi Wen, 18 pierres de Lithomancie, 26 breloques Charm Casting avec filtres par catégorie et tag directionnel, 5 figures *Obi* + 17 signes *Odu* + 6 Coquillages de Conchyomancie, 119 entrées d'Astragalomancie, 100 bâtonnets *Qianshi* de Kau Cim et 49 fiches d'Astrologie : 12 Signes, 14 Astres, 12 Maisons & 11 Aspects) avec navigation par balayage horizontal (`HorizontalPager`), visionneuse plein écran zoomable/retournable (`1x..4x`) et rotation 180° animée pour le sens renversé.
+  - **Numérologie Pythagoricienne (`NumerologyDrawScreen`)** : Calculateur pythagoricien 100 % hors-ligne (normalisation `Normalizer.Form.NFD` + expansion ligatures, bascule *Y voyelle/consonne*, préservation des **Maîtres Nombres `11/2, 22/4, 33/6`** et **Dettes Karmiques `13/14/16/19`**) proposant **4 modes** (*Profil Complet* : 7 nombres clés, cycles *Année/Mois/Jour personnels*, 4 *Réalisations/Défis*, **Grille d'Inclusion 1–9** & **Flèches de Pythagore** ; *Météo Personnelle* avec courbe 12 mois ; *Compatibilité* 2 profils ; *Vibration d'un Mot / Projet* avec **Nombre Guide SHA-256** optionnel), mandala interactif `NumerologyMandalaCanvas`, carré `3×3` `InclusionGridCard`, réutilisation directe des profils `user_profiles` (`AstroProfileSheet`), carte d'intention (`OracleIntentionGuidanceCard`) et relecture fidèle depuis `divination_readings` (`systemType = "NUMEROLOGY"`).
+  - **Codex & Lore Universel (`OracleCodexScreen`, `OracleSymbolDetailDialog`, `ZoomableOracleAssetDialog`, `OracleLoreSheet`)** : Catalogue filtrable et recherchable des symboles (24 Runes, 78 Lames de Tarot, 8 Trigrammes + 64 Hexagrammes Yi Jing avec recherche par numéro Roi Wen, 18 pierres de Lithomancie, 26 breloques Charm Casting avec filtres par catégorie et tag directionnel, 5 figures *Obi* + 17 signes *Odu* + 6 Coquillages de Conchyomancie, 119 entrées d'Astragalomancie, 100 bâtonnets *Qianshi* de Kau Cim, 49 fiches d'Astrologie et 16 fiches de Numérologie : 9 Nombres, 3 Maîtres Nombres & 4 Dettes Karmiques) avec navigation par balayage horizontal (`HorizontalPager`), visionneuse plein écran zoomable/retournable (`1x..4x`) et rotation 180° animée pour le sens renversé.
   - **Modes `TAP` / `SHAKE`** : Déclenchement par toucher écran (`captureArenaTapEntropy` + `TapDetector` ou appui direct sur pierre runique) ou secousse physique (accéléromètre `ShakeDetector` actif uniquement quand l'écran de jeu est `RESUMED`).
   - **Entropie Hybride Matérielle + SHA-256 (`domain/entropy/` + `SensorEntropyCollector`)** : Chaque tirage capture l'échantillon temps réel du gyroscope/accéléromètre, les coordonnées et la durée du toucher (`Tap`), le delta temporel (`System.nanoTime()`), un compteur de tirage et un sel cryptographique `SecureRandom` pour hacher une graine `SHA-256` (`EntropySeedGenerator`), consultable via la pastille interactive `SHA-256 #XXXXXX` (`EntropyTraceDialog`).
 - **Gestion & Édition des Sets de Dés (`DiceSetManagementScreen`, `CreateEditDiceSetScreen`)** : Activation directe en 1 tap, badge *Actif*, favori rapide, menu `⋮` (*Éditer / Dupliquer / Supprimer*), et éditeur visuel direct des 8 polyèdres (`D2` à `D20`) avec presets rapides, badge résumé dynamique (*N dés • Somme min–max*) et saisie directe.
@@ -70,6 +71,7 @@ fr.antoinehory.divination/
 │   │   ├── charms/                          # CharmSymbol (26 + Significateur), CharmSpreadType (7 modes), CastCharmsUseCase, InterpretCharmCastUseCase, CharmCodexProvider
 │   │   ├── conchyomancy/                    # ConchyomancyModels (ObiFigure, OduSign, ShellSymbol, CowrieToken), ConchyomancySpreadType (4 modes), CastConchyomancyUseCase, InterpretConchyomancyUseCase, ConchyomancyCodexProvider
 │   │   ├── lithomancy/                      # LithomancyStone (13/18), LithomancySpreadType, InterpretLithomancyUseCase, LithomancyCodexProvider
+│   │   ├── numerology/                      # NumerologyModels, PythagoreanTable (NFD), CalculateNumerologyProfileUseCase, InterpretNumerologyProfileUseCase, NumerologyReadingCodec, NumerologyCodexProvider
 │   │   ├── tarot/                           # TarotModels (78 lames), TarotSpreadType (1/3/5/10/12), InterpretTarotReadingUseCase, TarotCodexProvider
 │   │   └── yijing/                          # YiJingModels (8 Trigrammes + 64 Hexagrammes), YiJingSpreadType, CastYiJingLineUseCase, InterpretYiJingReadingUseCase, YiJingCodexProvider
 │   ├── entropy/                             # KOTLIN PUR (zéro import android.*)
@@ -85,7 +87,7 @@ fr.antoinehory.divination/
 │       ├── GetRpsOutcomeUseCase.kt          # Tirage Pierre/Feuille/Ciseaux injectable
 │       ├── PickMagicBallAnswerUseCase.kt    # Tirage boule magique anti-répétition
 │       ├── RollDiceSetUseCase.kt            # Lancer + relance avec dés verrouillés
-│       └── ComputeGameStatsUseCase.kt       # Agrégation stats globales, par jeu, sets de dés, runes, tarot, yi jing, lithomancie, charm casting, conchyomancie, astragalomancie, kau cim & astrologie
+│       └── ComputeGameStatsUseCase.kt       # Agrégation stats globales, par jeu, sets de dés, runes, tarot, yi jing, lithomancie, charm casting, conchyomancie, astragalomancie, kau cim, astrologie & numérologie
 ├── data/
 │   ├── database/
 │   │   ├── AppDatabase.kt                   # Room v5 + MIGRATION_1_2 + MIGRATION_2_3 + MIGRATION_3_4 + MIGRATION_4_5
@@ -97,7 +99,7 @@ fr.antoinehory.divination/
 │   └── sensors/
 │       └── SensorEntropyCollector.kt        # Capture gyroscope + accéléromètre (lifecycle-aware)
 ├── navigation/
-│   └── AppNavigation.kt                     # AppDestinations + NavHost Compose (RUNES_ROUTE, TAROT_ROUTE, YIJING_ROUTE, LITHOMANCY_ROUTE, CHARM_CASTING_ROUTE, CONCHYOMANCY_ROUTE, ASTRAGALOMANCY_ROUTE, KAU_CIM_ROUTE, ASTROLOGY_ROUTE, ORACLE_CODEX_ROUTE)
+│   └── AppNavigation.kt                     # AppDestinations + NavHost Compose (RUNES_ROUTE, TAROT_ROUTE, YIJING_ROUTE, LITHOMANCY_ROUTE, CHARM_CASTING_ROUTE, CONCHYOMANCY_ROUTE, ASTRAGALOMANCY_ROUTE, KAU_CIM_ROUTE, ASTROLOGY_ROUTE, NUMEROLOGY_ROUTE, ORACLE_CODEX_ROUTE)
 ├── viewmodels/
 │   ├── MenuViewModel.kt                     # État Hub (dernier module ouvert + tuiles épinglées)
 │   ├── OracleCodexViewModel.kt              # État du Codex universel (recherche, filtres catégories/tags, lore, fiche détail)
@@ -114,6 +116,7 @@ fr.antoinehory.divination/
 │   ├── AstragalomancyDrawViewModel.kt       # État Astragalomancie (5 osselets Boura 35 / Asie Mineure 56 / Alphabétique 24 / Oui-Non, physique réaliste/équitable, relecture)
 │   ├── KauCimDrawViewModel.kt               # État Kau Cim (Qiantong + Jiaobei Sheng/Xiao/Yin, mode puriste 3 Sheng Jiao, thème Jieqian & relecture)
 │   ├── AstrologyDrawViewModel.kt            # État Astrologie (profils, recherche villes hors-ligne, Thème Natal / Transits / Synastrie / Astro-Dés & relecture)
+│   ├── NumerologyDrawViewModel.kt           # État Numérologie (profils, Profil Complet / Météo / Compatibilité / Vibration Mot + Guide SHA-256 & relecture)
 │   ├── DiceSetViewModel.kt                  # CRUD sets de dés + activation 1-tap + set par défaut
 │   ├── CreateEditDiceSetViewModel.kt        # Éditeur grille polyèdres + presets + validation (<= 1000 dés)
 │   ├── GameStatsViewModel.kt                # Stats localisées, analytics avancés (7j/30j/Tout) & historique
@@ -139,10 +142,11 @@ fr.antoinehory.divination/
     │   ├── conchyomancy/                    # ConchyPatternCanvas (Obi/Odu), CowrieMatCanvas (natte Ate), ConchyomancyDrawTray, ConchyomancyResultSection, ConchyomancyResources
     │   ├── kaucim/                          # QiantongCanvas, QianshiPaperCard, KauCimDrawTray, KauCimResultSection, KauCimResources
     │   ├── lithomancy/                      # OrakniumStoneCanvas, LithomancyMatCanvas, LithomancyDrawTray, LithomancyResultSection, LithomancyResources
+    │   ├── numerology/                      # NumerologyMandalaCanvas, InclusionGridCard, NumerologyDrawTray, NumerologyResultSection, NumerologyResources
     │   ├── runes/RuneResources.kt           # Mappers @DrawableRes/@StringRes & codec log RUNES
     │   ├── tarot/                           # TarotCardComponents (Canvas mineurs), TarotDrawTray, TarotSpreadBoardLayout, TarotSynthesisAndDetailSection, TarotResources
     │   └── yijing/                          # YiJingHexagramCanvas, YiJingDrawTray, YiJingReadingResultSection, YiJingResources
-    └── screens/ (MenuScreen, SettingsScreen, GameStatsScreen, DiceSetManagementScreen, CreateEditDiceSetScreen, DiceRollScreen, InfoScreen, coinflip/, magicball/, rps/, runes/, tarot/, yijing/, lithomancy/, charms/, conchyomancy/, astragalomancy/, kaucim/, astrology/)
+    └── screens/ (MenuScreen, SettingsScreen, GameStatsScreen, DiceSetManagementScreen, CreateEditDiceSetScreen, DiceRollScreen, InfoScreen, coinflip/, magicball/, rps/, runes/, tarot/, yijing/, lithomancy/, charms/, conchyomancy/, astragalomancy/, kaucim/, astrology/, numerology/)
 ```
 
 ---
@@ -154,8 +158,8 @@ fr.antoinehory.divination/
 | `AGENTS.md` | Index documentaire, stack, skills et garde-fous | Actif |
 | `docs/ARCHITECTURE.md` | Architecture Clean MVVM, Use Cases, Room & cartographie | Actif |
 | `docs/CODING_STANDARDS.md` | Conventions Kotlin/Compose, Edge-to-Edge, Room, Hilt, R8 & tests | Actif |
-| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-026) | Actif |
-| `ROADMAP.md` | Roadmap modulaire Divination, UX (`UX-1..UX-5`), Runes, Tarot, Yi Jing, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, Astrologie & Numérologie D6 | Actif |
+| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-027) | Actif |
+| `ROADMAP.md` | Roadmap modulaire Divination, UX (`UX-1..UX-5`), Runes, Tarot, Yi Jing, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, Astrologie & Numérologie (`D1..D9` + `R1..R2`) | Actif |
 | `docs/runes/RUNES_FUTHARK_REFERENCE.md` | Source de vérité des 24 runes (Ancien Futhark) | Actif |
 | `docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md` | Source de vérité des tirages (1/3/5/7) et de la synthèse | Actif |
 | `docs/tarot/TAROT_MARSEILLE_REFERENCE.md` | Source de vérité des 78 lames du Tarot de Marseille | Actif |
@@ -174,17 +178,19 @@ fr.antoinehory.divination/
 | `docs/kau_cim/KAU_CIM_TIRAGES_ET_SYNTHESE.md` | Source de vérité du rituel 2 temps (secousse + validation Jiaobei), grille *Jieqian* & synthèse *Wu Wei* | Actif |
 | `docs/astrology/ASTROLOGIE_REFERENTIEL.md` | Source de vérité des 14 corps célestes, 12 Signes, 12 Maisons (Placidus/Whole Sign/Equal/Porphyry) & Aspects | Actif |
 | `docs/astrology/ASTROLOGIE_CALCULS_ET_SYNTHESE.md` | Source de vérité des éphémérides hors-ligne (Meeus/JPL), Temps Sidéral, transits, synastrie & synthèse | Actif |
+| `docs/numerology/NUMEROLOGIE_REFERENCE.md` | Source de vérité de la table pythagoricienne, des nombres `1..9`, Maîtres Nombres (`11/22/33`), Dettes Karmiques & Grille d'Inclusion | Actif |
+| `docs/numerology/NUMEROLOGIE_CALCULS_ET_SYNTHESE.md` | Source de vérité du calcul des nombres clés, cycles, réalisations, flèches, compatibilité & vibration d'un mot | Actif |
 | `PLAY_STORE.md` | Fiche Store 4 langues + release notes | Actif |
 | `POLITIQUE_DE_CONFIDENTIALITE.md` | Politique de confidentialité 100 % hors-ligne | Actif |
-| `app/src/main/java/fr/antoinehory/divination/domain/divination/*` | Socle modulaire Oracle Engine, Ancien Futhark, Tarot de Marseille, Yi Jing, Spatial 2D, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim & Astrologie pur Kotlin | Actif |
+| `app/src/main/java/fr/antoinehory/divination/domain/divination/*` | Socle modulaire Oracle Engine, Ancien Futhark, Tarot de Marseille, Yi Jing, Spatial 2D, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, Astrologie & Numérologie pur Kotlin | Actif |
 | `app/src/main/java/fr/antoinehory/divination/domain/usecase/*` | 5 use cases pur Kotlin testables sur JVM | Actif |
 | `app/src/main/java/fr/antoinehory/divination/domain/entropy/*` | Générateur de graine SHA-256 & contrat d'entropie pur Kotlin | Actif |
 | `app/src/main/java/fr/antoinehory/divination/data/sensors/SensorEntropyCollector.kt` | Capture capteurs matériels (gyroscope/accéléromètre) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/ui/components/*` | Visuels Canvas sur mesure (`MysticEightBallCanvas`, `OrakniumDiceCanvas`) | Actif |
-| `app/src/main/java/fr/antoinehory/divination/ui/divination/*` | Composants Compose réutilisables (`OracleIntentionGuidanceCard`, Runes, Tarot, Yi Jing, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, Astrologie, Codex) | Actif |
+| `app/src/main/java/fr/antoinehory/divination/ui/divination/*` | Composants Compose réutilisables (`OracleIntentionGuidanceCard`, Runes, Tarot, Yi Jing, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, Astrologie, Numérologie, Codex) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/data/database/AppDatabase.kt` | Base Room v5 + migrations `1->2->3->4->5` + schémas `2.json`/`3.json`/`4.json`/`5.json` | Actif |
 | `app/src/main/assets/cities_offline.bin` | Gazetteer hors-ligne compact (~3 300+ villes avec coordonnées & fuseaux `ZoneId`) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/ui/screens/InfoScreen.kt` | Fiche développeur standardisée (GitHub, Play Store, version dynamique, garantie vie privée) | Actif |
-| `app/src/test/java/fr/antoinehory/divination/*` | Suite unitaire JVM (`ConvertersTest`, `LaunchLogRepositoryImplTest`, `EntropySeedGeneratorTest`, `RuneDomainTest`, `TarotDomainTest`, `YiJingDomainTest`, `LithomancyDomainTest`, `CharmCastingDomainTest`, `ConchyomancyDomainTest`, `AstragalomancyDomainTest`, `KauCimDomainTest`, `AstrologyDomainTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `GameViewModelsTest`, `RuneDrawViewModelTest`, `TarotDrawViewModelTest`, `YiJingDrawViewModelTest`, `LithomancyDrawViewModelTest`, `CharmCastingDrawViewModelTest`, `ConchyomancyDrawViewModelTest`, `AstragalomancyDrawViewModelTest`, `KauCimDrawViewModelTest`, `AstrologyDrawViewModelTest`, `ManagementAndStatsViewModelsTest`) | Actif |
+| `app/src/test/java/fr/antoinehory/divination/*` | Suite unitaire JVM (`ConvertersTest`, `LaunchLogRepositoryImplTest`, `EntropySeedGeneratorTest`, `RuneDomainTest`, `TarotDomainTest`, `YiJingDomainTest`, `LithomancyDomainTest`, `CharmCastingDomainTest`, `ConchyomancyDomainTest`, `AstragalomancyDomainTest`, `KauCimDomainTest`, `AstrologyDomainTest`, `NumerologyDomainTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `GameViewModelsTest`, `RuneDrawViewModelTest`, `TarotDrawViewModelTest`, `YiJingDrawViewModelTest`, `LithomancyDrawViewModelTest`, `CharmCastingDrawViewModelTest`, `ConchyomancyDrawViewModelTest`, `AstragalomancyDrawViewModelTest`, `KauCimDrawViewModelTest`, `AstrologyDrawViewModelTest`, `NumerologyDrawViewModelTest`, `ManagementAndStatsViewModelsTest`) | Actif |
 | `app/src/test/java/fr/antoinehory/divination/tools/PlayStoreAssetsGeneratorTest.kt` | Générateur JVM des visuels Store (`512x512` et `1024x500`) | Actif |
 | `app/src/androidTest/java/fr/antoinehory/divination/AppDatabaseInstrumentedTest.kt` | Tests instrumentés DAO Room & migrations `1->2->3->4->5` (`user_profiles`) | Actif |

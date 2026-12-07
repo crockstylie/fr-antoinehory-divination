@@ -32,6 +32,9 @@ import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyCodexPro
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyGroup
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
+import fr.antoinehory.divination.domain.divination.numerology.KarmicDebt
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyCodexProvider
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyNumber
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneAett
 import fr.antoinehory.divination.domain.divination.runes.RuneCodexProvider
@@ -93,6 +96,14 @@ import fr.antoinehory.divination.ui.divination.lithomancy.nameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.shadowRes
 import fr.antoinehory.divination.ui.divination.lithomancy.themeRes
 import fr.antoinehory.divination.ui.divination.lithomancy.uprightRes
+import fr.antoinehory.divination.ui.divination.numerology.adviceRes as numDebtAdviceRes
+import fr.antoinehory.divination.ui.divination.numerology.archetypeRes as numArchetypeRes
+import fr.antoinehory.divination.ui.divination.numerology.challengesRes as numChallengesRes
+import fr.antoinehory.divination.ui.divination.numerology.keywordsRes as numKeywordsRes
+import fr.antoinehory.divination.ui.divination.numerology.meaningRes as numDebtMeaningRes
+import fr.antoinehory.divination.ui.divination.numerology.strengthsRes as numStrengthsRes
+import fr.antoinehory.divination.ui.divination.numerology.subtitleRes as numDebtSubtitleRes
+import fr.antoinehory.divination.ui.divination.numerology.titleRes as numTitleRes
 import fr.antoinehory.divination.ui.divination.runes.drawableRes
 import fr.antoinehory.divination.ui.divination.runes.keywordsRes
 import fr.antoinehory.divination.ui.divination.runes.literalRes
@@ -153,6 +164,8 @@ data class ResolvedCodexEntry(
     val lithomancyStone: LithomancyStone? = null,
     val obiFigure: ObiFigure? = null,
     val oduSign: OduSign? = null,
+    val numerologyBadge: String? = null,
+    val numerologyIsMasterOrKarmic: Boolean = false,
     val filterTags: List<String> = emptyList(),
     @param:StringRes val uprightTitleOverrideRes: Int? = null,
     @param:StringRes val secondaryTitleOverrideRes: Int? = null
@@ -248,6 +261,12 @@ fun OracleLoreInfo.resolveUiResources(): ResolvedOracleLore = when (system) {
         rulesSummaryRes = R.string.codex_astro_lore_rules,
         tipsRes = R.string.codex_astro_lore_tips
     )
+    DivinationSystem.NUMEROLOGY -> ResolvedOracleLore(
+        historyRes = R.string.codex_num_lore_history,
+        usageGuideRes = R.string.codex_num_lore_usage,
+        rulesSummaryRes = R.string.codex_num_lore_rules,
+        tipsRes = R.string.codex_num_lore_tips
+    )
 }
 
 fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodexEntry? = when (system) {
@@ -328,6 +347,14 @@ fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodex
             categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.ASTROLOGY, domainEntry.categoryId)
         )
     }
+    DivinationSystem.NUMEROLOGY -> {
+        val catalog = NumerologyCodexProvider.buildCatalog()
+        val domainEntry = catalog.entries.firstOrNull { it.id == symbolId } ?: return null
+        domainEntry.resolveUiResources(
+            system = DivinationSystem.NUMEROLOGY,
+            categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.NUMEROLOGY, domainEntry.categoryId)
+        )
+    }
 }
 
 fun resolveCatalogTitleRes(system: DivinationSystem): Int = when (system) {
@@ -340,6 +367,7 @@ fun resolveCatalogTitleRes(system: DivinationSystem): Int = when (system) {
     DivinationSystem.ASTRAGALOMANCY -> R.string.codex_astragal_title
     DivinationSystem.KAU_CIM -> R.string.codex_kau_cim_title
     DivinationSystem.ASTROLOGY -> R.string.codex_astro_title
+    DivinationSystem.NUMEROLOGY -> R.string.codex_num_title
 }
 
 private fun OracleCodexCategory.resolveCategory(system: DivinationSystem): ResolvedCodexCategory =
@@ -410,6 +438,12 @@ private fun resolveCategoryLabelRes(system: DivinationSystem, categoryId: String
         AstrologyCodexProvider.CAT_PLANETS -> R.string.codex_astro_cat_planets
         AstrologyCodexProvider.CAT_HOUSES -> R.string.codex_astro_cat_houses
         AstrologyCodexProvider.CAT_ASPECTS -> R.string.codex_astro_cat_aspects
+        else -> R.string.codex_filter_all
+    }
+    DivinationSystem.NUMEROLOGY -> when (categoryId) {
+        NumerologyCodexProvider.CAT_FUNDAMENTAL -> R.string.codex_num_cat_fundamental
+        NumerologyCodexProvider.CAT_MASTERS -> R.string.codex_num_cat_masters
+        NumerologyCodexProvider.CAT_KARMIC -> R.string.codex_num_cat_karmic
         else -> R.string.codex_filter_all
     }
 }
@@ -871,6 +905,55 @@ private fun OracleCodexEntry.resolveUiResources(
             )
         }
         else -> null
+    }
+    DivinationSystem.NUMEROLOGY -> {
+        val number = NumerologyNumber.fromId(id)
+        if (number != null) {
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = R.drawable.ic_numerology_menu,
+                nameRes = number.numTitleRes,
+                literalRes = number.numArchetypeRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = resolveElementRes(elementKey),
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = number.numKeywordsRes,
+                uprightRes = number.numStrengthsRes,
+                reversedRes = number.numChallengesRes,
+                canBeReversed = false,
+                numerologyBadge = number.formattedLabel,
+                numerologyIsMasterOrKarmic = number.isMaster,
+                uprightTitleOverrideRes = R.string.codex_num_strengths_section,
+                secondaryTitleOverrideRes = R.string.codex_num_challenges_section
+            )
+        } else {
+            val debt = KarmicDebt.fromId(id) ?: return null
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = R.drawable.ic_numerology_menu,
+                nameRes = debt.numTitleRes,
+                literalRes = debt.numDebtSubtitleRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = null,
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = debt.numKeywordsRes,
+                uprightRes = debt.numDebtMeaningRes,
+                reversedRes = debt.numDebtAdviceRes,
+                canBeReversed = false,
+                numerologyBadge = debt.formattedLabel,
+                numerologyIsMasterOrKarmic = true,
+                uprightTitleOverrideRes = R.string.codex_astragal_meaning_section,
+                secondaryTitleOverrideRes = R.string.codex_astragal_advice_section
+            )
+        }
     }
 }
 

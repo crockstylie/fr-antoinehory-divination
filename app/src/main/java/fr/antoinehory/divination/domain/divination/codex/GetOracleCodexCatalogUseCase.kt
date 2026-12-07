@@ -7,6 +7,7 @@ import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancyCode
 import fr.antoinehory.divination.domain.divination.kaucim.KauCimCodexProvider
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
+import fr.antoinehory.divination.domain.divination.numerology.NumerologyCodexProvider
 import fr.antoinehory.divination.domain.divination.runes.RuneCodexProvider
 import fr.antoinehory.divination.domain.divination.tarot.TarotCodexProvider
 import fr.antoinehory.divination.domain.divination.yijing.YiJingCodexProvider
@@ -28,5 +29,6 @@ class GetOracleCodexCatalogUseCase @Inject constructor() {
         DivinationSystem.ASTRAGALOMANCY -> AstragalomancyCodexProvider.buildCatalog()
         DivinationSystem.KAU_CIM -> KauCimCodexProvider.buildCatalog()
         DivinationSystem.ASTROLOGY -> AstrologyCodexProvider.buildCatalog()
+        DivinationSystem.NUMEROLOGY -> NumerologyCodexProvider.buildCatalog()
     }
 }

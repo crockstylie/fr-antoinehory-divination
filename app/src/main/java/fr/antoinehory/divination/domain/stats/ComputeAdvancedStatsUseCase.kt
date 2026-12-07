@@ -9,6 +9,10 @@ import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalDeity
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalFace
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalTables
 import fr.antoinehory.divination.domain.divination.astragalomancy.GreekOracleLetter
+import fr.antoinehory.divination.domain.divination.astrology.AstroElement
+import fr.antoinehory.divination.domain.divination.astrology.AstroModality
+import fr.antoinehory.divination.domain.divination.astrology.AstrologyMode
+import fr.antoinehory.divination.domain.divination.astrology.ZodiacSign
 import fr.antoinehory.divination.domain.divination.charms.CharmElement
 import fr.antoinehory.divination.domain.divination.charms.CharmMatZone
 import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
@@ -131,6 +135,11 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             kauCimReadings = filteredReadings.filter { it.systemType == DivinationSystem.KAU_CIM.name }
         )
 
+        val astrologyStats = computeAstrologyStats(
+            astroLogs = filteredLogs.filter { it.gameType == GameType.ASTROLOGY },
+            astroReadings = filteredReadings.filter { it.systemType == DivinationSystem.ASTROLOGY.name }
+        )
+
         val magicBallStats = computeMagicBallStats(
             logs = filteredLogs.filter { it.gameType == GameType.MAGIC_EIGHT_BALL }
         )
@@ -159,6 +168,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             conchyomancyStats = conchyomancyStats,
             astragalomancyStats = astragalomancyStats,
             kauCimStats = kauCimStats,
+            astrologyStats = astrologyStats,
             magicBallStats = magicBallStats,
             coinFlipStats = coinFlipStats,
             rpsStats = rpsStats,
@@ -202,7 +212,8 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                 it.gameType == GameType.CHARM_CASTING ||
                 it.gameType == GameType.CONCHYOMANCY ||
                 it.gameType == GameType.ASTRAGALOMANCY ||
-                it.gameType == GameType.KAU_CIM
+                it.gameType == GameType.KAU_CIM ||
+                it.gameType == GameType.ASTROLOGY
         }
         val miniGameCount = filteredLogs.size - divinationCount
         val total = filteredLogs.size.coerceAtLeast(1)
@@ -240,7 +251,9 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                 it.gameType == GameType.CONCHYOMANCY ||
                 it.gameType == GameType.ASTRAGALOMANCY
         }.toFloat()
-        val starsNumbersCount = 0f
+        val starsNumbersCount = filteredLogs.count {
+            it.gameType == GameType.ASTROLOGY
+        }.toFloat()
         val miniGamesCount = miniGameCount.toFloat()
         val maxPole = maxOf(oraclesCount, castingCount, starsNumbersCount, miniGamesCount, 1f)
         val hubPoleRadar = RadarChartData(
@@ -468,6 +481,22 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                             elementCounts[mapped] = (elementCounts[mapped] ?: 0f) + 1f
                             totalSymbols++
                         }
+                    }
+                }
+                DivinationSystem.ASTROLOGY.name -> {
+                    val elem = runCatching { AstroElement.valueOf(entity.dominantGroup) }.getOrNull()
+                        ?: DrawnItemsJsonCodec.decode(entity.drawnItemsJson).firstOrNull()?.let {
+                            ZodiacSign.fromId(it.symbolId)?.element
+                        }
+                    if (elem != null) {
+                        val mapped = when (elem) {
+                            AstroElement.FIRE -> RuneElement.FIRE
+                            AstroElement.EARTH -> RuneElement.EARTH
+                            AstroElement.AIR -> RuneElement.AIR
+                            AstroElement.WATER -> RuneElement.WATER
+                        }
+                        elementCounts[mapped] = (elementCounts[mapped] ?: 0f) + 1f
+                        totalSymbols++
                     }
                 }
             }
@@ -1942,6 +1971,169 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             averageGradeScore = averageScore,
             shengJiaoRatePercent = shengJiaoRatePercent,
             totalDraws = totalDraws
+        )
+    }
+
+    private fun computeAstrologyStats(
+        astroLogs: List<LaunchLog>,
+        astroReadings: List<DivinationReadingEntity>
+    ): AstrologyAdvancedStats? {
+        if (astroLogs.isEmpty() && astroReadings.isEmpty()) return null
+
+        val elementCounts = mutableMapOf(
+            AstroElement.FIRE to 0,
+            AstroElement.AIR to 0,
+            AstroElement.WATER to 0,
+            AstroElement.EARTH to 0
+        )
+        val modalityCounts = mutableMapOf(
+            AstroModality.CARDINAL to 0,
+            AstroModality.FIXED to 0,
+            AstroModality.MUTABLE to 0
+        )
+        val signCounts = mutableMapOf<ZodiacSign, Int>()
+        val modeCounts = mutableMapOf<String, Int>()
+        var harmonicTotal = 0
+        var dynamicTotal = 0
+        var totalCharts = 0
+
+        if (astroLogs.isNotEmpty()) {
+            astroLogs.forEach { log ->
+                totalCharts++
+                val parts = log.result.split(':')
+                val modeId = parts.getOrNull(0)?.trim().orEmpty()
+                if (modeId.isNotEmpty()) {
+                    modeCounts[modeId] = (modeCounts[modeId] ?: 0) + 1
+                }
+                val tokens = parts.getOrNull(1)?.split(',')?.map { it.trim() }.orEmpty()
+                var parsedSign: ZodiacSign? = null
+                var parsedElem: AstroElement? = null
+                var parsedMod: AstroModality? = null
+                tokens.forEach { t ->
+                    when {
+                        t.startsWith("SUN=") -> parsedSign = ZodiacSign.fromId(t.removePrefix("SUN="))
+                        t.startsWith("ELEM=") -> parsedElem = runCatching { AstroElement.valueOf(t.removePrefix("ELEM=")) }.getOrNull()
+                        t.startsWith("MOD=") -> parsedMod = runCatching { AstroModality.valueOf(t.removePrefix("MOD=")) }.getOrNull()
+                        t.startsWith("HARM=") -> harmonicTotal += t.removePrefix("HARM=").toIntOrNull() ?: 0
+                        t.startsWith("DYN=") -> dynamicTotal += t.removePrefix("DYN=").toIntOrNull() ?: 0
+                        t.startsWith("DICE=") && parsedSign == null -> {
+                            val dp = t.removePrefix("DICE=").split('/')
+                            parsedSign = dp.getOrNull(1)?.let { ZodiacSign.fromId(it) }
+                        }
+                    }
+                }
+                parsedSign?.let { sign ->
+                    signCounts[sign] = (signCounts[sign] ?: 0) + 1
+                    val el = parsedElem ?: sign.element
+                    val mod = parsedMod ?: sign.modality
+                    elementCounts[el] = (elementCounts[el] ?: 0) + 1
+                    modalityCounts[mod] = (modalityCounts[mod] ?: 0) + 1
+                } ?: run {
+                    parsedElem?.let { elementCounts[it] = (elementCounts[it] ?: 0) + 1 }
+                    parsedMod?.let { modalityCounts[it] = (modalityCounts[it] ?: 0) + 1 }
+                }
+            }
+        } else {
+            astroReadings.forEach { entity ->
+                totalCharts++
+                modeCounts[entity.spreadId] = (modeCounts[entity.spreadId] ?: 0) + 1
+                val firstSign = DrawnItemsJsonCodec.decode(entity.drawnItemsJson).firstOrNull()?.let {
+                    ZodiacSign.fromId(it.symbolId)
+                }
+                firstSign?.let { signCounts[it] = (signCounts[it] ?: 0) + 1 }
+                val el = runCatching { AstroElement.valueOf(entity.dominantGroup) }.getOrNull() ?: firstSign?.element
+                el?.let { elementCounts[it] = (elementCounts[it] ?: 0) + 1 }
+                firstSign?.modality?.let { modalityCounts[it] = (modalityCounts[it] ?: 0) + 1 }
+                when (entity.fluidityLevel) {
+                    FluidityLevel.FLOWING.name -> harmonicTotal += 2
+                    FluidityLevel.CHALLENGING.name -> dynamicTotal += 2
+                    else -> {
+                        harmonicTotal += 1
+                        dynamicTotal += 1
+                    }
+                }
+            }
+        }
+
+        val maxElem = elementCounts.values.maxOrNull()?.toFloat()?.coerceAtLeast(1f) ?: 1f
+        val elementRadar = RadarChartData(
+            axes = listOf(
+                AstroElement.FIRE,
+                AstroElement.AIR,
+                AstroElement.WATER,
+                AstroElement.EARTH
+            ).map { el ->
+                RadarAxisValue(el.name, el.name, (elementCounts[el] ?: 0).toFloat())
+            },
+            maxValue = maxElem
+        )
+
+        val maxMod = modalityCounts.values.maxOrNull()?.toFloat()?.coerceAtLeast(1f) ?: 1f
+        val modalityRadar = RadarChartData(
+            axes = listOf(
+                AstroModality.CARDINAL,
+                AstroModality.FIXED,
+                AstroModality.MUTABLE
+            ).map { mod ->
+                RadarAxisValue(mod.name, mod.name, (modalityCounts[mod] ?: 0).toFloat())
+            },
+            maxValue = maxMod
+        )
+
+        val totalAspects = harmonicTotal + dynamicTotal
+        val aspectToneBar = if (totalAspects > 0) {
+            StackedBarData(
+                listOf(
+                    StackedBarSegment(
+                        key = "HARMONIC",
+                        label = "HARMONIC",
+                        count = harmonicTotal,
+                        percentage = (harmonicTotal.toFloat() / totalAspects.toFloat()) * 100f
+                    ),
+                    StackedBarSegment(
+                        key = "DYNAMIC",
+                        label = "DYNAMIC",
+                        count = dynamicTotal,
+                        percentage = (dynamicTotal.toFloat() / totalAspects.toFloat()) * 100f
+                    )
+                )
+            )
+        } else {
+            null
+        }
+
+        val totalSigns = signCounts.values.sum().coerceAtLeast(1)
+        val topSignsBar = signCounts.entries
+            .sortedWith(compareByDescending<Map.Entry<ZodiacSign, Int>> { it.value }.thenBy { it.key.index })
+            .take(5)
+            .map { (sign, count) ->
+                HorizontalBarItem(
+                    key = sign.id,
+                    label = sign.id,
+                    count = count,
+                    percentage = (count.toFloat() / totalSigns.toFloat()) * 100f
+                )
+            }
+
+        val totalModes = modeCounts.values.sum().coerceAtLeast(1)
+        val modeBar = modeCounts.entries
+            .sortedByDescending { it.value }
+            .map { (modeId, count) ->
+                HorizontalBarItem(
+                    key = modeId,
+                    label = modeId,
+                    count = count,
+                    percentage = (count.toFloat() / totalModes.toFloat()) * 100f
+                )
+            }
+
+        return AstrologyAdvancedStats(
+            elementRadar = elementRadar,
+            modalityRadar = modalityRadar,
+            aspectToneBar = aspectToneBar,
+            topSignsBar = topSignsBar,
+            modeBar = modeBar,
+            totalCharts = totalCharts
         )
     }
 

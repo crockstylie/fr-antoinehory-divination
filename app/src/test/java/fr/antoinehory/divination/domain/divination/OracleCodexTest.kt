@@ -2,6 +2,7 @@ package fr.antoinehory.divination.domain.divination
 
 import androidx.lifecycle.SavedStateHandle
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalomancyCodexProvider
+import fr.antoinehory.divination.domain.divination.astrology.AstrologyCodexProvider
 import fr.antoinehory.divination.domain.divination.charms.CharmCategory
 import fr.antoinehory.divination.domain.divination.charms.CharmCodexProvider
 import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
@@ -296,6 +297,35 @@ class OracleCodexTest {
         assertEquals(26, useCaseCatalog.entries.count { it.categoryId == KauCimFortuneGrade.ZHONG_PING.name })
         assertEquals(14, useCaseCatalog.entries.count { it.categoryId == KauCimFortuneGrade.XIA_XIA.name })
         assertTrue(useCaseCatalog.entries.none { it.canBeReversed })
+        assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.tipsResKey.isNotBlank())
+    }
+
+    @Test
+    fun astrologyCodexProvider_andUseCase_returnComplete49EntryCatalog() {
+        val directCatalog = AstrologyCodexProvider.buildCatalog()
+        val useCaseCatalog = GetOracleCodexCatalogUseCase().invoke(DivinationSystem.ASTROLOGY)
+
+        assertEquals(directCatalog, useCaseCatalog)
+        assertEquals(DivinationSystem.ASTROLOGY, useCaseCatalog.system)
+        assertEquals("codex_astro_title", useCaseCatalog.titleResKey)
+        assertEquals(4, useCaseCatalog.categories.size)
+        assertEquals(
+            listOf(
+                AstrologyCodexProvider.CAT_SIGNS,
+                AstrologyCodexProvider.CAT_PLANETS,
+                AstrologyCodexProvider.CAT_HOUSES,
+                AstrologyCodexProvider.CAT_ASPECTS
+            ),
+            useCaseCatalog.categories.map { it.id }
+        )
+        assertEquals(49, useCaseCatalog.entries.size)
+        assertEquals(12, useCaseCatalog.entries.count { it.categoryId == AstrologyCodexProvider.CAT_SIGNS })
+        assertEquals(14, useCaseCatalog.entries.count { it.categoryId == AstrologyCodexProvider.CAT_PLANETS })
+        assertEquals(12, useCaseCatalog.entries.count { it.categoryId == AstrologyCodexProvider.CAT_HOUSES })
+        assertEquals(11, useCaseCatalog.entries.count { it.categoryId == AstrologyCodexProvider.CAT_ASPECTS })
         assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())

@@ -10,6 +10,10 @@ import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalDeity
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalFace
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalSpreadType
 import fr.antoinehory.divination.domain.divination.astragalomancy.GreekOracleLetter
+import fr.antoinehory.divination.domain.divination.astrology.AstroElement
+import fr.antoinehory.divination.domain.divination.astrology.AstroModality
+import fr.antoinehory.divination.domain.divination.astrology.AstrologyMode
+import fr.antoinehory.divination.domain.divination.astrology.ZodiacSign
 import fr.antoinehory.divination.domain.divination.charms.CharmElement
 import fr.antoinehory.divination.domain.divination.charms.CharmMatZone
 import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
@@ -865,5 +869,70 @@ class ComputeAdvancedStatsUseCaseTest {
         assertEquals(5.0f, kcFallback.averageGradeScore, 0.01f)
         assertEquals(50.0f, kcFallback.shengJiaoRatePercent, 0.01f)
         assertEquals(KauCimTopic.LOVE.name, kcFallback.topTopicsBar.first().key)
+    }
+
+    @Test
+    fun astrologyStats_computesElementModalityAspectToneAndStarsNumbersPole() {
+        val summary = useCase(
+            allLogs = listOf(
+                LaunchLog(90, GameType.ASTROLOGY, "NATAL_CHART:SUN=CANCER,MOON=PISCES,ASC=LIBRA,HS=PLACIDUS,ELEM=WATER,MOD=CARDINAL,HARM=6,DYN=2", dateAt(1)),
+                LaunchLog(91, GameType.ASTROLOGY, "ASTRO_DICE:SUN=LEO,MOON=ARIES,HS=WHOLE_SIGN,DICE=JUPITER/LEO/9,ELEM=FIRE,MOD=FIXED,HARM=3,DYN=4", dateAt(0))
+            ),
+            allReadings = emptyList(),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+
+        val astro = requireNotNull(summary.astrologyStats)
+        assertEquals(2, astro.totalCharts)
+
+        val elemAxes = astro.elementRadar.axes.associateBy { it.key }
+        assertEquals(1f, elemAxes[AstroElement.WATER.name]?.value)
+        assertEquals(1f, elemAxes[AstroElement.FIRE.name]?.value)
+
+        val modAxes = astro.modalityRadar.axes.associateBy { it.key }
+        assertEquals(1f, modAxes[AstroModality.CARDINAL.name]?.value)
+        assertEquals(1f, modAxes[AstroModality.FIXED.name]?.value)
+
+        val toneBar = requireNotNull(astro.aspectToneBar)
+        assertEquals(9, toneBar.segments.first { it.key == "HARMONIC" }.count)
+        assertEquals(6, toneBar.segments.first { it.key == "DYNAMIC" }.count)
+        assertEquals(2, astro.topSignsBar.size)
+        assertEquals(2, astro.modeBar.size)
+
+        val poleAxes = summary.globalStats.hubPoleRadar.axes.associateBy { it.key }
+        assertEquals(2f, poleAxes["STARS_NUMBERS"]?.value)
+
+        // Fallback path when only DivinationReadingEntity exists (also populates global elementRadar)
+        val readingOnly = useCase(
+            allLogs = emptyList(),
+            allReadings = listOf(
+                DivinationReadingEntity(
+                    id = 92L,
+                    systemType = DivinationSystem.ASTROLOGY.name,
+                    spreadId = AstrologyMode.DAILY_TRANSITS.id,
+                    allowReversals = false,
+                    drawnItemsJson = DrawnItemsJsonCodec.encode(
+                        listOf(DrawnItemRecord(ZodiacSign.ARIES.id, 0, isReversed = false))
+                    ),
+                    dominantGroup = AstroElement.FIRE.name,
+                    fluidityLevel = FluidityLevel.FLOWING.name,
+                    seedHex = "OFFLINE",
+                    timestamp = dateAt(0)
+                )
+            ),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+        val astroFallback = requireNotNull(readingOnly.astrologyStats)
+        assertEquals(1, astroFallback.totalCharts)
+        assertEquals(ZodiacSign.ARIES.id, astroFallback.topSignsBar.first().key)
+        assertEquals(2, astroFallback.aspectToneBar?.segments?.first { it.key == "HARMONIC" }?.count)
+        val globalElemAxes = requireNotNull(readingOnly.globalStats.elementRadar).axes.associateBy { it.key }
+        assertEquals(1f, globalElemAxes["FIRE"]?.value)
     }
 }

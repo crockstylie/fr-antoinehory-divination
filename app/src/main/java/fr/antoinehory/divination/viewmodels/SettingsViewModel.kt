@@ -3,14 +3,21 @@ package fr.antoinehory.divination.viewmodels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import fr.antoinehory.divination.data.database.entity.UserProfileEntity
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.repository.DivinationReadingRepository
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
+import fr.antoinehory.divination.data.repository.OfflineCityRepository
+import fr.antoinehory.divination.data.repository.UserProfileRepository
+import fr.antoinehory.divination.di.AppDispatchers
+import fr.antoinehory.divination.domain.divination.astrology.OfflineCity
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /**
@@ -28,12 +35,18 @@ sealed interface ClearStatsTarget {
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val launchLogRepository: LaunchLogRepository,
-    private val divinationReadingRepository: DivinationReadingRepository?
+    private val divinationReadingRepository: DivinationReadingRepository?,
+    private val userProfileRepository: UserProfileRepository? = null,
+    private val offlineCityRepository: OfflineCityRepository? = null,
+    private val dispatchers: AppDispatchers? = null
 ) : ViewModel() {
 
     internal constructor(launchLogRepository: LaunchLogRepository) : this(
         launchLogRepository = launchLogRepository,
-        divinationReadingRepository = null
+        divinationReadingRepository = null,
+        userProfileRepository = null,
+        offlineCityRepository = null,
+        dispatchers = null
     )
 
     private val _showClearConfirmationDialog = MutableStateFlow(false)
@@ -42,7 +55,63 @@ class SettingsViewModel @Inject constructor(
     private val _selectedClearTarget = MutableStateFlow<ClearStatsTarget>(ClearStatsTarget.None)
     val selectedClearTarget: StateFlow<ClearStatsTarget> = _selectedClearTarget.asStateFlow()
 
+    private val _profiles = MutableStateFlow<List<UserProfileEntity>>(emptyList())
+    val profiles: StateFlow<List<UserProfileEntity>> = _profiles.asStateFlow()
+
+    private val _citySearchResults = MutableStateFlow<List<OfflineCity>>(emptyList())
+    val citySearchResults: StateFlow<List<OfflineCity>> = _citySearchResults.asStateFlow()
+
+    private var citySearchJob: Job? = null
+
     val availableGameTypes: List<GameType> = GameType.entries
+
+    init {
+        if (userProfileRepository != null) {
+            viewModelScope.launch {
+                userProfileRepository.getAllProfiles().collect { list ->
+                    _profiles.value = list
+                }
+            }
+        }
+    }
+
+    fun searchCities(query: String) {
+        citySearchJob?.cancel()
+        val repo = offlineCityRepository ?: return
+        if (query.isBlank()) {
+            _citySearchResults.value = emptyList()
+            return
+        }
+        citySearchJob = viewModelScope.launch {
+            val results = if (dispatchers != null) {
+                withContext(dispatchers.io) { repo.searchCities(query) }
+            } else {
+                repo.searchCities(query)
+            }
+            _citySearchResults.value = results
+        }
+    }
+
+    fun saveProfile(entity: UserProfileEntity) {
+        val repo = userProfileRepository ?: return
+        viewModelScope.launch {
+            repo.saveProfile(entity)
+        }
+    }
+
+    fun deleteProfile(profileId: Long) {
+        val repo = userProfileRepository ?: return
+        viewModelScope.launch {
+            repo.deleteProfile(profileId)
+        }
+    }
+
+    fun setPrimaryProfile(profileId: Long) {
+        val repo = userProfileRepository ?: return
+        viewModelScope.launch {
+            repo.setPrimaryProfile(profileId)
+        }
+    }
 
     fun onClearTargetSelected(target: ClearStatsTarget) {
         _selectedClearTarget.value = target
@@ -77,6 +146,7 @@ class SettingsViewModel @Inject constructor(
                         GameType.CONCHYOMANCY -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.CONCHYOMANCY)
                         GameType.ASTRAGALOMANCY -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.ASTRAGALOMANCY)
                         GameType.KAU_CIM -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.KAU_CIM)
+                        GameType.ASTROLOGY -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.ASTROLOGY)
                         else -> Unit
                     }
                 }

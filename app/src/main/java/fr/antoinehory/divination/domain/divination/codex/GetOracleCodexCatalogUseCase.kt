@@ -1,6 +1,7 @@
 package fr.antoinehory.divination.domain.divination.codex
 
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalomancyCodexProvider
+import fr.antoinehory.divination.domain.divination.astrology.AstrologyCodexProvider
 import fr.antoinehory.divination.domain.divination.charms.CharmCodexProvider
 import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.kaucim.KauCimCodexProvider
@@ -26,5 +27,6 @@ class GetOracleCodexCatalogUseCase @Inject constructor() {
         DivinationSystem.CONCHYOMANCY -> ConchyomancyCodexProvider.buildCatalog()
         DivinationSystem.ASTRAGALOMANCY -> AstragalomancyCodexProvider.buildCatalog()
         DivinationSystem.KAU_CIM -> KauCimCodexProvider.buildCatalog()
+        DivinationSystem.ASTROLOGY -> AstrologyCodexProvider.buildCatalog()
     }
 }

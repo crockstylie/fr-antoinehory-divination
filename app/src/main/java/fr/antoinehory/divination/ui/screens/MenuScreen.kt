@@ -134,6 +134,7 @@ fun MenuScreen(
     onNavigateToConchyomancy: () -> Unit = {},
     onNavigateToAstragalomancy: () -> Unit = {},
     onNavigateToKauCim: () -> Unit = {},
+    onNavigateToAstrology: () -> Unit = {},
     onNavigateToHub: (HubDestination) -> Unit = {},
     menuViewModel: MenuViewModel = hiltViewModel()
 ) {
@@ -160,6 +161,7 @@ fun MenuScreen(
         onNavigateToConchyomancy = onNavigateToConchyomancy,
         onNavigateToAstragalomancy = onNavigateToAstragalomancy,
         onNavigateToKauCim = onNavigateToKauCim,
+        onNavigateToAstrology = onNavigateToAstrology,
         onNavigateToHub = onNavigateToHub
     )
 }
@@ -182,6 +184,7 @@ private fun MenuScreenContent(
     onNavigateToConchyomancy: () -> Unit,
     onNavigateToAstragalomancy: () -> Unit,
     onNavigateToKauCim: () -> Unit,
+    onNavigateToAstrology: () -> Unit,
     onNavigateToHub: (HubDestination) -> Unit
 ) {
     var selectedCategory by rememberSaveable { mutableStateOf(MenuCategory.ALL) }
@@ -268,6 +271,16 @@ private fun MenuScreenContent(
             drawableRes = R.drawable.ic_astragalomancy_menu,
             tintDrawableWithAccent = true,
             onOpen = onNavigateToAstragalomancy
+        ),
+        MenuModuleSpec(
+            gameType = GameType.ASTROLOGY,
+            category = MenuCategory.STARS_NUMBERS,
+            title = stringResource(id = R.string.menu_button_astrology),
+            subtitle = stringResource(id = R.string.menu_subtitle_astrology),
+            accentColor = OrakniumGold,
+            drawableRes = R.drawable.ic_astro_menu,
+            tintDrawableWithAccent = true,
+            onOpen = onNavigateToAstrology
         ),
         MenuModuleSpec(
             gameType = GameType.MAGIC_EIGHT_BALL,
@@ -780,6 +793,7 @@ fun MenuScreenPreviewPortrait() {
             onNavigateToConchyomancy = {},
             onNavigateToAstragalomancy = {},
             onNavigateToKauCim = {},
+            onNavigateToAstrology = {},
             onNavigateToHub = {}
         )
     }
@@ -806,6 +820,7 @@ fun MenuScreenPreviewLandscape() {
             onNavigateToConchyomancy = {},
             onNavigateToAstragalomancy = {},
             onNavigateToKauCim = {},
+            onNavigateToAstrology = {},
             onNavigateToHub = {}
         )
     }

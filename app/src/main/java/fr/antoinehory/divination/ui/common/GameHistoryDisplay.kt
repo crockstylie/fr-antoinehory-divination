@@ -29,10 +29,14 @@ import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalSpreadType
+import fr.antoinehory.divination.domain.divination.astrology.AstrologyMode
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.ui.divination.astragalomancy.astragalTitleRes
 import fr.antoinehory.divination.ui.divination.astragalomancy.parseAstragalLaunchLogResult
 import fr.antoinehory.divination.ui.divination.astragalomancy.resBundle as astragalResBundle
+import fr.antoinehory.divination.ui.divination.astrology.modeTitleRes
+import fr.antoinehory.divination.ui.divination.astrology.parseAstroLaunchLogResult
+import fr.antoinehory.divination.ui.divination.astrology.titleRes as astroSymbolTitleRes
 import fr.antoinehory.divination.ui.divination.charms.nameRes as charmNameRes
 import fr.antoinehory.divination.ui.divination.charms.parseCharmLaunchLogResult
 import fr.antoinehory.divination.ui.divination.charms.titleRes as charmTitleRes
@@ -265,6 +269,34 @@ fun defaultLogResultFormatter(): LogResultFormatter {
                     }.orEmpty()
                     val body = "#${parsed.lot.number} $lotTitle" + if (gradeLabel.isNotEmpty()) " — $gradeLabel" else ""
                     if (spreadTitle != null) "$spreadTitle: $body" else body
+                } else {
+                    logResult
+                }
+            }
+            GameType.ASTROLOGY -> {
+                val parsed = parseAstroLaunchLogResult(logResult)
+                if (parsed.mode != null) {
+                    val modeTitle = resources.getString(parsed.mode.modeTitleRes)
+                    when {
+                        parsed.mode == AstrologyMode.ASTRO_DICE &&
+                            parsed.dicePlanet != null &&
+                            parsed.diceSign != null &&
+                            parsed.diceHouse != null -> {
+                            val pName = resources.getString(parsed.dicePlanet.astroSymbolTitleRes)
+                            val sName = resources.getString(parsed.diceSign.astroSymbolTitleRes)
+                            val hLabel = resources.getString(R.string.astro_house_short_fmt, parsed.diceHouse)
+                            "$modeTitle: $pName • $sName • $hLabel"
+                        }
+                        parsed.sunSign != null && parsed.moonSign != null -> {
+                            val sunName = resources.getString(parsed.sunSign.astroSymbolTitleRes)
+                            val moonName = resources.getString(parsed.moonSign.astroSymbolTitleRes)
+                            val ascPart = parsed.ascSign?.let {
+                                " • ASC ${resources.getString(it.astroSymbolTitleRes)}"
+                            }.orEmpty()
+                            "$modeTitle: ☉ $sunName • ☽ $moonName$ascPart"
+                        }
+                        else -> modeTitle
+                    }
                 } else {
                     logResult
                 }

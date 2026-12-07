@@ -244,6 +244,15 @@ data class KauCimAdvancedStats(
     val totalDraws: Int
 )
 
+data class AstrologyAdvancedStats(
+    val elementRadar: RadarChartData,
+    val modalityRadar: RadarChartData,
+    val aspectToneBar: StackedBarData?,
+    val topSignsBar: List<HorizontalBarItem>,
+    val modeBar: List<HorizontalBarItem>,
+    val totalCharts: Int
+)
+
 /**
  * Complete domain-level analytics output across global hub and individual modules.
  */
@@ -258,6 +267,7 @@ data class AdvancedStatsSummary(
     val conchyomancyStats: ConchyomancyAdvancedStats? = null,
     val astragalomancyStats: AstragalomancyAdvancedStats? = null,
     val kauCimStats: KauCimAdvancedStats? = null,
+    val astrologyStats: AstrologyAdvancedStats? = null,
     val magicBallStats: MagicBallAdvancedStats?,
     val coinFlipStats: CoinFlipAdvancedStats?,
     val rpsStats: RpsAdvancedStats?,

@@ -26,10 +26,10 @@ import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -54,6 +54,7 @@ import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
 import fr.antoinehory.divination.ui.common.HubDestination
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.divination.astrology.AstroProfileSheet
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumGold
@@ -80,8 +81,23 @@ fun SettingsScreen(
 
     val showClearConfirmationDialog by settingsViewModel.showClearConfirmationDialog.collectAsStateWithLifecycle()
     val selectedClearTarget by settingsViewModel.selectedClearTarget.collectAsStateWithLifecycle()
+    val profiles by settingsViewModel.profiles.collectAsStateWithLifecycle()
+    val citySearchResults by settingsViewModel.citySearchResults.collectAsStateWithLifecycle()
 
     var expandedGameSelection by remember { mutableStateOf(false) }
+    var showProfileSheet by remember { mutableStateOf(false) }
+
+    if (showProfileSheet) {
+        AstroProfileSheet(
+            profiles = profiles,
+            citySearchResults = citySearchResults,
+            onSearchCities = settingsViewModel::searchCities,
+            onSaveProfile = settingsViewModel::saveProfile,
+            onDeleteProfile = settingsViewModel::deleteProfile,
+            onSetPrimaryProfile = settingsViewModel::setPrimaryProfile,
+            onDismiss = { showProfileSheet = false }
+        )
+    }
 
     val allGamesOptionText = stringResource(id = R.string.settings_all_games_option)
     val placeholderText = stringResource(id = R.string.settings_select_game_placeholder)
@@ -199,44 +215,49 @@ fun SettingsScreen(
                 }
             }
 
-            // 2. Personal Profiles (Astrology & Numerology ready)
+            // 2. Personal Profiles (Astrology & Numerology)
             MysticCard(
                 modifier = Modifier.fillMaxWidth(),
                 cornerRadius = 20.dp,
                 borderColor = OrakniumCyan.copy(alpha = 0.3f),
                 contentPadding = PaddingValues(18.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        text = stringResource(id = R.string.settings_section_profiles),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = OrakniumGold
-                    )
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = OrakniumCyan.copy(alpha = 0.14f),
-                        border = BorderStroke(1.dp, OrakniumCyan.copy(alpha = 0.45f))
-                    ) {
-                        Text(
-                            text = stringResource(id = R.string.settings_profiles_coming_soon_badge),
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = OrakniumCyan,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = stringResource(id = R.string.settings_profiles_coming_soon_desc),
+                    text = stringResource(id = R.string.settings_section_profiles),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = OrakniumGold
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = stringResource(id = R.string.settings_profiles_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = OrakniumTextSecondary
                 )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = if (profiles.isEmpty()) {
+                        stringResource(id = R.string.settings_profiles_empty)
+                    } else {
+                        stringResource(id = R.string.settings_profiles_count_fmt, profiles.size)
+                    },
+                    style = MaterialTheme.typography.labelLarge,
+                    color = OrakniumCyan,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                OutlinedButton(
+                    onClick = { showProfileSheet = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(50),
+                    border = BorderStroke(1.dp, OrakniumGold.copy(alpha = 0.6f))
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.settings_profiles_manage_button),
+                        color = OrakniumGold,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
 
             // 3. Data & History

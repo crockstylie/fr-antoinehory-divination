@@ -30,7 +30,9 @@ enum class GameType {
     /** Represents the Astragalomancy (Antique Knucklebones) divination. */
     ASTRAGALOMANCY,
     /** Represents the Kau Cim / Qiu Qian (Taoist Fortune Sticks + Jiaobei) divination. */
-    KAU_CIM
+    KAU_CIM,
+    /** Represents the Western Tropical Astrology module. */
+    ASTROLOGY
 }
 
 /**
@@ -51,4 +53,5 @@ val GameType.displayNameResourceId: Int
         GameType.CONCHYOMANCY -> R.string.conchy_screen_title
         GameType.ASTRAGALOMANCY -> R.string.astragal_screen_title
         GameType.KAU_CIM -> R.string.kau_cim_screen_title
+        GameType.ASTROLOGY -> R.string.astro_screen_title
     }

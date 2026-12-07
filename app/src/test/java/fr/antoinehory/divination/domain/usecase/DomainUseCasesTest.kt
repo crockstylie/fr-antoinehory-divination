@@ -12,6 +12,12 @@ import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalFace
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalSpreadType
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalTables
 import fr.antoinehory.divination.domain.divination.astragalomancy.GreekOracleLetter
+import fr.antoinehory.divination.domain.divination.astrology.AstroElement
+import fr.antoinehory.divination.domain.divination.astrology.AstroModality
+import fr.antoinehory.divination.domain.divination.astrology.AstrologyMode
+import fr.antoinehory.divination.domain.divination.astrology.CelestialBody
+import fr.antoinehory.divination.domain.divination.astrology.HouseSystem
+import fr.antoinehory.divination.domain.divination.astrology.ZodiacSign
 import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancySpreadType
 import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
 import fr.antoinehory.divination.domain.divination.conchyomancy.OduSign
@@ -21,6 +27,7 @@ import fr.antoinehory.divination.domain.divination.kaucim.KauCimFortuneGrade
 import fr.antoinehory.divination.domain.divination.kaucim.KauCimSpreadType
 import fr.antoinehory.divination.domain.divination.kaucim.KauCimTopic
 import fr.antoinehory.divination.ui.divination.astragalomancy.parseAstragalLaunchLogResult
+import fr.antoinehory.divination.ui.divination.astrology.parseAstroLaunchLogResult
 import fr.antoinehory.divination.ui.divination.conchyomancy.parseConchyLaunchLogResult
 import fr.antoinehory.divination.ui.divination.kaucim.parseKauCimLaunchLogResult
 import fr.antoinehory.divination.ui.divination.runes.formatRuneLaunchLogResult
@@ -322,5 +329,38 @@ class DomainUseCasesTest {
         assertEquals(KauCimSpreadType.QUICK_DRAW, parsedQuick.spread)
         assertEquals(36, parsedQuick.lot?.number)
         assertTrue(parsedQuick.jiaobeiThrows.isEmpty())
+    }
+
+    @Test
+    fun computeGameStats_aggregatesAstrologyByModeAndParsesLogs() {
+        val useCase = ComputeGameStatsUseCase()
+        val logs = listOf(
+            LaunchLog(1, GameType.ASTROLOGY, "NATAL_CHART:SUN=CANCER,MOON=PISCES,ASC=LIBRA,HS=PLACIDUS,ELEM=WATER,MOD=CARDINAL,HARM=5,DYN=2", Date(1000L)),
+            LaunchLog(2, GameType.ASTROLOGY, "ASTRO_DICE:SUN=LEO,MOON=ARIES,HS=WHOLE_SIGN,DICE=JUPITER/LEO/9,ELEM=FIRE,MOD=FIXED,HARM=3,DYN=1", Date(2000L)),
+            LaunchLog(3, GameType.ASTROLOGY, "NATAL_CHART:SUN=ARIES,MOON=TAURUS,HS=PLACIDUS,ELEM=FIRE,MOD=CARDINAL,HARM=4,DYN=4", Date(3000L))
+        )
+
+        val astroStats = useCase(logs, specificGameType = GameType.ASTROLOGY, unknownDiceSetLabel = "Unknown")
+        assertEquals(3, astroStats.totalPlays)
+        val byMode = astroStats.statEntries.associate { it.resultKey to it.count }
+        assertEquals(2, byMode[AstrologyMode.NATAL_CHART.id])
+        assertEquals(1, byMode[AstrologyMode.ASTRO_DICE.id])
+
+        val parsedNatal = parseAstroLaunchLogResult(logs[0].result)
+        assertEquals(AstrologyMode.NATAL_CHART, parsedNatal.mode)
+        assertEquals(ZodiacSign.CANCER, parsedNatal.sunSign)
+        assertEquals(ZodiacSign.PISCES, parsedNatal.moonSign)
+        assertEquals(ZodiacSign.LIBRA, parsedNatal.ascSign)
+        assertEquals(HouseSystem.PLACIDUS, parsedNatal.houseSystem)
+        assertEquals(AstroElement.WATER, parsedNatal.dominantElement)
+        assertEquals(AstroModality.CARDINAL, parsedNatal.dominantModality)
+        assertEquals(5, parsedNatal.harmonicCount)
+        assertEquals(2, parsedNatal.dynamicCount)
+
+        val parsedDice = parseAstroLaunchLogResult(logs[1].result)
+        assertEquals(AstrologyMode.ASTRO_DICE, parsedDice.mode)
+        assertEquals(CelestialBody.JUPITER, parsedDice.dicePlanet)
+        assertEquals(ZodiacSign.LEO, parsedDice.diceSign)
+        assertEquals(9, parsedDice.diceHouse)
     }
 }

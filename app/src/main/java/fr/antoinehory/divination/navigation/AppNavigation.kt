@@ -18,6 +18,7 @@ import fr.antoinehory.divination.ui.screens.InfoScreen
 import fr.antoinehory.divination.ui.screens.MenuScreen
 import fr.antoinehory.divination.ui.screens.SettingsScreen
 import fr.antoinehory.divination.ui.screens.astragalomancy.AstragalomancyDrawScreen
+import fr.antoinehory.divination.ui.screens.astrology.AstrologyDrawScreen
 import fr.antoinehory.divination.ui.screens.charms.CharmCastingDrawScreen
 import fr.antoinehory.divination.ui.screens.coinflip.CoinFlipScreen
 import fr.antoinehory.divination.ui.screens.conchyomancy.ConchyomancyDrawScreen
@@ -61,6 +62,8 @@ object AppDestinations {
     const val ASTRAGALOMANCY_ROUTE = "astragalomancy"
     /** Route for the Kau Cim (Taoist Fortune Sticks) divination screen. */
     const val KAU_CIM_ROUTE = "kau_cim"
+    /** Route for the Western Tropical Astrology screen. */
+    const val ASTROLOGY_ROUTE = "astrology"
     /** Route for the information screen. */
     const val INFO_ROUTE = "info"
     /** Route for the settings screen. */
@@ -147,6 +150,7 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateToConchyomancy = { navController.navigate(AppDestinations.CONCHYOMANCY_ROUTE) },
                 onNavigateToAstragalomancy = { navController.navigate(AppDestinations.ASTRAGALOMANCY_ROUTE) },
                 onNavigateToKauCim = { navController.navigate(AppDestinations.KAU_CIM_ROUTE) },
+                onNavigateToAstrology = { navController.navigate(AppDestinations.ASTROLOGY_ROUTE) },
                 onNavigateToHub = onNavigateToHub
             )
         }
@@ -268,6 +272,17 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.KAU_CIM.name}")
+                }
+            )
+        }
+        composable(AppDestinations.ASTROLOGY_ROUTE) {
+            AstrologyDrawScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateToStats = { gameType ->
+                    navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
+                },
+                onNavigateToCodex = {
+                    navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.ASTROLOGY.name}")
                 }
             )
         }

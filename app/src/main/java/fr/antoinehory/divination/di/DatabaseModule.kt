@@ -10,6 +10,7 @@ import fr.antoinehory.divination.data.database.AppDatabase
 import fr.antoinehory.divination.data.database.dao.DiceSetDao
 import fr.antoinehory.divination.data.database.dao.DivinationReadingDao
 import fr.antoinehory.divination.data.database.dao.LaunchLogDao
+import fr.antoinehory.divination.data.database.dao.UserProfileDao
 import javax.inject.Singleton
 
 @Module
@@ -35,5 +36,10 @@ object DatabaseModule {
     @Provides
     fun provideDivinationReadingDao(database: AppDatabase): DivinationReadingDao {
         return database.divinationReadingDao()
+    }
+
+    @Provides
+    fun provideUserProfileDao(database: AppDatabase): UserProfileDao {
+        return database.userProfileDao()
     }
 }

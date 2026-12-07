@@ -10,8 +10,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import fr.antoinehory.divination.data.database.dao.DiceSetDao
 import fr.antoinehory.divination.data.database.dao.DivinationReadingDao
 import fr.antoinehory.divination.data.database.dao.LaunchLogDao
+import fr.antoinehory.divination.data.database.dao.UserProfileDao
 import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.LaunchLog
+import fr.antoinehory.divination.data.database.entity.UserProfileEntity
 import fr.antoinehory.divination.data.database.util.DateConverter
 import fr.antoinehory.divination.data.database.util.DiceConfigListConverter
 import fr.antoinehory.divination.data.database.util.GameTypeConverter
@@ -20,16 +22,17 @@ import fr.antoinehory.divination.data.model.DiceSet
 /**
  * The main Room database class for the application.
  *
- * Includes non-destructive migrations from v1 -> v2 -> v3 -> v4 to preserve user launch logs,
- * custom dice sets, and spread-based divination readings.
+ * Includes non-destructive migrations from v1 -> v2 -> v3 -> v4 -> v5 to preserve user launch logs,
+ * custom dice sets, divination readings, and local birth profiles.
  */
 @Database(
     entities = [
         LaunchLog::class,
         DiceSet::class,
         DivinationReadingEntity::class,
+        UserProfileEntity::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = true,
 )
 @TypeConverters(
@@ -44,6 +47,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun diceSetDao(): DiceSetDao
 
     abstract fun divinationReadingDao(): DivinationReadingDao
+
+    abstract fun userProfileDao(): UserProfileDao
 
     companion object {
         @Volatile
@@ -96,6 +101,28 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `user_profiles` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `displayName` TEXT NOT NULL,
+                        `fullBirthName` TEXT NOT NULL,
+                        `birthDateIso` TEXT NOT NULL,
+                        `birthTimeIso` TEXT,
+                        `cityName` TEXT NOT NULL,
+                        `latitude` REAL NOT NULL,
+                        `longitude` REAL NOT NULL,
+                        `timeZoneId` TEXT NOT NULL,
+                        `isPrimary` INTEGER NOT NULL,
+                        `createdAt` INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
         fun getDatabase(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -103,7 +130,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "divination_database",
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .build()
                 INSTANCE = instance
                 instance

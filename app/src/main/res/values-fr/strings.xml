@@ -259,7 +259,5 @@
     <string name="settings_interaction_tap_desc">Touchez l\'arène pour lancer ou piocher.</string>
     <string name="settings_interaction_shake_desc">Secouez votre appareil pour déclencher.</string>
     <string name="settings_section_profiles">2. Profils Personnels</string>
-    <string name="settings_profiles_coming_soon_badge">Bientôt</string>
-    <string name="settings_profiles_coming_soon_desc">Vos profils de naissance pour l\'Astrologie et la Numérologie seront stockés 100 % localement ici.</string>
     <string name="settings_section_data">3. Données &amp; Historique</string>
 </resources>

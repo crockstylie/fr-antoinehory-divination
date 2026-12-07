@@ -59,6 +59,7 @@ import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.displayNameResourceId
 import fr.antoinehory.divination.domain.stats.AdvancedStatsSummary
 import fr.antoinehory.divination.domain.stats.AstragalomancyAdvancedStats
+import fr.antoinehory.divination.domain.stats.AstrologyAdvancedStats
 import fr.antoinehory.divination.domain.stats.CharmCastingAdvancedStats
 import fr.antoinehory.divination.domain.stats.CoinFlipAdvancedStats
 import fr.antoinehory.divination.domain.stats.ConchyomancyAdvancedStats
@@ -623,6 +624,7 @@ private fun SpecificGameAdvancedChartsSection(
             GameType.CONCHYOMANCY -> summary.conchyomancyStats?.let { ConchyomancyChartsBlock(it) }
             GameType.ASTRAGALOMANCY -> summary.astragalomancyStats?.let { AstragalomancyChartsBlock(it) }
             GameType.KAU_CIM -> summary.kauCimStats?.let { KauCimChartsBlock(it) }
+            GameType.ASTROLOGY -> summary.astrologyStats?.let { AstrologyChartsBlock(it) }
             GameType.MAGIC_EIGHT_BALL -> summary.magicBallStats?.let { MagicBallChartsBlock(it) }
             GameType.COIN_FLIP -> summary.coinFlipStats?.let { CoinFlipChartsBlock(it) }
             GameType.ROCK_PAPER_SCISSORS -> summary.rpsStats?.let { RpsChartsBlock(it) }
@@ -993,6 +995,34 @@ private fun KauCimChartsBlock(stats: KauCimAdvancedStats) {
     if (stats.spreadFormatBar.isNotEmpty()) {
         ChartCard(title = stringResource(id = R.string.stats_kau_cim_spreads_title)) {
             MysticHorizontalBarChart(items = stats.spreadFormatBar, accentColor = OrakniumCyan)
+        }
+    }
+}
+
+@Composable
+private fun AstrologyChartsBlock(stats: AstrologyAdvancedStats) {
+    ChartCard(title = stringResource(id = R.string.stats_astro_elements_radar_title)) {
+        MysticRadarChart(data = stats.elementRadar, accentColor = OrakniumGold)
+    }
+    ChartCard(title = stringResource(id = R.string.stats_astro_modalities_radar_title)) {
+        MysticRadarChart(data = stats.modalityRadar, accentColor = OrakniumCyan)
+    }
+    stats.aspectToneBar?.let { aspectBar ->
+        ChartCard(title = stringResource(id = R.string.stats_astro_aspects_tone_title)) {
+            MysticStackedBarChart(
+                data = aspectBar,
+                segmentColors = listOf(OrakniumCyan, OrakniumGold)
+            )
+        }
+    }
+    if (stats.topSignsBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_astro_top_signs_title)) {
+            MysticHorizontalBarChart(items = stats.topSignsBar, accentColor = OrakniumGold)
+        }
+    }
+    if (stats.modeBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_astro_modes_title)) {
+            MysticHorizontalBarChart(items = stats.modeBar, accentColor = OrakniumCyan)
         }
     }
 }

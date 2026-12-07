@@ -258,7 +258,5 @@
     <string name="settings_interaction_tap_desc">Tap anywhere on the arena to draw or roll.</string>
     <string name="settings_interaction_shake_desc">Physically shake your device to trigger.</string>
     <string name="settings_section_profiles">2. Personal Profiles</string>
-    <string name="settings_profiles_coming_soon_badge">Soon</string>
-    <string name="settings_profiles_coming_soon_desc">Birth charts &amp; numerology profiles will be stored 100% locally here.</string>
     <string name="settings_section_data">3. Data &amp; History</string>
 </resources>

@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Lot D5 — Western Tropical Astrology (Offline Ephemerides, Natal/Transits/Synastry & Astro-Dice):**
+  - Added pure-Kotlin astronomical engine (`AstroEphemerisEngine`, `CalculateHousesUseCase`, `ComputeAspectsUseCase`, `InterpretAstrologyChartUseCase`) implementing Meeus & JPL Standish algorithms offline (Sun through Pluto, True Nodes, Chiron, Mean Lilith, retrograde speed, Nutation, Local Sidereal Time), 4 house systems (Placidus with Porphyry polar fallback `|lat| >= 66.5°`, Whole Sign, Equal, Porphyry), unknown birth time support, aspect configurations (Grand Trine, T-Square, Stellium, Yod), and SHA-256 seeded Astro-Dice.
+  - Added Room `v5` (`UserProfileEntity` / `user_profiles` table, `UserProfileDao`, `MIGRATION_4_5`) and compact offline city gazetteer (`assets/cities_offline.bin`, `CityGazetteerParser`, `OfflineCityRepository`).
+  - Added `NatalChartWheelCanvas` (360° interactive single/bi-wheel), `AstroProfileSheet` (shared between `AstrologyDrawScreen` and `SettingsScreen`), 28 astrology `VectorDrawable` assets, localized `strings_astrology.xml` (5 locales), 49-entry `AstrologyCodexProvider`, `GameType.ASTROLOGY`, and Astrology analytics in `ComputeAdvancedStatsUseCase` / `GameStatsScreen`.
+  - Added `AstrologyDomainTest`, `AstrologyDrawViewModelTest`, updated `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `ManagementAndStatsViewModelsTest`, and `AppDatabaseInstrumentedTest` (`user_profiles` & `MIGRATION_4_5`).
+
 ## [2.7.0] - 2026-12-06
 
 ### Added

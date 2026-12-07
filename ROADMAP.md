@@ -298,22 +298,22 @@ flowchart TB
 
 ---
 
-### Lot D5 — Astrologie Complète (Thème Natal, Transits & Synastrie Hors-Ligne)
+### Lot D5 — Astrologie Complète (Thème Natal, Transits & Synastrie Hors-Ligne) — **[Livré]**
 **Specs :** [`ASTROLOGIE_REFERENTIEL.md`](./docs/astrology/ASTROLOGIE_REFERENTIEL.md) • [`ASTROLOGIE_CALCULS_ET_SYNTHESE.md`](./docs/astrology/ASTROLOGIE_CALCULS_ET_SYNTHESE.md)
 
-- [ ] **D5.1 — Socle Données Profils (`MIGRATION_4_5` Room)** :
-  - Ajouter `UserAstroProfileEntity` (table `user_profiles`) dans `AppDatabase` (`version = 5`, `MIGRATION_4_5` non-destructive + tests instrumentés `AppDatabaseInstrumentedTest`).
-  - Embarquer un gazetteer compact hors-ligne (`assets/cities_offline.bin`, ~1,5 Mo) pour auto-complétion ville → `(lat, lon, ZoneId)`.
-- [ ] **D5.2 — Moteur Astronomique Pur Kotlin (`domain/divination/astrology/`)** :
-  - Intégrer `cosinekitty:astronomy` (MIT, 0 réseau) ou module VSOP87/Meeus pur Kotlin pour longitudes géocentriques (`Soleil`..`Pluton`, détection rétrograde, Nœud Nord/Sud, Lilith, Chiron).
-  - `CalculateHousesUseCase` (Temps Sidéral Local, obliquité vraie, cuspides **Placidus** avec repli polaire, **Whole Sign**, **Equal**, **Porphyry**).
+- [x] **D5.1 — Socle Données Profils (`MIGRATION_4_5` Room)** :
+  - Ajouter `UserProfileEntity` (table `user_profiles`) dans `AppDatabase` (`version = 5`, `MIGRATION_4_5` non-destructive + tests instrumentés `AppDatabaseInstrumentedTest`).
+  - Embarquer un gazetteer compact hors-ligne (`assets/cities_offline.bin`) pour auto-complétion ville → `(lat, lon, ZoneId)`.
+- [x] **D5.2 — Moteur Astronomique Pur Kotlin (`domain/divination/astrology/`)** :
+  - `AstroEphemerisEngine` (Meeus / JPL Standish pur Kotlin, 0 réseau, 0 GPL) pour longitudes géocentriques (`Soleil`..`Pluton`, détection rétrograde, Nœud Nord/Sud, Lilith, Chiron).
+  - `CalculateHousesUseCase` (Temps Sidéral Local, obliquité vraie, cuspides **Placidus** avec repli polaire Porphyry `|lat| ≥ 66,5°`, **Whole Sign**, **Equal**, **Porphyry**).
   - `ComputeAspectsUseCase` (aspects majeurs + mineurs configurables, applicatif/séparatif) et `InterpretAstrologyChartUseCase` (Big Three, éléments/modes, Grand Trigone / T-Carré / Stellium / Yod).
-- [ ] **D5.3 — Assets, UI, Codex, Stats & Recette** :
-  - `NatalChartWheelCanvas` (`360°` interactive anti-collision, bi-roue pour Transits & Synastrie), 26+ glyphes VectorDrawable (`ic_astro_sign_*`, `ic_astro_planet_*`), `strings_astrology.xml` (5 locales).
+- [x] **D5.3 — Assets, UI, Codex, Stats & Recette** :
+  - `NatalChartWheelCanvas` (`360°` interactive anti-collision, bi-roue pour Transits & Synastrie), 28 glyphes VectorDrawable (`ic_astro_sign_*`, `ic_astro_planet_*`, maison/aspect/menu), `strings_astrology.xml` (5 locales) et gestion de profils partagée `AstroProfileSheet` dans `AstrologyDrawScreen` et `SettingsScreen`.
   - 4 modes : *Thème Natal*, *Transits du jour*, *Synastrie*, *Dés Astrologiques (entropie SHA-256)*.
-  - **Codex & Lore (`UX-3`)** : encyclopédie interactive des **12 Signes, 10+ Planètes, 12 Maisons & Aspects** (pop-up avec glyphe, maître, élément, mode, signification) + guide *Histoire & Lecture d'un Thème*.
-  - **Stats (`UX-4`)** : *Graphe Araignée* des **4 Éléments** & **3 Modes** (*Cardinal / Fixe / Mutable*) comparant natal vs transits, *Barres empilées* Hémisphères (`Nord/Sud`, `Est/Ouest`) et Aspects (*Harmoniques vs Dynamiques*).
-  - Tests astronomiques JVM validés contre des thèmes de référence historiques (ex. équinoxes, cartes connues), `GameType.ASTROLOGY`, `lintDebug`, R8.
+  - **Codex & Lore (`UX-3`)** : encyclopédie interactive des **12 Signes, 14 Astres, 12 Maisons & 11 Aspects** (49 fiches avec nuance rétrograde/ombre) + guide *Histoire & Lecture d'un Thème*.
+  - **Stats (`UX-4`)** : *Graphe Araignée* des **4 Éléments** & **3 Modes** (*Cardinal / Fixe / Mutable*), *Barre empilée* Aspects (*Harmoniques vs Dynamiques*) et *Barres* Top Signes & Modes consultés.
+  - Tests astronomiques JVM validés (`AstrologyDomainTest`, `AstrologyDrawViewModelTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `ManagementAndStatsViewModelsTest`), `GameType.ASTROLOGY`, `lintDebug`, R8.
 
 ---
 
@@ -342,4 +342,4 @@ flowchart TB
 3. **Phase C — Socles Textuels & Visuels (`Lot D1 Tarot` [Livré] → `Lot D2 Yi Jing` [Livré])** : les deux grands classiques les plus attendus, qui réutilisent directement l'architecture `divination_readings`, `UX-3`, `UX-4` et `UX-5` sans migration Room.
 4. **Phase D — Socle Spatial 2D (`Lot D3 Lithomancie` [Livré] → `Lot D7 Charm Casting` [Livré] → `Lot D9 Conchyomancie` [Livré])** : création du moteur partagé `CastObjectsOnMatUseCase` en D3, amorti immédiatement sur D7 et D9.
 5. **Phase E — Rituels & Cléromancie (`Lot D4 Astragalomancie` [Livré] → `Lot D8 Kau Cim` [Livré])** : mécaniques de lancer pondéré / rituel en 2 temps.
-6. **Phase F — Moteurs Analytiques & Profils (`Lot D5 Astrologie` → `Lot D6 Numérologie`)** : introduction unique de `MIGRATION_4_5` (`user_profiles`), amortie entre les deux modules.
+6. **Phase F — Moteurs Analytiques & Profils (`Lot D5 Astrologie` [Livré] → `Lot D6 Numérologie`)** : introduction unique de `MIGRATION_4_5` (`user_profiles`), amortie entre les deux modules.

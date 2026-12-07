@@ -16,6 +16,10 @@ import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalFace
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalSpreadType
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalTables
 import fr.antoinehory.divination.domain.divination.astragalomancy.GreekOracleLetter
+import fr.antoinehory.divination.domain.divination.astrology.AstroElement
+import fr.antoinehory.divination.domain.divination.astrology.AstroModality
+import fr.antoinehory.divination.domain.divination.astrology.AstrologyMode
+import fr.antoinehory.divination.domain.divination.astrology.ZodiacSign
 import fr.antoinehory.divination.domain.divination.charms.CharmElement
 import fr.antoinehory.divination.domain.divination.charms.CharmMatZone
 import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
@@ -52,6 +56,9 @@ import fr.antoinehory.divination.ui.common.StringProvider
 import fr.antoinehory.divination.ui.divination.astragalomancy.astragalTitleRes
 import fr.antoinehory.divination.ui.divination.astragalomancy.nameRes as astraDeityNameRes
 import fr.antoinehory.divination.ui.divination.astragalomancy.resBundle as astraResBundle
+import fr.antoinehory.divination.ui.divination.astrology.labelRes as astroLabelRes
+import fr.antoinehory.divination.ui.divination.astrology.modeTitleRes as astroModeTitleRes
+import fr.antoinehory.divination.ui.divination.astrology.titleRes as astroSignTitleRes
 import fr.antoinehory.divination.ui.divination.charms.labelRes as charmZoneLabelRes
 import fr.antoinehory.divination.ui.divination.charms.nameRes as charmNameRes
 import fr.antoinehory.divination.ui.divination.charms.titleRes as charmTitleRes
@@ -580,6 +587,34 @@ class GameStatsViewModel internal constructor(
             )
         }
 
+        val localizedAstrology = raw.astrologyStats?.let { astro ->
+            astro.copy(
+                elementRadar = astro.elementRadar.localize { key ->
+                    runCatching { AstroElement.valueOf(key) }.getOrNull()?.let {
+                        stringProvider.getString(it.astroLabelRes)
+                    } ?: key
+                },
+                modalityRadar = astro.modalityRadar.localize { key ->
+                    runCatching { AstroModality.valueOf(key) }.getOrNull()?.let {
+                        stringProvider.getString(it.astroLabelRes)
+                    } ?: key
+                },
+                aspectToneBar = astro.aspectToneBar?.localize { key ->
+                    when (key) {
+                        "HARMONIC" -> stringProvider.getString(R.string.stats_astro_harmonic_short)
+                        "DYNAMIC" -> stringProvider.getString(R.string.stats_astro_dynamic_short)
+                        else -> key
+                    }
+                },
+                topSignsBar = astro.topSignsBar.localize { key ->
+                    ZodiacSign.fromId(key)?.let { stringProvider.getString(it.astroSignTitleRes) } ?: key
+                },
+                modeBar = astro.modeBar.localize { key ->
+                    AstrologyMode.fromId(key)?.let { stringProvider.getString(it.astroModeTitleRes) } ?: key
+                }
+            )
+        }
+
         return raw.copy(
             globalStats = localizedGlobal,
             runesStats = localizedRunes,
@@ -590,6 +625,7 @@ class GameStatsViewModel internal constructor(
             conchyomancyStats = localizedConchyomancy,
             astragalomancyStats = localizedAstragalomancy,
             kauCimStats = localizedKauCim,
+            astrologyStats = localizedAstrology,
             magicBallStats = localizedMagicBall,
             coinFlipStats = localizedCoinFlip,
             rpsStats = localizedRps
@@ -694,6 +730,14 @@ class GameStatsViewModel internal constructor(
                 val spread = KauCimSpreadType.fromId(resultKey)
                 if (spread != null) {
                     stringProvider.getString(spread.kauCimTitleRes)
+                } else {
+                    resultKey
+                }
+            }
+            GameType.ASTROLOGY -> {
+                val mode = AstrologyMode.fromId(resultKey)
+                if (mode != null) {
+                    stringProvider.getString(mode.astroModeTitleRes)
                 } else {
                     resultKey
                 }

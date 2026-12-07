@@ -10,6 +10,10 @@ import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalFace
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalTables
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.astragalomancy.GreekOracleLetter
+import fr.antoinehory.divination.domain.divination.astrology.AstroAspectType
+import fr.antoinehory.divination.domain.divination.astrology.AstrologyCodexProvider
+import fr.antoinehory.divination.domain.divination.astrology.CelestialBody
+import fr.antoinehory.divination.domain.divination.astrology.ZodiacSign
 import fr.antoinehory.divination.domain.divination.charms.CharmCategory
 import fr.antoinehory.divination.domain.divination.charms.CharmCodexProvider
 import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
@@ -49,6 +53,17 @@ import fr.antoinehory.divination.ui.divination.astragalomancy.nameRes as astraga
 import fr.antoinehory.divination.ui.divination.astragalomancy.resBundle as astragalResBundle
 import fr.antoinehory.divination.ui.divination.astragalomancy.shadowRes as astragalFaceShadowRes
 import fr.antoinehory.divination.ui.divination.astragalomancy.shapeRes as astragalFaceShapeRes
+import fr.antoinehory.divination.ui.divination.astrology.astroHouseKeywordsRes
+import fr.antoinehory.divination.ui.divination.astrology.astroHouseMeaningRes
+import fr.antoinehory.divination.ui.divination.astrology.astroHouseSubtitleRes
+import fr.antoinehory.divination.ui.divination.astrology.astroHouseTitleRes
+import fr.antoinehory.divination.ui.divination.astrology.drawableRes as astroDrawableRes
+import fr.antoinehory.divination.ui.divination.astrology.keywordsRes as astroKeywordsRes
+import fr.antoinehory.divination.ui.divination.astrology.meaningRes as astroMeaningRes
+import fr.antoinehory.divination.ui.divination.astrology.retroRes as astroRetroRes
+import fr.antoinehory.divination.ui.divination.astrology.shadowRes as astroShadowRes
+import fr.antoinehory.divination.ui.divination.astrology.subtitleRes as astroSubtitleRes
+import fr.antoinehory.divination.ui.divination.astrology.titleRes as astroTitleRes
 import fr.antoinehory.divination.ui.divination.charms.drawableRes
 import fr.antoinehory.divination.ui.divination.charms.keywordsRes
 import fr.antoinehory.divination.ui.divination.charms.nameRes
@@ -227,6 +242,12 @@ fun OracleLoreInfo.resolveUiResources(): ResolvedOracleLore = when (system) {
         rulesSummaryRes = R.string.codex_kau_cim_lore_rules,
         tipsRes = R.string.codex_kau_cim_lore_tips
     )
+    DivinationSystem.ASTROLOGY -> ResolvedOracleLore(
+        historyRes = R.string.codex_astro_lore_history,
+        usageGuideRes = R.string.codex_astro_lore_usage,
+        rulesSummaryRes = R.string.codex_astro_lore_rules,
+        tipsRes = R.string.codex_astro_lore_tips
+    )
 }
 
 fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodexEntry? = when (system) {
@@ -299,6 +320,14 @@ fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodex
             categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.KAU_CIM, domainEntry.categoryId)
         )
     }
+    DivinationSystem.ASTROLOGY -> {
+        val catalog = AstrologyCodexProvider.buildCatalog()
+        val domainEntry = catalog.entries.firstOrNull { it.id == symbolId } ?: return null
+        domainEntry.resolveUiResources(
+            system = DivinationSystem.ASTROLOGY,
+            categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.ASTROLOGY, domainEntry.categoryId)
+        )
+    }
 }
 
 fun resolveCatalogTitleRes(system: DivinationSystem): Int = when (system) {
@@ -310,6 +339,7 @@ fun resolveCatalogTitleRes(system: DivinationSystem): Int = when (system) {
     DivinationSystem.CONCHYOMANCY -> R.string.codex_conchy_title
     DivinationSystem.ASTRAGALOMANCY -> R.string.codex_astragal_title
     DivinationSystem.KAU_CIM -> R.string.codex_kau_cim_title
+    DivinationSystem.ASTROLOGY -> R.string.codex_astro_title
 }
 
 private fun OracleCodexCategory.resolveCategory(system: DivinationSystem): ResolvedCodexCategory =
@@ -375,6 +405,13 @@ private fun resolveCategoryLabelRes(system: DivinationSystem, categoryId: String
     }
     DivinationSystem.KAU_CIM -> KauCimFortuneGrade.fromId(categoryId)?.kauCimGradeLabelRes
         ?: R.string.codex_filter_all
+    DivinationSystem.ASTROLOGY -> when (categoryId) {
+        AstrologyCodexProvider.CAT_SIGNS -> R.string.codex_astro_cat_signs
+        AstrologyCodexProvider.CAT_PLANETS -> R.string.codex_astro_cat_planets
+        AstrologyCodexProvider.CAT_HOUSES -> R.string.codex_astro_cat_houses
+        AstrologyCodexProvider.CAT_ASPECTS -> R.string.codex_astro_cat_aspects
+        else -> R.string.codex_filter_all
+    }
 }
 
 private fun OracleCodexEntry.resolveUiResources(
@@ -741,6 +778,99 @@ private fun OracleCodexEntry.resolveUiResources(
             uprightTitleOverrideRes = R.string.codex_kau_cim_poem_section,
             secondaryTitleOverrideRes = R.string.codex_kau_cim_advice_section
         )
+    }
+    DivinationSystem.ASTROLOGY -> when {
+        id.startsWith("SIGN_") -> {
+            val sign = ZodiacSign.fromId(id.removePrefix("SIGN_")) ?: return null
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = sign.astroDrawableRes,
+                nameRes = sign.astroTitleRes,
+                literalRes = sign.astroSubtitleRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = resolveElementRes(elementKey),
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = sign.astroKeywordsRes,
+                uprightRes = sign.astroMeaningRes,
+                reversedRes = sign.astroShadowRes,
+                canBeReversed = false,
+                useOriginalColors = false,
+                filterTags = filterTags,
+                uprightTitleOverrideRes = R.string.codex_lithomancy_light_section,
+                secondaryTitleOverrideRes = R.string.codex_lithomancy_shadow_section
+            )
+        }
+        id.startsWith("BODY_") -> {
+            val body = CelestialBody.fromId(id.removePrefix("BODY_")) ?: return null
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = body.astroDrawableRes,
+                nameRes = body.astroTitleRes,
+                literalRes = body.astroSubtitleRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = null,
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = body.astroKeywordsRes,
+                uprightRes = body.astroMeaningRes,
+                reversedRes = body.astroRetroRes,
+                canBeReversed = false,
+                useOriginalColors = false,
+                filterTags = filterTags,
+                secondaryTitleOverrideRes = if (body.astroRetroRes != null) R.string.codex_astro_retro_section else null
+            )
+        }
+        id.startsWith("HOUSE_") -> {
+            val house = id.removePrefix("HOUSE_").toIntOrNull() ?: return null
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = R.drawable.ic_astro_house,
+                nameRes = astroHouseTitleRes(house),
+                literalRes = astroHouseSubtitleRes(house),
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = null,
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = astroHouseKeywordsRes(house),
+                uprightRes = astroHouseMeaningRes(house),
+                reversedRes = null,
+                canBeReversed = false,
+                useOriginalColors = false
+            )
+        }
+        id.startsWith("ASPECT_") -> {
+            val aspect = AstroAspectType.fromId(id.removePrefix("ASPECT_")) ?: return null
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = R.drawable.ic_astro_aspect,
+                nameRes = aspect.astroTitleRes,
+                literalRes = aspect.astroSubtitleRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = null,
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = aspect.astroKeywordsRes,
+                uprightRes = aspect.astroMeaningRes,
+                reversedRes = null,
+                canBeReversed = false,
+                useOriginalColors = false,
+                filterTags = filterTags
+            )
+        }
+        else -> null
     }
 }
 

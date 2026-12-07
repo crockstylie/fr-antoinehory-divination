@@ -279,7 +279,5 @@
     <string name="settings_interaction_tap_desc">Toca la arena para lanzar o sacar.</string>
     <string name="settings_interaction_shake_desc">Agita tu dispositivo para activar.</string>
     <string name="settings_section_profiles">2. Perfiles Personales</string>
-    <string name="settings_profiles_coming_soon_badge">Pronto</string>
-    <string name="settings_profiles_coming_soon_desc">Los perfiles natales y de numerología se guardarán 100 % localmente aquí.</string>
     <string name="settings_section_data">3. Datos e Historial</string>
 </resources>

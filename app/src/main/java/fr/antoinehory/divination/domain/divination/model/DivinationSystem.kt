@@ -13,5 +13,6 @@ enum class DivinationSystem {
     CHARM_CASTING,
     CONCHYOMANCY,
     ASTRAGALOMANCY,
-    KAU_CIM
+    KAU_CIM,
+    ASTROLOGY
 }

@@ -41,7 +41,24 @@ class FakeStringProvider(
         R.string.rune_spread_daily_title to "Daily Rune",
         R.string.rune_spread_norns_title to "The Three Norns",
         R.string.rune_spread_cross_title to "Runic Cross",
-        R.string.rune_spread_odin_title to "Odin's Spread"
+        R.string.rune_spread_odin_title to "Odin's Spread",
+        R.string.astro_screen_title to "Astrology",
+        R.string.astro_mode_natal_title to "Natal Chart",
+        R.string.astro_mode_transits_title to "Daily Transits",
+        R.string.astro_mode_synastry_title to "Synastry",
+        R.string.astro_mode_dice_title to "Astro-Dice",
+        R.string.astro_element_fire to "Fire",
+        R.string.astro_element_air to "Air",
+        R.string.astro_element_water to "Water",
+        R.string.astro_element_earth to "Earth",
+        R.string.astro_modality_cardinal to "Cardinal",
+        R.string.astro_modality_fixed to "Fixed",
+        R.string.astro_modality_mutable to "Mutable",
+        R.string.stats_astro_harmonic_short to "Harmonic",
+        R.string.stats_astro_dynamic_short to "Dynamic",
+        R.string.astro_sign_cancer to "Cancer",
+        R.string.astro_sign_leo to "Leo",
+        R.string.astro_sign_aries to "Aries"
     )
 
     override fun getString(@StringRes resId: Int): String =

@@ -12,6 +12,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import fr.antoinehory.divination.data.database.AppDatabase
 import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.LaunchLog
+import fr.antoinehory.divination.data.database.entity.UserProfileEntity
 import fr.antoinehory.divination.data.model.DiceConfig
 import fr.antoinehory.divination.data.model.DiceSet
 import fr.antoinehory.divination.data.model.DiceType
@@ -199,7 +200,12 @@ class AppDatabaseInstrumentedTest {
         helper.close()
 
         val upgradedDb = Room.databaseBuilder(context, AppDatabase::class.java, dbName)
-            .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4)
+            .addMigrations(
+                AppDatabase.MIGRATION_1_2,
+                AppDatabase.MIGRATION_2_3,
+                AppDatabase.MIGRATION_3_4,
+                AppDatabase.MIGRATION_4_5
+            )
             .allowMainThreadQueries()
             .build()
 
@@ -305,6 +311,95 @@ class AppDatabaseInstrumentedTest {
                 }
             }
             assertTrue(foundIndex)
+        }
+        migrated.close()
+    }
+
+    @Test
+    fun userProfileDao_crudAndPrimarySwitching() = runBlocking {
+        val dao = database.userProfileDao()
+        val id1 = dao.insertProfile(
+            UserProfileEntity(
+                displayName = "Alice",
+                fullBirthName = "Alice Lumiere",
+                birthDateIso = "1992-07-18",
+                birthTimeIso = "09:15",
+                cityName = "Paris",
+                latitude = 48.8566,
+                longitude = 2.3522,
+                timeZoneId = "Europe/Paris",
+                isPrimary = true,
+                createdAt = Date(1000L)
+            )
+        )
+        val id2 = dao.insertProfile(
+            UserProfileEntity(
+                displayName = "Bob",
+                birthDateIso = "1990-11-04",
+                birthTimeIso = null,
+                cityName = "Lyon",
+                latitude = 45.7640,
+                longitude = 4.8357,
+                timeZoneId = "Europe/Paris",
+                isPrimary = false,
+                createdAt = Date(2000L)
+            )
+        )
+
+        val initial = dao.getAllProfiles().first()
+        assertEquals(listOf(id1, id2), initial.map { it.id })
+        assertTrue(initial.first().isPrimary)
+
+        dao.setPrimaryProfile(id2)
+        val switched = dao.getAllProfiles().first()
+        assertEquals(listOf(id2, id1), switched.map { it.id })
+        assertTrue(dao.getProfileById(id2)?.isPrimary == true)
+        assertTrue(dao.getProfileById(id1)?.isPrimary == false)
+
+        dao.deleteProfileById(id1)
+        assertNull(dao.getProfileById(id1))
+        assertEquals(1, dao.getAllProfiles().first().size)
+    }
+
+    @Test
+    fun migrate_4_to_5_preservesDataAndCreatesUserProfilesTable() {
+        val dbName = "oraknium_migration_4_to_5.db"
+        migrationHelper.createDatabase(dbName, 4).apply {
+            execSQL(
+                """
+                INSERT INTO launch_logs (gameType, result, timestamp)
+                VALUES ('COIN_FLIP', 'HEADS', 1720000000000)
+                """.trimIndent()
+            )
+            execSQL(
+                """
+                INSERT INTO divination_readings (systemType, spreadId, allowReversals, drawnItemsJson, dominantGroup, fluidityLevel, seedHex, timestamp)
+                VALUES ('RUNES', 'DAILY_ONE', 1, '[]', 'FREYR', 'FLOWING', 'ABCD1234', 1720000000000)
+                """.trimIndent()
+            )
+            close()
+        }
+
+        val migrated = migrationHelper.runMigrationsAndValidate(
+            dbName,
+            5,
+            true,
+            AppDatabase.MIGRATION_4_5
+        )
+
+        migrated.query("SELECT gameType, result FROM launch_logs").use { cursor ->
+            assertTrue(cursor.moveToFirst())
+            assertEquals("COIN_FLIP", cursor.getString(0))
+            assertEquals("HEADS", cursor.getString(1))
+        }
+        migrated.query("SELECT systemType, spreadId FROM divination_readings").use { cursor ->
+            assertTrue(cursor.moveToFirst())
+            assertEquals("RUNES", cursor.getString(0))
+            assertEquals("DAILY_ONE", cursor.getString(1))
+        }
+        migrated.query("SELECT COUNT(*) FROM user_profiles").use { cursor ->
+            assertTrue(cursor.moveToFirst())
+            assertEquals(0, cursor.getInt(0))
         }
         migrated.close()
     }

@@ -266,7 +266,5 @@
     <string name="settings_interaction_tap_desc">Toque na arena para jogar ou sortear.</string>
     <string name="settings_interaction_shake_desc">Agite o dispositivo para acionar.</string>
     <string name="settings_section_profiles">2. Perfis Pessoais</string>
-    <string name="settings_profiles_coming_soon_badge">Em breve</string>
-    <string name="settings_profiles_coming_soon_desc">Perfis de mapa astral e numerologia serão salvos 100% localmente aqui.</string>
     <string name="settings_section_data">3. Dados e Histórico</string>
 </resources>

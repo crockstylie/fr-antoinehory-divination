@@ -279,8 +279,6 @@
     <string name="settings_interaction_tap_desc">Tippe auf die Arena, um zu ziehen oder zu würfeln.</string>
     <string name="settings_interaction_shake_desc">Schüttle dein Gerät zum Auslösen.</string>
     <string name="settings_section_profiles">2. Persönliche Profile</string>
-    <string name="settings_profiles_coming_soon_badge">Bald</string>
-    <string name="settings_profiles_coming_soon_desc">Geburtshoroskop- &amp; Numerologie-Profile werden hier zu 100 % lokal gespeichert.</string>
     <string name="settings_section_data">3. Daten &amp; Verlauf</string>
 </resources>
 

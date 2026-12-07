@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu & Screen Header -->
+    <string name="astro_screen_title">Astrology</string>
+    <string name="menu_button_astrology">Astrology</string>
+    <string name="menu_subtitle_astrology">Natal Chart, Transits, Synastry &amp; Astro-Dice</string>
+
+    <!-- Modes -->
+    <string name="astro_choose_mode_title">Celestial Sanctuary</string>
+    <string name="astro_choose_mode_subtitle">Compute offline tropical natal charts (Placidus, Whole Sign, Equal, Porphyry), daily sky transits, synastry comparisons, or cast the Astro-Dice.</string>
+    <string name="astro_mode_natal_title">Natal Chart</string>
+    <string name="astro_mode_natal_level">Full Wheel • 12 Houses</string>
+    <string name="astro_mode_natal_desc">Complete birth chart with planetary longitudes, houses, aspects, Big Three, dominant planet, and configurations.</string>
+    <string name="astro_mode_transits_title">Daily Sky &amp; Transits</string>
+    <string name="astro_mode_transits_level">Bi-Wheel • Real-Time</string>
+    <string name="astro_mode_transits_desc">Overlay today\'s planetary positions and lunar phase onto your natal chart to highlight active transits.</string>
+    <string name="astro_mode_synastry_title">Synastry (2 Charts)</string>
+    <string name="astro_mode_synastry_level">Bi-Wheel • Relational</string>
+    <string name="astro_mode_synastry_desc">Compare two saved birth profiles to explore inter-chart aspects, shared affinities, and growth tensions.</string>
+    <string name="astro_mode_dice_title">Astro-Dice (3 Dice)</string>
+    <string name="astro_mode_dice_level">Instant • SHA-256</string>
+    <string name="astro_mode_dice_desc">Roll one Planet, one Zodiac Sign, and one House forged with hardware entropy for immediate symbolic guidance.</string>
+
+    <!-- Intention Guidance -->
+    <string name="astro_intention_natal">Center your attention on your birth moment and observe the whole sky as a symbolic map of potential, never a rigid fate.</string>
+    <string name="astro_intention_transits">Look at today\'s transits as passing weather interacting with your natal landscape—notice where attention or patience serves best.</string>
+    <string name="astro_intention_synastry">Hold both people in respect: synastry illuminates the dynamic dialogue between two distinct charts rather than judging compatibility.</string>
+    <string name="astro_intention_dice">Formulate a clear, open question before rolling the three astrological dice (Planet × Sign × House).</string>
+
+    <!-- Options & Notices -->
+    <string name="astro_house_system_label">House System</string>
+    <string name="astro_house_placidus">Placidus</string>
+    <string name="astro_house_whole_sign">Whole Sign</string>
+    <string name="astro_house_equal">Equal</string>
+    <string name="astro_house_porphyry">Porphyry</string>
+    <string name="astro_toggle_minor_aspects">Include minor aspects (30°, 45°, 72°, 135°, 144°, 150°)</string>
+    <string name="astro_toggle_secondary_points">Include Nodes, Chiron &amp; Lilith</string>
+    <string name="astro_polar_fallback_notice">Polar latitude detected (≥ 66.5°): Placidus automatically fell back to Porphyry houses.</string>
+    <string name="astro_unknown_time_notice">Birth time unknown: planets are calculated for 12:00 UT and Ascendant/Houses are hidden.</string>
+    <string name="astro_calculate_button">Compute Chart</string>
+    <string name="astro_new_reading_button">New Consultation</string>
+    <string name="astro_recent_readings_title">Recent Astrology Readings</string>
+
+    <!-- Astro-Dice Arena -->
+    <string name="astro_dice_tap_instruction">Tap the celestial arena to roll the 3 Astro-Dice</string>
+    <string name="astro_dice_shake_instruction">Shake your device or tap the arena to roll the 3 Astro-Dice</string>
+    <string name="astro_dice_planet_label">Planet (What)</string>
+    <string name="astro_dice_sign_label">Sign (How)</string>
+    <string name="astro_dice_house_label">House (Where)</string>
+    <string name="astro_dice_synthesis_fmt">%1$s brings its energy through the style of %2$s into House %3$d (%4$s).</string>
+
+    <!-- Elements & Modalities -->
+    <string name="astro_element_fire">Fire</string>
+    <string name="astro_element_earth">Earth</string>
+    <string name="astro_element_air">Air</string>
+    <string name="astro_element_water">Water</string>
+    <string name="astro_modality_cardinal">Cardinal</string>
+    <string name="astro_modality_fixed">Fixed</string>
+    <string name="astro_modality_mutable">Mutable</string>
+
+    <!-- Result Tabs & Sections -->
+    <string name="astro_tab_wheel">Wheel</string>
+    <string name="astro_tab_positions">Positions</string>
+    <string name="astro_tab_aspects">Aspects</string>
+    <string name="astro_tab_synthesis">Synthesis</string>
+    <string name="astro_big_three_title">Big Three Signature</string>
+    <string name="astro_big_three_sun_fmt">Sun in %1$s</string>
+    <string name="astro_big_three_moon_fmt">Moon in %1$s</string>
+    <string name="astro_big_three_asc_fmt">Ascendant in %1$s</string>
+    <string name="astro_big_three_no_asc">Ascendant hidden (unknown birth time)</string>
+    <string name="astro_wheel_filter_hint">Tap a planet on the wheel or legend to filter its aspect chords</string>
+    <string name="astro_wheel_clear_filter">Show all aspects</string>
+    <string name="astro_retrograde_badge">R</string>
+    <string name="astro_positions_natal_header">Natal Positions</string>
+    <string name="astro_positions_transits_header">Today\'s Sky</string>
+    <string name="astro_positions_partner_header">Partner Positions (%1$s)</string>
+    <string name="astro_house_short_fmt">H%1$d</string>
+    <string name="astro_houses_cusps_title">House Cusps</string>
+    <string name="astro_aspect_applying">Applying</string>
+    <string name="astro_aspect_separating">Separating</string>
+    <string name="astro_aspect_exact">Exact</string>
+    <string name="astro_aspect_empty">No aspects match the selected orb settings.</string>
+    <string name="astro_synastry_score_title">Synastry Resonance</string>
+    <string name="astro_synastry_score_fmt">Harmonic Resonance Index: %1$d%%</string>
+    <string name="astro_lunar_phase_title">Lunar Phase</string>
+    <string name="astro_lunar_phase_fmt">%1$s • %2$d%% illuminated • Moon in %3$s</string>
+    <string name="astro_elements_balance_title">Elemental Distribution</string>
+    <string name="astro_modalities_balance_title">Modality Distribution</string>
+    <string name="astro_element_excess_fmt">Dominant / Excess: %1$s</string>
+    <string name="astro_element_lack_fmt">Scarce (&lt;10%%): %1$s</string>
+    <string name="astro_dominant_planet_fmt">Dominant Planet: %1$s</string>
+    <string name="astro_asc_ruler_fmt">Ascendant Ruler: %1$s in %2$s (H%3$d)</string>
+    <string name="astro_asc_ruler_no_house_fmt">Ascendant Ruler: %1$s in %2$s</string>
+    <string name="astro_hemispheres_fmt" formatted="false">Hemispheres: %1$d%% North (Objective) • %2$d%% East (Self-Directed)</string>
+    <string name="astro_configurations_title">Major Configurations</string>
+    <string name="astro_config_grand_trine">Grand Trine</string>
+    <string name="astro_config_t_square">T-Square</string>
+    <string name="astro_config_stellium">Stellium</string>
+    <string name="astro_config_yod">Yod (Finger of Fate)</string>
+    <string name="astro_config_apex_fmt">Apex: %1$s</string>
+    <string name="astro_aspects_summary_fmt">Aspects: %1$d Harmonic • %2$d Dynamic • %3$d Conjunctions</string>
+
+    <!-- Lunar Phases -->
+    <string name="astro_lunar_new_moon">New Moon</string>
+    <string name="astro_lunar_waxing_crescent">Waxing Crescent</string>
+    <string name="astro_lunar_first_quarter">First Quarter</string>
+    <string name="astro_lunar_waxing_gibbous">Waxing Gibbous</string>
+    <string name="astro_lunar_full_moon">Full Moon</string>
+    <string name="astro_lunar_waning_gibbous">Waning Gibbous</string>
+    <string name="astro_lunar_last_quarter">Last Quarter</string>
+    <string name="astro_lunar_waning_crescent">Waning Crescent</string>
+
+    <!-- Profile Management -->
+    <string name="astro_profile_primary_label">Primary Profile</string>
+    <string name="astro_profile_secondary_label">Partner Profile</string>
+    <string name="astro_profile_manage_button">Manage Profiles</string>
+    <string name="astro_profile_new_button">New Profile</string>
+    <string name="astro_profile_edit_title">Edit Birth Profile</string>
+    <string name="astro_profile_create_title">Create Birth Profile</string>
+    <string name="astro_profile_list_title">Saved Birth Profiles</string>
+    <string name="astro_profile_empty">No saved profiles yet. Create your first profile to draw a natal chart.</string>
+    <string name="astro_profile_primary_badge">Primary</string>
+    <string name="astro_profile_set_primary">Set Primary</string>
+    <string name="astro_profile_name_label">Profile Name (e.g., Alex)</string>
+    <string name="astro_profile_full_name_label">Full Birth Name (optional, for Numerology)</string>
+    <string name="astro_profile_year_label">Year</string>
+    <string name="astro_profile_month_label">Month</string>
+    <string name="astro_profile_day_label">Day</string>
+    <string name="astro_profile_unknown_time">Birth time unknown (12:00 UT)</string>
+    <string name="astro_profile_hour_label">Hour (0–23)</string>
+    <string name="astro_profile_minute_label">Min (0–59)</string>
+    <string name="astro_profile_city_search_label">Search birth city (offline)</string>
+    <string name="astro_profile_manual_coords">Enter coordinates manually (Lat / Lon / Timezone)</string>
+    <string name="astro_profile_lat_label">Latitude (-90..90)</string>
+    <string name="astro_profile_lon_label">Longitude (-180..180)</string>
+    <string name="astro_profile_tz_label">IANA Timezone (e.g. Europe/Paris)</string>
+    <string name="astro_profile_save_button">Save Profile</string>
+    <string name="astro_profile_delete_button">Delete</string>
+    <string name="astro_profile_validation_error">Please provide a valid name, calendar date, coordinates, and IANA timezone.</string>
+    <string name="astro_profile_pick_partner_warning">Create or select a second profile for Synastry, or compare against a copy.</string>
+
+    <!-- Settings Profiles Section -->
+    <string name="settings_profiles_manage_button">Manage Birth Profiles</string>
+    <string name="settings_profiles_desc">Birth charts &amp; numerology profiles are stored 100% locally on your device.</string>
+    <string name="settings_profiles_count_fmt">%1$d saved profile(s)</string>
+    <string name="settings_profiles_empty">No saved birth profile yet.</string>
+
+    <!-- 12 Zodiac Signs -->
+    <string name="astro_sign_aries">Aries</string>
+    <string name="astro_sign_aries_subtitle">Fire • Cardinal • Ruled by Mars</string>
+    <string name="astro_sign_aries_keywords">Initiative, Courage, Impulse, Pioneer</string>
+    <string name="astro_sign_aries_meaning">Cardinal fire sparking fresh beginnings, direct action, authentic self-assertion, and fearless momentum.</string>
+    <string name="astro_sign_aries_shadow">Impatience, rushing ahead without listening, or turning disagreement into unnecessary combat.</string>
+
+    <string name="astro_sign_taurus">Taurus</string>
+    <string name="astro_sign_taurus_subtitle">Earth • Fixed • Ruled by Venus</string>
+    <string name="astro_sign_taurus_keywords">Stability, Senses, Patience, Value</string>
+    <string name="astro_sign_taurus_meaning">Fixed earth grounding ideas into tangible form through steady persistence, sensory craft, and enduring loyalty.</string>
+    <string name="astro_sign_taurus_shadow">Stubborn resistance to needed change, possessiveness, or inertia from comfort.</string>
+
+    <string name="astro_sign_gemini">Gemini</string>
+    <string name="astro_sign_gemini_subtitle">Air • Mutable • Ruled by Mercury</string>
+    <string name="astro_sign_gemini_keywords">Curiosity, Dialogue, Agility, Links</string>
+    <string name="astro_sign_gemini_meaning">Mutable air weaving connections through language, quick wit, learning, and seeing multiple perspectives at once.</string>
+    <string name="astro_sign_gemini_shadow">Scattered attention, superficial restlessness, or overthinking without anchoring a choice.</string>
+
+    <string name="astro_sign_cancer">Cancer</string>
+    <string name="astro_sign_cancer_subtitle">Water • Cardinal • Ruled by Moon</string>
+    <string name="astro_sign_cancer_keywords">Nurturing, Memory, Shelter, Instinct</string>
+    <string name="astro_sign_cancer_meaning">Cardinal water protecting emotional roots, deep empathy, belonging, and intuitive care for what matters.</string>
+    <string name="astro_sign_cancer_shadow">Defensive withdrawal into the shell, mood swings, or clinging to past hurts.</string>
+
+    <string name="astro_sign_leo">Leo</string>
+    <string name="astro_sign_leo_subtitle">Fire • Fixed • Ruled by Sun</string>
+    <string name="astro_sign_leo_keywords">Radiance, Heart, Creation, Nobility</string>
+    <string name="astro_sign_leo_meaning">Fixed fire expressing warm generosity, creative pride, dignity, and wholehearted leadership.</string>
+    <string name="astro_sign_leo_shadow">Wounded ego seeking applause, dramatization, or stubborn pride.</string>
+
+    <string name="astro_sign_virgo">Virgo</string>
+    <string name="astro_sign_virgo_subtitle">Earth • Mutable • Ruled by Mercury</string>
+    <string name="astro_sign_virgo_keywords">Discernment, Service, Precision, Craft</string>
+    <string name="astro_sign_virgo_meaning">Mutable earth refining chaos into clear systems, mindful care, practical mastery, and quiet devotion.</string>
+    <string name="astro_sign_virgo_shadow">Harsh self-criticism, perfectionist paralysis, or anxiety over minor flaws.</string>
+
+    <string name="astro_sign_libra">Libra</string>
+    <string name="astro_sign_libra_subtitle">Air • Cardinal • Ruled by Venus</string>
+    <string name="astro_sign_libra_keywords">Harmony, Justice, Aesthetics, Bond</string>
+    <string name="astro_sign_libra_meaning">Cardinal air seeking fair reciprocity, elegance, diplomacy, and balanced partnership.</string>
+    <string name="astro_sign_libra_shadow">Chronic indecision, people-pleasing, or avoiding vital conflict to keep false peace.</string>
+
+    <string name="astro_sign_scorpio">Scorpio</string>
+    <string name="astro_sign_scorpio_subtitle">Water • Fixed • Ruled by Pluto &amp; Mars</string>
+    <string name="astro_sign_scorpio_keywords">Depth, Alchemy, Truth, Resilience</string>
+    <string name="astro_sign_scorpio_meaning">Fixed water penetrating appearances to transform crises into lucid power, intimacy, and regeneration.</string>
+    <string name="astro_sign_scorpio_shadow">Control, secretiveness, brooding resentment, or all-or-nothing extremes.</string>
+
+    <string name="astro_sign_sagittarius">Sagittarius</string>
+    <string name="astro_sign_sagittarius_subtitle">Fire • Mutable • Ruled by Jupiter</string>
+    <string name="astro_sign_sagittarius_keywords">Horizon, Meaning, Freedom, Quest</string>
+    <string name="astro_sign_sagittarius_meaning">Mutable fire aiming toward distant horizons, philosophy, humor, ethical vision, and expansive faith.</string>
+    <string name="astro_sign_sagittarius_shadow">Blunt tactlessness, overpromising, or escaping present responsibility.</string>
+
+    <string name="astro_sign_capricorn">Capricorn</string>
+    <string name="astro_sign_capricorn_subtitle">Earth • Cardinal • Ruled by Saturn</string>
+    <string name="astro_sign_capricorn_keywords">Structure, Endurance, Mastery, Time</string>
+    <string name="astro_sign_capricorn_meaning">Cardinal earth climbing patiently with integrity, strategic discipline, and durable long-term building.</string>
+    <string name="astro_sign_capricorn_shadow">Emotional austerity, workaholism, or cynicism when results feel slow.</string>
+
+    <string name="astro_sign_aquarius">Aquarius</string>
+    <string name="astro_sign_aquarius_subtitle">Air • Fixed • Ruled by Uranus &amp; Saturn</string>
+    <string name="astro_sign_aquarius_keywords">Originality, Future, Fraternity, Lucid</string>
+    <string name="astro_sign_aquarius_meaning">Fixed air championing independent thought, collective ideals, invention, and humane detachment.</string>
+    <string name="astro_sign_aquarius_shadow">Aloofness, contrarianism for its own sake, or rigid ideological detachment.</string>
+
+    <string name="astro_sign_pisces">Pisces</string>
+    <string name="astro_sign_pisces_subtitle">Water • Mutable • Ruled by Neptune &amp; Jupiter</string>
+    <string name="astro_sign_pisces_keywords">Compassion, Dream, Unity, Inspiration</string>
+    <string name="astro_sign_pisces_meaning">Mutable water dissolving rigid borders into poetic intuition, empathy, spiritual listening, and boundless imagination.</string>
+    <string name="astro_sign_pisces_shadow">Escapism, porous boundaries, or drifting without practical grounding.</string>
+
+    <!-- 16 Celestial Bodies & Angles -->
+    <string name="astro_body_sun">Sun</string>
+    <string name="astro_body_sun_subtitle">Luminary • Core Identity</string>
+    <string name="astro_body_sun_keywords">Vitality, Purpose, Will, Radiance</string>
+    <string name="astro_body_sun_meaning">Represents conscious identity, creative purpose, life force, and the central axis around which the chart shines.</string>
+
+    <string name="astro_body_moon">Moon</string>
+    <string name="astro_body_moon_subtitle">Luminary • Emotional World</string>
+    <string name="astro_body_moon_keywords">Feelings, Needs, Memory, Instinct</string>
+    <string name="astro_body_moon_meaning">Governs emotional rhythms, inner safety needs, subconscious habits, belonging, and spontaneous care.</string>
+
+    <string name="astro_body_mercury">Mercury</string>
+    <string name="astro_body_mercury_subtitle">Personal • Mind &amp; Speech</string>
+    <string name="astro_body_mercury_keywords">Intellect, Language, Logic, Exchange</string>
+    <string name="astro_body_mercury_meaning">Shapes how you think, learn, speak, analyze patterns, and connect ideas with people.</string>
+    <string name="astro_body_mercury_retro">Retrograde invites inward reflection, revision of plans, and careful rereading before signing or speaking.</string>
+
+    <string name="astro_body_venus">Venus</string>
+    <string name="astro_body_venus_subtitle">Personal • Love &amp; Values</string>
+    <string name="astro_body_venus_keywords">Affection, Beauty, Harmony, Worth</string>
+    <string name="astro_body_venus_meaning">Reveals what you treasure, how you give and receive affection, aesthetic taste, and magnetic charm.</string>
+    <string name="astro_body_venus_retro">Retrograde turns desire inward to re-evaluate relationships, personal worth, and genuine values.</string>
+
+    <string name="astro_body_mars">Mars</string>
+    <string name="astro_body_mars_subtitle">Personal • Drive &amp; Action</string>
+    <string name="astro_body_mars_keywords">Courage, Desire, Energy, Assertion</string>
+    <string name="astro_body_mars_meaning">Drives initiative, physical vitality, healthy anger, decisive boundaries, and pursuit of goals.</string>
+    <string name="astro_body_mars_retro">Retrograde redirects action inward: refine strategy and temper impulsive conflict before charging ahead.</string>
+
+    <string name="astro_body_jupiter">Jupiter</string>
+    <string name="astro_body_jupiter_subtitle">Social • Expansion &amp; Wisdom</string>
+    <string name="astro_body_jupiter_keywords">Growth, Faith, Generosity, Horizon</string>
+    <string name="astro_body_jupiter_meaning">Amplifies optimism, philosophical quest, luck through openness, teaching, and broad synthesis.</string>
+    <string name="astro_body_jupiter_retro">Retrograde fosters inner philosophical growth and quiet questioning of inherited beliefs.</string>
+
+    <string name="astro_body_saturn">Saturn</string>
+    <string name="astro_body_saturn_subtitle">Social • Structure &amp; Time</string>
+    <string name="astro_body_saturn_keywords">Discipline, Limits, Mastery, Duty</string>
+    <string name="astro_body_saturn_meaning">Tests foundations so what endures becomes authentic authority, patience, and earned maturity.</string>
+    <string name="astro_body_saturn_retro">Retrograde strengthens internal accountability, asking you to rebuild self-imposed standards rather than rely on outer rules.</string>
+
+    <string name="astro_body_uranus">Uranus</string>
+    <string name="astro_body_uranus_subtitle">Transpersonal • Awakening</string>
+    <string name="astro_body_uranus_keywords">Freedom, Breakthrough, Spark, Change</string>
+    <string name="astro_body_uranus_meaning">Catalyzes sudden insight, liberation from stale conformity, inventive genius, and authentic independence.</string>
+    <string name="astro_body_uranus_retro">Retrograde brews quiet inner revolutions before outer breakthroughs appear.</string>
+
+    <string name="astro_body_neptune">Neptune</string>
+    <string name="astro_body_neptune_subtitle">Transpersonal • Dream &amp; Spirit</string>
+    <string name="astro_body_neptune_keywords">Mysticism, Art, Compassion, Mirage</string>
+    <string name="astro_body_neptune_meaning">Opens poetic inspiration, spiritual longing, empathy without borders, and subtle artistic vision.</string>
+    <string name="astro_body_neptune_retro">Retrograde lifts illusions gently, inviting honest spiritual discernment.</string>
+
+    <string name="astro_body_pluto">Pluto</string>
+    <string name="astro_body_pluto_subtitle">Transpersonal • Metamorphosis</string>
+    <string name="astro_body_pluto_keywords">Rebirth, Depth, Shadow, Power</string>
+    <string name="astro_body_pluto_meaning">Strips away outworn forms to reveal indestructible truth, psychological depth, and phoenix renewal.</string>
+    <string name="astro_body_pluto_retro">Retrograde deepens inner shadow work and subconscious transformation.</string>
+
+    <string name="astro_body_north_node">North Node (Rahu)</string>
+    <string name="astro_body_north_node_subtitle">Karmic Axis • Growth Direction</string>
+    <string name="astro_body_north_node_keywords">Calling, Future, Evolution, Stretch</string>
+    <string name="astro_body_north_node_meaning">Points toward unfamiliar qualities your soul is invited to cultivate for genuine growth.</string>
+    <string name="astro_body_north_node_retro">Usually retrograde in mean motion, anchoring reflective soul integration.</string>
+
+    <string name="astro_body_south_node">South Node (Ketu)</string>
+    <string name="astro_body_south_node_subtitle">Karmic Axis • Inborn Comfort</string>
+    <string name="astro_body_south_node_keywords">Memory, Talent, Habit, Release</string>
+    <string name="astro_body_south_node_meaning">Reflects ingrained strengths and past patterns—gifts to honor without letting them limit evolution.</string>
+    <string name="astro_body_south_node_retro">Invites mindful release of automatic habits.</string>
+
+    <string name="astro_body_chiron">Chiron</string>
+    <string name="astro_body_chiron_subtitle">Centaur • Wounded Healer</string>
+    <string name="astro_body_chiron_keywords">Vulnerability, Wisdom, Healing, Bridge</string>
+    <string name="astro_body_chiron_meaning">Marks the tender place where personal vulnerability ripens into empathy, teaching, and healing mastery.</string>
+    <string name="astro_body_chiron_retro">Retrograde deepens quiet self-compassion around older wounds.</string>
+
+    <string name="astro_body_lilith">Black Moon Lilith</string>
+    <string name="astro_body_lilith_subtitle">Lunar Apogee • Untamed Truth</string>
+    <string name="astro_body_lilith_keywords">Autonomy, Instinct, Taboo, Sovereignty</string>
+    <string name="astro_body_lilith_meaning">Embodies raw authenticity, refusal to shrink, and fierce alignment with uncompromised inner truth.</string>
+
+    <string name="astro_body_asc">Ascendant (ASC)</string>
+    <string name="astro_body_mc">Midheaven (MC)</string>
+
+    <!-- 12 Houses -->
+    <string name="astro_house_1_title">House I — Self &amp; Rising</string>
+    <string name="astro_house_1_subtitle">Angular • Identity &amp; Vitality</string>
+    <string name="astro_house_1_keywords">Persona, Body, Approach, Dawn</string>
+    <string name="astro_house_1_meaning">How you meet life head-on, physical presence, spontaneous posture, and the lens shaping every new start.</string>
+
+    <string name="astro_house_2_title">House II — Resources &amp; Worth</string>
+    <string name="astro_house_2_subtitle">Succedent • Values &amp; Security</string>
+    <string name="astro_house_2_keywords">Income, Talents, Stability, Taste</string>
+    <string name="astro_house_2_meaning">Material earnings, innate talents, self-worth, and what gives tangible grounding.</string>
+
+    <string name="astro_house_3_title">House III — Mind &amp; Proximity</string>
+    <string name="astro_house_3_subtitle">Cadent • Thought &amp; Kin</string>
+    <string name="astro_house_3_keywords">Speech, Study, Siblings, Local Trips</string>
+    <string name="astro_house_3_meaning">Everyday thinking, communication style, siblings, neighbors, and short journeys.</string>
+
+    <string name="astro_house_4_title">House IV — Roots &amp; Home</string>
+    <string name="astro_house_4_subtitle">Angular • Foundation &amp; Ancestry</string>
+    <string name="astro_house_4_keywords">Home, Family, Heritage, Sanctuary</string>
+    <string name="astro_house_4_meaning">Private sanctuary, ancestral roots, emotional foundation, and inner security.</string>
+
+    <string name="astro_house_5_title">House V — Creation &amp; Joy</string>
+    <string name="astro_house_5_subtitle">Succedent • Heart &amp; Play</string>
+    <string name="astro_house_5_keywords">Art, Romance, Children, Play</string>
+    <string name="astro_house_5_meaning">Creative self-expression, romance, joy, risk-taking, and what makes the heart feel alive.</string>
+
+    <string name="astro_house_6_title">House VI — Craft &amp; Rhythm</string>
+    <string name="astro_house_6_subtitle">Cadent • Work &amp; Wellbeing</string>
+    <string name="astro_house_6_keywords">Habits, Health, Service, Skill</string>
+    <string name="astro_house_6_meaning">Daily routines, bodily health, practical craft, duties, and mindful service.</string>
+
+    <string name="astro_house_7_title">House VII — Partnerships</string>
+    <string name="astro_house_7_subtitle">Angular • Union &amp; Mirror</string>
+    <string name="astro_house_7_keywords">Marriage, Allies, Contracts, Other</string>
+    <string name="astro_house_7_meaning">Committed relationships, close allies, open mirrors, and balanced collaboration.</string>
+
+    <string name="astro_house_8_title">House VIII — Depth &amp; Shared Bonds</string>
+    <string name="astro_house_8_subtitle">Succedent • Alchemy &amp; Trust</string>
+    <string name="astro_house_8_keywords">Transformation, Intimacy, Shared Assets, Mystery</string>
+    <string name="astro_house_8_meaning">Deep psychological metamorphosis, shared resources, inheritance, and emotional trust.</string>
+
+    <string name="astro_house_9_title">House IX — Horizon &amp; Wisdom</string>
+    <string name="astro_house_9_subtitle">Cadent • Meaning &amp; Travel</string>
+    <string name="astro_house_9_keywords">Philosophy, Long Journeys, Law, Teaching</string>
+    <string name="astro_house_9_meaning">Higher learning, worldview, foreign cultures, ethics, and the quest for meaning.</string>
+
+    <string name="astro_house_10_title">House X — Vocation &amp; Zenith</string>
+    <string name="astro_house_10_subtitle">Angular • Calling &amp; Reputation</string>
+    <string name="astro_house_10_keywords">Career, Legacy, Authority, Summit</string>
+    <string name="astro_house_10_meaning">Public calling, career achievement, social contribution, and enduring legacy.</string>
+
+    <string name="astro_house_11_title">House XI — Friends &amp; Ideals</string>
+    <string name="astro_house_11_subtitle">Succedent • Community &amp; Future</string>
+    <string name="astro_house_11_keywords">Circles, Hopes, Networks, Vision</string>
+    <string name="astro_house_11_meaning">Friendships, collective causes, shared visions of the future, and supportive networks.</string>
+
+    <string name="astro_house_12_title">House XII — Inner Sanctuary</string>
+    <string name="astro_house_12_subtitle">Cadent • Unconscious &amp; Retreat</string>
+    <string name="astro_house_12_keywords">Solitude, Dreams, Compassion, Release</string>
+    <string name="astro_house_12_meaning">Subconscious depths, dream life, quiet contemplation, hidden strengths, and spiritual surrender.</string>
+
+    <!-- 11 Aspects -->
+    <string name="astro_aspect_conjunction">Conjunction</string>
+    <string name="astro_aspect_conjunction_subtitle">0° • Major • Fusion</string>
+    <string name="astro_aspect_conjunction_keywords">Unity, Focus, Amplification, Seed</string>
+    <string name="astro_aspect_conjunction_meaning">Blends two planetary forces into a single potent focal point whose tone depends on both planets.</string>
+
+    <string name="astro_aspect_sextile">Sextile</string>
+    <string name="astro_aspect_sextile_subtitle">60° • Major • Opportunity</string>
+    <string name="astro_aspect_sextile_keywords">Cooperation, Spark, Skill, Openness</string>
+    <string name="astro_aspect_sextile_meaning">Creates supportive creative openings that flourish when actively engaged.</string>
+
+    <string name="astro_aspect_square">Square</string>
+    <string name="astro_aspect_square_subtitle">90° • Major • Dynamic Friction</string>
+    <string name="astro_aspect_square_keywords">Drive, Challenge, Turning Point, Growth</string>
+    <string name="astro_aspect_square_meaning">Generates productive tension demanding action, adaptation, and courageous problem-solving.</string>
+
+    <string name="astro_aspect_trine">Trine</string>
+    <string name="astro_aspect_trine_subtitle">120° • Major • Natural Flow</string>
+    <string name="astro_aspect_trine_keywords">Ease, Talent, Grace, Harmony</string>
+    <string name="astro_aspect_trine_meaning">Links planets in harmonious elements so talents circulate effortlessly—best honored consciously so ease stays vibrant.</string>
+
+    <string name="astro_aspect_opposition">Opposition</string>
+    <string name="astro_aspect_opposition_subtitle">180° • Major • Polarity</string>
+    <string name="astro_aspect_opposition_keywords">Balance, Awareness, Mirror, Tension</string>
+    <string name="astro_aspect_opposition_meaning">Illuminates opposing poles across the wheel, calling for conscious integration rather than oscillation.</string>
+
+    <string name="astro_aspect_semi_sextile">Semi-Sextile</string>
+    <string name="astro_aspect_semi_sextile_subtitle">30° • Minor • Subtle Adjustment</string>
+    <string name="astro_aspect_semi_sextile_keywords">Contrast, Proximity, Nuance</string>
+    <string name="astro_aspect_semi_sextile_meaning">Connects neighboring signs with distinct rhythms, inviting gentle daily integration.</string>
+
+    <string name="astro_aspect_semi_square">Semi-Square</string>
+    <string name="astro_aspect_semi_square_subtitle">45° • Minor • Inner Friction</string>
+    <string name="astro_aspect_semi_square_keywords">Irritation, Spur, Fine-Tuning</string>
+    <string name="astro_aspect_semi_square_meaning">A subtle inner itch prompting small yet decisive adjustments.</string>
+
+    <string name="astro_aspect_quintile">Quintile</string>
+    <string name="astro_aspect_quintile_subtitle">72° • Minor • Creative Gift</string>
+    <string name="astro_aspect_quintile_keywords">Artistry, Pattern, Invention</string>
+    <string name="astro_aspect_quintile_meaning">Signals original creative synthesis and playful stylistic mastery.</string>
+
+    <string name="astro_aspect_sesqui_square">Sesquisquare</string>
+    <string name="astro_aspect_sesqui_square_subtitle">135° • Minor • Catalyst</string>
+    <string name="astro_aspect_sesqui_square_keywords">Agitation, Release, Momentum</string>
+    <string name="astro_aspect_sesqui_square_meaning">Releases pent-up tension to break stagnant routines.</string>
+
+    <string name="astro_aspect_biquintile">Biquintile</string>
+    <string name="astro_aspect_biquintile_subtitle">144° • Minor • Mastery</string>
+    <string name="astro_aspect_biquintile_keywords">Craft, Originality, Vision</string>
+    <string name="astro_aspect_biquintile_meaning">Weaves diverse talents into an unmistakable personal signature.</string>
+
+    <string name="astro_aspect_quincunx">Quincunx (Inconjunct)</string>
+    <string name="astro_aspect_quincunx_subtitle">150° • Minor • Recalibration</string>
+    <string name="astro_aspect_quincunx_keywords">Adaptation, Paradox, Alignment</string>
+    <string name="astro_aspect_quincunx_meaning">Connects signs with nothing in common, requiring humility, patience, and creative readjustment.</string>
+
+    <!-- Codex & Lore -->
+    <string name="codex_astro_title">Astrology Codex</string>
+    <string name="codex_astro_cat_signs">12 Signs</string>
+    <string name="codex_astro_cat_planets">Planets &amp; Points</string>
+    <string name="codex_astro_cat_houses">12 Houses</string>
+    <string name="codex_astro_cat_aspects">Aspects</string>
+    <string name="codex_astro_lore_history">Rooted in Babylonian sky-watching and codified in Hellenistic Alexandria and medieval scholarship, Western tropical astrology maps planetary longitudes onto the twelve seasonal signs, twelve houses, and angular aspects.</string>
+    <string name="codex_astro_lore_usage">Save birth profiles locally using the offline city gazetteer (or manual coordinates) to calculate Natal Charts, overlay Daily Transits, compare two profiles in Synastry, or roll the SHA-256 Astro-Dice.</string>
+    <string name="codex_astro_lore_rules" formatted="false">All ephemerides (Sun–Pluto, True Node, Chiron, Mean Lilith, Nutation, Sidereal Time) run 100% offline via Meeus &amp; JPL Standish algorithms. Houses support Placidus (auto-fallback to Porphyry at |lat| ≥ 66.5°), Whole Sign, Equal, and Porphyry.</string>
+    <string name="codex_astro_lore_tips">Treat your chart as a dynamic mirror of timing and temperament. Notice Big Three balance, Ascendant ruler placement, and major configurations rather than isolated placements.</string>
+    <string name="codex_astro_retro_section">Retrograde Nuance</string>
+
+    <!-- Stats -->
+    <string name="stats_astro_elements_radar_title">Natal Elemental Profile</string>
+    <string name="stats_astro_modalities_radar_title">Natal Modality Profile</string>
+    <string name="stats_astro_aspects_tone_title">Aspect &amp; Hemisphere Balance</string>
+    <string name="stats_astro_harmonic_short">Harmonic</string>
+    <string name="stats_astro_dynamic_short">Dynamic</string>
+    <string name="stats_astro_modes_title">Astrology Modes</string>
+    <string name="stats_astro_top_signs_title">Most Consulted Sun Signs</string>
+</resources>

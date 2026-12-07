@@ -73,6 +73,7 @@ import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
 import fr.antoinehory.divination.ui.divination.SpreadMiniDiagram
+import fr.antoinehory.divination.ui.divination.rememberOracleBackAction
 import fr.antoinehory.divination.ui.divination.astragalomancy.AstragalomancyBoardSection
 import fr.antoinehory.divination.ui.divination.astragalomancy.AstragalomancyDrawTray
 import fr.antoinehory.divination.ui.divination.astragalomancy.AstragalomancySynthesisAndDetailSection
@@ -184,10 +185,17 @@ fun AstragalomancyDrawScreen(
         }
     }
 
+    val handleBack = rememberOracleBackAction(
+        isRootPhase = uiState.phase is AstragalomancyDrawPhase.ChoosingSpread,
+        initialReadingId = initialReadingId,
+        onResetToRootPhase = astragalViewModel::resetToSpreadSelection,
+        onNavigateBack = onNavigateBack
+    )
+
     AppScaffold(
         title = stringResource(id = R.string.astragal_screen_title),
         canNavigateBack = true,
-        onNavigateBack = onNavigateBack,
+        onNavigateBack = handleBack,
         actions = {
             if (uiState.phase !is AstragalomancyDrawPhase.ChoosingSpread) {
                 IconButton(onClick = astragalViewModel::resetToSpreadSelection) {

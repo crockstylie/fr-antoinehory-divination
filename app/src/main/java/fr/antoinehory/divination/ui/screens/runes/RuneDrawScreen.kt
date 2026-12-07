@@ -69,6 +69,7 @@ import fr.antoinehory.divination.ui.divination.ReadingDetailAndSynthesisSection
 import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
 import fr.antoinehory.divination.ui.divination.SpreadBoardLayout
 import fr.antoinehory.divination.ui.divination.SpreadSelectorPanel
+import fr.antoinehory.divination.ui.divination.rememberOracleBackAction
 import fr.antoinehory.divination.ui.divination.codex.OracleLoreSheet
 import fr.antoinehory.divination.ui.divination.codex.OracleSymbolDetailDialog
 import fr.antoinehory.divination.ui.divination.codex.resolveCodexEntry
@@ -174,10 +175,17 @@ fun RuneDrawScreen(
         }
     }
 
+    val handleBack = rememberOracleBackAction(
+        isRootPhase = uiState.phase is RuneDrawPhase.ChoosingSpread,
+        initialReadingId = initialReadingId,
+        onResetToRootPhase = runeDrawViewModel::resetToSpreadSelection,
+        onNavigateBack = onNavigateBack
+    )
+
     AppScaffold(
         title = stringResource(id = R.string.runes_screen_title),
         canNavigateBack = true,
-        onNavigateBack = onNavigateBack,
+        onNavigateBack = handleBack,
         actions = {
             if (uiState.phase !is RuneDrawPhase.ChoosingSpread) {
                 IconButton(onClick = runeDrawViewModel::resetToSpreadSelection) {

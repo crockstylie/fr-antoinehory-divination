@@ -57,6 +57,7 @@ import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.OracleIntentionGuidanceCard
 import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
+import fr.antoinehory.divination.ui.divination.rememberOracleBackAction
 import fr.antoinehory.divination.ui.divination.astrology.AstroProfileSheet
 import fr.antoinehory.divination.ui.divination.codex.OracleLoreSheet
 import fr.antoinehory.divination.ui.divination.codex.OracleSymbolDetailDialog
@@ -188,10 +189,17 @@ fun NumerologyDrawScreen(
         }
     }
 
+    val handleBack = rememberOracleBackAction(
+        isRootPhase = uiState.phase is NumerologyDrawPhase.ChoosingMode,
+        initialReadingId = initialReadingId,
+        onResetToRootPhase = numerologyViewModel::resetToModeSelection,
+        onNavigateBack = onNavigateBack
+    )
+
     AppScaffold(
         title = stringResource(id = R.string.num_screen_title),
         canNavigateBack = true,
-        onNavigateBack = onNavigateBack,
+        onNavigateBack = handleBack,
         actions = {
             IconButton(onClick = { showProfileSheet = true }) {
                 Icon(

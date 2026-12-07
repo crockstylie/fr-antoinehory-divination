@@ -77,6 +77,7 @@ import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
 import fr.antoinehory.divination.ui.divination.SpreadMiniDiagram
+import fr.antoinehory.divination.ui.divination.rememberOracleBackAction
 import fr.antoinehory.divination.ui.divination.codex.OracleLoreSheet
 import fr.antoinehory.divination.ui.divination.codex.OracleSymbolDetailDialog
 import fr.antoinehory.divination.ui.divination.codex.resolveCodexEntry
@@ -195,10 +196,17 @@ fun KauCimDrawScreen(
         }
     }
 
+    val handleBack = rememberOracleBackAction(
+        isRootPhase = uiState.phase is KauCimDrawPhase.ChoosingSpread,
+        initialReadingId = initialReadingId,
+        onResetToRootPhase = kauCimViewModel::resetToSpreadSelection,
+        onNavigateBack = onNavigateBack
+    )
+
     AppScaffold(
         title = stringResource(id = R.string.kau_cim_screen_title),
         canNavigateBack = true,
-        onNavigateBack = onNavigateBack,
+        onNavigateBack = handleBack,
         actions = {
             if (uiState.phase !is KauCimDrawPhase.ChoosingSpread) {
                 IconButton(onClick = kauCimViewModel::resetToSpreadSelection) {

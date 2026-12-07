@@ -137,6 +137,7 @@ fr.antoinehory.divination/
     │   ├── codex/                           # OracleCodexScreen, OracleSymbolDetailDialog, ZoomableOracleAssetDialog, OracleLoreSheet, OracleLoreCard, OracleCodexResources
     │   ├── GrimoireEntryViewModel.kt        # Édition question, notes personnelles & favori sur tout tirage sauvegardé
     │   ├── GrimoireComponents.kt            # GrimoireQuestionInputCard & ReadingGrimoireCard
+    │   ├── OracleBackNavigation.kt          # Retour unifié TopBar + Back système (NavigationBackHandler) vers l'accueil du module ou le Journal
     │   ├── OracleIntentionGuidanceCard.kt   # Bannière repliable d'intention & posture pendant la pioche (Runes, Tarot, Yi Jing, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, futurs arts)
     │   ├── SpreadSelectorPanel.kt           # Sélecteur de tirage avec aperçu géométrique & option renversée
     │   ├── InteractiveDrawTray.kt           # Plateau de 24 pierres face cachée (Tap & Shake + flip 3D)
@@ -194,7 +195,7 @@ fr.antoinehory.divination/
 | `app/src/main/java/fr/antoinehory/divination/data/backup/OrakniumBackupCodec.kt` | Codec JSON pur Kotlin (zéro réflexion, R8-safe) pour export/import hors-ligne | Actif |
 | `app/src/main/java/fr/antoinehory/divination/data/sensors/SensorEntropyCollector.kt` | Capture capteurs matériels (gyroscope/accéléromètre) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/ui/components/*` | Visuels Canvas sur mesure (`MysticEightBallCanvas`, `OrakniumDiceCanvas`) | Actif |
-| `app/src/main/java/fr/antoinehory/divination/ui/divination/*` | Composants Compose réutilisables (`OracleIntentionGuidanceCard`, `GrimoireComponents`, `GrimoireEntryViewModel`, Runes, Tarot, Yi Jing, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, Astrologie, Numérologie, Codex) | Actif |
+| `app/src/main/java/fr/antoinehory/divination/ui/divination/*` | Composants Compose réutilisables (`OracleBackNavigation`, `OracleIntentionGuidanceCard`, `GrimoireComponents`, `GrimoireEntryViewModel`, Runes, Tarot, Yi Jing, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, Astrologie, Numérologie, Codex) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/data/database/AppDatabase.kt` | Base Room v6 + migrations `1->2->3->4->5->6` + schémas `2.json`..`6.json` | Actif |
 | `app/src/main/assets/cities_offline.bin` | Gazetteer hors-ligne compact (~3 300+ villes avec coordonnées & fuseaux `ZoneId`) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/ui/screens/InfoScreen.kt` | Fiche développeur standardisée (GitHub, Play Store, version dynamique, garantie vie privée) | Actif |

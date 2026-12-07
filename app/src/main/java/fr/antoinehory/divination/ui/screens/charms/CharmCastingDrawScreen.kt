@@ -72,6 +72,7 @@ import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
 import fr.antoinehory.divination.ui.divination.SpreadMiniDiagram
+import fr.antoinehory.divination.ui.divination.rememberOracleBackAction
 import fr.antoinehory.divination.ui.divination.charms.CharmCastingBoardSection
 import fr.antoinehory.divination.ui.divination.charms.CharmCastingDrawTray
 import fr.antoinehory.divination.ui.divination.charms.CharmCastingSynthesisAndDetailSection
@@ -183,10 +184,17 @@ fun CharmCastingDrawScreen(
         }
     }
 
+    val handleBack = rememberOracleBackAction(
+        isRootPhase = uiState.phase is CharmCastingDrawPhase.ChoosingSpread,
+        initialReadingId = initialReadingId,
+        onResetToRootPhase = charmViewModel::resetToSpreadSelection,
+        onNavigateBack = onNavigateBack
+    )
+
     AppScaffold(
         title = stringResource(id = R.string.charm_casting_screen_title),
         canNavigateBack = true,
-        onNavigateBack = onNavigateBack,
+        onNavigateBack = handleBack,
         actions = {
             if (uiState.phase !is CharmCastingDrawPhase.ChoosingSpread) {
                 IconButton(onClick = charmViewModel::resetToSpreadSelection) {

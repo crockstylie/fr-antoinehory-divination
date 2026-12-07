@@ -75,6 +75,7 @@ import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
 import fr.antoinehory.divination.ui.divination.SpreadMiniDiagram
+import fr.antoinehory.divination.ui.divination.rememberOracleBackAction
 import fr.antoinehory.divination.ui.divination.codex.OracleLoreSheet
 import fr.antoinehory.divination.ui.divination.codex.OracleSymbolDetailDialog
 import fr.antoinehory.divination.ui.divination.codex.resolveCodexEntry
@@ -199,13 +200,20 @@ fun ConchyomancyDrawScreen(
         }
     }
 
-    AppScaffold(
-        title = stringResource(id = R.string.conchy_screen_title),
-        canNavigateBack = true,
+    val handleBack = rememberOracleBackAction(
+        isRootPhase = uiState.phase is ConchyomancyDrawPhase.ChoosingSpread,
+        initialReadingId = initialReadingId,
+        onResetToRootPhase = conchyViewModel::resetToSpreadSelection,
         onNavigateBack = {
             conchyViewModel.commitPendingObiIfNeeded()
             onNavigateBack()
-        },
+        }
+    )
+
+    AppScaffold(
+        title = stringResource(id = R.string.conchy_screen_title),
+        canNavigateBack = true,
+        onNavigateBack = handleBack,
         actions = {
             if (uiState.phase !is ConchyomancyDrawPhase.ChoosingSpread) {
                 IconButton(onClick = conchyViewModel::resetToSpreadSelection) {

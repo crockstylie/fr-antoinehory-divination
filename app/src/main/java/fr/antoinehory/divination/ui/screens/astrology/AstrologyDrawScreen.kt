@@ -55,6 +55,7 @@ import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.OracleIntentionGuidanceCard
 import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
+import fr.antoinehory.divination.ui.divination.rememberOracleBackAction
 import fr.antoinehory.divination.ui.divination.astrology.AstroDiceTapArena
 import fr.antoinehory.divination.ui.divination.astrology.AstroOptionsCard
 import fr.antoinehory.divination.ui.divination.astrology.AstroProfilePickerCard
@@ -184,10 +185,17 @@ fun AstrologyDrawScreen(
         }
     }
 
+    val handleBack = rememberOracleBackAction(
+        isRootPhase = uiState.phase is AstrologyDrawPhase.ChoosingMode,
+        initialReadingId = initialReadingId,
+        onResetToRootPhase = astrologyViewModel::resetToModeSelection,
+        onNavigateBack = onNavigateBack
+    )
+
     AppScaffold(
         title = stringResource(id = R.string.astro_screen_title),
         canNavigateBack = true,
-        onNavigateBack = onNavigateBack,
+        onNavigateBack = handleBack,
         actions = {
             IconButton(onClick = { showProfileSheet = true }) {
                 Icon(

@@ -74,6 +74,7 @@ import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
+import fr.antoinehory.divination.ui.divination.rememberOracleBackAction
 import fr.antoinehory.divination.ui.divination.codex.OracleLoreSheet
 import fr.antoinehory.divination.ui.divination.codex.OracleSymbolDetailDialog
 import fr.antoinehory.divination.ui.divination.codex.resolveCodexEntry
@@ -185,10 +186,17 @@ fun YiJingDrawScreen(
         }
     }
 
+    val handleBack = rememberOracleBackAction(
+        isRootPhase = uiState.phase is YiJingDrawPhase.ChoosingMethod,
+        initialReadingId = initialReadingId,
+        onResetToRootPhase = yiJingDrawViewModel::resetToMethodSelection,
+        onNavigateBack = onNavigateBack
+    )
+
     AppScaffold(
         title = stringResource(id = R.string.yijing_screen_title),
         canNavigateBack = true,
-        onNavigateBack = onNavigateBack,
+        onNavigateBack = handleBack,
         actions = {
             if (uiState.phase !is YiJingDrawPhase.ChoosingMethod) {
                 IconButton(onClick = yiJingDrawViewModel::resetToMethodSelection) {

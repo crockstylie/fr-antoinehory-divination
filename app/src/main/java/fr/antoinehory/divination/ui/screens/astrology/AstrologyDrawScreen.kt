@@ -46,11 +46,14 @@ import androidx.lifecycle.repeatOnLifecycle
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
+import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.domain.divination.astrology.AstrologyCodexProvider
 import fr.antoinehory.divination.domain.divination.astrology.AstrologyMode
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
 import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.OracleIntentionGuidanceCard
@@ -122,9 +125,19 @@ fun AstrologyDrawScreen(
         }
     }
 
+    val feedback = LocalOrakniumFeedback.current
+    var previousPhase by remember { mutableStateOf<AstrologyDrawPhase>(AstrologyDrawPhase.ChoosingMode) }
+    LaunchedEffect(uiState.phase) {
+        if (previousPhase is AstrologyDrawPhase.RollingAstroDice && uiState.phase is AstrologyDrawPhase.ChartComplete) {
+            feedback.perform(haptic = OrakniumHapticCue.REVEAL, sound = ChillSoundCue.ORACLE_REVEAL)
+        }
+        previousPhase = uiState.phase
+    }
+
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentPhase by rememberUpdatedState(uiState.phase)
     val currentCanDetectShake by rememberUpdatedState(canDetectShake)
+    val currentFeedback by rememberUpdatedState(feedback)
     LaunchedEffect(interactionViewModel, astrologyViewModel, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             interactionViewModel.interactionTriggered.collect { event ->
@@ -133,6 +146,10 @@ fun AstrologyDrawScreen(
                     trigger.triggeredByShake &&
                     currentPhase is AstrologyDrawPhase.RollingAstroDice
                 ) {
+                    currentFeedback.perform(
+                        haptic = OrakniumHapticCue.SHAKE_TRIGGER,
+                        sound = ChillSoundCue.DICE_IMPACT
+                    )
                     astrologyViewModel.rollAstroDice(trigger)
                 }
             }
@@ -368,7 +385,13 @@ fun AstrologyDrawScreen(
                             AstroDiceTapArena(
                                 isAnimatingReveal = uiState.isAnimatingReveal,
                                 isShakeModeActive = isShakeModeActive,
-                                onRollDice = astrologyViewModel::rollAstroDice
+                                onRollDice = { trigger ->
+                                    feedback.perform(
+                                        haptic = OrakniumHapticCue.SELECT,
+                                        sound = ChillSoundCue.DICE_IMPACT
+                                    )
+                                    astrologyViewModel.rollAstroDice(trigger)
+                                }
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             OutlinedButton(

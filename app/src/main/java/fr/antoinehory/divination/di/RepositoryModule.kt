@@ -16,7 +16,9 @@ import fr.antoinehory.divination.data.repository.UserPreferencesRepository
 import fr.antoinehory.divination.data.repository.UserPreferencesRepositoryImpl
 import fr.antoinehory.divination.data.repository.UserProfileRepository
 import fr.antoinehory.divination.data.repository.UserProfileRepositoryImpl
+import fr.antoinehory.divination.data.audio.AndroidChillAudioEngine
 import fr.antoinehory.divination.data.sensors.SensorEntropyCollector
+import fr.antoinehory.divination.domain.audio.ChillAudioPlayer
 import fr.antoinehory.divination.domain.entropy.EntropyCollector
 import fr.antoinehory.divination.ui.common.AndroidStringProvider
 import fr.antoinehory.divination.ui.common.StringProvider
@@ -73,4 +75,10 @@ abstract class RepositoryModule {
     abstract fun bindEntropyCollector(
         sensorEntropyCollector: SensorEntropyCollector
     ): EntropyCollector
+
+    @Binds
+    @Singleton
+    abstract fun bindChillAudioPlayer(
+        androidChillAudioEngine: AndroidChillAudioEngine
+    ): ChillAudioPlayer
 }

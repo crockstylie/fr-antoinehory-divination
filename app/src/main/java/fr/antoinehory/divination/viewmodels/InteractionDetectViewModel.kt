@@ -193,6 +193,18 @@ class InteractionDetectViewModel @Inject constructor(
         }
     }
 
+    fun setHapticEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.updateHapticEnabled(enabled)
+        }
+    }
+
+    fun setSoundEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.updateSoundEnabled(enabled)
+        }
+    }
+
     fun userTappedScreen(
         touchX: Float = 0f,
         touchY: Float = 0f,

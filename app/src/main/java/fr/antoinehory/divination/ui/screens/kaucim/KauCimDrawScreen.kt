@@ -65,6 +65,7 @@ import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
+import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.domain.divination.kaucim.KauCimCodexProvider
 import fr.antoinehory.divination.domain.divination.kaucim.KauCimLots
 import fr.antoinehory.divination.domain.divination.kaucim.KauCimSpreadType
@@ -73,6 +74,8 @@ import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
 import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
@@ -148,17 +151,41 @@ fun KauCimDrawScreen(
         }
     }
 
+    val feedback = LocalOrakniumFeedback.current
+    var previousPhase by remember { mutableStateOf<KauCimDrawPhase>(KauCimDrawPhase.ChoosingSpread) }
+    LaunchedEffect(uiState.phase) {
+        if ((previousPhase is KauCimDrawPhase.ShakingTube || previousPhase is KauCimDrawPhase.JiaobeiConfirmation) &&
+            uiState.phase is KauCimDrawPhase.ReadingComplete
+        ) {
+            feedback.perform(haptic = OrakniumHapticCue.REVEAL, sound = ChillSoundCue.ORACLE_REVEAL)
+        }
+        previousPhase = uiState.phase
+    }
+
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentPhase by rememberUpdatedState(uiState.phase)
     val currentCanDetectShake by rememberUpdatedState(canDetectShake)
+    val currentFeedback by rememberUpdatedState(feedback)
     LaunchedEffect(interactionViewModel, kauCimViewModel, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             interactionViewModel.interactionTriggered.collect { event ->
                 val trigger = event.toEntropyTrigger()
                 if (currentCanDetectShake && trigger.triggeredByShake) {
                     when (currentPhase) {
-                        is KauCimDrawPhase.ShakingTube -> kauCimViewModel.shakeQiantong(trigger)
-                        is KauCimDrawPhase.JiaobeiConfirmation -> kauCimViewModel.throwJiaobei(trigger)
+                        is KauCimDrawPhase.ShakingTube -> {
+                            currentFeedback.perform(
+                                haptic = OrakniumHapticCue.SHAKE_TRIGGER,
+                                sound = ChillSoundCue.WOOD_CLACK
+                            )
+                            kauCimViewModel.shakeQiantong(trigger)
+                        }
+                        is KauCimDrawPhase.JiaobeiConfirmation -> {
+                            currentFeedback.perform(
+                                haptic = OrakniumHapticCue.SHAKE_TRIGGER,
+                                sound = ChillSoundCue.WOOD_CLACK
+                            )
+                            kauCimViewModel.throwJiaobei(trigger)
+                        }
                         else -> Unit
                     }
                 }
@@ -390,7 +417,13 @@ fun KauCimDrawScreen(
                                 lastRejectedLot = uiState.lastRejectedLot,
                                 isAnimatingReveal = uiState.isAnimatingReveal,
                                 isShakeModeActive = isShakeModeActive,
-                                onShakeTube = kauCimViewModel::shakeQiantong
+                                onShakeTube = { trigger ->
+                                    feedback.perform(
+                                        haptic = OrakniumHapticCue.SELECT,
+                                        sound = ChillSoundCue.WOOD_CLACK
+                                    )
+                                    kauCimViewModel.shakeQiantong(trigger)
+                                }
                             )
 
                             Spacer(modifier = Modifier.height(16.dp))
@@ -432,7 +465,13 @@ fun KauCimDrawScreen(
                                     requireThreeShengJiao = uiState.requireThreeShengJiao,
                                     isAnimatingReveal = uiState.isAnimatingReveal,
                                     isShakeModeActive = isShakeModeActive,
-                                    onThrowJiaobei = kauCimViewModel::throwJiaobei,
+                                    onThrowJiaobei = { trigger ->
+                                        feedback.perform(
+                                            haptic = OrakniumHapticCue.SELECT,
+                                            sound = ChillSoundCue.WOOD_CLACK
+                                        )
+                                        kauCimViewModel.throwJiaobei(trigger)
+                                    },
                                     onValidateDirectly = kauCimViewModel::validateDirectly,
                                     onReturnToTube = kauCimViewModel::returnToTube
                                 )

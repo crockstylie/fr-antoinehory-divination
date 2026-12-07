@@ -56,6 +56,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
+import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyBadgeChip
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
@@ -63,6 +64,8 @@ import fr.antoinehory.divination.ui.common.GameHistoryDisplay
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.MysticStatusPill
 import fr.antoinehory.divination.ui.common.captureArenaTapEntropy
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumGold
@@ -97,13 +100,20 @@ fun CoinFlipScreen(
         }
     }
 
+    val feedback = LocalOrakniumFeedback.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentIsFlipping by rememberUpdatedState(uiState.isFlipping)
+    val currentFeedback by rememberUpdatedState(feedback)
     LaunchedEffect(interactionViewModel, coinFlipViewModel, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             interactionViewModel.interactionTriggered.collect { event ->
                 if (!currentIsFlipping) {
-                    coinFlipViewModel.performCoinFlip(event.toEntropyTrigger())
+                    val trigger = event.toEntropyTrigger()
+                    currentFeedback.perform(
+                        haptic = if (trigger.triggeredByShake) OrakniumHapticCue.SHAKE_TRIGGER else OrakniumHapticCue.SELECT,
+                        sound = ChillSoundCue.CARD_DRAW
+                    )
+                    coinFlipViewModel.performCoinFlip(trigger)
                 }
             }
         }
@@ -119,6 +129,7 @@ fun CoinFlipScreen(
             flipArcProgress.snapTo(0f)
             flipArcProgress.animateTo(1f, tween(durationMillis = 860, easing = LinearEasing))
         } else if (uiState.flipTrigger > 0) {
+            feedback.perform(haptic = OrakniumHapticCue.REVEAL, sound = ChillSoundCue.STONE_CAST)
             flipRotation.snapTo(0f)
             flipArcProgress.snapTo(0f)
             landingScale.snapTo(1.1f)

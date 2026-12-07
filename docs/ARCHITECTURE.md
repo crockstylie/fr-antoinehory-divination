@@ -29,7 +29,7 @@
 - **Gestion & Édition des Sets de Dés (`DiceSetManagementScreen`, `CreateEditDiceSetScreen`)** : Activation directe en 1 tap, badge *Actif*, favori rapide, menu `⋮` (*Éditer / Dupliquer / Supprimer*), et éditeur visuel direct des 8 polyèdres (`D2` à `D20`) avec presets rapides, badge résumé dynamique (*N dés • Somme min–max*) et saisie directe.
 - **Statistiques & Historique (`GameStatsScreen`, `FullGameHistoryList`, `Charts.kt`, `MysticAdvancedCharts.kt`)** : Vue globale (avec `NavigationBar` Hub, barre de répartition défilable horizontalement, radar horaire par moment de la journée) ou filtrée par jeu (légendes de camembert repliables par défaut, compteurs, pourcentages, analytics isolés par Set et par type de dé, indice d'équilibre Shannon RPS, et historique complet paginé SQLite `LIMIT / OFFSET` sans plafond de rétention). Calculs `ComputeGameStatsUseCase` et `ComputeAdvancedStatsUseCase` exécutés hors Main Thread (`dispatchers.default`).
 - **Journal Unifié & Grimoire Personnel (`OracleJournalScreen`, `GrimoireComponents`)** : Explorateur unifié et paginé (`LIMIT / OFFSET`) de tous les tirages sauvegardés sur les 10 arts divinatoires, filtrable par système, statut favori et recherche plein texte, avec suppression confirmée et relecture interactive complète (`?readingId=`). Chaque tirage accepte une question préalable facultative ainsi qu'une édition post-tirage de la question, des notes de ressenti et du statut favori (`GrimoireEntryViewModel`, Room `v6`).
-- **Paramètres & Informations (`SettingsScreen`, `InfoScreen`)** : Paramètres structurés en 4 sections (*1. Gestes & Retours*, *2. Profils Personnels* avec gestionnaire local de profils de naissance `AstroProfileSheet` + gazetteer hors-ligne, *3. Sauvegarde & Restauration Locale JSON* via SAF sans permission stockage en mode *Fusionner* ou *Remplacer*, *4. Données & Historique*). Fiche développeur complète (version dynamique, GitHub, Play Store, notation, garantie vie privée hors-ligne).
+- **Paramètres & Informations (`SettingsScreen`, `InfoScreen`)** : Paramètres structurés en 4 sections (*1. Gestes & Retours* avec mode `Tap`/`Shake` + interrupteurs & aperçus **Vibrations haptiques** et **Sons chill**, *2. Profils Personnels* avec gestionnaire local de profils de naissance `AstroProfileSheet` + gazetteer hors-ligne, *3. Sauvegarde & Restauration Locale JSON* via SAF sans permission stockage en mode *Fusionner* ou *Remplacer*, *4. Données & Historique*). Fiche développeur complète (version dynamique, GitHub, Play Store, notation, garantie vie privée hors-ligne).
 
 ---
 
@@ -58,8 +58,11 @@ fr.antoinehory.divination/
 ├── di/
 │   ├── AppDispatchers.kt                    # Dispatchers injectables (io, default, main)
 │   ├── DatabaseModule.kt                    # Fournit AppDatabase, LaunchLogDao, DiceSetDao, DivinationReadingDao, UserProfileDao
-│   └── RepositoryModule.kt                  # Lie LaunchLogRepository, DivinationReadingRepository, UserProfileRepository, OfflineCityRepository, BackupRepository, UserPreferencesRepository, StringProvider, EntropyCollector
+│   └── RepositoryModule.kt                  # Lie LaunchLogRepository, DivinationReadingRepository, UserProfileRepository, OfflineCityRepository, BackupRepository, UserPreferencesRepository, StringProvider, EntropyCollector & ChillAudioPlayer
 ├── domain/
+│   ├── audio/                               # KOTLIN PUR (zéro import android.*) — Synthèse PCM procédurale chill
+│   │   ├── ChillAudioPlayer.kt              # Contrat lecture audio procédurale (prewarm, play, stopAll)
+│   │   └── ChillPcmSynthesizer.kt           # Synthèse PCM 16-bit 24 kHz ADSR sans clic (6 cues : bol, parchemin, dés, pierre, bois, sélection)
 │   ├── divination/                          # KOTLIN PUR (zéro import android.*) — Socle Modulaire Oracle Engine
 │   │   ├── codex/                           # OracleCodexModels, GetOracleCodexCatalogUseCase (catalogue universel + Lore)
 │   │   ├── model/                           # DivinationSystem, OracleSymbol, SpreadModels, DrawnSymbol, ReadingSynthesis
@@ -90,6 +93,8 @@ fr.antoinehory.divination/
 │       ├── RollDiceSetUseCase.kt            # Lancer + relance avec dés verrouillés
 │       └── ComputeGameStatsUseCase.kt       # Agrégation stats globales, par jeu, sets de dés, runes, tarot, yi jing, lithomancie, charm casting, conchyomancie, astragalomancie, kau cim, astrologie & numérologie
 ├── data/
+│   ├── audio/
+│   │   └── AndroidChillAudioEngine.kt       # Lecteur AudioTrack MODE_STATIC (USAGE_GAME, mode silencieux, DefaultLifecycleObserver)
 │   ├── backup/
 │   │   └── OrakniumBackupCodec.kt           # Codec JSON pur Kotlin (sans réflexion, R8-safe) + modèle d'archive v1
 │   ├── database/
@@ -131,7 +136,7 @@ fr.antoinehory.divination/
 │   └── TapDetector.kt                       # Relai événements tactiles (coordonnées/durée)
 └── ui/
     ├── theme/ (Color, Shapes, Theme, Type)
-    ├── common/ (AppScaffold, BottomAppNavigationBar, DiceSetItemCard, EntropyComponents, FullGameHistoryList, GameHistoryDisplay, MysticComponents, StringProvider, charts/Charts, charts/MysticAdvancedCharts)
+    ├── common/ (AppScaffold, BottomAppNavigationBar, DiceSetItemCard, EntropyComponents, FullGameHistoryList, GameHistoryDisplay, MysticComponents, StringProvider, charts/Charts, charts/MysticAdvancedCharts, feedback/OrakniumFeedback)
     ├── components/ (MysticEightBallCanvas, OrakniumDiceCanvas)
     ├── divination/                          # Briques UI réutilisables Oracle Engine + Codex + Grimoire + ressources des 10 arts
     │   ├── codex/                           # OracleCodexScreen, OracleSymbolDetailDialog, ZoomableOracleAssetDialog, OracleLoreSheet, OracleLoreCard, OracleCodexResources
@@ -165,7 +170,7 @@ fr.antoinehory.divination/
 | `AGENTS.md` | Index documentaire, stack, skills et garde-fous | Actif |
 | `docs/ARCHITECTURE.md` | Architecture Clean MVVM, Use Cases, Room & cartographie | Actif |
 | `docs/CODING_STANDARDS.md` | Conventions Kotlin/Compose, Edge-to-Edge, Room, Hilt, R8 & tests | Actif |
-| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-028) | Actif |
+| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-029) | Actif |
 | `ROADMAP.md` | Roadmap modulaire Divination, UX (`UX-1..UX-5`), Runes, Tarot, Yi Jing, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, Astrologie & Numérologie (`D1..D9` + `R1..R2`) | Actif |
 | `docs/runes/RUNES_FUTHARK_REFERENCE.md` | Source de vérité des 24 runes (Ancien Futhark) | Actif |
 | `docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md` | Source de vérité des tirages (1/3/5/7) et de la synthèse | Actif |
@@ -199,6 +204,9 @@ fr.antoinehory.divination/
 | `app/src/main/java/fr/antoinehory/divination/data/database/AppDatabase.kt` | Base Room v6 + migrations `1->2->3->4->5->6` + schémas `2.json`..`6.json` | Actif |
 | `app/src/main/assets/cities_offline.bin` | Gazetteer hors-ligne compact (~3 300+ villes avec coordonnées & fuseaux `ZoneId`) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/ui/screens/InfoScreen.kt` | Fiche développeur standardisée (GitHub, Play Store, version dynamique, garantie vie privée) | Actif |
-| `app/src/test/java/fr/antoinehory/divination/*` | Suite unitaire JVM (`ConvertersTest`, `LaunchLogRepositoryImplTest`, `OrakniumBackupCodecTest`, `EntropySeedGeneratorTest`, `RuneDomainTest`, `TarotDomainTest`, `YiJingDomainTest`, `LithomancyDomainTest`, `CharmCastingDomainTest`, `ConchyomancyDomainTest`, `AstragalomancyDomainTest`, `KauCimDomainTest`, `AstrologyDomainTest`, `NumerologyDomainTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `GameViewModelsTest`, `RuneDrawViewModelTest`, `TarotDrawViewModelTest`, `YiJingDrawViewModelTest`, `LithomancyDrawViewModelTest`, `CharmCastingDrawViewModelTest`, `ConchyomancyDrawViewModelTest`, `AstragalomancyDrawViewModelTest`, `KauCimDrawViewModelTest`, `AstrologyDrawViewModelTest`, `NumerologyDrawViewModelTest`, `OracleJournalViewModelTest`, `GrimoireEntryViewModelTest`, `ManagementAndStatsViewModelsTest`) | Actif |
+| `app/src/main/java/fr/antoinehory/divination/domain/audio/*` | Synthétiseur PCM pur Kotlin `ChillPcmSynthesizer` & contrat `ChillAudioPlayer` | Actif |
+| `app/src/main/java/fr/antoinehory/divination/data/audio/AndroidChillAudioEngine.kt` | Moteur audio `AudioTrack` lifecycle-aware & respectueux du mode silencieux | Actif |
+| `app/src/main/java/fr/antoinehory/divination/ui/common/feedback/OrakniumFeedback.kt` | Contrôleur unifié `LocalOrakniumFeedback` (`HapticFeedbackConstants` + sons chill) | Actif |
+| `app/src/test/java/fr/antoinehory/divination/*` | Suite unitaire JVM (`ConvertersTest`, `LaunchLogRepositoryImplTest`, `OrakniumBackupCodecTest`, `ChillPcmSynthesizerTest`, `EntropySeedGeneratorTest`, `RuneDomainTest`, `TarotDomainTest`, `YiJingDomainTest`, `LithomancyDomainTest`, `CharmCastingDomainTest`, `ConchyomancyDomainTest`, `AstragalomancyDomainTest`, `KauCimDomainTest`, `AstrologyDomainTest`, `NumerologyDomainTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `GameViewModelsTest`, `RuneDrawViewModelTest`, `TarotDrawViewModelTest`, `YiJingDrawViewModelTest`, `LithomancyDrawViewModelTest`, `CharmCastingDrawViewModelTest`, `ConchyomancyDrawViewModelTest`, `AstragalomancyDrawViewModelTest`, `KauCimDrawViewModelTest`, `AstrologyDrawViewModelTest`, `NumerologyDrawViewModelTest`, `OracleJournalViewModelTest`, `GrimoireEntryViewModelTest`, `ManagementAndStatsViewModelsTest`) | Actif |
 | `app/src/test/java/fr/antoinehory/divination/tools/PlayStoreAssetsGeneratorTest.kt` | Générateur JVM des visuels Store (`512x512` et `1024x500`) | Actif |
 | `app/src/androidTest/java/fr/antoinehory/divination/AppDatabaseInstrumentedTest.kt` | Tests instrumentés DAO Room & migrations `1->2->3->4->5->6` (`user_profiles`, `divination_readings` Grimoire) | Actif |

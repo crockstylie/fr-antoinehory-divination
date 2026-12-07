@@ -48,11 +48,14 @@ import androidx.lifecycle.repeatOnLifecycle
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
+import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.divination.numerology.NumerologyCodexProvider
 import fr.antoinehory.divination.domain.divination.numerology.NumerologyMode
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
 import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.OracleIntentionGuidanceCard
@@ -126,9 +129,19 @@ fun NumerologyDrawScreen(
         }
     }
 
+    val feedback = LocalOrakniumFeedback.current
+    var previousPhase by remember { mutableStateOf<NumerologyDrawPhase>(NumerologyDrawPhase.ChoosingMode) }
+    LaunchedEffect(uiState.phase) {
+        if (previousPhase is NumerologyDrawPhase.DrawingGuideNumber && uiState.phase is NumerologyDrawPhase.ResultComplete) {
+            feedback.perform(haptic = OrakniumHapticCue.REVEAL, sound = ChillSoundCue.ORACLE_REVEAL)
+        }
+        previousPhase = uiState.phase
+    }
+
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentPhase by rememberUpdatedState(uiState.phase)
     val currentCanDetectShake by rememberUpdatedState(canDetectShake)
+    val currentFeedback by rememberUpdatedState(feedback)
     LaunchedEffect(interactionViewModel, numerologyViewModel, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             interactionViewModel.interactionTriggered.collect { event ->
@@ -137,6 +150,10 @@ fun NumerologyDrawScreen(
                     trigger.triggeredByShake &&
                     currentPhase is NumerologyDrawPhase.DrawingGuideNumber
                 ) {
+                    currentFeedback.perform(
+                        haptic = OrakniumHapticCue.SHAKE_TRIGGER,
+                        sound = ChillSoundCue.UI_SELECT
+                    )
                     numerologyViewModel.drawGuideNumber(trigger)
                 }
             }
@@ -395,7 +412,13 @@ fun NumerologyDrawScreen(
                                 wordInput = uiState.wordInput,
                                 isAnimatingReveal = uiState.isAnimatingReveal,
                                 isShakeModeActive = isShakeModeActive,
-                                onDrawGuideNumber = numerologyViewModel::drawGuideNumber
+                                onDrawGuideNumber = { trigger ->
+                                    feedback.perform(
+                                        haptic = OrakniumHapticCue.SELECT,
+                                        sound = ChillSoundCue.UI_SELECT
+                                    )
+                                    numerologyViewModel.drawGuideNumber(trigger)
+                                }
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             OutlinedButton(

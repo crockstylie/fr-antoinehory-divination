@@ -11,12 +11,15 @@ enum class InteractionMode {
 }
 
 /**
- * Represents the user's preferred interaction settings.
+ * Represents the user's preferred interaction and sensory feedback settings.
  *
  * @property activeInteractionMode The currently active [InteractionMode] selected by the user.
- *                                Defaults to [InteractionMode.TAP].
+ * @property hapticEnabled Whether native tactile haptic micro-feedback is enabled.
+ * @property soundEnabled Whether procedural chill audio cues are enabled.
  */
 data class InteractionPreferences(
-    val activeInteractionMode: InteractionMode = InteractionMode.TAP
+    val activeInteractionMode: InteractionMode = InteractionMode.TAP,
+    val hapticEnabled: Boolean = true,
+    val soundEnabled: Boolean = true
 )
 

@@ -19,6 +19,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -28,11 +31,16 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -43,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -55,12 +64,16 @@ import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.backup.BackupRestoreMode
 import fr.antoinehory.divination.data.model.InteractionMode
 import fr.antoinehory.divination.data.model.displayNameResourceId
+import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
 import fr.antoinehory.divination.ui.common.HubDestination
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
 import fr.antoinehory.divination.ui.divination.astrology.AstroProfileSheet
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
+import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumEmerald
 import fr.antoinehory.divination.ui.theme.OrakniumError
@@ -327,6 +340,44 @@ fun SettingsScreen(
                         modifier = Modifier.padding(start = 12.dp, top = 6.dp)
                     )
                 }
+
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = 12.dp),
+                    color = OrakniumGold.copy(alpha = 0.16f)
+                )
+
+                val feedback = LocalOrakniumFeedback.current
+                SettingSensorySwitchItem(
+                    icon = Icons.Outlined.Vibration,
+                    title = stringResource(id = R.string.settings_haptic_title),
+                    subtitle = stringResource(id = R.string.settings_haptic_desc),
+                    checked = interactionPrefs.hapticEnabled,
+                    onCheckedChange = { enabled ->
+                        interactionViewModel.setHapticEnabled(enabled)
+                        if (enabled) {
+                            feedback.previewHaptic(OrakniumHapticCue.REVEAL)
+                        }
+                    },
+                    onPreviewClick = {
+                        feedback.previewHaptic(OrakniumHapticCue.REVEAL)
+                    }
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                SettingSensorySwitchItem(
+                    icon = Icons.AutoMirrored.Outlined.VolumeUp,
+                    title = stringResource(id = R.string.settings_sound_title),
+                    subtitle = stringResource(id = R.string.settings_sound_desc),
+                    checked = interactionPrefs.soundEnabled,
+                    onCheckedChange = { enabled ->
+                        interactionViewModel.setSoundEnabled(enabled)
+                        if (enabled) {
+                            feedback.previewSound(ChillSoundCue.ORACLE_REVEAL)
+                        }
+                    },
+                    onPreviewClick = {
+                        feedback.previewSound(ChillSoundCue.ORACLE_REVEAL)
+                    }
+                )
             }
 
             // 2. Personal Profiles (Astrology & Numerology)
@@ -643,6 +694,65 @@ fun SettingRadioItem(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun SettingSensorySwitchItem(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    onPreviewClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(
+                role = Role.Switch,
+                onClick = { onCheckedChange(!checked) }
+            )
+            .padding(vertical = 8.dp, horizontal = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        IconButton(
+            onClick = onPreviewClick,
+            modifier = Modifier.size(36.dp)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = stringResource(id = R.string.settings_sensory_preview_desc),
+                tint = if (checked) OrakniumGold else OrakniumTextSecondary
+            )
+        }
+        Spacer(Modifier.width(10.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = OrakniumTextPrimary
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = OrakniumTextSecondary
+            )
+        }
+        Spacer(Modifier.width(8.dp))
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = OrakniumBackground,
+                checkedTrackColor = OrakniumGold,
+                uncheckedThumbColor = OrakniumTextSecondary,
+                uncheckedTrackColor = OrakniumSurfaceElevated,
+                uncheckedBorderColor = OrakniumTextSecondary.copy(alpha = 0.45f)
+            )
+        )
     }
 }
 

@@ -61,6 +61,7 @@ import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
+import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.divination.yijing.YiJingCastSpeed
 import fr.antoinehory.divination.domain.divination.yijing.YiJingCodexProvider
@@ -71,6 +72,8 @@ import fr.antoinehory.divination.domain.divination.yijing.YiJingSpreadType
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
 import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
@@ -144,13 +147,27 @@ fun YiJingDrawScreen(
         }
     }
 
+    val feedback = LocalOrakniumFeedback.current
+    var previousPhase by remember { mutableStateOf<YiJingDrawPhase>(YiJingDrawPhase.ChoosingMethod) }
+    LaunchedEffect(uiState.phase) {
+        if (previousPhase is YiJingDrawPhase.CastingLines && uiState.phase is YiJingDrawPhase.ReadingComplete) {
+            feedback.perform(haptic = OrakniumHapticCue.REVEAL, sound = ChillSoundCue.ORACLE_REVEAL)
+        }
+        previousPhase = uiState.phase
+    }
+
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentCanCast by rememberUpdatedState(isManualCasting)
+    val currentFeedback by rememberUpdatedState(feedback)
     LaunchedEffect(interactionViewModel, yiJingDrawViewModel, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             interactionViewModel.interactionTriggered.collect { event ->
                 val trigger = event.toEntropyTrigger()
                 if (currentCanCast && trigger.triggeredByShake) {
+                    currentFeedback.perform(
+                        haptic = OrakniumHapticCue.SHAKE_TRIGGER,
+                        sound = ChillSoundCue.STONE_CAST
+                    )
                     yiJingDrawViewModel.castNextLine(trigger)
                 }
             }
@@ -331,7 +348,13 @@ fun YiJingDrawScreen(
                                 isAutoCasting = uiState.isAutoCasting,
                                 isTransitioning = uiState.isTransitioning,
                                 isShakeModeActive = isShakeModeActive,
-                                onCastNextLine = yiJingDrawViewModel::castNextLine
+                                onCastNextLine = { trigger ->
+                                    feedback.perform(
+                                        haptic = OrakniumHapticCue.SELECT,
+                                        sound = ChillSoundCue.STONE_CAST
+                                    )
+                                    yiJingDrawViewModel.castNextLine(trigger)
+                                }
                             )
 
                             Spacer(modifier = Modifier.height(16.dp))

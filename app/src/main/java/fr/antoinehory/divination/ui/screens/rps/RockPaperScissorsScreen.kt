@@ -60,6 +60,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
+import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyBadgeChip
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
@@ -68,6 +69,8 @@ import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.MysticIconBadge
 import fr.antoinehory.divination.ui.common.MysticStatusPill
 import fr.antoinehory.divination.ui.common.captureArenaTapEntropy
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumGold
@@ -100,13 +103,20 @@ fun RockPaperScissorsScreen(
         }
     }
 
+    val feedback = LocalOrakniumFeedback.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentIsProcessing by rememberUpdatedState(uiState.isProcessing)
+    val currentFeedback by rememberUpdatedState(feedback)
     LaunchedEffect(interactionViewModel, rpsViewModel, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             interactionViewModel.interactionTriggered.collect { event ->
                 if (!currentIsProcessing) {
-                    rpsViewModel.playGame(event.toEntropyTrigger())
+                    val trigger = event.toEntropyTrigger()
+                    currentFeedback.perform(
+                        haptic = if (trigger.triggeredByShake) OrakniumHapticCue.SHAKE_TRIGGER else OrakniumHapticCue.SELECT,
+                        sound = ChillSoundCue.CARD_DRAW
+                    )
+                    rpsViewModel.playGame(trigger)
                 }
             }
         }
@@ -130,6 +140,7 @@ fun RockPaperScissorsScreen(
             spinRotation.snapTo(0f)
             spinRotation.animateTo(360f, tween(durationMillis = 600, easing = LinearEasing))
         } else if (uiState.playTrigger > 0) {
+            feedback.perform(haptic = OrakniumHapticCue.REVEAL, sound = ChillSoundCue.ORACLE_REVEAL)
             spinRotation.snapTo(0f)
             revealScale.snapTo(0.75f)
             revealScale.animateTo(1f, tween(durationMillis = 280, easing = FastOutSlowInEasing))

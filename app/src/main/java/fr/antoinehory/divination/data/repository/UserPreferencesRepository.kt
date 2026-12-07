@@ -12,11 +12,13 @@ data class UserPreferencesSnapshot(
     val activeInteractionMode: InteractionMode = InteractionMode.TAP,
     val activeDiceSetId: Long? = null,
     val lastUsedGameType: GameType? = null,
-    val pinnedGameTypes: Set<GameType> = emptySet()
+    val pinnedGameTypes: Set<GameType> = emptySet(),
+    val hapticEnabled: Boolean = true,
+    val soundEnabled: Boolean = true
 )
 
 /**
- * Abstraction for managing user preferences (interaction mode, active dice set, and hub personalization).
+ * Abstraction for managing user preferences (interaction mode, sensory feedback, active dice set, and hub personalization).
  */
 interface UserPreferencesRepository {
     val interactionPreferencesFlow: Flow<InteractionPreferences>
@@ -25,6 +27,8 @@ interface UserPreferencesRepository {
     val pinnedGameTypesFlow: Flow<Set<GameType>>
 
     suspend fun updateActiveInteractionMode(mode: InteractionMode)
+    suspend fun updateHapticEnabled(enabled: Boolean)
+    suspend fun updateSoundEnabled(enabled: Boolean)
     suspend fun setActiveDiceSetId(diceSetId: Long)
     suspend fun clearActiveDiceSetId()
     suspend fun setLastUsedGameType(gameType: GameType)

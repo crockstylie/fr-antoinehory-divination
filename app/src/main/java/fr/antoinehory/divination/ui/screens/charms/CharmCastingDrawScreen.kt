@@ -61,6 +61,7 @@ import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
+import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.domain.divination.charms.CharmCodexProvider
 import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
 import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
@@ -68,6 +69,8 @@ import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
 import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
@@ -141,13 +144,27 @@ fun CharmCastingDrawScreen(
         }
     }
 
+    val feedback = LocalOrakniumFeedback.current
+    var previousPhase by remember { mutableStateOf<CharmCastingDrawPhase>(CharmCastingDrawPhase.ChoosingSpread) }
+    LaunchedEffect(uiState.phase) {
+        if (previousPhase is CharmCastingDrawPhase.CastingOrDrawing && uiState.phase is CharmCastingDrawPhase.ReadingComplete) {
+            feedback.perform(haptic = OrakniumHapticCue.REVEAL, sound = ChillSoundCue.ORACLE_REVEAL)
+        }
+        previousPhase = uiState.phase
+    }
+
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentCanCast by rememberUpdatedState(canDetectShake)
+    val currentFeedback by rememberUpdatedState(feedback)
     LaunchedEffect(interactionViewModel, charmViewModel, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             interactionViewModel.interactionTriggered.collect { event ->
                 val trigger = event.toEntropyTrigger()
                 if (currentCanCast && trigger.triggeredByShake) {
+                    currentFeedback.perform(
+                        haptic = OrakniumHapticCue.SHAKE_TRIGGER,
+                        sound = ChillSoundCue.STONE_CAST
+                    )
                     charmViewModel.handleInteractionTrigger(trigger)
                 }
             }
@@ -328,8 +345,20 @@ fun CharmCastingDrawScreen(
                                 drawnCharms = uiState.drawnCharms,
                                 isAnimatingReveal = uiState.isAnimatingReveal,
                                 isShakeModeActive = isShakeModeActive,
-                                onCastSpatial = charmViewModel::castSpatial,
-                                onDrawBagCharm = charmViewModel::drawNextFromBag
+                                onCastSpatial = { trigger ->
+                                    feedback.perform(
+                                        haptic = OrakniumHapticCue.SELECT,
+                                        sound = ChillSoundCue.STONE_CAST
+                                    )
+                                    charmViewModel.castSpatial(trigger)
+                                },
+                                onDrawBagCharm = { trigger ->
+                                    feedback.perform(
+                                        haptic = OrakniumHapticCue.SELECT,
+                                        sound = ChillSoundCue.STONE_CAST
+                                    )
+                                    charmViewModel.drawNextFromBag(trigger)
+                                }
                             )
 
                             Spacer(modifier = Modifier.height(16.dp))

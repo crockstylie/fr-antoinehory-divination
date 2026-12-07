@@ -62,6 +62,7 @@ import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
+import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancySpreadType
 import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
@@ -71,6 +72,8 @@ import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
 import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.ReadingGrimoireCard
@@ -157,13 +160,27 @@ fun ConchyomancyDrawScreen(
         }
     }
 
+    val feedback = LocalOrakniumFeedback.current
+    var previousPhase by remember { mutableStateOf<ConchyomancyDrawPhase>(ConchyomancyDrawPhase.ChoosingSpread) }
+    LaunchedEffect(uiState.phase) {
+        if (previousPhase is ConchyomancyDrawPhase.CastingOrDrawing && uiState.phase is ConchyomancyDrawPhase.ReadingComplete) {
+            feedback.perform(haptic = OrakniumHapticCue.REVEAL, sound = ChillSoundCue.ORACLE_REVEAL)
+        }
+        previousPhase = uiState.phase
+    }
+
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentCanCast by rememberUpdatedState(canDetectShake)
+    val currentFeedback by rememberUpdatedState(feedback)
     LaunchedEffect(interactionViewModel, conchyViewModel, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             interactionViewModel.interactionTriggered.collect { event ->
                 val trigger = event.toEntropyTrigger()
                 if (currentCanCast && trigger.triggeredByShake) {
+                    currentFeedback.perform(
+                        haptic = OrakniumHapticCue.SHAKE_TRIGGER,
+                        sound = ChillSoundCue.STONE_CAST
+                    )
                     conchyViewModel.handleInteractionTrigger(trigger)
                 }
             }
@@ -357,8 +374,20 @@ fun ConchyomancyDrawScreen(
                                 drawnShells = uiState.drawnShells,
                                 isAnimatingReveal = uiState.isAnimatingReveal,
                                 isShakeModeActive = isShakeModeActive,
-                                onCastCowries = conchyViewModel::castCowries,
-                                onPickShell = conchyViewModel::pickSpecificShell
+                                onCastCowries = { trigger ->
+                                    feedback.perform(
+                                        haptic = OrakniumHapticCue.SELECT,
+                                        sound = ChillSoundCue.STONE_CAST
+                                    )
+                                    conchyViewModel.castCowries(trigger)
+                                },
+                                onPickShell = { shell, trigger ->
+                                    feedback.perform(
+                                        haptic = OrakniumHapticCue.SELECT,
+                                        sound = ChillSoundCue.CARD_DRAW
+                                    )
+                                    conchyViewModel.pickSpecificShell(shell, trigger)
+                                }
                             )
 
                             Spacer(modifier = Modifier.height(16.dp))

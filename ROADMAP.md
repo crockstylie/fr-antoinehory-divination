@@ -365,14 +365,14 @@ flowchart TB
   - Validation stricte du schéma à l'import, gestion fusion ou remplacement avec confirmation explicite, et tests unitaires de sérialisation/désérialisation R8-safe (sans réflexion).
 
 ### Lot R2 — Moteur Audio Natif *Chill*, Haptique & Passe Qualité Transverse
-- [ ] **R2.1 — Moteur Audio Natif Procédural *Chill* (`AudioTrack` PCM pur Kotlin, zéro asset lourd)** :
+- [x] **R2.1 — Moteur Audio Natif Procédural *Chill* (`AudioTrack` PCM pur Kotlin, zéro asset lourd)** :
   - Créer un synthétiseur audio natif 100 % Kotlin basé sur `android.media.AudioTrack` (synthèse PCM temps réel / pré-calculée en mémoire en coroutines `Dispatchers.Default`, **0 fichier `.mp3`/`.wav`** pour préserver le poids minimal de l'APK et zéro dépendance externe).
   - Concevoir une palette sonore douce, apaisante et *chill* (enveloppes ADSR sans clic, harmoniques chaudes de bol chantant / carillon cristallin / bois taoïste / parchemin / pierre minérale / dés) adaptée aux gestes clés :
     - Ouverture / révélation d'oracle (carillon harmonique pentatonique doux / bol tibétain subtil),
     - Pioche ou retournement de lame / rune / hexagramme,
     - Secousse & impact feutré (dés, osselets, cauris, tube *Qiantong*, pierres/charmes sur tapis).
   - Respecter le focus audio système / mode silencieux (`AudioAttributes.USAGE_GAME` / `CONTENT_TYPE_SONIFICATION`) et libérer proprement les buffers à l'arrêt (`DefaultLifecycleObserver` / `DisposableEffect`).
-- [ ] **R2.2 — Retour Haptique & Préférences Sensorielles (`SettingsScreen` + `DataStore`)** :
+- [x] **R2.2 — Retour Haptique & Préférences Sensorielles (`SettingsScreen` + `DataStore`)** :
   - Ajouter dans `UserPreferencesRepository` et la section *Gestes & Retours* de `SettingsScreen` deux interrupteurs dédiés (**Vibrations haptiques** et **Sons chill** + contrôle/aperçu rapide), persistés dans `user_settings`.
   - Câbler les micro-retours haptiques natifs (`HapticFeedbackConstants`) sur les moments clés (secousse détectée, sélection de symbole, révélation finale) sans gêner l'interaction `Tap` / `Shake`.
 - [ ] **R2.3 — Passe Transverse Qualité : Adaptatif, Accessibilité TalkBack, Compose 60 fps & 5 Locales** :

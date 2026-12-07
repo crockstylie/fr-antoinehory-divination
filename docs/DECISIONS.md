@@ -239,6 +239,18 @@
   4. **Sauvegarde & Restauration Locale JSON via SAF + Codec Pur Kotlin (`R1.4`)** : création d'`OrakniumBackupCodec` (sérialiseur et parseur JSON récursif-descendant pur Kotlin, zéro réflexion, R8-safe, schéma `schemaVersion = 1`) et `LocalBackupRepositoryImpl` (`AppDatabase.withTransaction`, stratégies `MERGE` dédupliquée et `REPLACE` atomique), exposés dans `SettingsScreen` via Storage Access Framework (`CreateDocument` / `OpenDocument`) avec zéro permission stockage.
 - **Conséquences** : Application scalable sans blocage UI, 100 % des lectures consultables/annotables/rejouables hors-ligne, archive JSON portable validée par `OrakniumBackupCodecTest`, `OracleJournalViewModelTest`, `GrimoireEntryViewModelTest`, `RuneDrawViewModelTest`, `ManagementAndStatsViewModelsTest`, 0 erreur `lintDebug` et build R8 Release validé.
 
+---
+
+## ADR-029 : Moteur Audio Natif Procédural *Chill* (`AudioTrack` PCM) & Retour Haptique Natif (`Lots R2.1 & R2.2`)
+- **Date** : 2026-12-07
+- **Contexte** : Enrichir l'immersion tactile et sonore des 14 modules (4 mini-jeux + 10 arts divinatoires) tout en préservant un poids d'APK minimal (0 fichier `.mp3`/`.wav`), zéro permission supplémentaire, zéro blocage du Main Thread et un respect strict du mode silencieux.
+- **Décision** :
+  1. **Synthétiseur PCM pur Kotlin (`domain/audio/ChillPcmSynthesizer.kt`) (`R2.1`)** : génération procédurale en 16-bit mono `24 000 Hz` avec enveloppes ADSR douces sans clic (bornes nulles), harmoniques chaudes (bol chantant / carillon, parchemin, impact de dés, pierre sur tapis, bois taoïste *Qiantong* / *Jiaobei*, sélection cristalline), bruit rose/filtré déterministe et saturation douce `tanh`, testable sur JVM (`ChillPcmSynthesizerTest`).
+  2. **Lecteur `AudioTrack` lifecycle-aware (`data/audio/AndroidChillAudioEngine.kt`) (`R2.1`)** : pré-calcul asynchrone sur `AppDispatchers.default`, lecture `MODE_STATIC` avec `AudioAttributes.USAGE_GAME` / `CONTENT_TYPE_SONIFICATION`, vérification de `AudioManager.ringerMode == RINGER_MODE_NORMAL`, limitation à 3 pistes actives et libération automatique + via `DefaultLifecycleObserver` (`MainActivity`) et `DisposableEffect` (`ProvideOrakniumFeedback`).
+  3. **Haptique native & préférences DataStore (`R2.2`)** : extension d'`InteractionPreferences` et `UserPreferencesSnapshot` (`hapticEnabled`, `soundEnabled`, rétrocompatible dans `OrakniumBackupCodec`), deux interrupteurs avec aperçu rapide dans `SettingsScreen` (*1. Gestes & Retours*), et contrôleur Compose `LocalOrakniumFeedback` mappant les micro-impulsions sur `HapticFeedbackConstants` (`CLOCK_TICK`, `CONTEXT_CLICK`, `VIRTUAL_KEY`, `CONFIRM`) sur l'ensemble des 14 écrans de jeu et de divination.
+- **Conséquences** : Zéro asset audio binaire dans l'APK, aucune permission `VIBRATE` requise, aucune opération bloquante sur le Main Thread, validation par `ChillPcmSynthesizerTest`, `OrakniumBackupCodecTest`, `lintDebug` et `assembleRelease` R8.
+
+
 
 
 

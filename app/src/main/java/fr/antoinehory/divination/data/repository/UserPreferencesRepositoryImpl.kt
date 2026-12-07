@@ -3,6 +3,7 @@ package fr.antoinehory.divination.data.repository
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -37,6 +38,8 @@ class UserPreferencesRepositoryImpl @Inject constructor(
         val ACTIVE_DICE_SET_ID = longPreferencesKey("active_dice_set_id")
         val LAST_USED_GAME_TYPE = stringPreferencesKey("last_used_game_type")
         val PINNED_GAME_TYPES = stringSetPreferencesKey("pinned_game_types")
+        val HAPTIC_ENABLED = booleanPreferencesKey("haptic_enabled")
+        val SOUND_ENABLED = booleanPreferencesKey("sound_enabled")
     }
 
     override val interactionPreferencesFlow: Flow<InteractionPreferences> = context.userSettingsDataStore.data
@@ -44,12 +47,30 @@ class UserPreferencesRepositoryImpl @Inject constructor(
             val modeString = preferences[PreferencesKeys.ACTIVE_INTERACTION_MODE] ?: InteractionMode.TAP.name
             val mode = runCatching { InteractionMode.valueOf(modeString) }
                 .getOrDefault(InteractionMode.TAP)
-            InteractionPreferences(mode)
+            val hapticEnabled = preferences[PreferencesKeys.HAPTIC_ENABLED] ?: true
+            val soundEnabled = preferences[PreferencesKeys.SOUND_ENABLED] ?: true
+            InteractionPreferences(
+                activeInteractionMode = mode,
+                hapticEnabled = hapticEnabled,
+                soundEnabled = soundEnabled
+            )
         }.distinctUntilChanged()
 
     override suspend fun updateActiveInteractionMode(mode: InteractionMode) {
         context.userSettingsDataStore.edit { preferences ->
             preferences[PreferencesKeys.ACTIVE_INTERACTION_MODE] = mode.name
+        }
+    }
+
+    override suspend fun updateHapticEnabled(enabled: Boolean) {
+        context.userSettingsDataStore.edit { preferences ->
+            preferences[PreferencesKeys.HAPTIC_ENABLED] = enabled
+        }
+    }
+
+    override suspend fun updateSoundEnabled(enabled: Boolean) {
+        context.userSettingsDataStore.edit { preferences ->
+            preferences[PreferencesKeys.SOUND_ENABLED] = enabled
         }
     }
 
@@ -113,11 +134,15 @@ class UserPreferencesRepositoryImpl @Inject constructor(
             .orEmpty()
             .mapNotNull { raw -> runCatching { GameType.valueOf(raw) }.getOrNull() }
             .toSet()
+        val hapticEnabled = preferences[PreferencesKeys.HAPTIC_ENABLED] ?: true
+        val soundEnabled = preferences[PreferencesKeys.SOUND_ENABLED] ?: true
         return UserPreferencesSnapshot(
             activeInteractionMode = mode,
             activeDiceSetId = activeDiceSetId,
             lastUsedGameType = lastUsed,
-            pinnedGameTypes = pinned
+            pinnedGameTypes = pinned,
+            hapticEnabled = hapticEnabled,
+            soundEnabled = soundEnabled
         )
     }
 
@@ -125,6 +150,8 @@ class UserPreferencesRepositoryImpl @Inject constructor(
         context.userSettingsDataStore.edit { preferences ->
             if (replaceAll) {
                 preferences[PreferencesKeys.ACTIVE_INTERACTION_MODE] = snapshot.activeInteractionMode.name
+                preferences[PreferencesKeys.HAPTIC_ENABLED] = snapshot.hapticEnabled
+                preferences[PreferencesKeys.SOUND_ENABLED] = snapshot.soundEnabled
                 if (snapshot.activeDiceSetId != null) {
                     preferences[PreferencesKeys.ACTIVE_DICE_SET_ID] = snapshot.activeDiceSetId
                 } else {
@@ -140,6 +167,12 @@ class UserPreferencesRepositoryImpl @Inject constructor(
             } else {
                 if (PreferencesKeys.ACTIVE_INTERACTION_MODE !in preferences) {
                     preferences[PreferencesKeys.ACTIVE_INTERACTION_MODE] = snapshot.activeInteractionMode.name
+                }
+                if (PreferencesKeys.HAPTIC_ENABLED !in preferences) {
+                    preferences[PreferencesKeys.HAPTIC_ENABLED] = snapshot.hapticEnabled
+                }
+                if (PreferencesKeys.SOUND_ENABLED !in preferences) {
+                    preferences[PreferencesKeys.SOUND_ENABLED] = snapshot.soundEnabled
                 }
                 if (PreferencesKeys.ACTIVE_DICE_SET_ID !in preferences && snapshot.activeDiceSetId != null) {
                     preferences[PreferencesKeys.ACTIVE_DICE_SET_ID] = snapshot.activeDiceSetId

@@ -253,10 +253,15 @@
     <string name="dice_editor_save_button">Save Set</string>
     <string name="dice_editor_tap_count_hint">Tap a number to type directly</string>
 
-    <!-- Settings UX-2.5 -->
+    <!-- Settings UX-2.5 & R2.2 -->
     <string name="settings_section_gestures">1. Gestures &amp; Feedback</string>
     <string name="settings_interaction_tap_desc">Tap anywhere on the arena to draw or roll.</string>
     <string name="settings_interaction_shake_desc">Physically shake your device to trigger.</string>
+    <string name="settings_haptic_title">Haptic Vibrations</string>
+    <string name="settings_haptic_desc">Subtle native tactile pulses on shakes, selections, and reveals.</string>
+    <string name="settings_sound_title">Chill Procedural Sounds</string>
+    <string name="settings_sound_desc">Warm singing bowls, parchment, wood, and stone acoustics.</string>
+    <string name="settings_sensory_preview_desc">Preview sensory feedback</string>
     <string name="settings_section_profiles">2. Personal Profiles</string>
     <string name="settings_section_data">3. Data &amp; History</string>
 </resources>

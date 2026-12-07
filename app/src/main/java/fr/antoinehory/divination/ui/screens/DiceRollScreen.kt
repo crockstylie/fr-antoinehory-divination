@@ -74,6 +74,7 @@ import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.DiceSet
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
+import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyBadgeChip
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
@@ -82,6 +83,8 @@ import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.MysticIconBadge
 import fr.antoinehory.divination.ui.common.MysticStatusPill
 import fr.antoinehory.divination.ui.common.captureArenaTapEntropy
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
 import fr.antoinehory.divination.ui.components.OrakniumDiceCanvas
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
@@ -130,13 +133,28 @@ fun DiceRollScreen(
         }
     }
 
+    val feedback = LocalOrakniumFeedback.current
+    var wasRolling by remember { mutableStateOf(false) }
+    LaunchedEffect(isRolling) {
+        if (wasRolling && !isRolling) {
+            feedback.perform(haptic = OrakniumHapticCue.REVEAL)
+        }
+        wasRolling = isRolling
+    }
+
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentIsRolling by rememberUpdatedState(isRolling)
+    val currentFeedback by rememberUpdatedState(feedback)
     LaunchedEffect(interactionViewModel, diceRollViewModel, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             interactionViewModel.interactionTriggered.collect { event ->
                 if (!currentIsRolling) {
-                    diceRollViewModel.performRoll(event.toEntropyTrigger())
+                    val trigger = event.toEntropyTrigger()
+                    currentFeedback.perform(
+                        haptic = if (trigger.triggeredByShake) OrakniumHapticCue.SHAKE_TRIGGER else OrakniumHapticCue.SELECT,
+                        sound = ChillSoundCue.DICE_IMPACT
+                    )
+                    diceRollViewModel.performRoll(trigger)
                 }
             }
         }
@@ -285,7 +303,13 @@ fun DiceRollScreen(
                             result = result,
                             index = index,
                             rollTrigger = rollTrigger,
-                            onClick = { idx -> diceRollViewModel.toggleLockState(idx) }
+                            onClick = { idx ->
+                                feedback.perform(
+                                    haptic = OrakniumHapticCue.LOCK_TOGGLE,
+                                    sound = ChillSoundCue.UI_SELECT
+                                )
+                                diceRollViewModel.toggleLockState(idx)
+                            }
                         )
                     }
                 }

@@ -45,6 +45,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
+import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyBadgeChip
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
@@ -52,6 +53,8 @@ import fr.antoinehory.divination.ui.common.GameHistoryDisplay
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.MysticStatusPill
 import fr.antoinehory.divination.ui.common.captureArenaTapEntropy
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
 import fr.antoinehory.divination.ui.components.MysticEightBallCanvas
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
@@ -83,13 +86,28 @@ fun MagicBallScreen(
         }
     }
 
+    val feedback = LocalOrakniumFeedback.current
+    var wasPredicting by remember { mutableStateOf(false) }
+    LaunchedEffect(uiState.isPredicting) {
+        if (wasPredicting && !uiState.isPredicting) {
+            feedback.perform(haptic = OrakniumHapticCue.REVEAL, sound = ChillSoundCue.ORACLE_REVEAL)
+        }
+        wasPredicting = uiState.isPredicting
+    }
+
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentIsPredicting by rememberUpdatedState(uiState.isPredicting)
+    val currentFeedback by rememberUpdatedState(feedback)
     LaunchedEffect(interactionViewModel, magicBallViewModel, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             interactionViewModel.interactionTriggered.collect { event ->
                 if (!currentIsPredicting) {
-                    magicBallViewModel.getNewPrediction(event.toEntropyTrigger())
+                    val trigger = event.toEntropyTrigger()
+                    currentFeedback.perform(
+                        haptic = if (trigger.triggeredByShake) OrakniumHapticCue.SHAKE_TRIGGER else OrakniumHapticCue.SELECT,
+                        sound = ChillSoundCue.UI_SELECT
+                    )
+                    magicBallViewModel.getNewPrediction(trigger)
                 }
             }
         }

@@ -55,6 +55,7 @@ import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.InteractionMode
+import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
 import fr.antoinehory.divination.domain.divination.runes.Rune
 import fr.antoinehory.divination.domain.divination.runes.RuneCodexProvider
@@ -62,6 +63,8 @@ import fr.antoinehory.divination.domain.divination.runes.RuneSpreadType
 import fr.antoinehory.divination.ui.common.AppScaffold
 import fr.antoinehory.divination.ui.common.EntropyTraceDialog
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
 import fr.antoinehory.divination.ui.divination.GrimoireEntryViewModel
 import fr.antoinehory.divination.ui.divination.GrimoireQuestionInputCard
 import fr.antoinehory.divination.ui.divination.InteractiveDrawTray
@@ -129,15 +132,29 @@ fun RuneDrawScreen(
         }
     }
 
+    val feedback = LocalOrakniumFeedback.current
+    var previousPhase by remember { mutableStateOf<RuneDrawPhase>(RuneDrawPhase.ChoosingSpread) }
+    LaunchedEffect(uiState.phase) {
+        if (previousPhase is RuneDrawPhase.DrawingOneByOne && uiState.phase is RuneDrawPhase.ReadingComplete) {
+            feedback.perform(haptic = OrakniumHapticCue.REVEAL, sound = ChillSoundCue.ORACLE_REVEAL)
+        }
+        previousPhase = uiState.phase
+    }
+
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentCanDraw by rememberUpdatedState(
         isDrawingPhase && !uiState.isAnimatingReveal
     )
+    val currentFeedback by rememberUpdatedState(feedback)
     LaunchedEffect(interactionViewModel, runeDrawViewModel, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             interactionViewModel.interactionTriggered.collect { event ->
                 val trigger = event.toEntropyTrigger()
                 if (currentCanDraw && trigger.triggeredByShake) {
+                    currentFeedback.perform(
+                        haptic = OrakniumHapticCue.SHAKE_TRIGGER,
+                        sound = ChillSoundCue.CARD_DRAW
+                    )
                     runeDrawViewModel.drawNextAvailableStone(trigger)
                 }
             }
@@ -291,6 +308,10 @@ fun RuneDrawScreen(
                                 isAnimatingReveal = uiState.isAnimatingReveal,
                                 isShakeModeActive = isShakeModeActive,
                                 onDrawStone = { stoneIndex, trigger ->
+                                    feedback.perform(
+                                        haptic = OrakniumHapticCue.SELECT,
+                                        sound = ChillSoundCue.CARD_DRAW
+                                    )
                                     runeDrawViewModel.drawStone(stoneIndex, trigger)
                                 }
                             )

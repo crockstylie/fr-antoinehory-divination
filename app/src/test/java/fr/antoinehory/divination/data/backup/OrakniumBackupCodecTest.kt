@@ -44,7 +44,9 @@ class OrakniumBackupCodecTest {
                 activeInteractionMode = InteractionMode.SHAKE,
                 activeDiceSetId = 42L,
                 lastUsedGameType = GameType.TAROT,
-                pinnedGameTypes = setOf(GameType.RUNES, GameType.ASTROLOGY)
+                pinnedGameTypes = setOf(GameType.RUNES, GameType.ASTROLOGY),
+                hapticEnabled = false,
+                soundEnabled = false
             ),
             launchLogs = listOf(
                 LaunchLog(id = 1L, gameType = GameType.COIN_FLIP, result = "HEADS", timestamp = Date(10_000L)),
@@ -178,6 +180,8 @@ class OrakniumBackupCodecTest {
         val bundle = (result as BackupDecodeResult.Success).bundle
         assertNull(bundle.preferences.lastUsedGameType)
         assertEquals(setOf(GameType.RUNES), bundle.preferences.pinnedGameTypes)
+        assertTrue(bundle.preferences.hapticEnabled)
+        assertTrue(bundle.preferences.soundEnabled)
         assertEquals(1, bundle.launchLogs.size)
         assertEquals(GameType.COIN_FLIP, bundle.launchLogs.first().gameType)
     }

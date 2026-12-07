@@ -68,7 +68,9 @@ object OrakniumBackupCodec {
         val pinnedList = bundle.preferences.pinnedGameTypes
             .sortedBy { it.name }
             .joinToString(", ") { quote(it.name) }
-        sb.append("""    "pinnedGameTypes": [$pinnedList]""").append('\n')
+        sb.append("""    "pinnedGameTypes": [$pinnedList],""").append('\n')
+        sb.append("""    "hapticEnabled": ${bundle.preferences.hapticEnabled},""").append('\n')
+        sb.append("""    "soundEnabled": ${bundle.preferences.soundEnabled}""").append('\n')
         sb.append("  },\n")
 
         sb.append("""  "launchLogs": """)
@@ -194,11 +196,16 @@ object OrakniumBackupCodec {
             ?.toSet()
             ?: emptySet()
 
+        val hapticEnabled = obj.booleanOrNull("hapticEnabled") ?: true
+        val soundEnabled = obj.booleanOrNull("soundEnabled") ?: true
+
         return UserPreferencesSnapshot(
             activeInteractionMode = mode,
             activeDiceSetId = activeDiceSetId,
             lastUsedGameType = lastUsedGameType,
-            pinnedGameTypes = pinned
+            pinnedGameTypes = pinned,
+            hapticEnabled = hapticEnabled,
+            soundEnabled = soundEnabled
         )
     }
 

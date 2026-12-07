@@ -105,7 +105,7 @@ fun TarotDrawScreen(
     val isShakeAvailable by interactionViewModel.isShakeAvailable.collectAsStateWithLifecycle()
     var showEntropyDialog by remember { mutableStateOf(false) }
     var showLoreSheet by remember { mutableStateOf(false) }
-    var inspectedCardState by remember { mutableStateOf<Pair<TarotCard, Boolean>?>(null) }
+    var inspectedCardState by remember { mutableStateOf<Triple<TarotCard, Boolean, Boolean>?>(null) }
 
     val isDrawingPhase = uiState.phase is TarotDrawPhase.DrawingOneByOne
     val isShakeModeActive =
@@ -152,12 +152,13 @@ fun TarotDrawScreen(
         )
     }
 
-    inspectedCardState?.let { (card, isReversed) ->
+    inspectedCardState?.let { (card, isReversed, startZoomed) ->
         val entry = remember(card) { resolveCodexEntry(DivinationSystem.TAROT, card.id) }
         if (entry != null) {
             OracleSymbolDetailDialog(
                 entry = entry,
                 initialReversed = isReversed,
+                initialZoomOpen = startZoomed,
                 onDismiss = { inspectedCardState = null }
             )
         }
@@ -332,7 +333,14 @@ fun TarotDrawScreen(
                                     drawnCards = evaluation.reading.drawnSymbols,
                                     selectedSlotIndex = phase.selectedSlotIndex,
                                     onSelectSlot = tarotDrawViewModel::selectSlot,
-                                    isCalculatedCrossSynthesis = evaluation.details.isCalculatedCrossSynthesis
+                                    isCalculatedCrossSynthesis = evaluation.details.isCalculatedCrossSynthesis,
+                                    onZoomSlot = { slotIdx ->
+                                        evaluation.reading.drawnSymbols
+                                            .firstOrNull { it.slot.index == slotIdx }
+                                            ?.let { drawn ->
+                                                inspectedCardState = Triple(drawn.symbol, drawn.isReversed, true)
+                                            }
+                                    }
                                 )
                                 Button(
                                     onClick = tarotDrawViewModel::resetToSpreadSelection,
@@ -364,7 +372,10 @@ fun TarotDrawScreen(
                                     entropySnapshot = uiState.lastEntropySnapshot,
                                     onEntropyBadgeClick = { showEntropyDialog = true },
                                     onInspectCard = { card, isReversed ->
-                                        inspectedCardState = card to isReversed
+                                        inspectedCardState = Triple(card, isReversed, false)
+                                    },
+                                    onZoomCard = { card, isReversed ->
+                                        inspectedCardState = Triple(card, isReversed, true)
                                     }
                                 )
                             }
@@ -389,7 +400,14 @@ fun TarotDrawScreen(
                                 drawnCards = evaluation.reading.drawnSymbols,
                                 selectedSlotIndex = phase.selectedSlotIndex,
                                 onSelectSlot = tarotDrawViewModel::selectSlot,
-                                isCalculatedCrossSynthesis = evaluation.details.isCalculatedCrossSynthesis
+                                isCalculatedCrossSynthesis = evaluation.details.isCalculatedCrossSynthesis,
+                                onZoomSlot = { slotIdx ->
+                                    evaluation.reading.drawnSymbols
+                                        .firstOrNull { it.slot.index == slotIdx }
+                                        ?.let { drawn ->
+                                            inspectedCardState = Triple(drawn.symbol, drawn.isReversed, true)
+                                        }
+                                }
                             )
                             TarotSynthesisAndDetailSection(
                                 evaluation = evaluation,
@@ -398,7 +416,10 @@ fun TarotDrawScreen(
                                 entropySnapshot = uiState.lastEntropySnapshot,
                                 onEntropyBadgeClick = { showEntropyDialog = true },
                                 onInspectCard = { card, isReversed ->
-                                    inspectedCardState = card to isReversed
+                                    inspectedCardState = Triple(card, isReversed, false)
+                                },
+                                onZoomCard = { card, isReversed ->
+                                    inspectedCardState = Triple(card, isReversed, true)
                                 }
                             )
                             Button(

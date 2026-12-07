@@ -30,6 +30,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
     private val diceSetNameRegex = Regex("Rolled\\s(.*?)(?:\\.\\sTotal:|\\sTotal:)")
     private val diceTotalRegex = Regex("Total:\\s*(-?\\d+)")
     private val diceSidesRegex = Regex("/(\\d+)")
+    private val diceIndividualRegex = Regex("(\\d+)(?:\\(L\\))?/(\\d+)")
     private val shortDateFormatter = DateTimeFormatter.ofPattern("dd/MM")
 
     operator fun invoke(
@@ -183,6 +184,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
         )
 
         val elementRadar = computeGlobalElementRadar(filteredReadings)
+        val dayPeriodRadar = computeDayPeriodRadar(filteredLogs, zoneId)
 
         return GlobalAdvancedStats(
             totalSessions = filteredLogs.size,
@@ -192,7 +194,38 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             dailyActivityTrend = activityTrend,
             categoryMixBar = categoryMixBar,
             hubPoleRadar = hubPoleRadar,
-            elementRadar = elementRadar
+            elementRadar = elementRadar,
+            dayPeriodRadar = dayPeriodRadar
+        )
+    }
+
+    private fun computeDayPeriodRadar(
+        logs: List<LaunchLog>,
+        zoneId: ZoneId
+    ): RadarChartData? {
+        if (logs.isEmpty()) return null
+        var morning = 0
+        var afternoon = 0
+        var evening = 0
+        var night = 0
+        logs.forEach { log ->
+            val hour = Instant.ofEpochMilli(log.timestamp.time).atZone(zoneId).hour
+            when (hour) {
+                in 6..11 -> morning++
+                in 12..17 -> afternoon++
+                in 18..23 -> evening++
+                else -> night++
+            }
+        }
+        val maxPeriod = maxOf(morning, afternoon, evening, night, 1).toFloat()
+        return RadarChartData(
+            axes = listOf(
+                RadarAxisValue("MORNING", "MORNING", morning.toFloat()),
+                RadarAxisValue("AFTERNOON", "AFTERNOON", afternoon.toFloat()),
+                RadarAxisValue("EVENING", "EVENING", evening.toFloat()),
+                RadarAxisValue("NIGHT", "NIGHT", night.toFloat())
+            ),
+            maxValue = maxPeriod
         )
     }
 
@@ -885,15 +918,36 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
         if (logs.isEmpty()) return null
         val counts = mutableMapOf("ROCK" to 0, "PAPER" to 0, "SCISSORS" to 0)
         val trendPoints = mutableListOf<TrendPoint>()
+        var currentMove: String? = null
+        var currentRun = 0
+        var longestStreak = 0
+        val ln3 = kotlin.math.ln(3.0)
 
         logs.forEachIndexed { idx, log ->
-            counts[log.result] = (counts[log.result] ?: 0) + 1
-            val rockShare = ((counts["ROCK"] ?: 0).toFloat() / (idx + 1).toFloat()) * 100f
+            val move = log.result
+            counts[move] = (counts[move] ?: 0) + 1
+            if (move == currentMove) {
+                currentRun++
+            } else {
+                currentMove = move
+                currentRun = 1
+            }
+            if (currentRun > longestStreak) longestStreak = currentRun
+
+            val totalSoFar = (idx + 1).toDouble()
+            val entropy = counts.values.sumOf { count ->
+                if (count <= 0) 0.0
+                else {
+                    val p = count.toDouble() / totalSoFar
+                    -p * kotlin.math.ln(p)
+                }
+            }
+            val balancePct = ((entropy / ln3) * 100.0).toFloat().coerceIn(0f, 100f)
             trendPoints.add(
                 TrendPoint(
                     key = "rps_${log.id}_$idx",
                     label = "#${idx + 1}",
-                    value = rockShare
+                    value = balancePct
                 )
             )
         }
@@ -912,17 +966,34 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             HorizontalBarItem(move, move, c, (c.toFloat() / total) * 100f)
         }
 
+        val favoriteMove = counts.entries
+            .filter { it.value > 0 }
+            .maxByOrNull { it.value }
+            ?.key
+        val finalBalance = trendPoints.lastOrNull()?.value ?: 0f
+
         return RpsAdvancedStats(
             moveRadar = moveRadar,
             recentTrend = TrendSeriesData(
                 points = trendPoints.takeLast(16),
                 minValue = 0f,
                 maxValue = 100f,
-                referenceLineValue = 33.3f
+                referenceLineValue = 90f
             ),
-            moveDistributionBar = moveDistributionBar
+            moveDistributionBar = moveDistributionBar,
+            longestStreak = longestStreak,
+            favoriteMove = favoriteMove,
+            balanceScorePercent = finalBalance
         )
     }
+
+    private data class SetRollEntry(
+        val logId: Long,
+        val indexInSet: Int,
+        val sum: Int,
+        val theoreticalMean: Float,
+        val luckPercent: Float?
+    )
 
     private fun computeDiceRollStats(
         logs: List<LaunchLog>,
@@ -933,12 +1004,41 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
         val setCounts = mutableMapOf<String, Int>()
         val dieTypeCounts = mutableMapOf<Int, Int>()
         val sumPoints = mutableListOf<TrendPoint>()
+        val luckValues = mutableListOf<Float>()
+        val luckPoints = mutableListOf<TrendPoint>()
+        val setRollsMap = mutableMapOf<String, MutableList<SetRollEntry>>()
+        val dieTypeValuesMap = mutableMapOf<Int, MutableList<Int>>()
+        val dieTypeSessionsMap = mutableMapOf<Int, Int>()
 
         logs.forEachIndexed { idx, log ->
             val setName = diceSetNameRegex.find(log.result)?.groups?.get(1)?.value?.trim()
                 ?.takeIf { it.isNotEmpty() }
                 ?: unknownDiceSetLabel
             setCounts[setName] = (setCounts[setName] ?: 0) + 1
+
+            val parsedDice = diceIndividualRegex.findAll(log.result).mapNotNull { match ->
+                val value = match.groups[1]?.value?.toIntOrNull() ?: return@mapNotNull null
+                val sides = match.groups[2]?.value?.toIntOrNull() ?: return@mapNotNull null
+                if (sides < 2) return@mapNotNull null
+                value.coerceIn(1, sides) to sides
+            }.toList()
+
+            if (parsedDice.isNotEmpty()) {
+                val sidesInThisSession = mutableSetOf<Int>()
+                parsedDice.forEach { (value, sides) ->
+                    dieTypeCounts[sides] = (dieTypeCounts[sides] ?: 0) + 1
+                    dieTypeValuesMap.getOrPut(sides) { mutableListOf() }.add(value)
+                    sidesInThisSession.add(sides)
+                }
+                sidesInThisSession.forEach { sides ->
+                    dieTypeSessionsMap[sides] = (dieTypeSessionsMap[sides] ?: 0) + 1
+                }
+            } else {
+                diceSidesRegex.findAll(log.result).forEach { match ->
+                    val sides = match.groups[1]?.value?.toIntOrNull() ?: return@forEach
+                    dieTypeCounts[sides] = (dieTypeCounts[sides] ?: 0) + 1
+                }
+            }
 
             val totalVal = diceTotalRegex.find(log.result)?.groups?.get(1)?.value?.toIntOrNull()
             if (totalVal != null) {
@@ -950,11 +1050,37 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                         value = totalVal.toFloat()
                     )
                 )
-            }
 
-            diceSidesRegex.findAll(log.result).forEach { match ->
-                val sides = match.groups[1]?.value?.toIntOrNull() ?: return@forEach
-                dieTypeCounts[sides] = (dieTypeCounts[sides] ?: 0) + 1
+                val theoMin = parsedDice.size
+                val theoMax = parsedDice.sumOf { it.second }
+                val theoMean = parsedDice.sumOf { (it.second + 1) / 2.0 }.toFloat()
+                val rollLuck = if (parsedDice.isNotEmpty() && theoMax > theoMin) {
+                    (((totalVal - theoMin).toFloat() / (theoMax - theoMin).toFloat()) * 100f)
+                        .coerceIn(0f, 100f)
+                } else {
+                    null
+                }
+                if (rollLuck != null) {
+                    luckValues.add(rollLuck)
+                    luckPoints.add(
+                        TrendPoint(
+                            key = "dice_luck_${log.id}_$idx",
+                            label = "#${idx + 1}",
+                            value = rollLuck
+                        )
+                    )
+                }
+
+                val setList = setRollsMap.getOrPut(setName) { mutableListOf() }
+                setList.add(
+                    SetRollEntry(
+                        logId = log.id,
+                        indexInSet = setList.size + 1,
+                        sum = totalVal,
+                        theoreticalMean = if (parsedDice.isNotEmpty()) theoMean else totalVal.toFloat(),
+                        luckPercent = rollLuck
+                    )
+                )
             }
         }
 
@@ -963,13 +1089,8 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
         val minSum = sortedSums.first()
         val maxSum = sortedSums.last()
         val meanSum = sortedSums.average().toFloat()
-        val medianSum = if (sortedSums.size % 2 == 1) {
-            sortedSums[sortedSums.size / 2].toFloat()
-        } else {
-            (sortedSums[sortedSums.size / 2 - 1] + sortedSums[sortedSums.size / 2]) / 2f
-        }
+        val medianSum = computeMedian(sortedSums)
 
-        // Build histogram bins (up to 7 clean intervals)
         val bins = buildSumHistogramBins(sortedSums, minSum, maxSum)
         val totalSets = setCounts.values.sum().coerceAtLeast(1)
         val topSetsBar = setCounts.entries
@@ -979,7 +1100,8 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                 HorizontalBarItem(name, name, count, (count.toFloat() / totalSets) * 100f)
             }
 
-        val totalDiceRolled = dieTypeCounts.values.sum().coerceAtLeast(1)
+        val totalDiceRolled = dieTypeCounts.values.sum()
+        val safeTotalDice = totalDiceRolled.coerceAtLeast(1)
         val diceTypesBar = dieTypeCounts.entries
             .sortedByDescending { it.value }
             .map { (sides, count) ->
@@ -987,7 +1109,72 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                     key = "D$sides",
                     label = "D$sides",
                     count = count,
-                    percentage = (count.toFloat() / totalDiceRolled) * 100f
+                    percentage = (count.toFloat() / safeTotalDice) * 100f
+                )
+            }
+
+        val meanLuckPercent = if (luckValues.isNotEmpty()) luckValues.average().toFloat() else 50f
+        val bestLuckPercent = luckValues.maxOrNull() ?: 0f
+
+        val perSetStats = setRollsMap.entries
+            .sortedWith(compareByDescending<Map.Entry<String, MutableList<SetRollEntry>>> { it.value.size }.thenBy { it.key })
+            .map { (setName, entries) ->
+                val setSortedSums = entries.map { it.sum }.sorted()
+                val setMin = setSortedSums.first()
+                val setMax = setSortedSums.last()
+                val setMean = setSortedSums.average().toFloat()
+                val setMedian = computeMedian(setSortedSums)
+                val setTheoMean = entries.map { it.theoreticalMean }.average().toFloat()
+                val setLucks = entries.mapNotNull { it.luckPercent }
+                val setLuckMean = if (setLucks.isNotEmpty()) setLucks.average().toFloat() else 50f
+                val setPoints = entries.takeLast(16).map { entry ->
+                    TrendPoint(
+                        key = "set_${setName}_${entry.logId}_${entry.indexInSet}",
+                        label = "#${entry.indexInSet}",
+                        value = entry.sum.toFloat()
+                    )
+                }
+                DiceSetDetailStats(
+                    setName = setName,
+                    rollCount = entries.size,
+                    minSum = setMin,
+                    maxSum = setMax,
+                    meanSum = setMean,
+                    medianSum = setMedian,
+                    theoreticalMean = setTheoMean,
+                    meanLuckPercent = setLuckMean,
+                    sumHistogram = HistogramData(
+                        bins = buildSumHistogramBins(setSortedSums, setMin, setMax),
+                        mean = setMean,
+                        median = setMedian
+                    ),
+                    sumTrend = TrendSeriesData(
+                        points = setPoints,
+                        minValue = minOf(setMin.toFloat(), setTheoMean),
+                        maxValue = maxOf(setMax.toFloat(), setTheoMean, 1f),
+                        referenceLineValue = setTheoMean
+                    )
+                )
+            }
+
+        val perDieTypeStats = dieTypeValuesMap.entries
+            .sortedBy { it.key }
+            .map { (sides, values) ->
+                val rolledCount = values.size
+                val observedMean = values.average().toFloat()
+                val theoreticalMean = (sides + 1) / 2f
+                val maxCritCount = values.count { it == sides }
+                val minFumbleCount = values.count { it == 1 }
+                val faceBins = buildDieFaceHistogramBins(values, sides)
+                DiceTypeDetailStats(
+                    sides = sides,
+                    sessionsCount = dieTypeSessionsMap[sides] ?: 0,
+                    totalDiceRolled = rolledCount,
+                    observedMean = observedMean,
+                    theoreticalMean = theoreticalMean,
+                    maxCritCount = maxCritCount,
+                    minFumbleCount = minFumbleCount,
+                    faceHistogram = HistogramData(bins = faceBins, mean = observedMean)
                 )
             }
 
@@ -1004,8 +1191,61 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                 referenceLineValue = meanSum
             ),
             topSetsBar = topSetsBar,
-            diceTypesBar = diceTypesBar
+            diceTypesBar = diceTypesBar,
+            totalSessions = sums.size,
+            totalDiceRolled = totalDiceRolled,
+            meanLuckPercent = meanLuckPercent,
+            bestLuckPercent = bestLuckPercent,
+            luckTrend = TrendSeriesData(
+                points = luckPoints.takeLast(16),
+                minValue = 0f,
+                maxValue = 100f,
+                referenceLineValue = 50f
+            ),
+            perSetStats = perSetStats,
+            perDieTypeStats = perDieTypeStats
         )
+    }
+
+    private fun computeMedian(sortedValues: List<Int>): Float {
+        if (sortedValues.isEmpty()) return 0f
+        return if (sortedValues.size % 2 == 1) {
+            sortedValues[sortedValues.size / 2].toFloat()
+        } else {
+            (sortedValues[sortedValues.size / 2 - 1] + sortedValues[sortedValues.size / 2]) / 2f
+        }
+    }
+
+    private fun buildDieFaceHistogramBins(values: List<Int>, sides: Int): List<HistogramBin> {
+        val total = values.size.toFloat()
+        if (sides <= 12) {
+            return (1..sides).map { face ->
+                HistogramBin(
+                    key = "d${sides}_$face",
+                    label = face.toString(),
+                    count = values.count { it == face },
+                    theoreticalCount = total / sides.toFloat()
+                )
+            }
+        }
+        val step = kotlin.math.ceil(sides / 5.0).toInt().coerceAtLeast(1)
+        val bins = mutableListOf<HistogramBin>()
+        var start = 1
+        while (start <= sides) {
+            val end = (start + step - 1).coerceAtMost(sides)
+            val width = (end - start + 1)
+            val label = if (start == end) "$start" else "$start–$end"
+            bins.add(
+                HistogramBin(
+                    key = "d${sides}_${start}_$end",
+                    label = label,
+                    count = values.count { it in start..end },
+                    theoreticalCount = total * (width.toFloat() / sides.toFloat())
+                )
+            )
+            start = end + 1
+        }
+        return bins
     }
 
     private fun buildSumHistogramBins(sortedSums: List<Int>, minSum: Int, maxSum: Int): List<HistogramBin> {

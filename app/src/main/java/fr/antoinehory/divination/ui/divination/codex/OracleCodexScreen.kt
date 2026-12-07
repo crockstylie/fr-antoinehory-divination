@@ -46,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -123,6 +124,8 @@ fun OracleCodexScreen(
     if (selectedEntry != null) {
         OracleSymbolDetailDialog(
             entry = selectedEntry,
+            entries = filteredEntries,
+            onEntryChanged = { viewModel.onOpenEntry(it.id) },
             onDismiss = viewModel::onDismissEntry
         )
     }
@@ -385,8 +388,12 @@ private fun CodexSymbolTile(
             Icon(
                 painter = painterResource(id = entry.drawableRes),
                 contentDescription = name,
-                tint = OrakniumGold,
-                modifier = Modifier.size(40.dp)
+                tint = if (entry.useOriginalColors) Color.Unspecified else OrakniumGold,
+                modifier = if (entry.tarotMajorArcana != null) {
+                    Modifier.size(width = 34.dp, height = 52.dp)
+                } else {
+                    Modifier.size(40.dp)
+                }
             )
         }
 

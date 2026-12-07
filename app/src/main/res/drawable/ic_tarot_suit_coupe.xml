@@ -3,25 +3,36 @@
     android:height="64dp"
     android:viewportWidth="64"
     android:viewportHeight="64">
-    <!-- Chalice bowl -->
+    <!-- Chalice bowl with arcane water fill -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M18,14 L46,14 C46,30 39,37 32,37 C25,37 18,30 18,14 Z"
-        android:strokeColor="#FFFFFFFF"
+        android:fillColor="#33195E"
+        android:pathData="M16,14 L48,14 C48,31 40,39 32,39 C24,39 16,31 16,14 Z"
+        android:strokeColor="#FFC947"
         android:strokeLineJoin="round"
-        android:strokeWidth="3.2" />
-    <!-- Chalice stem & base -->
+        android:strokeWidth="2.8" />
+    <!-- Shimmering water inside bowl -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M32,37 L32,52 M20,52 L44,52 M24,45 L40,45"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeWidth="3.2" />
-    <!-- Inner water arc -->
+        android:fillColor="#5CE1E6"
+        android:fillAlpha="0.85"
+        android:pathData="M19,21 C24,24 40,24 45,21 C43,31 37,36 32,36 C27,36 21,31 19,21 Z" />
+    <!-- Golden rim & knop stem -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M23,21 C26,24 38,24 41,21"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeWidth="2" />
+        android:fillColor="#FFE38A"
+        android:pathData="M14,12 L50,12 L48,16 L16,16 Z" />
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M29,39 L35,39 L34,51 L30,51 Z" />
+    <path
+        android:fillColor="#FFE38A"
+        android:pathData="M27,44 A5,3 0 1,1 37,44 A5,3 0 1,1 27,44 Z" />
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M19,54 L45,54 L41,49 L23,49 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+    <!-- Droplet reflection -->
+    <path
+        android:fillColor="#FFF5DC"
+        android:pathData="M25,27 A2.2,2.2 0 1,1 24.99,27 Z" />
 </vector>

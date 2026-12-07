@@ -102,7 +102,8 @@ data class GlobalAdvancedStats(
     val dailyActivityTrend: TrendSeriesData,
     val categoryMixBar: StackedBarData,
     val hubPoleRadar: RadarChartData,
-    val elementRadar: RadarChartData?
+    val elementRadar: RadarChartData?,
+    val dayPeriodRadar: RadarChartData? = null
 )
 
 data class RunesAdvancedStats(
@@ -129,7 +130,34 @@ data class CoinFlipAdvancedStats(
 data class RpsAdvancedStats(
     val moveRadar: RadarChartData,
     val recentTrend: TrendSeriesData,
-    val moveDistributionBar: List<HorizontalBarItem>
+    val moveDistributionBar: List<HorizontalBarItem>,
+    val longestStreak: Int = 0,
+    val favoriteMove: String? = null,
+    val balanceScorePercent: Float = 0f
+)
+
+data class DiceSetDetailStats(
+    val setName: String,
+    val rollCount: Int,
+    val minSum: Int,
+    val maxSum: Int,
+    val meanSum: Float,
+    val medianSum: Float,
+    val theoreticalMean: Float,
+    val meanLuckPercent: Float,
+    val sumHistogram: HistogramData,
+    val sumTrend: TrendSeriesData
+)
+
+data class DiceTypeDetailStats(
+    val sides: Int,
+    val sessionsCount: Int,
+    val totalDiceRolled: Int,
+    val observedMean: Float,
+    val theoreticalMean: Float,
+    val maxCritCount: Int,
+    val minFumbleCount: Int,
+    val faceHistogram: HistogramData
 )
 
 data class DiceRollAdvancedStats(
@@ -140,7 +168,14 @@ data class DiceRollAdvancedStats(
     val sumHistogram: HistogramData,
     val sumTrend: TrendSeriesData,
     val topSetsBar: List<HorizontalBarItem>,
-    val diceTypesBar: List<HorizontalBarItem>
+    val diceTypesBar: List<HorizontalBarItem>,
+    val totalSessions: Int = 0,
+    val totalDiceRolled: Int = 0,
+    val meanLuckPercent: Float = 50f,
+    val bestLuckPercent: Float = 0f,
+    val luckTrend: TrendSeriesData = TrendSeriesData(emptyList()),
+    val perSetStats: List<DiceSetDetailStats> = emptyList(),
+    val perDieTypeStats: List<DiceTypeDetailStats> = emptyList()
 )
 
 data class TarotAdvancedStats(

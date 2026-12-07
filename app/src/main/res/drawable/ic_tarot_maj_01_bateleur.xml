@@ -5,23 +5,56 @@
     android:viewportHeight="112">
     <!-- Lemniscate brimmed hat -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M18,26 C18,20 28,20 32,26 C36,32 46,32 46,26 C46,20 36,20 32,26 C28,32 18,32 18,26 Z"
-        android:strokeColor="#FFFFFFFF"
+        android:fillColor="#FFC947"
+        android:fillAlpha="0.24"
+        android:pathData="M16,25 C16,18 28,18 32,25 C36,32 48,32 48,25 C48,18 36,18 32,25 C28,32 16,32 16,25 Z"
+        android:strokeColor="#FFC947"
         android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+    <!-- Table surface & legs -->
+    <path
+        android:fillColor="#33195E"
+        android:pathData="M12,67 L52,67 L52,73 L12,73 Z"
+        android:strokeColor="#B388FF"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M17,73 L17,95 M47,73 L47,95 M32,73 L32,90"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
         android:strokeWidth="2.6" />
-    <!-- Magician wand & cup/coin/dagger above table -->
+    <!-- Raised Magician Wand & Baton -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M18,40 L25,58 M46,42 L40,56 M14,66 L50,66 M18,66 L18,92 M46,66 L46,92 M32,66 L32,88"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M16,40 L24,60 M47,42 L41,60"
+        android:strokeColor="#FFE38A"
         android:strokeLineCap="round"
-        android:strokeWidth="2.8" />
-    <!-- Four elements on the table -->
+        android:strokeWidth="2.6" />
+    <path
+        android:fillColor="#FF7A8A"
+        android:pathData="M16,36 A3,3 0 1,1 15.99,36 Z" />
+    <!-- Four Marseille elements on the table -->
+    <!-- Denier -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M21,57 A3.5,3.5 0 1,1 20.99,57 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeWidth="1.2" />
+    <!-- Cup -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M29,55 L35,55 L34,62 L30,62 Z"
+        android:strokeColor="#FFF5DC"
+        android:strokeWidth="1.2" />
+    <!-- Dagger/Sword -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M23,58 A3,3 0 1,1 22.99,58 Z M30,54 L34,54 L33,60 L31,60 Z M40,52 L40,62"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M41,51 L41,63 M38,60 L44,60"
+        android:strokeColor="#FFF5DC"
         android:strokeLineCap="round"
-        android:strokeWidth="2.2" />
+        android:strokeWidth="2" />
+    <!-- Emerald arcane spark above table -->
+    <path
+        android:fillColor="#4CD994"
+        android:pathData="M32,42 L34,46 L38,48 L34,50 L32,54 L30,50 L26,48 L30,46 Z" />
 </vector>

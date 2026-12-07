@@ -3,18 +3,40 @@
     android:height="112dp"
     android:viewportWidth="64"
     android:viewportHeight="112">
+    <!-- Sanctuary arch -->
+    <path
+        android:fillColor="#33195E"
+        android:fillAlpha="0.55"
+        android:pathData="M14,34 C14,18 50,18 50,34 L50,92 L14,92 Z"
+        android:strokeColor="#B388FF"
+        android:strokeWidth="1.6" />
     <!-- Triple Hierophant cross -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M32,16 L32,66 M24,24 L40,24 M21,34 L43,34 M18,44 L46,44"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M32,16 L32,64 M24,25 L40,25 M21,35 L43,35 M18,45 L46,45"
+        android:strokeColor="#FFC947"
         android:strokeLineCap="round"
         android:strokeWidth="2.8" />
-    <!-- Crossed keys of wisdom -->
+    <path
+        android:fillColor="#FFE38A"
+        android:pathData="M32,14 A2.5,2.5 0 1,1 31.99,14 Z" />
+    <!-- Crossed keys of wisdom (Gold & Cyan) -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M20,86 L44,68 M44,86 L20,68 M18,84 A4,4 0 1,1 17.99,84 Z M46,84 A4,4 0 1,1 45.99,84 Z"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M20,86 L44,68"
+        android:strokeColor="#FFC947"
         android:strokeLineCap="round"
         android:strokeWidth="2.4" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M44,86 L20,68"
+        android:strokeColor="#5CE1E6"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M17,84 A4,4 0 1,1 16.99,84 Z" />
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M47,84 A4,4 0 1,1 46.99,84 Z" />
 </vector>

@@ -3,26 +3,42 @@
     android:height="112dp"
     android:viewportWidth="64"
     android:viewportHeight="112">
+    <!-- Star halo above crown -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M21,17 A1.8,1.8 0 1,1 20.99,17 Z M32,12 A2,2 0 1,1 31.99,12 Z M43,17 A1.8,1.8 0 1,1 42.99,17 Z" />
     <!-- Imperial crown -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M18,34 L21,21 L27,28 L32,18 L37,28 L43,21 L46,34 Z"
-        android:strokeColor="#FFFFFFFF"
+        android:fillColor="#FFC947"
+        android:pathData="M18,35 L21,21 L27,28 L32,18 L37,28 L43,21 L46,35 Z"
+        android:strokeColor="#FFE38A"
         android:strokeLineJoin="round"
-        android:strokeWidth="2.6" />
-    <!-- Winged shield -->
+        android:strokeWidth="1.8" />
+    <!-- Wings behind shield -->
+    <path
+        android:fillColor="#FFF5DC"
+        android:fillAlpha="0.22"
+        android:pathData="M10,46 L20,52 L20,66 L10,58 Z M54,46 L44,52 L44,66 L54,58 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <!-- Royal crimson/amethyst shield -->
+    <path
+        android:fillColor="#33195E"
+        android:pathData="M20,45 L44,45 L42,74 L32,88 L22,74 Z"
+        android:strokeColor="#FFC947"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+    <!-- Eagle & Venus sceptre emblem -->
+    <path
+        android:fillColor="#FF7A8A"
+        android:pathData="M32,50 A6,6 0 1,1 31.99,50 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeWidth="1.5" />
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M20,46 L44,46 L42,74 L32,86 L22,74 Z M12,48 L20,54 M52,48 L44,54"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="2.6" />
-    <!-- Sceptre orb -->
-    <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M32,54 A5,5 0 1,1 31.99,54 Z M32,64 L32,76 M28,70 L36,70"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M32,62 L32,78 M27,70 L37,70"
+        android:strokeColor="#5CE1E6"
         android:strokeLineCap="round"
         android:strokeWidth="2.4" />
 </vector>

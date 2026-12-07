@@ -3,19 +3,42 @@
     android:height="112dp"
     android:viewportWidth="64"
     android:viewportHeight="112">
-    <!-- Scythe handle & crescent blade -->
+    <!-- Emerging dawn sun on horizon -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M28,82 A8,8 0 0,1 44,82 Z" />
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M22,90 L44,24 M44,24 C28,18 14,26 12,42 C24,34 34,32 44,24 Z"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M36,68 L36,72 M24,73 L27,75 M48,73 L45,75"
+        android:strokeColor="#FFE38A"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
+    <!-- Scythe crescent blade -->
+    <path
+        android:fillColor="#33195E"
+        android:pathData="M44,24 C28,18 14,26 12,42 C24,34 34,32 44,24 Z"
+        android:strokeColor="#5CE1E6"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:strokeWidth="2.8" />
-    <!-- Horizon & emerging dawn rays -->
+        android:strokeWidth="2.5" />
+    <!-- Scythe handle -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M14,82 L50,82 M28,82 A8,8 0 0,1 44,82 M36,68 L36,72 M24,73 L27,75 M48,73 L45,75"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M22,90 L44,24"
+        android:strokeColor="#FFF5DC"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+    <!-- Dark earth horizon & renewing sprout -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M12,82 L52,82"
+        android:strokeColor="#B388FF"
         android:strokeLineCap="round"
         android:strokeWidth="2.4" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18,92 C18,86 22,84 25,84"
+        android:strokeColor="#4CD994"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
 </vector>

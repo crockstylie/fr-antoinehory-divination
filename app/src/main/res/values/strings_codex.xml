@@ -20,6 +20,13 @@
     <string name="codex_symmetric_section">Balance &amp; Vigilance Note</string>
     <string name="codex_literal_section">Traditional &amp; Literal Sense</string>
     <string name="codex_inspect_symbol_desc">Inspect %1$s in Codex</string>
+    <string name="codex_zoom_open_desc">Inspect %1$s full screen</string>
+    <string name="codex_zoom_hint">Pinch, double-tap, or use buttons to zoom</string>
+    <string name="codex_zoom_in_desc">Zoom in</string>
+    <string name="codex_zoom_out_desc">Zoom out</string>
+    <string name="codex_zoom_reset_desc">Reset zoom</string>
+    <string name="codex_prev_entry_desc">Previous symbol</string>
+    <string name="codex_next_entry_desc">Next symbol</string>
     <string name="codex_close_button">Close</string>
 
     <!-- Draw Intention & Focus Guidance -->

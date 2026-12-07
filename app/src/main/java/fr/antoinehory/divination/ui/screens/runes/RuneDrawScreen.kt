@@ -99,7 +99,7 @@ fun RuneDrawScreen(
     val isShakeAvailable by interactionViewModel.isShakeAvailable.collectAsStateWithLifecycle()
     var showEntropyDialog by remember { mutableStateOf(false) }
     var showLoreSheet by remember { mutableStateOf(false) }
-    var inspectedRuneState by remember { mutableStateOf<Pair<Rune, Boolean>?>(null) }
+    var inspectedRuneState by remember { mutableStateOf<Triple<Rune, Boolean, Boolean>?>(null) }
 
     val isDrawingPhase = uiState.phase is RuneDrawPhase.DrawingOneByOne
     val isShakeModeActive =
@@ -146,12 +146,13 @@ fun RuneDrawScreen(
         )
     }
 
-    inspectedRuneState?.let { (rune, isReversed) ->
+    inspectedRuneState?.let { (rune, isReversed, startZoomed) ->
         val entry = remember(rune) { resolveCodexEntry(DivinationSystem.RUNES, rune.id) }
         if (entry != null) {
             OracleSymbolDetailDialog(
                 entry = entry,
                 initialReversed = isReversed,
+                initialZoomOpen = startZoomed,
                 onDismiss = { inspectedRuneState = null }
             )
         }
@@ -337,7 +338,10 @@ fun RuneDrawScreen(
                                     entropySnapshot = uiState.lastEntropySnapshot,
                                     onEntropyBadgeClick = { showEntropyDialog = true },
                                     onInspectRune = { rune, isReversed ->
-                                        inspectedRuneState = rune to isReversed
+                                        inspectedRuneState = Triple(rune, isReversed, false)
+                                    },
+                                    onZoomRune = { rune, isReversed ->
+                                        inspectedRuneState = Triple(rune, isReversed, true)
                                     }
                                 )
                             }
@@ -370,7 +374,10 @@ fun RuneDrawScreen(
                                 entropySnapshot = uiState.lastEntropySnapshot,
                                 onEntropyBadgeClick = { showEntropyDialog = true },
                                 onInspectRune = { rune, isReversed ->
-                                    inspectedRuneState = rune to isReversed
+                                    inspectedRuneState = Triple(rune, isReversed, false)
+                                },
+                                onZoomRune = { rune, isReversed ->
+                                    inspectedRuneState = Triple(rune, isReversed, true)
                                 }
                             )
                             Button(

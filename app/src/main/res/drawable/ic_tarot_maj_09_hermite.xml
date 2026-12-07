@@ -3,20 +3,62 @@
     android:height="112dp"
     android:viewportWidth="64"
     android:viewportHeight="112">
-    <!-- Sage staff & hooded cloak -->
+    <!-- Radiant aura around the lantern -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M20,24 L20,92 M28,28 C28,20 38,20 38,28 L42,88 L26,88 Z"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="2.6" />
-    <!-- Glowing raised lantern & 6-point star spark -->
+        android:fillColor="#FFC947"
+        android:fillAlpha="0.22"
+        android:pathData="M47,26 A14,14 0 1,1 46.99,26 Z" />
+    <!-- Hooded cloak -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M42,32 L52,32 L54,48 L40,48 Z M47,26 L47,32 M47,36 L47,44 M43,40 L51,40"
-        android:strokeColor="#FFFFFFFF"
+        android:fillColor="#33195E"
+        android:pathData="M27,28 C27,20 39,20 39,28 L43,88 L25,88 Z"
+        android:strokeColor="#B388FF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="2.4" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M30,30 L36,30 L34,42"
+        android:strokeColor="#FFF5DC"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <!-- Pilgrim staff -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M19,24 L19,92"
+        android:strokeColor="#4CD994"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M19,44 L29,44"
+        android:strokeColor="#FFF5DC"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <!-- Glowing raised lantern & 6-point star spark -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M47,26 L47,32 M39,42 L47,40"
+        android:strokeColor="#FFE38A"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <path
+        android:fillColor="#251146"
+        android:pathData="M42,32 L52,32 L54,48 L40,48 Z"
+        android:strokeColor="#FFC947"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.2" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M47,35 L47,45 M43,37.5 L51,42.5 M51,37.5 L43,42.5"
+        android:strokeColor="#FFE38A"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <!-- Snow ground -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M12,92 L50,92"
+        android:strokeColor="#5CE1E6"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
 </vector>

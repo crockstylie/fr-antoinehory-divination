@@ -5,23 +5,34 @@
     android:viewportHeight="112">
     <!-- Sovereign crown -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M19,32 L19,20 L26,26 L32,18 L38,26 L45,20 L45,32 Z"
-        android:strokeColor="#FFFFFFFF"
+        android:fillColor="#FFC947"
+        android:pathData="M19,32 L19,19 L26,25 L32,16 L38,25 L45,19 L45,32 Z"
+        android:strokeColor="#FFE38A"
         android:strokeLineJoin="round"
-        android:strokeWidth="2.6" />
-    <!-- Cubic throne -->
+        android:strokeWidth="1.8" />
+    <!-- Cubic stone throne -->
+    <path
+        android:fillColor="#33195E"
+        android:pathData="M15,49 L49,49 L49,90 L15,90 Z"
+        android:strokeColor="#FFC947"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+    <!-- Inner throne geometry -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M16,50 L48,50 L48,88 L16,88 Z"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineJoin="round"
-        android:strokeWidth="2.6" />
-    <!-- Imperial orb & sceptre cross -->
+        android:pathData="M20,54 L44,54 L44,85 L20,85 Z"
+        android:strokeColor="#B388FF"
+        android:strokeWidth="1.4" />
+    <!-- Imperial sceptre & globus cruciger -->
+    <path
+        android:fillColor="#FF7A8A"
+        android:pathData="M32,60 A7.5,7.5 0 1,1 31.99,60 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeWidth="1.8" />
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M32,62 A7,7 0 1,1 31.99,62 Z M32,54 L32,42 M27,46 L37,46"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M32,60 L32,39 M26,44 L38,44"
+        android:strokeColor="#5CE1E6"
         android:strokeLineCap="round"
-        android:strokeWidth="2.6" />
+        android:strokeWidth="2.5" />
 </vector>

@@ -18,6 +18,7 @@ import fr.antoinehory.divination.domain.divination.runes.RuneElement
 import fr.antoinehory.divination.domain.divination.runes.RunePolarity
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.domain.divination.tarot.TarotCodexProvider
+import fr.antoinehory.divination.domain.divination.tarot.TarotMajorArcana
 import fr.antoinehory.divination.domain.divination.tarot.TarotRank
 import fr.antoinehory.divination.domain.divination.tarot.TarotSuit
 import fr.antoinehory.divination.domain.divination.yijing.YiJingCodexProvider
@@ -77,6 +78,8 @@ data class ResolvedCodexEntry(
     val nameFormatArgs: List<Int> = emptyList(),
     val tarotMinorSuit: TarotSuit? = null,
     val tarotMinorRank: TarotRank? = null,
+    val tarotMajorArcana: TarotMajorArcana? = null,
+    val useOriginalColors: Boolean = false,
     val yijingLines: List<Boolean>? = null,
     @param:StringRes val uprightTitleOverrideRes: Int? = null,
     @param:StringRes val secondaryTitleOverrideRes: Int? = null
@@ -251,7 +254,9 @@ private fun OracleCodexEntry.resolveUiResources(
                 keywordsRes = card.arcana.keywordsRes,
                 uprightRes = card.arcana.uprightRes,
                 reversedRes = card.arcana.reversedRes,
-                canBeReversed = canBeReversed
+                canBeReversed = canBeReversed,
+                tarotMajorArcana = card.arcana,
+                useOriginalColors = true
             )
             is TarotCard.Minor -> ResolvedCodexEntry(
                 id = id,

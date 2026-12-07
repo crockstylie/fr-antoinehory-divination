@@ -57,7 +57,8 @@ fun TarotSynthesisAndDetailSection(
     entropySnapshot: EntropySnapshot?,
     onEntropyBadgeClick: () -> Unit,
     modifier: Modifier = Modifier,
-    onInspectCard: ((TarotCard, Boolean) -> Unit)? = null
+    onInspectCard: ((TarotCard, Boolean) -> Unit)? = null,
+    onZoomCard: ((TarotCard, Boolean) -> Unit)? = null
 ) {
     val reading = evaluation.reading
     val details = evaluation.details
@@ -92,6 +93,9 @@ fun TarotSynthesisAndDetailSection(
                 isCalculated = isCalculatedSlot,
                 onClick = { onSelectSlot(slotIndex) },
                 onInspectClick = onInspectCard?.let { callback ->
+                    { callback(interpretation.drawnSymbol.symbol, interpretation.drawnSymbol.isReversed) }
+                },
+                onZoomClick = onZoomCard?.let { callback ->
                     { callback(interpretation.drawnSymbol.symbol, interpretation.drawnSymbol.isReversed) }
                 }
             )
@@ -352,7 +356,8 @@ private fun TarotSlotInterpretationCard(
     isSelected: Boolean,
     isCalculated: Boolean,
     onClick: () -> Unit,
-    onInspectClick: (() -> Unit)? = null
+    onInspectClick: (() -> Unit)? = null,
+    onZoomClick: (() -> Unit)? = null
 ) {
     val drawn = interpretation.drawnSymbol
     val card = drawn.symbol
@@ -420,7 +425,15 @@ private fun TarotSlotInterpretationCard(
                 isReversed = drawn.isReversed,
                 showTitleFooter = false,
                 compact = true,
-                modifier = Modifier.width(50.dp)
+                modifier = Modifier
+                    .width(50.dp)
+                    .then(
+                        if (onZoomClick != null) {
+                            Modifier.clickable(onClick = onZoomClick)
+                        } else {
+                            Modifier
+                        }
+                    )
             )
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {

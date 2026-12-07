@@ -142,6 +142,8 @@ class ManagementAndStatsViewModelsTest {
         assertEquals(2, globalVm.statsData.value?.totalPlays)
         assertEquals(2, globalVm.globalGameSharesData.value.size)
         assertEquals(2, globalVm.advancedStats.value?.globalStats?.totalSessions)
+        assertEquals(4, globalVm.advancedStats.value?.globalStats?.dayPeriodRadar?.axes?.size)
+        assertEquals("Rock", globalVm.advancedStats.value?.rpsStats?.favoriteMove)
 
         val specificVm = GameStatsViewModel(
             stringProvider = FakeStringProvider(),

@@ -3,20 +3,48 @@
     android:height="112dp"
     android:viewportWidth="64"
     android:viewportHeight="112">
-    <!-- Awakening angel trumpet -->
+    <!-- Celestial clouds -->
+    <path
+        android:fillColor="#33195E"
+        android:pathData="M12,26 C12,18 24,18 28,24 C34,16 48,18 52,28 Z"
+        android:strokeColor="#B388FF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <!-- Awakening angel trumpet & sound waves -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M24,22 L34,42 L46,42 L40,22 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.0" />
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M24,22 L34,42 L46,42 L40,22 Z M16,32 L26,32 M32,46 L32,58 M24,48 L20,56 M40,48 L44,56"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M16,32 L26,32"
+        android:strokeColor="#FFE38A"
         android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="2.5" />
+        android:strokeWidth="2.2" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,46 L32,58 M24,48 L20,56 M40,48 L44,56"
+        android:strokeColor="#5CE1E6"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
     <!-- Rising figure arms raised -->
     <path
+        android:fillColor="#FFF5DC"
+        android:pathData="M32,61 A3.5,3.5 0 1,1 31.99,61 Z" />
+    <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M32,64 A4,4 0 1,1 31.99,64 Z M20,68 L32,76 L44,68 M32,76 L32,90 M18,90 L46,90"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M20,68 L32,76 L44,68 M32,76 L32,90"
+        android:strokeColor="#FFF5DC"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+    <!-- Tomb threshold -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M16,90 L48,90"
+        android:strokeColor="#4CD994"
+        android:strokeLineCap="round"
         android:strokeWidth="2.6" />
 </vector>

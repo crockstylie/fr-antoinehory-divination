@@ -1,6 +1,7 @@
 package fr.antoinehory.divination.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,15 +20,25 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -162,6 +173,8 @@ fun GameStatsContent(
         end = 16.dp + scaffoldPadding.calculateEndPadding(layoutDirection),
         bottom = 20.dp + scaffoldPadding.calculateBottomPadding()
     )
+    var expandedGameGroups by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    var isSpecificLegendExpanded by rememberSaveable { mutableStateOf(false) }
 
     LazyColumn(
         modifier = modifier
@@ -294,6 +307,7 @@ fun GameStatsContent(
             groupedByGame.entries.forEachIndexed { groupIndex, (gameType, itemsInGroup) ->
                 val itemColors = getStatItemColors(itemsInGroup)
                 val totalPlaysForThisGame = itemsInGroup.sumOf { it.count }
+                val isExpanded = gameType.name in expandedGameGroups
                 item(key = "group_header_${gameType.name}", contentType = "group_header") {
                     MysticCard(
                         modifier = Modifier
@@ -325,17 +339,30 @@ fun GameStatsContent(
                                 modifier = Modifier.size(168.dp)
                             )
                         }
+                        PieBreakdownToggleButton(
+                            isExpanded = isExpanded,
+                            itemCount = itemsInGroup.size,
+                            onToggle = {
+                                expandedGameGroups = if (isExpanded) {
+                                    expandedGameGroups - gameType.name
+                                } else {
+                                    expandedGameGroups + gameType.name
+                                }
+                            }
+                        )
                     }
                 }
-                items(
-                    items = itemsInGroup,
-                    key = { it.gameType.name + "_" + it.resultKey },
-                    contentType = { "stat_row" }
-                ) { statItem ->
-                    StatRow(
-                        statItem = statItem,
-                        legendColor = itemColors[statItem.resultKey]
-                    )
+                if (isExpanded) {
+                    items(
+                        items = itemsInGroup,
+                        key = { it.gameType.name + "_" + it.resultKey },
+                        contentType = { "stat_row" }
+                    ) { statItem ->
+                        StatRow(
+                            statItem = statItem,
+                            legendColor = itemColors[statItem.resultKey]
+                        )
+                    }
                 }
             }
         } else {
@@ -357,17 +384,24 @@ fun GameStatsContent(
                             modifier = Modifier.size(176.dp)
                         )
                     }
+                    PieBreakdownToggleButton(
+                        isExpanded = isSpecificLegendExpanded,
+                        itemCount = displayItems.size,
+                        onToggle = { isSpecificLegendExpanded = !isSpecificLegendExpanded }
+                    )
                 }
             }
-            items(
-                items = displayItems,
-                key = { it.gameType.name + "_" + it.resultKey },
-                contentType = { "stat_row" }
-            ) { statItem ->
-                StatRow(
-                    statItem = statItem,
-                    legendColor = itemColors[statItem.resultKey]
-                )
+            if (isSpecificLegendExpanded) {
+                items(
+                    items = displayItems,
+                    key = { it.gameType.name + "_" + it.resultKey },
+                    contentType = { "stat_row" }
+                ) { statItem ->
+                    StatRow(
+                        statItem = statItem,
+                        legendColor = itemColors[statItem.resultKey]
+                    )
+                }
             }
 
             item(key = "full_history", contentType = "history") {
@@ -536,11 +570,22 @@ private fun GlobalAdvancedChartsSection(
             }
         }
 
-        ChartCard(title = stringResource(id = R.string.stats_global_poles_radar_title)) {
-            MysticRadarChart(
-                data = stats.hubPoleRadar,
-                accentColor = OrakniumGold
-            )
+        stats.dayPeriodRadar?.let { periodRadar ->
+            ChartCard(title = stringResource(id = R.string.stats_global_day_period_radar_title)) {
+                MysticRadarChart(
+                    data = periodRadar,
+                    accentColor = OrakniumCyan
+                )
+            }
+        }
+
+        if (stats.hubPoleRadar.axes.count { it.value > 0f } >= 3) {
+            ChartCard(title = stringResource(id = R.string.stats_global_poles_radar_title)) {
+                MysticRadarChart(
+                    data = stats.hubPoleRadar,
+                    accentColor = OrakniumGold
+                )
+            }
         }
 
         stats.elementRadar?.let { elements ->
@@ -578,6 +623,10 @@ private fun SpecificGameAdvancedChartsSection(
 
 @Composable
 private fun TarotChartsBlock(stats: TarotAdvancedStats) {
+    val flowingLabel = stringResource(id = R.string.stats_fluidity_flowing)
+    val balancedLabel = stringResource(id = R.string.stats_fluidity_balanced)
+    val challengingLabel = stringResource(id = R.string.stats_fluidity_challenging)
+
     ChartCard(title = stringResource(id = R.string.stats_tarot_major_minor_title)) {
         MysticStackedBarChart(
             data = stats.majorMinorBar,
@@ -610,9 +659,9 @@ private fun TarotChartsBlock(stats: TarotAdvancedStats) {
                 accentColor = OrakniumEmerald,
                 valueFormatter = { v ->
                     when {
-                        v >= 2.5f -> "3"
-                        v >= 1.5f -> "2"
-                        else -> "1"
+                        v >= 2.5f -> flowingLabel
+                        v >= 1.5f -> balancedLabel
+                        else -> challengingLabel
                     }
                 }
             )
@@ -658,6 +707,10 @@ private fun YiJingChartsBlock(stats: YiJingAdvancedStats) {
 
 @Composable
 private fun RunesChartsBlock(stats: RunesAdvancedStats) {
+    val flowingLabel = stringResource(id = R.string.stats_fluidity_flowing)
+    val balancedLabel = stringResource(id = R.string.stats_fluidity_balanced)
+    val challengingLabel = stringResource(id = R.string.stats_fluidity_challenging)
+
     ChartCard(title = stringResource(id = R.string.stats_runes_orientation_title)) {
         MysticStackedBarChart(
             data = stats.orientationBar,
@@ -672,6 +725,11 @@ private fun RunesChartsBlock(stats: RunesAdvancedStats) {
             MysticHorizontalBarChart(items = stats.topRunesBar, accentColor = OrakniumGold)
         }
     }
+    if (stats.spreadFormatBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_runes_spreads_title)) {
+            MysticHorizontalBarChart(items = stats.spreadFormatBar, accentColor = OrakniumCyan)
+        }
+    }
     if (stats.fluidityTrend.points.size >= 2) {
         ChartCard(title = stringResource(id = R.string.stats_runes_fluidity_trend_title)) {
             MysticTrendLineChart(
@@ -679,9 +737,9 @@ private fun RunesChartsBlock(stats: RunesAdvancedStats) {
                 accentColor = OrakniumEmerald,
                 valueFormatter = { v ->
                     when {
-                        v >= 2.5f -> "3"
-                        v >= 1.5f -> "2"
-                        else -> "1"
+                        v >= 2.5f -> flowingLabel
+                        v >= 1.5f -> balancedLabel
+                        else -> challengingLabel
                     }
                 }
             )
@@ -749,6 +807,29 @@ private fun CoinFlipChartsBlock(stats: CoinFlipAdvancedStats) {
 private fun RpsChartsBlock(stats: RpsAdvancedStats) {
     val locales = LocalConfiguration.current.locales
     val platformLocale = if (locales.isEmpty) Locale.ROOT else locales[0]
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        KpiStatBox(
+            label = stringResource(id = R.string.stats_rps_kpi_balance),
+            value = String.format(platformLocale, "%.0f%%", stats.balanceScorePercent),
+            accent = OrakniumEmerald,
+            modifier = Modifier.weight(1f)
+        )
+        KpiStatBox(
+            label = stringResource(id = R.string.stats_kpi_favorite),
+            value = stats.favoriteMove ?: "—",
+            accent = OrakniumCyan,
+            modifier = Modifier.weight(1f)
+        )
+        KpiStatBox(
+            label = stringResource(id = R.string.stats_rps_kpi_streak),
+            value = stats.longestStreak.toString(),
+            accent = OrakniumGold,
+            modifier = Modifier.weight(1f)
+        )
+    }
     ChartCard(title = stringResource(id = R.string.stats_rps_radar_title)) {
         MysticRadarChart(data = stats.moveRadar, accentColor = OrakniumGold)
     }
@@ -757,7 +838,7 @@ private fun RpsChartsBlock(stats: RpsAdvancedStats) {
             MysticTrendLineChart(
                 data = stats.recentTrend,
                 accentColor = OrakniumCyan,
-                valueFormatter = { v -> String.format(platformLocale, "%.1f%%", v) }
+                valueFormatter = { v -> String.format(platformLocale, "%.0f%%", v) }
             )
         }
     }
@@ -770,43 +851,279 @@ private fun RpsChartsBlock(stats: RpsAdvancedStats) {
 private fun DiceRollChartsBlock(stats: DiceRollAdvancedStats) {
     val locales = LocalConfiguration.current.locales
     val platformLocale = if (locales.isEmpty) Locale.ROOT else locales[0]
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        KpiStatBox(
-            label = stringResource(id = R.string.stats_dice_kpi_min),
-            value = stats.minSum.toString(),
-            accent = OrakniumCyan,
-            modifier = Modifier.weight(1f)
-        )
-        KpiStatBox(
-            label = stringResource(id = R.string.stats_dice_kpi_mean),
-            value = String.format(platformLocale, "%.1f", stats.meanSum),
-            accent = OrakniumGold,
-            modifier = Modifier.weight(1f)
-        )
-        KpiStatBox(
-            label = stringResource(id = R.string.stats_dice_kpi_median),
-            value = String.format(platformLocale, "%.1f", stats.medianSum),
-            accent = OrakniumEmerald,
-            modifier = Modifier.weight(1f)
-        )
-        KpiStatBox(
-            label = stringResource(id = R.string.stats_dice_kpi_max),
-            value = stats.maxSum.toString(),
-            accent = OrakniumGold,
-            modifier = Modifier.weight(1f)
-        )
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            KpiStatBox(
+                label = stringResource(id = R.string.stats_kpi_sessions),
+                value = stats.totalSessions.toString(),
+                accent = OrakniumGold,
+                modifier = Modifier.weight(1f)
+            )
+            KpiStatBox(
+                label = stringResource(id = R.string.stats_dice_kpi_total_dice),
+                value = stats.totalDiceRolled.toString(),
+                accent = OrakniumCyan,
+                modifier = Modifier.weight(1f)
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            KpiStatBox(
+                label = stringResource(id = R.string.stats_dice_kpi_avg_luck),
+                value = String.format(platformLocale, "%.0f%%", stats.meanLuckPercent),
+                accent = OrakniumEmerald,
+                modifier = Modifier.weight(1f)
+            )
+            KpiStatBox(
+                label = stringResource(id = R.string.stats_dice_kpi_best_luck),
+                value = String.format(platformLocale, "%.0f%%", stats.bestLuckPercent),
+                accent = OrakniumGold,
+                modifier = Modifier.weight(1f)
+            )
+        }
     }
 
-    ChartCard(title = stringResource(id = R.string.stats_dice_histogram_title)) {
-        MysticHistogramChart(data = stats.sumHistogram, accentColor = OrakniumGold)
+    if (stats.luckTrend.points.size >= 2) {
+        ChartCard(title = stringResource(id = R.string.stats_dice_luck_trend_title)) {
+            MysticTrendLineChart(
+                data = stats.luckTrend,
+                accentColor = OrakniumEmerald,
+                valueFormatter = { v -> String.format(platformLocale, "%.0f%%", v) }
+            )
+        }
     }
 
-    if (stats.sumTrend.points.size >= 2) {
-        ChartCard(title = stringResource(id = R.string.stats_dice_sum_trend_title)) {
-            MysticTrendLineChart(data = stats.sumTrend, accentColor = OrakniumCyan)
+    if (stats.perSetStats.isNotEmpty()) {
+        var selectedSetIndex by rememberSaveable(stats.perSetStats.size) { mutableIntStateOf(0) }
+        val safeSetIndex = selectedSetIndex.coerceIn(0, stats.perSetStats.lastIndex)
+        val activeSet = stats.perSetStats[safeSetIndex]
+
+        ChartCard(title = stringResource(id = R.string.stats_dice_per_set_title)) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                stats.perSetStats.forEachIndexed { idx, setDetail ->
+                    val selected = idx == safeSetIndex
+                    FilterChip(
+                        selected = selected,
+                        onClick = { selectedSetIndex = idx },
+                        label = {
+                            Text(
+                                text = "${setDetail.setName} (${setDetail.rollCount})",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = OrakniumGold,
+                            selectedLabelColor = OrakniumBackground,
+                            containerColor = OrakniumSurfaceElevated.copy(alpha = 0.7f),
+                            labelColor = OrakniumTextPrimary
+                        ),
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = selected,
+                            borderColor = OrakniumGold.copy(alpha = 0.35f),
+                            selectedBorderColor = OrakniumGold
+                        )
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_dice_set_rolls),
+                    value = activeSet.rollCount.toString(),
+                    accent = OrakniumGold,
+                    modifier = Modifier.weight(1f)
+                )
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_dice_kpi_avg_luck),
+                    value = String.format(platformLocale, "%.0f%%", activeSet.meanLuckPercent),
+                    accent = OrakniumEmerald,
+                    modifier = Modifier.weight(1f)
+                )
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_dice_kpi_min),
+                    value = activeSet.minSum.toString(),
+                    accent = OrakniumCyan,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_dice_kpi_mean_vs_theo),
+                    value = String.format(
+                        platformLocale,
+                        "%.1f / %.1f",
+                        activeSet.meanSum,
+                        activeSet.theoreticalMean
+                    ),
+                    accent = OrakniumGold,
+                    modifier = Modifier.weight(1.3f)
+                )
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_dice_kpi_median),
+                    value = String.format(platformLocale, "%.1f", activeSet.medianSum),
+                    accent = OrakniumEmerald,
+                    modifier = Modifier.weight(0.85f)
+                )
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_dice_kpi_max),
+                    value = activeSet.maxSum.toString(),
+                    accent = OrakniumGold,
+                    modifier = Modifier.weight(0.85f)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+            Text(
+                text = stringResource(id = R.string.stats_dice_histogram_title),
+                style = MaterialTheme.typography.labelLarge,
+                color = OrakniumTextSecondary,
+                modifier = Modifier.padding(bottom = 6.dp)
+            )
+            MysticHistogramChart(data = activeSet.sumHistogram, accentColor = OrakniumGold)
+
+            if (activeSet.sumTrend.points.size >= 2) {
+                Spacer(modifier = Modifier.height(14.dp))
+                Text(
+                    text = stringResource(id = R.string.stats_dice_sum_trend_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = OrakniumTextSecondary,
+                    modifier = Modifier.padding(bottom = 6.dp)
+                )
+                MysticTrendLineChart(data = activeSet.sumTrend, accentColor = OrakniumCyan)
+            }
+        }
+    }
+
+    if (stats.perDieTypeStats.isNotEmpty()) {
+        var selectedDieSides by rememberSaveable {
+            mutableIntStateOf(stats.perDieTypeStats.first().sides)
+        }
+        val activeDie = stats.perDieTypeStats.firstOrNull { it.sides == selectedDieSides }
+            ?: stats.perDieTypeStats.first()
+
+        ChartCard(title = stringResource(id = R.string.stats_dice_per_type_title)) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                stats.perDieTypeStats.forEach { dieDetail ->
+                    val selected = dieDetail.sides == activeDie.sides
+                    FilterChip(
+                        selected = selected,
+                        onClick = { selectedDieSides = dieDetail.sides },
+                        label = {
+                            Text(
+                                text = "D${dieDetail.sides}",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = OrakniumGold,
+                            selectedLabelColor = OrakniumBackground,
+                            containerColor = OrakniumSurfaceElevated.copy(alpha = 0.7f),
+                            labelColor = OrakniumTextPrimary
+                        ),
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = selected,
+                            borderColor = OrakniumGold.copy(alpha = 0.35f),
+                            selectedBorderColor = OrakniumGold
+                        )
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_kpi_sessions),
+                    value = activeDie.sessionsCount.toString(),
+                    accent = OrakniumCyan,
+                    modifier = Modifier.weight(0.9f)
+                )
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_dice_kpi_total_dice),
+                    value = activeDie.totalDiceRolled.toString(),
+                    accent = OrakniumGold,
+                    modifier = Modifier.weight(0.9f)
+                )
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_dice_kpi_mean_vs_theo),
+                    value = String.format(
+                        platformLocale,
+                        "%.2f / %.1f",
+                        activeDie.observedMean,
+                        activeDie.theoreticalMean
+                    ),
+                    accent = OrakniumEmerald,
+                    modifier = Modifier.weight(1.2f)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_dice_kpi_crits_fmt, activeDie.sides),
+                    value = activeDie.maxCritCount.toString(),
+                    accent = OrakniumGold,
+                    modifier = Modifier.weight(1f)
+                )
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_dice_kpi_fumbles),
+                    value = activeDie.minFumbleCount.toString(),
+                    accent = OrakniumError,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+            Text(
+                text = stringResource(id = R.string.stats_dice_face_histogram_title),
+                style = MaterialTheme.typography.labelLarge,
+                color = OrakniumTextSecondary
+            )
+            Text(
+                text = stringResource(id = R.string.stats_dice_theo_dot_hint),
+                style = MaterialTheme.typography.labelSmall,
+                color = OrakniumCyan,
+                modifier = Modifier.padding(top = 2.dp, bottom = 6.dp)
+            )
+            MysticHistogramChart(data = activeDie.faceHistogram, accentColor = OrakniumGold)
         }
     }
 
@@ -819,6 +1136,44 @@ private fun DiceRollChartsBlock(stats: DiceRollAdvancedStats) {
     if (stats.diceTypesBar.isNotEmpty()) {
         ChartCard(title = stringResource(id = R.string.stats_dice_types_title)) {
             MysticHorizontalBarChart(items = stats.diceTypesBar, accentColor = OrakniumEmerald)
+        }
+    }
+}
+
+@Composable
+private fun PieBreakdownToggleButton(
+    isExpanded: Boolean,
+    itemCount: Int,
+    onToggle: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 6.dp),
+        horizontalArrangement = Arrangement.Center
+    ) {
+        TextButton(onClick = onToggle) {
+            Text(
+                text = if (isExpanded) {
+                    stringResource(id = R.string.stats_hide_breakdown)
+                } else {
+                    stringResource(id = R.string.stats_show_breakdown_fmt, itemCount)
+                },
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = OrakniumGold
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Icon(
+                imageVector = if (isExpanded) {
+                    Icons.Rounded.KeyboardArrowUp
+                } else {
+                    Icons.Rounded.KeyboardArrowDown
+                },
+                contentDescription = null,
+                tint = OrakniumGold,
+                modifier = Modifier.size(18.dp)
+            )
         }
     }
 }

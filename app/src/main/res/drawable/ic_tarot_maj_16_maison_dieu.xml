@@ -3,26 +3,41 @@
     android:height="112dp"
     android:viewportWidth="64"
     android:viewportHeight="112">
-    <!-- Lightning flash striking crown -->
+    <!-- Stone tower -->
+    <path
+        android:fillColor="#33195E"
+        android:pathData="M20,44 L44,44 L46,90 L18,90 Z"
+        android:strokeColor="#B388FF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+    <path
+        android:fillColor="#251146"
+        android:pathData="M28,58 L36,58 L36,70 L28,70 Z"
+        android:strokeColor="#5CE1E6"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.0" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M19,76 L45,76"
+        android:strokeColor="#FFF5DC"
+        android:strokeWidth="2.0" />
+    <!-- Tilted falling golden crown -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M14,34 L20,24 L26,30 L32,22 L34,34 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <!-- Lightning flash striking tower -->
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M48,16 L34,30 L42,30 L28,44"
-        android:strokeColor="#FFFFFFFF"
+        android:strokeColor="#FFE38A"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:strokeWidth="2.6" />
-    <!-- Tilted falling crown -->
+        android:strokeWidth="2.8" />
+    <!-- Falling sparks of awakening -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M14,34 L20,24 L26,30 L32,22 L34,34 Z"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineJoin="round"
-        android:strokeWidth="2.2" />
-    <!-- Stone tower -->
-    <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M20,44 L44,44 L46,90 L18,90 Z M28,58 L36,58 L36,70 L28,70 Z M19,76 L45,76"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineJoin="round"
-        android:strokeWidth="2.6" />
+        android:fillColor="#FF7A8A"
+        android:pathData="M14,48 A2,2 0 1,1 13.99,48 Z M50,52 A2,2 0 1,1 49.99,52 Z M12,66 A1.8,1.8 0 1,1 11.99,66 Z" />
 </vector>

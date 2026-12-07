@@ -3,22 +3,47 @@
     android:height="112dp"
     android:viewportWidth="64"
     android:viewportHeight="112">
-    <!-- Laurel oval wreath -->
+    <!-- Mandorla cosmic inner aura -->
+    <path
+        android:fillColor="#33195E"
+        android:pathData="M32,24 C45,24 52,38 52,56 C52,74 45,88 32,88 C19,88 12,74 12,56 C12,38 19,24 32,24 Z"
+        android:strokeColor="#4CD994"
+        android:strokeWidth="2.8" />
+    <!-- Golden inner ring accent -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M32,24 C45,24 52,38 52,56 C52,74 45,88 32,88 C19,88 12,74 12,56 C12,38 19,24 32,24 Z"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="2.8" />
+        android:pathData="M32,28 C42,28 48,40 48,56 C48,72 42,84 32,84 C22,84 16,72 16,56 C16,40 22,28 32,28 Z"
+        android:strokeColor="#FFC947"
+        android:strokeWidth="1.4" />
     <!-- Central cosmic dancer -->
     <path
+        android:fillColor="#FFF5DC"
+        android:pathData="M32,37 A3.8,3.8 0 1,1 31.99,37 Z" />
+    <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M32,38 A4,4 0 1,1 31.99,38 Z M24,52 L40,52 M32,46 L32,66 L26,76 M32,66 L38,76"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M24,52 L40,52 M32,46 L32,66 L26,76 M32,66 L38,76"
+        android:strokeColor="#FFF5DC"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="2.4" />
-    <!-- Four corner fixed signs -->
+    <!-- Radiant wand / scarf -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M14,20 A2.5,2.5 0 1,1 13.99,20 Z M50,20 A2.5,2.5 0 1,1 49.99,20 Z M14,88 A2.5,2.5 0 1,1 13.99,88 Z M50,88 A2.5,2.5 0 1,1 49.99,88 Z" />
+        android:fillColor="@android:color/transparent"
+        android:pathData="M22,58 C27,54 37,58 42,50"
+        android:strokeColor="#FFE38A"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <!-- Four corner fixed elemental signs -->
+    <path
+        android:fillColor="#FF7A8A"
+        android:pathData="M14,20 A2.6,2.6 0 1,1 13.99,20 Z" />
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M50,20 A2.6,2.6 0 1,1 49.99,20 Z" />
+    <path
+        android:fillColor="#4CD994"
+        android:pathData="M14,88 A2.6,2.6 0 1,1 13.99,88 Z" />
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M50,88 A2.6,2.6 0 1,1 49.99,88 Z" />
 </vector>

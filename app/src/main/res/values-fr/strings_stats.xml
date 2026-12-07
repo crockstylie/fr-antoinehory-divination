@@ -22,7 +22,17 @@
     <string name="stats_pole_stars_numbers">Astres &amp; Nb</string>
     <string name="stats_pole_mini_games">Mini-Jeux</string>
     <string name="stats_global_elements_radar_title">Équilibre élémentaire</string>
+    <string name="stats_global_day_period_radar_title">Rythme par moment</string>
+    <string name="stats_period_morning">Matin</string>
+    <string name="stats_period_afternoon">Après-midi</string>
+    <string name="stats_period_evening">Soirée</string>
+    <string name="stats_period_night">Nuit</string>
     <string name="stats_global_tap_bar_hint">Touchez une barre pour ouvrir ses statistiques détaillées</string>
+    <string name="stats_show_breakdown_fmt">Afficher le détail (%1$d)</string>
+    <string name="stats_hide_breakdown">Masquer le détail</string>
+    <string name="stats_fluidity_flowing">Fluide</string>
+    <string name="stats_fluidity_balanced">Équilibrée</string>
+    <string name="stats_fluidity_challenging">Tendue</string>
 
     <!-- Runes Advanced Charts -->
     <string name="stats_runes_aett_radar_title">Équilibre des Ættir</string>
@@ -48,8 +58,10 @@
     <string name="stats_coin_longest_streak_fmt">Plus longue série : %1$d</string>
 
     <!-- Rock Paper Scissors Advanced Charts -->
+    <string name="stats_rps_kpi_balance">Équilibre</string>
+    <string name="stats_rps_kpi_streak">Série max</string>
     <string name="stats_rps_radar_title">Équilibre des coups</string>
-    <string name="stats_rps_trend_title">Tendance Pierre (%)</string>
+    <string name="stats_rps_trend_title">Évolution de l\'équilibre (%)</string>
     <string name="stats_rps_distribution_title">Répartition des coups</string>
 
     <!-- Dice Roll Advanced Charts -->
@@ -57,6 +69,18 @@
     <string name="stats_dice_kpi_mean">Moyenne</string>
     <string name="stats_dice_kpi_median">Médiane</string>
     <string name="stats_dice_kpi_max">Max</string>
+    <string name="stats_dice_kpi_total_dice">Dés lancés</string>
+    <string name="stats_dice_kpi_avg_luck">Chance moy.</string>
+    <string name="stats_dice_kpi_best_luck">Meilleure chance</string>
+    <string name="stats_dice_luck_trend_title">Indice de chance (%)</string>
+    <string name="stats_dice_per_set_title">Analyse par Set de dés</string>
+    <string name="stats_dice_set_rolls">Lancers</string>
+    <string name="stats_dice_kpi_mean_vs_theo">Moy. / Théo</string>
+    <string name="stats_dice_per_type_title">Analyse par type de dé</string>
+    <string name="stats_dice_kpi_crits_fmt">Max (%1$d)</string>
+    <string name="stats_dice_kpi_fumbles">Min (1)</string>
+    <string name="stats_dice_face_histogram_title">Distribution des faces</string>
+    <string name="stats_dice_theo_dot_hint">Points cyan = espérance uniforme théorique</string>
     <string name="stats_dice_histogram_title">Distribution des sommes</string>
     <string name="stats_dice_sum_trend_title">Évolution des sommes</string>
     <string name="stats_dice_top_sets_title">Sets les plus joués</string>

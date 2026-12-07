@@ -50,9 +50,17 @@ fun TarotSpreadBoardLayout(
     selectedSlotIndex: Int,
     onSelectSlot: (Int) -> Unit,
     isCalculatedCrossSynthesis: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onZoomSlot: ((Int) -> Unit)? = null
 ) {
     val bySlotIndex = drawnCards.associateBy { it.slot.index }
+    val slotClick: (Int) -> Unit = { idx ->
+        if (idx == selectedSlotIndex && onZoomSlot != null) {
+            onZoomSlot(idx)
+        } else {
+            onSelectSlot(idx)
+        }
+    }
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -65,7 +73,7 @@ fun TarotSpreadBoardLayout(
                     TarotBoardSlotTile(
                         drawn = drawn,
                         isSelected = selectedSlotIndex == 0,
-                        onClick = { onSelectSlot(0) },
+                        onClick = { slotClick(0) },
                         cardWidth = 148.dp,
                         showSlotTitle = true
                     )
@@ -82,7 +90,7 @@ fun TarotSpreadBoardLayout(
                             TarotBoardSlotTile(
                                 drawn = drawn,
                                 isSelected = selectedSlotIndex == slotIndex,
-                                onClick = { onSelectSlot(slotIndex) },
+                                onClick = { slotClick(slotIndex) },
                                 modifier = Modifier.weight(1f),
                                 showSlotTitle = true
                             )
@@ -97,7 +105,7 @@ fun TarotSpreadBoardLayout(
                     TarotBoardSlotTile(
                         drawn = drawn,
                         isSelected = selectedSlotIndex == 2,
-                        onClick = { onSelectSlot(2) },
+                        onClick = { slotClick(2) },
                         cardWidth = 96.dp
                     )
                 }
@@ -112,7 +120,7 @@ fun TarotSpreadBoardLayout(
                             TarotBoardSlotTile(
                                 drawn = drawn,
                                 isSelected = selectedSlotIndex == slotIndex,
-                                onClick = { onSelectSlot(slotIndex) },
+                                onClick = { slotClick(slotIndex) },
                                 modifier = Modifier.weight(1f),
                                 isCalculated = isCalculatedCrossSynthesis && slotIndex == 4
                             )
@@ -124,7 +132,7 @@ fun TarotSpreadBoardLayout(
                     TarotBoardSlotTile(
                         drawn = drawn,
                         isSelected = selectedSlotIndex == 3,
-                        onClick = { onSelectSlot(3) },
+                        onClick = { slotClick(3) },
                         cardWidth = 96.dp
                     )
                 }
@@ -142,7 +150,7 @@ fun TarotSpreadBoardLayout(
                     TarotBoardSlotTile(
                         drawn = drawn,
                         isSelected = selectedSlotIndex == 4,
-                        onClick = { onSelectSlot(4) },
+                        onClick = { slotClick(4) },
                         cardWidth = 84.dp,
                         compact = true
                     )
@@ -157,7 +165,7 @@ fun TarotSpreadBoardLayout(
                         TarotBoardSlotTile(
                             drawn = drawn,
                             isSelected = selectedSlotIndex == 3,
-                            onClick = { onSelectSlot(3) },
+                            onClick = { slotClick(3) },
                             modifier = Modifier.weight(1f),
                             compact = true
                         )
@@ -170,7 +178,7 @@ fun TarotSpreadBoardLayout(
                             TarotBoardSlotTile(
                                 drawn = drawn,
                                 isSelected = selectedSlotIndex == 0,
-                                onClick = { onSelectSlot(0) },
+                                onClick = { slotClick(0) },
                                 modifier = Modifier.weight(1f),
                                 compact = true
                             )
@@ -179,7 +187,7 @@ fun TarotSpreadBoardLayout(
                             TarotBoardSlotTile(
                                 drawn = drawn,
                                 isSelected = selectedSlotIndex == 1,
-                                onClick = { onSelectSlot(1) },
+                                onClick = { slotClick(1) },
                                 modifier = Modifier.weight(1f),
                                 compact = true
                             )
@@ -189,7 +197,7 @@ fun TarotSpreadBoardLayout(
                         TarotBoardSlotTile(
                             drawn = drawn,
                             isSelected = selectedSlotIndex == 5,
-                            onClick = { onSelectSlot(5) },
+                            onClick = { slotClick(5) },
                             modifier = Modifier.weight(1f),
                             compact = true
                         )
@@ -200,7 +208,7 @@ fun TarotSpreadBoardLayout(
                     TarotBoardSlotTile(
                         drawn = drawn,
                         isSelected = selectedSlotIndex == 2,
-                        onClick = { onSelectSlot(2) },
+                        onClick = { slotClick(2) },
                         cardWidth = 84.dp,
                         compact = true
                     )
@@ -222,7 +230,7 @@ fun TarotSpreadBoardLayout(
                             TarotBoardSlotTile(
                                 drawn = drawn,
                                 isSelected = selectedSlotIndex == slotIndex,
-                                onClick = { onSelectSlot(slotIndex) },
+                                onClick = { slotClick(slotIndex) },
                                 modifier = Modifier.weight(1f),
                                 compact = true
                             )
@@ -253,7 +261,7 @@ fun TarotSpreadBoardLayout(
                                     TarotBoardSlotTile(
                                         drawn = drawn,
                                         isSelected = selectedSlotIndex == slotIndex,
-                                        onClick = { onSelectSlot(slotIndex) },
+                                        onClick = { slotClick(slotIndex) },
                                         modifier = Modifier.weight(1f),
                                         compact = true,
                                         customBadgeLabel = houseRomanLabel(slotIndex + 1)

@@ -22,7 +22,17 @@
     <string name="stats_pole_stars_numbers">Sterne/Zahl</string>
     <string name="stats_pole_mini_games">Minispiele</string>
     <string name="stats_global_elements_radar_title">Element-Balance</string>
+    <string name="stats_global_day_period_radar_title">Tageszeit-Rhythmus</string>
+    <string name="stats_period_morning">Morgen</string>
+    <string name="stats_period_afternoon">Nachmittag</string>
+    <string name="stats_period_evening">Abend</string>
+    <string name="stats_period_night">Nacht</string>
     <string name="stats_global_tap_bar_hint">Tippe auf einen Balken für Detailstatistiken</string>
+    <string name="stats_show_breakdown_fmt">Details anzeigen (%1$d)</string>
+    <string name="stats_hide_breakdown">Details ausblenden</string>
+    <string name="stats_fluidity_flowing">Fließend</string>
+    <string name="stats_fluidity_balanced">Ausgewogen</string>
+    <string name="stats_fluidity_challenging">Herausfordernd</string>
 
     <!-- Runes Advanced Charts -->
     <string name="stats_runes_aett_radar_title">Ættir-Balance</string>
@@ -48,8 +58,10 @@
     <string name="stats_coin_longest_streak_fmt">Längste Serie: %1$d</string>
 
     <!-- Rock Paper Scissors Advanced Charts -->
+    <string name="stats_rps_kpi_balance">Balance</string>
+    <string name="stats_rps_kpi_streak">Max. Serie</string>
     <string name="stats_rps_radar_title">Zug-Balance</string>
-    <string name="stats_rps_trend_title">Stein-Anteil (%)</string>
+    <string name="stats_rps_trend_title">Balance-Trend (%)</string>
     <string name="stats_rps_distribution_title">Zug-Verteilung</string>
 
     <!-- Dice Roll Advanced Charts -->
@@ -57,6 +69,18 @@
     <string name="stats_dice_kpi_mean">Schnitt</string>
     <string name="stats_dice_kpi_median">Median</string>
     <string name="stats_dice_kpi_max">Max</string>
+    <string name="stats_dice_kpi_total_dice">Gewürfelte Würfel</string>
+    <string name="stats_dice_kpi_avg_luck">Ø Glück</string>
+    <string name="stats_dice_kpi_best_luck">Bestes Glück</string>
+    <string name="stats_dice_luck_trend_title">Glücksindex-Trend (%)</string>
+    <string name="stats_dice_per_set_title">Analyse nach Würfelset</string>
+    <string name="stats_dice_set_rolls">Würfe</string>
+    <string name="stats_dice_kpi_mean_vs_theo">Ø / Theo.</string>
+    <string name="stats_dice_per_type_title">Analyse nach Würfeltyp</string>
+    <string name="stats_dice_kpi_crits_fmt">Max (%1$d)</string>
+    <string name="stats_dice_kpi_fumbles">Min (1)</string>
+    <string name="stats_dice_face_histogram_title">Augenzahl-Verteilung</string>
+    <string name="stats_dice_theo_dot_hint">Cyan-Punkte = theoretische Gleichverteilung</string>
     <string name="stats_dice_histogram_title">Summenverteilung</string>
     <string name="stats_dice_sum_trend_title">Letzte Würfelsummen</string>
     <string name="stats_dice_top_sets_title">Meistgespielte Sets</string>

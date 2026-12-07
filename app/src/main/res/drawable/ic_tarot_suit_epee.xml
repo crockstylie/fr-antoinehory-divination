@@ -3,18 +3,39 @@
     android:height="64dp"
     android:viewportWidth="64"
     android:viewportHeight="64">
-    <!-- Blade -->
+    <!-- Sword blade (split ivory & cyan bevel) -->
+    <path
+        android:fillColor="#FFF5DC"
+        android:pathData="M32,7 L38,16 L36,41 L32,41 Z" />
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M32,7 L26,16 L28,41 L32,41 Z" />
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M32,8 L37,16 L36,42 L28,42 L27,16 Z"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M32,7 L38,16 L36,41 L28,41 L26,16 Z"
+        android:strokeColor="#FFF5DC"
         android:strokeLineJoin="round"
-        android:strokeWidth="3" />
-    <!-- Fuller & hilt -->
+        android:strokeWidth="1.6" />
+    <!-- Central fuller -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M32,16 L32,54 M19,42 C24,45 40,45 45,42 M28,54 L36,54"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M32,15 L32,41"
+        android:strokeColor="#33195E"
         android:strokeLineCap="round"
-        android:strokeWidth="3" />
+        android:strokeWidth="1.8" />
+    <!-- Golden crossguard & grip -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M17,40 C24,43 40,43 47,40 L45,44 C38,46 26,46 19,44 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeWidth="1.2" />
+    <path
+        android:fillColor="#B388FF"
+        android:pathData="M29.5,45 L34.5,45 L34,53 L30,53 Z" />
+    <!-- Pommel jewel -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,51.5 A4,4 0 1,1 31.99,51.5 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeWidth="1.2" />
 </vector>

@@ -3,25 +3,43 @@
     android:height="112dp"
     android:viewportWidth="64"
     android:viewportHeight="112">
-    <!-- Gallows wooden frame -->
+    <!-- Radiant halo at head -->
+    <path
+        android:fillColor="#FFC947"
+        android:fillAlpha="0.28"
+        android:pathData="M32,68 A9,9 0 1,1 31.99,68 Z" />
+    <!-- Living wooden gallows frame -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M12,24 L52,24 M16,24 L16,92 M48,24 L48,92 M32,24 L32,42"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M12,24 L52,24 M16,24 L16,92 M48,24 L48,92"
+        android:strokeColor="#4CD994"
         android:strokeLineCap="round"
         android:strokeWidth="2.8" />
-    <!-- Inverted figure & crossed leg -->
+    <!-- Hanging cord -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,24 L32,42"
+        android:strokeColor="#FFC947"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <!-- Inverted tunic & crossed leg -->
+    <path
+        android:fillColor="#33195E"
+        android:pathData="M26,48 L38,48 L40,68 L24,68 Z" />
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M24,42 L40,42 M32,42 L32,68 M24,52 L32,42 M32,58 L40,68"
-        android:strokeColor="#FFFFFFFF"
+        android:strokeColor="#FFF5DC"
         android:strokeLineCap="round"
-        android:strokeWidth="2.6" />
-    <!-- Radiant halo at head -->
+        android:strokeWidth="2.5" />
+    <!-- Luminous halo & illumination rays -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M32,70 A7,7 0 1,1 31.99,70 Z M22,86 L25,83 M42,86 L39,83 M32,89 L32,93"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M32,70 A7,7 0 1,1 31.99,70 Z M22,86 L25,83 M42,86 L39,83 M32,89 L32,94"
+        android:strokeColor="#FFE38A"
         android:strokeLineCap="round"
         android:strokeWidth="2.2" />
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M16,38 A2,2 0 1,1 15.99,38 Z M48,54 A2,2 0 1,1 47.99,54 Z" />
 </vector>

@@ -72,7 +72,8 @@ fun ReadingDetailAndSynthesisSection(
     entropySnapshot: EntropySnapshot?,
     onEntropyBadgeClick: () -> Unit,
     modifier: Modifier = Modifier,
-    onInspectRune: ((Rune, Boolean) -> Unit)? = null
+    onInspectRune: ((Rune, Boolean) -> Unit)? = null,
+    onZoomRune: ((Rune, Boolean) -> Unit)? = null
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -99,6 +100,9 @@ fun ReadingDetailAndSynthesisSection(
                 isSelected = slotIndex == selectedSlotIndex,
                 onClick = { onSelectSlot(slotIndex) },
                 onInspectClick = onInspectRune?.let { callback ->
+                    { callback(interpretation.drawnSymbol.symbol, interpretation.drawnSymbol.isReversed) }
+                },
+                onZoomClick = onZoomRune?.let { callback ->
                     { callback(interpretation.drawnSymbol.symbol, interpretation.drawnSymbol.isReversed) }
                 }
             )
@@ -249,7 +253,8 @@ private fun SlotInterpretationCard(
     interpretation: SymbolSlotInterpretation<Rune>,
     isSelected: Boolean,
     onClick: () -> Unit,
-    onInspectClick: (() -> Unit)? = null
+    onInspectClick: (() -> Unit)? = null,
+    onZoomClick: (() -> Unit)? = null
 ) {
     val drawn = interpretation.drawnSymbol
     val rune = drawn.symbol
@@ -313,6 +318,13 @@ private fun SlotInterpretationCard(
                 tint = accent,
                 modifier = Modifier
                     .size(44.dp)
+                    .then(
+                        if (onZoomClick != null) {
+                            Modifier.clickable(onClick = onZoomClick)
+                        } else {
+                            Modifier
+                        }
+                    )
                     .graphicsLayer {
                         rotationZ = if (drawn.isReversed) 180f else 0f
                     }

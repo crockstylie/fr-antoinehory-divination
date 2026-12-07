@@ -3,21 +3,38 @@
     android:height="64dp"
     android:viewportWidth="64"
     android:viewportHeight="64">
-    <!-- Ornate Baton / Wand -->
+    <!-- Staff body -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M29,14 L35,14 L34,54 L30,54 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+    <!-- Diagonal wood bands -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M32,8 L32,56 M26,18 L38,14 M26,30 L38,26 M26,42 L38,38 M26,52 L38,52"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M27,22 L37,19 M27,32 L37,29 M27,42 L37,39 M26,54 L38,54"
+        android:strokeColor="#A46D0D"
         android:strokeLineCap="round"
-        android:strokeWidth="3.5" />
-    <!-- Sprouting flame/leaf crown -->
+        android:strokeWidth="2.4" />
+    <!-- Sprouting emerald leaves -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M32,6 C28,11 28,15 32,17 C36,15 36,11 32,6 Z" />
+        android:fillColor="#4CD994"
+        android:pathData="M29,26 C22,25 18,21 19,17 C24,18 27,21 29,26 Z"
+        android:strokeColor="#FFF5DC"
+        android:strokeWidth="1" />
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M24,24 L20,20 M40,34 L44,30"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeWidth="2.5" />
+        android:fillColor="#4CD994"
+        android:pathData="M35,36 C42,35 46,31 45,27 C40,28 37,31 35,36 Z"
+        android:strokeColor="#FFF5DC"
+        android:strokeWidth="1" />
+    <!-- Top living flame bud -->
+    <path
+        android:fillColor="#FF7A8A"
+        android:pathData="M32,5 C27,10 27,15 32,17 C37,15 37,10 32,5 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeWidth="1.2" />
+    <path
+        android:fillColor="#FFE38A"
+        android:pathData="M32,8 C30,11 30,14 32,15 C34,14 34,11 32,8 Z" />
 </vector>

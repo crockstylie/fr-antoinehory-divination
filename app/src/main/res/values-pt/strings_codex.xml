@@ -20,6 +20,13 @@
     <string name="codex_symmetric_section">Nota de equilíbrio e atenção</string>
     <string name="codex_literal_section">Sentido literal e tradicional</string>
     <string name="codex_inspect_symbol_desc">Inspecionar %1$s no Códice</string>
+    <string name="codex_zoom_open_desc">Inspecionar %1$s em tela cheia</string>
+    <string name="codex_zoom_hint">Faça pinça, toque duas vezes ou use os botões para ampliar</string>
+    <string name="codex_zoom_in_desc">Ampliar</string>
+    <string name="codex_zoom_out_desc">Reduzir</string>
+    <string name="codex_zoom_reset_desc">Redefinir zoom</string>
+    <string name="codex_prev_entry_desc">Símbolo anterior</string>
+    <string name="codex_next_entry_desc">Próximo símbolo</string>
     <string name="codex_close_button">Fechar</string>
 
     <!-- Draw Intention & Focus Guidance -->

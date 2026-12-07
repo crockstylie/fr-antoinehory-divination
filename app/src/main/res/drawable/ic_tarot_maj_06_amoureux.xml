@@ -3,18 +3,41 @@
     android:height="112dp"
     android:viewportWidth="64"
     android:viewportHeight="112">
-    <!-- Radiant angel sun & arrow -->
+    <!-- Radiant angel sun & rays -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,18 A7.5,7.5 0 1,1 31.99,18 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeWidth="1.5" />
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M32,20 A7,7 0 1,1 31.99,20 Z M32,12 L32,16 M20,20 L23,22 M44,20 L41,22 M32,36 L32,64 M27,58 L32,64 L37,58"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M32,11 L32,15 M17,22 L22,24 M47,22 L42,24 M19,33 L24,31 M45,33 L40,31"
+        android:strokeColor="#FFE38A"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <!-- Cupid's arrow -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,36 L32,64 M26,58 L32,64 L38,58"
+        android:strokeColor="#FF7A8A"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="2.4" />
-    <!-- Intertwined twin circles / hearts -->
+    <!-- Intertwined twin circles / souls -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M24,72 A9,9 0 1,1 23.99,72 Z M40,72 A9,9 0 1,1 39.99,72 Z"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="2.6" />
+        android:fillColor="#FF7A8A"
+        android:fillAlpha="0.28"
+        android:pathData="M23,66 A10,10 0 1,1 22.99,66 Z"
+        android:strokeColor="#FF7A8A"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#5CE1E6"
+        android:fillAlpha="0.28"
+        android:pathData="M41,66 A10,10 0 1,1 40.99,66 Z"
+        android:strokeColor="#5CE1E6"
+        android:strokeWidth="2.4" />
+    <!-- Sacred union spark -->
+    <path
+        android:fillColor="#4CD994"
+        android:pathData="M32,72 A3,3 0 1,1 31.99,72 Z" />
 </vector>

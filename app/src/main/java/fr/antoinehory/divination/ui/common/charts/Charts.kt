@@ -3,17 +3,28 @@ package fr.antoinehory.divination.ui.common.charts
 import android.graphics.Paint as AndroidPaint
 import android.graphics.Typeface as AndroidTypeface
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -24,9 +35,12 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumChartPalette
 import fr.antoinehory.divination.ui.theme.OrakniumDarkGold
@@ -126,29 +140,20 @@ fun GameResultPieChart(
 }
 
 /**
- * Rounded golden gradient bar chart visualizing global distribution across mini-games.
+ * Horizontally scrollable golden gradient bar chart visualizing global distribution across modules,
+ * with 2-line wrapped labels and count badges visible even on short bars.
  */
 @Composable
 fun GlobalDistributionChart(
     chartEntries: List<GameGlobalShareEntry>,
     modifier: Modifier = Modifier,
-    onBarClick: ((fr.antoinehory.divination.data.model.GameType) -> Unit)? = null
+    onBarClick: ((GameType) -> Unit)? = null
 ) {
     if (chartEntries.isEmpty()) return
 
     val density = LocalDensity.current
-    val gameNameTextColor = OrakniumTextSecondary
-    val gameNameTextPaint = remember(gameNameTextColor, density) {
-        AndroidPaint().apply {
-            color = gameNameTextColor.toArgb()
-            textAlign = AndroidPaint.Align.CENTER
-            textSize = with(density) { 12.sp.toPx() }
-            isAntiAlias = true
-        }
-    }
-
     val valueTextColorInBar = Color(0xFF1A0A00)
-    val valueTextPaint = remember(valueTextColorInBar, density) {
+    val valueTextPaintInBar = remember(valueTextColorInBar, density) {
         AndroidPaint().apply {
             color = valueTextColorInBar.toArgb()
             textAlign = AndroidPaint.Align.CENTER
@@ -157,90 +162,117 @@ fun GlobalDistributionChart(
             typeface = AndroidTypeface.create(AndroidTypeface.DEFAULT, AndroidTypeface.BOLD)
         }
     }
-
-    val bottomPaddingForGameName = with(density) { 26.dp.toPx() }
-    val topPadding = with(density) { 8.dp.toPx() }
-    val spacingBetweenBars = with(density) { 10.dp.toPx() }
-    val valueTextMarginFromBarBottomPx = with(density) { 6.dp.toPx() }
-    val gameNameOffsetY = with(density) { 16.dp.toPx() }
-    val cornerRadiusPx = with(density) { 10.dp.toPx() }
-    val textBounds = remember { android.graphics.Rect() }
-
-    val tapModifier = if (onBarClick != null) {
-        Modifier.pointerInput(chartEntries, onBarClick) {
-            detectTapGestures { tapOffset ->
-                val numBars = chartEntries.size
-                if (numBars == 0) return@detectTapGestures
-                val totalSpacing = spacingBetweenBars * (numBars - 1).coerceAtLeast(0)
-                val barWidth = (size.width - totalSpacing) / numBars
-                if (barWidth <= 0f) return@detectTapGestures
-                val slotWidth = barWidth + spacingBetweenBars
-                val tappedIndex = (tapOffset.x / slotWidth).toInt().coerceIn(0, numBars - 1)
-                onBarClick(chartEntries[tappedIndex].gameType)
-            }
+    val valueTextPaintAboveBar = remember(density) {
+        AndroidPaint().apply {
+            color = OrakniumGoldBright.toArgb()
+            textAlign = AndroidPaint.Align.CENTER
+            textSize = with(density) { 12.sp.toPx() }
+            isAntiAlias = true
+            typeface = AndroidTypeface.create(AndroidTypeface.DEFAULT, AndroidTypeface.BOLD)
         }
-    } else {
-        Modifier
     }
 
-    Canvas(
+    val topPaddingPx = with(density) { 22.dp.toPx() }
+    val valueTextMarginFromBarPx = with(density) { 6.dp.toPx() }
+    val cornerRadiusPx = with(density) { 10.dp.toPx() }
+    val minVisibleBarHeightPx = with(density) { 4.dp.toPx() }
+    val textBounds = remember { android.graphics.Rect() }
+    val maxPercentage = remember(chartEntries) {
+        chartEntries.maxOfOrNull { it.sharePercentage }?.takeIf { it > 0f } ?: 1f
+    }
+
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(210.dp)
-            .then(tapModifier)
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        val canvasWidth = size.width
-        val canvasHeight = size.height
-        val numBars = chartEntries.size
-        val totalSpacing = spacingBetweenBars * (numBars - 1).coerceAtLeast(0)
-        val barWidth = if (numBars > 0) (canvasWidth - totalSpacing) / numBars else 0f
-
-        if (barWidth <= 0f && numBars > 0) return@Canvas
-
-        val maxPercentage = chartEntries.maxOfOrNull { it.sharePercentage }?.takeIf { it > 0f } ?: 1f
-        val chartAreaHeight = canvasHeight - topPadding - bottomPaddingForGameName
-        if (chartAreaHeight <= 0f) return@Canvas
-
-        chartEntries.forEachIndexed { index, entry ->
-            val barHeight = (entry.sharePercentage / maxPercentage) * chartAreaHeight
-            val barLeft = index * (barWidth + spacingBetweenBars)
-            val barTopY = canvasHeight - bottomPaddingForGameName - barHeight
-            val barBottomY = canvasHeight - bottomPaddingForGameName
-
-            val barBrush = Brush.verticalGradient(
-                colors = listOf(OrakniumGoldBright, OrakniumGold, OrakniumDarkGold),
-                startY = barTopY,
-                endY = barBottomY
-            )
-
-            drawRoundRect(
-                brush = barBrush,
-                topLeft = Offset(x = barLeft, y = barTopY),
-                size = Size(barWidth.coerceAtLeast(0f), barHeight.coerceAtLeast(0f)),
-                cornerRadius = CornerRadius(cornerRadiusPx, cornerRadiusPx)
-            )
-
-            val valueText = entry.totalPlaysForGame.toString()
-            valueTextPaint.getTextBounds(valueText, 0, valueText.length, textBounds)
-            val valueTextHeight = textBounds.height()
-
-            if (barHeight > valueTextHeight + (2 * valueTextMarginFromBarBottomPx)) {
-                val valueTextBaselineY = barBottomY - valueTextMarginFromBarBottomPx - textBounds.bottom
-                drawContext.canvas.nativeCanvas.drawText(
-                    valueText,
-                    barLeft + barWidth / 2f,
-                    valueTextBaselineY,
-                    valueTextPaint
-                )
+        chartEntries.forEach { entry ->
+            val slotModifier = if (onBarClick != null) {
+                Modifier
+                    .width(84.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { onBarClick(entry.gameType) }
+                    .padding(horizontal = 4.dp, vertical = 4.dp)
+            } else {
+                Modifier
+                    .width(84.dp)
+                    .padding(horizontal = 4.dp, vertical = 4.dp)
             }
 
-            val gameNameBaselineY = canvasHeight - bottomPaddingForGameName + gameNameOffsetY
-            drawContext.canvas.nativeCanvas.drawText(
-                entry.gameDisplayName,
-                barLeft + barWidth / 2f,
-                gameNameBaselineY,
-                gameNameTextPaint
-            )
+            Column(
+                modifier = slotModifier,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Canvas(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(166.dp)
+                ) {
+                    val barAreaHeight = (size.height - topPaddingPx).coerceAtLeast(1f)
+                    val rawHeight = (entry.sharePercentage / maxPercentage) * barAreaHeight
+                    val barHeight = if (entry.totalPlaysForGame > 0) {
+                        rawHeight.coerceAtLeast(minVisibleBarHeightPx)
+                    } else {
+                        0f
+                    }
+                    val barTopY = size.height - barHeight
+                    val barWidth = (size.width * 0.68f).coerceAtLeast(18.dp.toPx())
+                    val barLeft = (size.width - barWidth) / 2f
+
+                    val barBrush = Brush.verticalGradient(
+                        colors = listOf(OrakniumGoldBright, OrakniumGold, OrakniumDarkGold),
+                        startY = barTopY,
+                        endY = size.height
+                    )
+
+                    if (barHeight > 0f) {
+                        drawRoundRect(
+                            brush = barBrush,
+                            topLeft = Offset(x = barLeft, y = barTopY),
+                            size = Size(barWidth, barHeight),
+                            cornerRadius = CornerRadius(cornerRadiusPx, cornerRadiusPx)
+                        )
+                    }
+
+                    val valueText = entry.totalPlaysForGame.toString()
+                    valueTextPaintInBar.getTextBounds(valueText, 0, valueText.length, textBounds)
+                    val valueTextHeight = textBounds.height()
+                    val centerX = size.width / 2f
+
+                    if (barHeight > valueTextHeight + (2 * valueTextMarginFromBarPx)) {
+                        val baselineY = size.height - valueTextMarginFromBarPx - textBounds.bottom
+                        drawContext.canvas.nativeCanvas.drawText(
+                            valueText,
+                            centerX,
+                            baselineY,
+                            valueTextPaintInBar
+                        )
+                    } else {
+                        val baselineY = (barTopY - valueTextMarginFromBarPx)
+                            .coerceAtLeast(valueTextHeight.toFloat() + 2f)
+                        drawContext.canvas.nativeCanvas.drawText(
+                            valueText,
+                            centerX,
+                            baselineY,
+                            valueTextPaintAboveBar
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                Text(
+                    text = entry.gameDisplayName,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = OrakniumTextSecondary,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    minLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
         }
     }
 }

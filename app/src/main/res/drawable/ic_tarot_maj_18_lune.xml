@@ -3,19 +3,37 @@
     android:height="112dp"
     android:viewportWidth="64"
     android:viewportHeight="112">
-    <!-- Radiant crescent moon -->
+    <!-- Full moon aura & radiant crescent -->
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M32,18 A16,16 0 1,1 31.99,18 Z M35,21 A12,12 0 1,0 35,45"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeWidth="2.6" />
-    <!-- Twin distant towers & watery reflection -->
+        android:fillColor="#33195E"
+        android:pathData="M32,18 A16,16 0 1,1 31.99,18 Z"
+        android:strokeColor="#5CE1E6"
+        android:strokeWidth="2.2" />
     <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M12,60 L22,60 L22,86 L12,86 Z M42,60 L52,60 L52,86 L42,86 Z M12,54 L17,48 L22,54 M42,54 L47,48 L52,54 M26,88 C30,84 34,92 38,88"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
+        android:fillColor="#FFE38A"
+        android:pathData="M35,21 A12,12 0 1,0 35,45 C29,42 29,24 35,21 Z" />
+    <!-- Moonlit dewdrops -->
+    <path
+        android:fillColor="#B388FF"
+        android:pathData="M24,52 A1.8,1.8 0 1,1 23.99,52 Z M32,56 A2,2 0 1,1 31.99,56 Z M40,52 A1.8,1.8 0 1,1 39.99,52 Z" />
+    <!-- Twin distant towers -->
+    <path
+        android:fillColor="#251146"
+        android:pathData="M12,60 L22,60 L22,86 L12,86 Z M42,60 L52,60 L52,86 L42,86 Z"
+        android:strokeColor="#B388FF"
         android:strokeLineJoin="round"
+        android:strokeWidth="2.2" />
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M12,60 L17,50 L22,60 Z M42,60 L47,50 L52,60 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.6" />
+    <!-- Watery pool & reflection -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M14,90 C22,85 28,93 36,88 C42,85 48,90 50,89"
+        android:strokeColor="#5CE1E6"
+        android:strokeLineCap="round"
         android:strokeWidth="2.4" />
 </vector>

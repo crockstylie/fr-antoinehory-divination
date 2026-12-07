@@ -3,22 +3,33 @@
     android:height="64dp"
     android:viewportWidth="64"
     android:viewportHeight="64">
-    <!-- Outer coin circle -->
+    <!-- Outer gold coin -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,9 A23,23 0 1,1 31.99,9 Z"
+        android:strokeColor="#FFE38A"
+        android:strokeWidth="2.2" />
+    <!-- Inner deep amethyst ring -->
+    <path
+        android:fillColor="#33195E"
+        android:pathData="M32,15 A17,17 0 1,1 31.99,15 Z"
+        android:strokeColor="#A46D0D"
+        android:strokeWidth="1.5" />
+    <!-- Marseille 4-petal emerald & gold rosette -->
+    <path
+        android:fillColor="#4CD994"
+        android:pathData="M32,18 C35,24 35,28 32,32 C29,28 29,24 32,18 Z M32,46 C35,40 35,36 32,32 C29,36 29,40 32,46 Z M18,32 C24,29 28,29 32,32 C28,35 24,35 18,32 Z M46,32 C40,29 36,29 32,32 C36,35 40,35 46,32 Z" />
+    <!-- Diagonal golden star arms -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M32,10 A22,22 0 1,1 31.99,10 Z"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="3.2" />
-    <!-- Inner Marseille rosette -->
-    <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M32,18 A14,14 0 1,1 31.99,18 Z"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="1.8" />
-    <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M32,18 L32,46 M18,32 L46,32 M22,22 L42,42 M42,22 L22,42"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M22,22 L42,42 M42,22 L22,42"
+        android:strokeColor="#FFE38A"
         android:strokeLineCap="round"
         android:strokeWidth="2.2" />
+    <!-- Central jewel -->
+    <path
+        android:fillColor="#FFE38A"
+        android:pathData="M32,27.5 A4.5,4.5 0 1,1 31.99,27.5 Z"
+        android:strokeColor="#FFC947"
+        android:strokeWidth="1.2" />
 </vector>

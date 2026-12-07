@@ -61,6 +61,10 @@ class ComputeAdvancedStatsUseCaseTest {
         assertEquals(GameType.COIN_FLIP, summary7d.globalStats.favoriteGameType)
         assertEquals(20, summary7d.globalStats.peakHourBucket)
         assertEquals(7, summary7d.globalStats.dailyActivityTrend.points.size)
+        val periodAxes7d = requireNotNull(summary7d.globalStats.dayPeriodRadar?.axes?.associateBy { it.key })
+        assertEquals(1f, periodAxes7d["MORNING"]?.value)
+        assertEquals(2f, periodAxes7d["EVENING"]?.value)
+        assertEquals(0f, periodAxes7d["AFTERNOON"]?.value)
 
         val summaryAll = useCase(
             allLogs = logs,
@@ -72,6 +76,8 @@ class ComputeAdvancedStatsUseCaseTest {
         )
         assertEquals(4, summaryAll.globalStats.totalSessions)
         assertNotNull(summaryAll.diceRollStats)
+        val periodAxesAll = requireNotNull(summaryAll.globalStats.dayPeriodRadar?.axes?.associateBy { it.key })
+        assertEquals(3f, periodAxesAll["EVENING"]?.value)
     }
 
     @Test
@@ -178,6 +184,10 @@ class ComputeAdvancedStatsUseCaseTest {
 
         val rps = requireNotNull(summary.rpsStats)
         assertEquals(3, rps.moveRadar.axes.size)
+        assertEquals(1, rps.longestStreak)
+        assertEquals("ROCK", rps.favoriteMove)
+        assertEquals(100f, rps.balanceScorePercent, 0.01f)
+        assertEquals(100f, rps.recentTrend.points.last().value, 0.01f)
 
         val dice = requireNotNull(summary.diceRollStats)
         assertEquals(4, dice.minSum)
@@ -187,6 +197,62 @@ class ComputeAdvancedStatsUseCaseTest {
         assertEquals("Adventurer", dice.topSetsBar.first().key)
         assertEquals("D6", dice.diceTypesBar.first().key)
         assertEquals(4, dice.diceTypesBar.first().count)
+        assertEquals(3, dice.totalSessions)
+        assertEquals(6, dice.totalDiceRolled)
+    }
+
+    @Test
+    fun diceStats_isolatesPerSetAndPerDieTypeAndParsesLockedDice() {
+        val chaosDetails = List(20) { "6/6" }.joinToString(", ")
+        val logs = listOf(
+            LaunchLog(1, GameType.DICE_ROLL, "Rolled Chaos. Total: 120.\nDetails: $chaosDetails", dateAt(0, 10)),
+            LaunchLog(2, GameType.DICE_ROLL, "Rolled Adventurer. Total: 7.\nDetails: 1(L)/6, 6/6", dateAt(0, 11)),
+            LaunchLog(3, GameType.DICE_ROLL, "Rolled Adventurer. Total: 12.\nDetails: 6(L)/6, 6/6", dateAt(0, 12)),
+            LaunchLog(4, GameType.DICE_ROLL, "Rolled OracleD20. Total: 20.\nDetails: 20/20", dateAt(0, 13)),
+            LaunchLog(5, GameType.DICE_ROLL, "Rolled OracleD20. Total: 1.\nDetails: 1/20", dateAt(0, 14))
+        )
+
+        val summary = useCase(
+            allLogs = logs,
+            allReadings = emptyList(),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+
+        val dice = requireNotNull(summary.diceRollStats)
+        assertEquals(5, dice.totalSessions)
+        assertEquals(26, dice.totalDiceRolled)
+        assertEquals(3, dice.perSetStats.size)
+
+        // Adventurer remains isolated from the 20d6 Chaos set (minSum=7, maxSum=12, mean=9.5, theo=7.0, luck=75%)
+        val adventurer = dice.perSetStats.first { it.setName == "Adventurer" }
+        assertEquals(2, adventurer.rollCount)
+        assertEquals(7, adventurer.minSum)
+        assertEquals(12, adventurer.maxSum)
+        assertEquals(9.5f, adventurer.meanSum, 0.01f)
+        assertEquals(7.0f, adventurer.theoreticalMean, 0.01f)
+        assertEquals(75.0f, adventurer.meanLuckPercent, 0.01f)
+
+        // Per die type stats: D6 (24 dice across 3 sessions) & D20 (2 dice across 2 sessions)
+        val d6 = dice.perDieTypeStats.first { it.sides == 6 }
+        assertEquals(3, d6.sessionsCount)
+        assertEquals(24, d6.totalDiceRolled)
+        assertEquals(23, d6.maxCritCount)
+        assertEquals(1, d6.minFumbleCount)
+        assertEquals(3.5f, d6.theoreticalMean, 0.01f)
+        assertEquals(6, d6.faceHistogram.bins.size)
+        assertEquals(4.0f, requireNotNull(d6.faceHistogram.bins.first().theoreticalCount), 0.01f)
+
+        val d20 = dice.perDieTypeStats.first { it.sides == 20 }
+        assertEquals(2, d20.sessionsCount)
+        assertEquals(2, d20.totalDiceRolled)
+        assertEquals(10.5f, d20.observedMean, 0.01f)
+        assertEquals(10.5f, d20.theoreticalMean, 0.01f)
+        assertEquals(1, d20.maxCritCount)
+        assertEquals(1, d20.minFumbleCount)
+        assertEquals(5, d20.faceHistogram.bins.size)
     }
 
     @Test

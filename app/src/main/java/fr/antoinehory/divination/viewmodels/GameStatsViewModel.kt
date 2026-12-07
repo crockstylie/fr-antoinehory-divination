@@ -241,6 +241,15 @@ class GameStatsViewModel internal constructor(
                     RuneElement.WATER.name -> stringProvider.getString(R.string.oracle_element_water)
                     else -> key
                 }
+            },
+            dayPeriodRadar = raw.globalStats.dayPeriodRadar?.localize { key ->
+                when (key) {
+                    "MORNING" -> stringProvider.getString(R.string.stats_period_morning)
+                    "AFTERNOON" -> stringProvider.getString(R.string.stats_period_afternoon)
+                    "EVENING" -> stringProvider.getString(R.string.stats_period_evening)
+                    "NIGHT" -> stringProvider.getString(R.string.stats_period_night)
+                    else -> key
+                }
             }
         )
 
@@ -335,6 +344,9 @@ class GameStatsViewModel internal constructor(
                 },
                 moveDistributionBar = rps.moveDistributionBar.localize { key ->
                     getDisplayStringForResult(GameType.ROCK_PAPER_SCISSORS, key)
+                },
+                favoriteMove = rps.favoriteMove?.let {
+                    getDisplayStringForResult(GameType.ROCK_PAPER_SCISSORS, it)
                 }
             )
         }

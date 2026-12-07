@@ -27,7 +27,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -154,7 +153,7 @@ fun TarotCardFace(
                     Icon(
                         painter = painterResource(id = card.arcana.drawableRes),
                         contentDescription = cardName,
-                        tint = accent,
+                        tint = Color.Unspecified,
                         modifier = Modifier
                             .fillMaxSize()
                             .graphicsLayer {
@@ -262,15 +261,15 @@ fun TarotMinorCardCanvas(
 
                 if (rank.isCourt) {
                     val cx = w / 2f
-                    val cy = h * 0.54f
-                    val crestSize = minOf(w, h) * 0.44f
+                    val cy = h * 0.56f
+                    val crestSize = minOf(w, h) * 0.56f
 
                     // Court ornamental diamond frame
                     val diamond = Path().apply {
-                        moveTo(cx, cy - crestSize * 0.72f)
-                        lineTo(cx + crestSize * 0.62f, cy)
-                        lineTo(cx, cy + crestSize * 0.72f)
-                        lineTo(cx - crestSize * 0.62f, cy)
+                        moveTo(cx, cy - crestSize * 0.68f)
+                        lineTo(cx + crestSize * 0.60f, cy)
+                        lineTo(cx, cy + crestSize * 0.68f)
+                        lineTo(cx - crestSize * 0.60f, cy)
                         close()
                     }
                     drawPath(
@@ -284,13 +283,13 @@ fun TarotMinorCardCanvas(
                     )
 
                     // Crown motif above the suit emblem differentiating Valet / Cavalier / Reine / Roi
-                    val crownY = h * 0.18f
-                    val crownSpan = w * 0.34f
+                    val crownY = h * 0.16f
+                    val crownSpan = w * 0.36f
                     when (rank) {
                         TarotRank.VALET -> {
                             drawCircle(
                                 color = secondaryColor,
-                                radius = w * 0.045f,
+                                radius = w * 0.05f,
                                 center = Offset(cx, crownY)
                             )
                         }
@@ -344,7 +343,7 @@ fun TarotMinorCardCanvas(
                         with(suitPainter) {
                             draw(
                                 size = Size(crestSize, crestSize),
-                                colorFilter = ColorFilter.tint(accentColor)
+                                colorFilter = null
                             )
                         }
                     }
@@ -352,18 +351,18 @@ fun TarotMinorCardCanvas(
                     if (rank == TarotRank.AS) {
                         drawCircle(
                             color = accentColor.copy(alpha = 0.22f),
-                            radius = minOf(w, h) * 0.30f,
+                            radius = minOf(w, h) * 0.34f,
                             center = Offset(w / 2f, h / 2f),
                             style = Stroke(width = (w * 0.025f).coerceAtLeast(1.2f))
                         )
                     }
 
                     val pipSize = when (rank.value) {
-                        1 -> minOf(w, h) * 0.46f
-                        2, 3 -> minOf(w, h) * 0.26f
-                        4, 5 -> minOf(w, h) * 0.23f
-                        6, 7, 8 -> minOf(w, h) * 0.19f
-                        else -> minOf(w, h) * 0.165f
+                        1 -> minOf(w, h) * 0.56f
+                        2, 3 -> minOf(w, h) * 0.33f
+                        4, 5 -> minOf(w, h) * 0.285f
+                        6, 7, 8 -> minOf(w, h) * 0.24f
+                        else -> minOf(w, h) * 0.205f
                     }
 
                     pipPositions.forEach { (nx, ny) ->
@@ -378,9 +377,7 @@ fun TarotMinorCardCanvas(
                                 with(suitPainter) {
                                     draw(
                                         size = Size(pipSize, pipSize),
-                                        colorFilter = ColorFilter.tint(
-                                            if (rank == TarotRank.AS) accentColor else secondaryColor
-                                        )
+                                        colorFilter = null
                                     )
                                 }
                             }
@@ -394,49 +391,49 @@ fun TarotMinorCardCanvas(
 
 private fun pipCoordinatesFor(rank: TarotRank): List<Pair<Float, Float>> = when (rank) {
     TarotRank.AS -> listOf(0.50f to 0.50f)
-    TarotRank.DEUX -> listOf(0.50f to 0.29f, 0.50f to 0.71f)
-    TarotRank.TROIS -> listOf(0.50f to 0.23f, 0.50f to 0.50f, 0.50f to 0.77f)
+    TarotRank.DEUX -> listOf(0.50f to 0.28f, 0.50f to 0.72f)
+    TarotRank.TROIS -> listOf(0.50f to 0.21f, 0.50f to 0.50f, 0.50f to 0.79f)
     TarotRank.QUATRE -> listOf(
-        0.31f to 0.29f, 0.69f to 0.29f,
-        0.31f to 0.71f, 0.69f to 0.71f
+        0.29f to 0.27f, 0.71f to 0.27f,
+        0.29f to 0.73f, 0.71f to 0.73f
     )
     TarotRank.CINQ -> listOf(
-        0.30f to 0.27f, 0.70f to 0.27f,
+        0.29f to 0.26f, 0.71f to 0.26f,
         0.50f to 0.50f,
-        0.30f to 0.73f, 0.70f to 0.73f
+        0.29f to 0.74f, 0.71f to 0.74f
     )
     TarotRank.SIX -> listOf(
-        0.31f to 0.22f, 0.69f to 0.22f,
-        0.31f to 0.50f, 0.69f to 0.50f,
-        0.31f to 0.78f, 0.69f to 0.78f
+        0.29f to 0.21f, 0.71f to 0.21f,
+        0.29f to 0.50f, 0.71f to 0.50f,
+        0.29f to 0.79f, 0.71f to 0.79f
     )
     TarotRank.SEPT -> listOf(
-        0.31f to 0.22f, 0.69f to 0.22f,
-        0.50f to 0.36f,
-        0.31f to 0.50f, 0.69f to 0.50f,
-        0.31f to 0.78f, 0.69f to 0.78f
+        0.29f to 0.21f, 0.71f to 0.21f,
+        0.50f to 0.35f,
+        0.29f to 0.50f, 0.71f to 0.50f,
+        0.29f to 0.79f, 0.71f to 0.79f
     )
     TarotRank.HUIT -> listOf(
-        0.31f to 0.22f, 0.69f to 0.22f,
-        0.50f to 0.36f,
-        0.31f to 0.50f, 0.69f to 0.50f,
-        0.50f to 0.64f,
-        0.31f to 0.78f, 0.69f to 0.78f
+        0.29f to 0.21f, 0.71f to 0.21f,
+        0.50f to 0.35f,
+        0.29f to 0.50f, 0.71f to 0.50f,
+        0.50f to 0.65f,
+        0.29f to 0.79f, 0.71f to 0.79f
     )
     TarotRank.NEUF -> listOf(
-        0.31f to 0.19f, 0.69f to 0.19f,
-        0.31f to 0.39f, 0.69f to 0.39f,
+        0.29f to 0.17f, 0.71f to 0.17f,
+        0.29f to 0.38f, 0.71f to 0.38f,
         0.50f to 0.50f,
-        0.31f to 0.61f, 0.69f to 0.61f,
-        0.31f to 0.81f, 0.69f to 0.81f
+        0.29f to 0.62f, 0.71f to 0.62f,
+        0.29f to 0.83f, 0.71f to 0.83f
     )
     TarotRank.DIX -> listOf(
-        0.31f to 0.19f, 0.69f to 0.19f,
-        0.50f to 0.29f,
-        0.31f to 0.39f, 0.69f to 0.39f,
-        0.31f to 0.61f, 0.69f to 0.61f,
-        0.50f to 0.71f,
-        0.31f to 0.81f, 0.69f to 0.81f
+        0.29f to 0.17f, 0.71f to 0.17f,
+        0.50f to 0.28f,
+        0.29f to 0.38f, 0.71f to 0.38f,
+        0.29f to 0.62f, 0.71f to 0.62f,
+        0.50f to 0.72f,
+        0.29f to 0.83f, 0.71f to 0.83f
     )
     else -> emptyList()
 }

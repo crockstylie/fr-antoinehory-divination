@@ -3,18 +3,45 @@
     android:height="112dp"
     android:viewportWidth="64"
     android:viewportHeight="112">
-    <!-- Horned crown & flame torch -->
+    <!-- Pedestal -->
+    <path
+        android:fillColor="#251146"
+        android:pathData="M16,74 L48,74 L48,88 L16,88 Z"
+        android:strokeColor="#B388FF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.0" />
+    <!-- Horned crown -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M20,20 C20,30 26,34 32,34 C38,34 44,30 44,20 M32,34 L32,64 M26,50 L38,50"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M20,20 C20,30 26,34 32,34 C38,34 44,30 44,20"
+        android:strokeColor="#FFC947"
         android:strokeLineCap="round"
         android:strokeWidth="2.8" />
-    <!-- Torch flame & pedestal links -->
+    <!-- Torch & fiery aura -->
+    <path
+        android:fillColor="#FF7A8A"
+        android:fillAlpha="0.35"
+        android:pathData="M32,42 L38,52 L26,52 Z" />
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M20,66 A6,6 0 1,1 19.99,66 Z M44,66 A6,6 0 1,1 43.99,66 Z M26,72 L38,72 M16,86 L48,86"
-        android:strokeColor="#FFFFFFFF"
+        android:pathData="M32,34 L32,66 M26,50 L38,50"
+        android:strokeColor="#FF7A8A"
         android:strokeLineCap="round"
         android:strokeWidth="2.6" />
+    <!-- Inverted pentagram spark at forehead -->
+    <path
+        android:fillColor="#FFE38A"
+        android:pathData="M32,25 L35,31 L29,31 Z" />
+    <!-- Bound / chained rings & pedestal chains -->
+    <path
+        android:fillColor="#33195E"
+        android:pathData="M20,66 A6,6 0 1,1 19.99,66 Z M44,66 A6,6 0 1,1 43.99,66 Z"
+        android:strokeColor="#FFC947"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M26,70 L38,70 M16,88 L48,88"
+        android:strokeColor="#FFF5DC"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
 </vector>

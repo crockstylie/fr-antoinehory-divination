@@ -139,3 +139,15 @@
   3. **Rendu Canvas mis en cache & Codex 72 entrées** : `YiJingHexagramCanvas` (`drawWithCache`) trace dynamiquement les traits de bas en haut avec césure de trigramme et marqueurs mutants (`×`/`○`) ; `YiJingCodexProvider` expose les 8 Trigrammes + 64 Hexagrammes (avec recherche exacte par numéro Roi Wen) dans `OracleCodexScreen`.
 - **Conséquences** : Base Room stable en `version = 4`, zéro asset XML redondant pour les 64 figures, analytics complets (`Ba Gua` 8 axes, Yin/Yang, Stables/Mutants, histogramme `0..6`, évolution des mutations) et couverture de tests JVM complète.
 
+---
+
+## ADR-020 : Recettage Visuel Tarot, Zoom & Swipe Codex, et Analytics Isolés Dés / RPS / Rythme Horaire
+- **Date** : 2026-12-07
+- **Contexte** : Avant le démarrage du lot D3 (*Lithomancie*), les retours de recettage ont mis en évidence plusieurs axes d'amélioration ergonomique et analytique : (1) illustrations Tarot monochromes et symboles mineurs trop petits, (2) impossibilité d'inspecter en plein écran les cartes/runes/hexagrammes ou de naviguer par glissement dans le Codex, (3) écrasement des statistiques globales de dés lorsqu'un set extrême (ex. `1000d6`) cohabite avec un set classique (`2d6`), et (4) surcharge visuelle des légendes de camemberts et du graphique global à barres serrées.
+- **Décision** :
+  1. **Assets Tarot polychromes & proportions agrandies** : enrichissement des 22 vecteurs `ic_tarot_maj_*` et 4 enseignes `ic_tarot_suit_*` dans la palette *Mystic Arcana* avec rendu sans teinte monochrome (`Color.Unspecified` / `colorFilter = null`) et agrandissement des enseignes/blasons dans `TarotMinorCardCanvas`.
+  2. **Zoom plein écran (`ZoomableOracleAssetDialog`) & Swipe Codex (`HorizontalPager`)** : ajout d'une visionneuse interactive (`1f..4f` pincement/glissement, double-tap, boutons `-/reset/+`, retournement endroit/renversée) accessible depuis le Codex et les plateaux de tirage Runes/Tarot, et navigation fluide gauche/droite synchronisée dans `OracleSymbolDetailDialog`.
+  3. **Analytics Dés isolés & métriques normalisées** : ajout dans [`ComputeAdvancedStatsUseCase`](app/src/main/java/fr/antoinehory/divination/domain/stats/ComputeAdvancedStatsUseCase.kt) d'un indice de chance normalisé (`0–100 %`), de statistiques isolées **par Set** (`DiceSetDetailStats`) et **par type de dé `D2..D20`** (`DiceTypeDetailStats` avec moyenne observée vs théorique, critiques, fumbles et histogramme de faces comparé à l'espérance uniforme), d'un indice d'équilibre Shannon (`0–100 %`) pour Pierre-Feuille-Ciseaux, d'un radar horaire *Matin/Après-midi/Soirée/Nuit*, d'un graphique global horizontal défilable à libellés sur 2 lignes, et du repliement par défaut des légendes de camemberts dans [`GameStatsScreen`](app/src/main/java/fr/antoinehory/divination/ui/screens/GameStatsScreen.kt).
+- **Conséquences** : Lisibilité et inspection artistique nettement renforcées sur les tirages et le Codex, zéro distorsion statistique entre sets de dés hétérogènes, et synchronisation complète des 5 locales (`values`, `values-fr`, `values-es`, `values-de`, `values-pt`).
+
+

@@ -81,23 +81,29 @@ class AndroidChillAudioEngine @Inject constructor(
             }.getOrNull() ?: return@launch
 
             val started = runCatching {
-                if (track.state != AudioTrack.STATE_INITIALIZED) {
-                    track.release()
-                    return@launch
+                // In MODE_STATIC, a newly built track starts in STATE_NO_STATIC_DATA until write() loads PCM data.
+                if (track.state == AudioTrack.STATE_UNINITIALIZED) {
+                    return@runCatching false
                 }
-                track.write(pcm, 0, pcm.size)
+                val written = track.write(pcm, 0, pcm.size)
+                if (written <= 0 || track.state != AudioTrack.STATE_INITIALIZED) {
+                    return@runCatching false
+                }
                 registerActiveTrack(track)
                 track.play()
                 true
             }.getOrDefault(false)
 
             if (!started) {
-                releaseTrackSafely(track)
+                synchronized(activeTracksLock) {
+                    activeTracks.remove(track)
+                }
+                releaseTrackInternal(track)
                 return@launch
             }
 
             val durationMs = (pcm.size * 1000L) / ChillPcmSynthesizer.SAMPLE_RATE_HZ
-            delay(durationMs + 140L)
+            delay(durationMs + 250L)
             releaseTrackSafely(track)
         }
     }

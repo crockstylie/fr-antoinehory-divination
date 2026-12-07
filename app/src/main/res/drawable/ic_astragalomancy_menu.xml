@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Offering circle -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,7 A25,25 0 1,1 31.99,7 Z"
+        android:strokeAlpha="0.40"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8" />
+    <!-- Upper-left antique astragal (wide face) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M14,20 C12,15 17,12 22,15 C24,16 26,16 28,15 C33,12 38,15 36,20 C35,23 35,27 36,30 C38,35 33,38 28,35 C26,34 24,34 22,35 C17,38 12,35 14,30 C15,27 15,23 14,20 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+    <!-- Inner concave notch on upper-left astragal -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M21,21 C23,23 27,23 29,21 M25,23 L25,29"
+        android:strokeAlpha="0.85"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
+    <!-- Lower-right antique astragal (narrow face) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M29,40 C27,36 31,33 36,35 L46,35 C51,33 55,36 53,40 C52,43 52,45 53,48 C55,52 51,55 46,53 L36,53 C31,55 27,52 29,48 C30,45 30,43 29,40 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+    <!-- Center groove on lower-right astragal -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M36,44 L46,44"
+        android:strokeAlpha="0.90"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+</vector>

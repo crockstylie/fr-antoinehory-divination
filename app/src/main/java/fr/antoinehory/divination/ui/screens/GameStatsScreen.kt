@@ -58,6 +58,7 @@ import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.displayNameResourceId
 import fr.antoinehory.divination.domain.stats.AdvancedStatsSummary
+import fr.antoinehory.divination.domain.stats.AstragalomancyAdvancedStats
 import fr.antoinehory.divination.domain.stats.CharmCastingAdvancedStats
 import fr.antoinehory.divination.domain.stats.CoinFlipAdvancedStats
 import fr.antoinehory.divination.domain.stats.ConchyomancyAdvancedStats
@@ -619,6 +620,7 @@ private fun SpecificGameAdvancedChartsSection(
             GameType.LITHOMANCY -> summary.lithomancyStats?.let { LithomancyChartsBlock(it) }
             GameType.CHARM_CASTING -> summary.charmCastingStats?.let { CharmCastingChartsBlock(it) }
             GameType.CONCHYOMANCY -> summary.conchyomancyStats?.let { ConchyomancyChartsBlock(it) }
+            GameType.ASTRAGALOMANCY -> summary.astragalomancyStats?.let { AstragalomancyChartsBlock(it) }
             GameType.MAGIC_EIGHT_BALL -> summary.magicBallStats?.let { MagicBallChartsBlock(it) }
             GameType.COIN_FLIP -> summary.coinFlipStats?.let { CoinFlipChartsBlock(it) }
             GameType.ROCK_PAPER_SCISSORS -> summary.rpsStats?.let { RpsChartsBlock(it) }
@@ -818,6 +820,96 @@ private fun ConchyomancyChartsBlock(stats: ConchyomancyAdvancedStats) {
     }
     if (stats.spreadFormatBar.isNotEmpty()) {
         ChartCard(title = stringResource(id = R.string.stats_conchy_spreads_title)) {
+            MysticHorizontalBarChart(items = stats.spreadFormatBar, accentColor = OrakniumGold)
+        }
+    }
+}
+
+@Composable
+private fun AstragalomancyChartsBlock(stats: AstragalomancyAdvancedStats) {
+    val auspiciousLabel = stringResource(id = R.string.stats_astragal_grade_auspicious_short)
+    val favorableLabel = stringResource(id = R.string.stats_astragal_grade_favorable_short)
+    val balancedLabel = stringResource(id = R.string.stats_astragal_grade_balanced_short)
+    val cautionLabel = stringResource(id = R.string.stats_astragal_grade_caution_short)
+    val unfavorableLabel = stringResource(id = R.string.stats_astragal_grade_unfavorable_short)
+
+    ChartCard(title = stringResource(id = R.string.stats_astragal_face_hist_title)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(id = R.string.stats_astragal_avg_sum_fmt, stats.averageSum),
+                style = MaterialTheme.typography.labelMedium,
+                color = OrakniumGold,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(
+                text = stringResource(id = R.string.stats_astragal_aphrodite_count_fmt, stats.aphroditeCount),
+                style = MaterialTheme.typography.labelMedium,
+                color = OrakniumEmerald,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+        Text(
+            text = stringResource(id = R.string.stats_astragal_face_hist_hint),
+            style = MaterialTheme.typography.labelSmall,
+            color = OrakniumCyan,
+            modifier = Modifier.padding(bottom = 8.dp)
+        )
+        MysticHistogramChart(data = stats.faceHistogram, accentColor = OrakniumGold)
+    }
+
+    if (stats.auguryGradeBar.segments.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_astragal_augury_stack_title)) {
+            MysticStackedBarChart(
+                data = stats.auguryGradeBar,
+                segmentColors = listOf(
+                    OrakniumEmerald,
+                    OrakniumGold,
+                    OrakniumCyan,
+                    Color(0xFFFFB74D),
+                    OrakniumError
+                )
+            )
+        }
+    }
+
+    if (stats.gradeTrend.points.size >= 2) {
+        ChartCard(title = stringResource(id = R.string.stats_astragal_grade_trend_title)) {
+            MysticTrendLineChart(
+                data = stats.gradeTrend,
+                accentColor = OrakniumEmerald,
+                valueFormatter = { v ->
+                    when {
+                        v >= 4.5f -> auspiciousLabel
+                        v >= 3.5f -> favorableLabel
+                        v >= 2.5f -> balancedLabel
+                        v >= 1.5f -> cautionLabel
+                        else -> unfavorableLabel
+                    }
+                }
+            )
+        }
+    }
+
+    if (stats.topDeitiesBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_astragal_top_deities_title)) {
+            MysticHorizontalBarChart(items = stats.topDeitiesBar, accentColor = OrakniumGold)
+        }
+    }
+
+    if (stats.topCombosBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_astragal_top_combos_title)) {
+            MysticHorizontalBarChart(items = stats.topCombosBar, accentColor = OrakniumCyan)
+        }
+    }
+
+    if (stats.spreadFormatBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_astragal_spreads_title)) {
             MysticHorizontalBarChart(items = stats.spreadFormatBar, accentColor = OrakniumGold)
         }
     }

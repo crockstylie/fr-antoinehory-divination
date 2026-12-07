@@ -4,6 +4,11 @@ import fr.antoinehory.divination.data.database.entity.DivinationReadingEntity
 import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalAuguryGrade
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalDeity
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalFace
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalTables
+import fr.antoinehory.divination.domain.divination.astragalomancy.GreekOracleLetter
 import fr.antoinehory.divination.domain.divination.charms.CharmElement
 import fr.antoinehory.divination.domain.divination.charms.CharmMatZone
 import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
@@ -111,6 +116,11 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             conchyReadings = filteredReadings.filter { it.systemType == DivinationSystem.CONCHYOMANCY.name }
         )
 
+        val astragalomancyStats = computeAstragalomancyStats(
+            astragalLogs = filteredLogs.filter { it.gameType == GameType.ASTRAGALOMANCY },
+            astragalReadings = filteredReadings.filter { it.systemType == DivinationSystem.ASTRAGALOMANCY.name }
+        )
+
         val magicBallStats = computeMagicBallStats(
             logs = filteredLogs.filter { it.gameType == GameType.MAGIC_EIGHT_BALL }
         )
@@ -137,6 +147,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             lithomancyStats = lithomancyStats,
             charmCastingStats = charmCastingStats,
             conchyomancyStats = conchyomancyStats,
+            astragalomancyStats = astragalomancyStats,
             magicBallStats = magicBallStats,
             coinFlipStats = coinFlipStats,
             rpsStats = rpsStats,
@@ -178,7 +189,8 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                 it.gameType == GameType.YIJING ||
                 it.gameType == GameType.LITHOMANCY ||
                 it.gameType == GameType.CHARM_CASTING ||
-                it.gameType == GameType.CONCHYOMANCY
+                it.gameType == GameType.CONCHYOMANCY ||
+                it.gameType == GameType.ASTRAGALOMANCY
         }
         val miniGameCount = filteredLogs.size - divinationCount
         val total = filteredLogs.size.coerceAtLeast(1)
@@ -210,7 +222,8 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
         val castingCount = filteredLogs.count {
             it.gameType == GameType.LITHOMANCY ||
                 it.gameType == GameType.CHARM_CASTING ||
-                it.gameType == GameType.CONCHYOMANCY
+                it.gameType == GameType.CONCHYOMANCY ||
+                it.gameType == GameType.ASTRAGALOMANCY
         }.toFloat()
         val starsNumbersCount = 0f
         val miniGamesCount = miniGameCount.toFloat()
@@ -1480,6 +1493,257 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             obiHistogram = obiHistogram,
             oduHistogram = oduHistogram,
             spreadFormatBar = spreadFormatBar
+        )
+    }
+
+    private fun computeAstragalomancyStats(
+        astragalLogs: List<LaunchLog>,
+        astragalReadings: List<DivinationReadingEntity>
+    ): AstragalomancyAdvancedStats? {
+        if (astragalLogs.isEmpty() && astragalReadings.isEmpty()) return null
+
+        val faceCounts = mutableMapOf<AstragalFace, Int>()
+        val gradeCounts = mutableMapOf<AstragalAuguryGrade, Int>()
+        val deityCounts = mutableMapOf<AstragalDeity, Int>()
+        val comboCounts = mutableMapOf<String, Int>()
+        val spreadCounts = mutableMapOf<String, Int>()
+        val trendPoints = mutableListOf<TrendPoint>()
+
+        var totalSum = 0
+        var totalCasts = 0
+        var aphroditeCount = 0
+
+        if (astragalReadings.isNotEmpty()) {
+            astragalReadings.forEachIndexed { idx, entity ->
+                totalCasts++
+                spreadCounts[entity.spreadId] = (spreadCounts[entity.spreadId] ?: 0) + 1
+                val records = DrawnItemsJsonCodec.decode(entity.drawnItemsJson).sortedBy { it.slotIndex }
+                val faces = records.mapNotNull { AstragalFace.fromId(it.symbolId) }
+                faces.forEach { face ->
+                    faceCounts[face] = (faceCounts[face] ?: 0) + 1
+                    totalSum += face.value
+                }
+                if (faces.toSet().size == 4) {
+                    aphroditeCount++
+                }
+
+                val dom = entity.dominantGroup
+                var deity: AstragalDeity? = null
+                var grade: AstragalAuguryGrade? = null
+                var comboKey: String? = null
+
+                when {
+                    dom.startsWith("BOURA_") -> {
+                        val key = dom.removePrefix("BOURA_")
+                        val entry = AstragalTables.BOURA_BY_KEY[key]
+                        if (entry != null) {
+                            deity = entry.deity
+                            grade = entry.grade
+                            comboKey = "BOURA:$key"
+                        }
+                    }
+                    dom.startsWith("ASIA_") -> {
+                        val key = dom.removePrefix("ASIA_")
+                        val entry = AstragalTables.ASIA_MINOR_BY_KEY[key]
+                        if (entry != null) {
+                            deity = entry.deity
+                            grade = entry.grade
+                            comboKey = "ASIA:$key"
+                        }
+                    }
+                    dom.startsWith("ALPHA_") -> {
+                        val name = dom.removePrefix("ALPHA_")
+                        val letter = GreekOracleLetter.fromId(name)
+                        if (letter != null) {
+                            grade = letter.grade
+                            deity = if (faces.isNotEmpty()) AstragalTables.lookupBoura(faces).deity else null
+                            comboKey = "ALPHA:$name"
+                        }
+                    }
+                }
+
+                if (grade == null) {
+                    grade = when (entity.fluidityLevel) {
+                        FluidityLevel.FLOWING.name -> AstragalAuguryGrade.FAVORABLE
+                        FluidityLevel.CHALLENGING.name -> AstragalAuguryGrade.CAUTION
+                        else -> AstragalAuguryGrade.BALANCED
+                    }
+                }
+
+                gradeCounts[grade] = (gradeCounts[grade] ?: 0) + 1
+                if (deity != null) {
+                    deityCounts[deity] = (deityCounts[deity] ?: 0) + 1
+                }
+                if (comboKey != null) {
+                    comboCounts[comboKey] = (comboCounts[comboKey] ?: 0) + 1
+                }
+                trendPoints.add(
+                    TrendPoint(
+                        key = "astra_${entity.id}_$idx",
+                        label = "#${idx + 1}",
+                        value = grade.score.toFloat()
+                    )
+                )
+            }
+        } else {
+            astragalLogs.forEachIndexed { idx, log ->
+                totalCasts++
+                val parts = log.result.split(':')
+                val spreadId = parts.getOrNull(0)?.trim().orEmpty()
+                if (spreadId.isNotEmpty()) {
+                    spreadCounts[spreadId] = (spreadCounts[spreadId] ?: 0) + 1
+                }
+                val payload = parts.getOrNull(1)?.trim().orEmpty()
+                val tokens = payload.split(',')
+                val faces = mutableListOf<AstragalFace>()
+                var sumValue: Int? = null
+                var deity: AstragalDeity? = null
+                var grade: AstragalAuguryGrade? = null
+                var comboKey: String? = null
+
+                tokens.forEach { rawToken ->
+                    val token = rawToken.trim()
+                    when {
+                        token.startsWith("FACES=") -> {
+                            token.removePrefix("FACES=").split('-').forEach { numStr ->
+                                numStr.toIntOrNull()?.let { v ->
+                                    AstragalFace.fromValue(v)?.let { faces.add(it) }
+                                }
+                            }
+                        }
+                        token.startsWith("SUM=") -> sumValue = token.removePrefix("SUM=").toIntOrNull()
+                        token.startsWith("DEITY=") -> {
+                            deity = AstragalDeity.entries.firstOrNull { it.name == token.removePrefix("DEITY=") }
+                        }
+                        token.startsWith("GRADE=") -> {
+                            grade = AstragalAuguryGrade.entries.firstOrNull { it.name == token.removePrefix("GRADE=") }
+                        }
+                        token.startsWith("KEY=") -> {
+                            val key = token.removePrefix("KEY=")
+                            when {
+                                AstragalTables.BOURA_BY_KEY.containsKey(key) -> comboKey = "BOURA:$key"
+                                AstragalTables.ASIA_MINOR_BY_KEY.containsKey(key) -> comboKey = "ASIA:$key"
+                            }
+                        }
+                        token.startsWith("ALPHA=") -> {
+                            val name = token.removePrefix("ALPHA=")
+                            if (GreekOracleLetter.fromId(name) != null) {
+                                comboKey = "ALPHA:$name"
+                            }
+                        }
+                    }
+                }
+
+                faces.forEach { face ->
+                    faceCounts[face] = (faceCounts[face] ?: 0) + 1
+                }
+                totalSum += sumValue ?: faces.sumOf { it.value }
+                if (faces.toSet().size == 4) {
+                    aphroditeCount++
+                }
+                val resolvedGrade = grade ?: AstragalAuguryGrade.BALANCED
+                gradeCounts[resolvedGrade] = (gradeCounts[resolvedGrade] ?: 0) + 1
+                if (deity != null) {
+                    deityCounts[deity] = (deityCounts[deity] ?: 0) + 1
+                }
+                if (comboKey != null) {
+                    comboCounts[comboKey] = (comboCounts[comboKey] ?: 0) + 1
+                }
+                trendPoints.add(
+                    TrendPoint(
+                        key = "astra_log_${log.id}_$idx",
+                        label = "#${idx + 1}",
+                        value = resolvedGrade.score.toFloat()
+                    )
+                )
+            }
+        }
+
+        val totalFaces = faceCounts.values.sum()
+        val faceHistogram = HistogramData(
+            bins = AstragalFace.entries.map { face ->
+                HistogramBin(
+                    key = face.id,
+                    label = "${face.romanNumeral} (${face.value})",
+                    count = faceCounts[face] ?: 0,
+                    theoreticalCount = if (totalFaces > 0) {
+                        totalFaces.toFloat() * face.realisticWeight.toFloat()
+                    } else {
+                        null
+                    }
+                )
+            }
+        )
+
+        val totalGrades = gradeCounts.values.sum().coerceAtLeast(1)
+        val auguryGradeBar = StackedBarData(
+            segments = AstragalAuguryGrade.entries.mapNotNull { grade ->
+                val count = gradeCounts[grade] ?: 0
+                if (count == 0) null
+                else StackedBarSegment(
+                    key = grade.name,
+                    label = grade.name,
+                    count = count,
+                    percentage = (count.toFloat() / totalGrades.toFloat()) * 100f
+                )
+            }
+        )
+
+        val totalDeities = deityCounts.values.sum().coerceAtLeast(1)
+        val topDeitiesBar = deityCounts.entries
+            .sortedWith(compareByDescending<Map.Entry<AstragalDeity, Int>> { it.value }.thenBy { it.key.ordinal })
+            .take(6)
+            .map { (deity, count) ->
+                HorizontalBarItem(
+                    key = deity.name,
+                    label = deity.name,
+                    count = count,
+                    percentage = (count.toFloat() / totalDeities.toFloat()) * 100f
+                )
+            }
+
+        val totalCombos = comboCounts.values.sum().coerceAtLeast(1)
+        val topCombosBar = comboCounts.entries
+            .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
+            .take(6)
+            .map { (comboKey, count) ->
+                HorizontalBarItem(
+                    key = comboKey,
+                    label = comboKey,
+                    count = count,
+                    percentage = (count.toFloat() / totalCombos.toFloat()) * 100f
+                )
+            }
+
+        val totalSpreads = spreadCounts.values.sum().coerceAtLeast(1)
+        val spreadFormatBar = spreadCounts.entries
+            .sortedByDescending { it.value }
+            .map { (spreadId, count) ->
+                HorizontalBarItem(
+                    key = spreadId,
+                    label = spreadId,
+                    count = count,
+                    percentage = (count.toFloat() / totalSpreads.toFloat()) * 100f
+                )
+            }
+
+        val avgSum = if (totalCasts > 0) totalSum.toFloat() / totalCasts.toFloat() else 0f
+
+        return AstragalomancyAdvancedStats(
+            faceHistogram = faceHistogram,
+            auguryGradeBar = auguryGradeBar,
+            gradeTrend = TrendSeriesData(
+                points = trendPoints.takeLast(16),
+                minValue = 1f,
+                maxValue = 5f,
+                referenceLineValue = 3f
+            ),
+            topDeitiesBar = topDeitiesBar,
+            topCombosBar = topCombosBar,
+            spreadFormatBar = spreadFormatBar,
+            averageSum = avgSum,
+            aphroditeCount = aphroditeCount,
+            totalCasts = totalCasts
         )
     }
 

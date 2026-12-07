@@ -28,7 +28,11 @@ import androidx.compose.ui.unit.dp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalSpreadType
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
+import fr.antoinehory.divination.ui.divination.astragalomancy.astragalTitleRes
+import fr.antoinehory.divination.ui.divination.astragalomancy.parseAstragalLaunchLogResult
+import fr.antoinehory.divination.ui.divination.astragalomancy.resBundle as astragalResBundle
 import fr.antoinehory.divination.ui.divination.charms.nameRes as charmNameRes
 import fr.antoinehory.divination.ui.divination.charms.parseCharmLaunchLogResult
 import fr.antoinehory.divination.ui.divination.charms.titleRes as charmTitleRes
@@ -217,6 +221,31 @@ fun defaultLogResultFormatter(): LogResultFormatter {
                             "$spreadTitle: $counts$pol"
                         }
                         else -> logResult
+                    }
+                } else {
+                    logResult
+                }
+            }
+            GameType.ASTRAGALOMANCY -> {
+                val parsed = parseAstragalLaunchLogResult(logResult)
+                if (parsed.spread != null && parsed.faces.isNotEmpty()) {
+                    val spreadTitle = resources.getString(parsed.spread.astragalTitleRes)
+                    val oracleTitle = when (parsed.spread) {
+                        AstragalSpreadType.BOURA_4 -> parsed.bouraEntry?.let {
+                            resources.getString(it.astragalResBundle.titleRes)
+                        }
+                        AstragalSpreadType.ASIA_MINOR_5 -> parsed.asiaMinorEntry?.let {
+                            resources.getString(it.astragalResBundle.titleRes)
+                        }
+                        AstragalSpreadType.ALPHABET_24 -> parsed.greekLetter?.let {
+                            resources.getString(it.astragalResBundle.nameRes)
+                        }
+                    }
+                    val faceStr = parsed.faces.joinToString("-") { it.value.toString() }
+                    if (oracleTitle != null) {
+                        "$spreadTitle: $oracleTitle ($faceStr)"
+                    } else {
+                        "$spreadTitle: $faceStr"
                     }
                 } else {
                     logResult

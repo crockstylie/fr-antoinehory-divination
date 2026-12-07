@@ -10,6 +10,12 @@ import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.data.model.displayNameResourceId
 import fr.antoinehory.divination.data.repository.DivinationReadingRepository
 import fr.antoinehory.divination.data.repository.LaunchLogRepository
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalAuguryGrade
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalDeity
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalFace
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalSpreadType
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalTables
+import fr.antoinehory.divination.domain.divination.astragalomancy.GreekOracleLetter
 import fr.antoinehory.divination.domain.divination.charms.CharmElement
 import fr.antoinehory.divination.domain.divination.charms.CharmMatZone
 import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
@@ -40,6 +46,9 @@ import fr.antoinehory.divination.domain.stats.StatsTimeFilter
 import fr.antoinehory.divination.domain.usecase.ComputeGameStatsUseCase
 import fr.antoinehory.divination.navigation.AppDestinations
 import fr.antoinehory.divination.ui.common.StringProvider
+import fr.antoinehory.divination.ui.divination.astragalomancy.astragalTitleRes
+import fr.antoinehory.divination.ui.divination.astragalomancy.nameRes as astraDeityNameRes
+import fr.antoinehory.divination.ui.divination.astragalomancy.resBundle as astraResBundle
 import fr.antoinehory.divination.ui.divination.charms.labelRes as charmZoneLabelRes
 import fr.antoinehory.divination.ui.divination.charms.nameRes as charmNameRes
 import fr.antoinehory.divination.ui.divination.charms.titleRes as charmTitleRes
@@ -483,6 +492,60 @@ class GameStatsViewModel internal constructor(
             )
         }
 
+        val localizedAstragalomancy = raw.astragalomancyStats?.let { astra ->
+            astra.copy(
+                faceHistogram = astra.faceHistogram.localize { key ->
+                    AstragalFace.fromId(key)?.let { "${it.romanNumeral} (${it.value})" } ?: key
+                },
+                auguryGradeBar = astra.auguryGradeBar.localize { key ->
+                    when (key) {
+                        AstragalAuguryGrade.AUSPICIOUS.name ->
+                            stringProvider.getString(R.string.stats_astragal_grade_auspicious_short)
+                        AstragalAuguryGrade.FAVORABLE.name ->
+                            stringProvider.getString(R.string.stats_astragal_grade_favorable_short)
+                        AstragalAuguryGrade.BALANCED.name ->
+                            stringProvider.getString(R.string.stats_astragal_grade_balanced_short)
+                        AstragalAuguryGrade.CAUTION.name ->
+                            stringProvider.getString(R.string.stats_astragal_grade_caution_short)
+                        AstragalAuguryGrade.UNFAVORABLE.name ->
+                            stringProvider.getString(R.string.stats_astragal_grade_unfavorable_short)
+                        else -> key
+                    }
+                },
+                topDeitiesBar = astra.topDeitiesBar.localize { key ->
+                    AstragalDeity.entries.firstOrNull { it.name == key }?.let {
+                        stringProvider.getString(it.astraDeityNameRes)
+                    } ?: key
+                },
+                topCombosBar = astra.topCombosBar.localize { key ->
+                    when {
+                        key.startsWith("BOURA:") -> {
+                            val bKey = key.removePrefix("BOURA:")
+                            AstragalTables.BOURA_BY_KEY[bKey]?.let {
+                                stringProvider.getString(it.astraResBundle.titleRes)
+                            } ?: key
+                        }
+                        key.startsWith("ASIA:") -> {
+                            val aKey = key.removePrefix("ASIA:")
+                            AstragalTables.ASIA_MINOR_BY_KEY[aKey]?.let {
+                                stringProvider.getString(it.astraResBundle.titleRes)
+                            } ?: key
+                        }
+                        key.startsWith("ALPHA:") -> {
+                            val alphaName = key.removePrefix("ALPHA:")
+                            GreekOracleLetter.fromId(alphaName)?.let {
+                                stringProvider.getString(it.astraResBundle.nameRes)
+                            } ?: key
+                        }
+                        else -> key
+                    }
+                },
+                spreadFormatBar = astra.spreadFormatBar.localize { key ->
+                    AstragalSpreadType.fromId(key)?.let { stringProvider.getString(it.astragalTitleRes) } ?: key
+                }
+            )
+        }
+
         return raw.copy(
             globalStats = localizedGlobal,
             runesStats = localizedRunes,
@@ -491,6 +554,7 @@ class GameStatsViewModel internal constructor(
             lithomancyStats = localizedLithomancy,
             charmCastingStats = localizedCharmCasting,
             conchyomancyStats = localizedConchyomancy,
+            astragalomancyStats = localizedAstragalomancy,
             magicBallStats = localizedMagicBall,
             coinFlipStats = localizedCoinFlip,
             rpsStats = localizedRps
@@ -579,6 +643,14 @@ class GameStatsViewModel internal constructor(
                 val spread = ConchyomancySpreadType.fromId(resultKey)
                 if (spread != null) {
                     stringProvider.getString(spread.conchyTitleRes)
+                } else {
+                    resultKey
+                }
+            }
+            GameType.ASTRAGALOMANCY -> {
+                val spread = AstragalSpreadType.fromId(resultKey)
+                if (spread != null) {
+                    stringProvider.getString(spread.astragalTitleRes)
                 } else {
                     resultKey
                 }

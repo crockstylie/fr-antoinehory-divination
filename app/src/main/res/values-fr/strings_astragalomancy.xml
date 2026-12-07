@@ -1,0 +1,770 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu & En-tête -->
+    <string name="astragal_screen_title">Astragalomancie</string>
+    <string name="menu_button_astragalomancy">Astragalomancie</string>
+    <string name="menu_subtitle_astragalomancy">Osselets Antiques • Boura &amp; Asie Mineure</string>
+
+    <!-- Sélection du tirage & Physique réaliste -->
+    <string name="astragal_choose_spread_title">Choisir l\'Oracle du Sanctuaire</string>
+    <string name="astragal_choose_spread_subtitle">Jetez 4 ou 5 osselets antiques sur le marbre d\'offrande pour consulter Boura, les piliers d\'Asie Mineure ou les 24 lettres grecques.</string>
+
+    <string name="astragal_spread_boura_title">Oracle de Boura (4 Osselets)</string>
+    <string name="astragal_spread_boura_level">Classique • 35 Jets</string>
+    <string name="astragal_spread_boura_desc">Lancer traditionnel de 4 astragales au sanctuaire d\'Héraclès, indexé sur les 35 combinaisons canoniques.</string>
+
+    <string name="astragal_spread_asia_title">Piliers d\'Asie Mineure (5 Osselets)</string>
+    <string name="astragal_spread_asia_level">Piliers • 56 Oracles</string>
+    <string name="astragal_spread_asia_desc">Lancer de 5 osselets inspiré de Termessos et Kibyra, révélant le patronage divin et le domaine conseillé.</string>
+
+    <string name="astragal_spread_alpha_title">Acrostiche Grec (24 Lettres)</string>
+    <string name="astragal_spread_alpha_level">Alphabétique • Α–Ω</string>
+    <string name="astragal_spread_alpha_desc">Jet de 4 osselets désignant l\'un des 24 vers oraculaires grecs, d\'Alpha à Oméga.</string>
+
+    <string name="astragal_physics_realistic_title" formatted="false">Physique Réaliste des Osselets (10/40/40/10 %)</string>
+    <string name="astragal_physics_realistic_subtitle" formatted="false">Respecte l\'anatomie réelle (faces étroites 1 &amp; 6 à 10 %, larges 3 &amp; 4 à 40 %). Désactivez pour un tirage équiprobable 25 %.</string>
+    <string name="astragal_start_cast_button">Jeter les Osselets</string>
+    <string name="astragal_recent_readings_title">Tirages Récents d\'Astragalomancie</string>
+
+    <!-- Intention (UX-5) -->
+    <string name="astragal_intention_boura">Formulez une question sincère devant l\'oracle d\'Héraclès à Boura et laissez tomber les quatre osselets sans chercher de chiffre.</string>
+    <string name="astragal_intention_asia">Concentrez votre intention sur le voyage, le commerce, la justice ou votre destinée tandis que les cinq osselets roulent sur le marbre.</string>
+    <string name="astragal_intention_alpha">Calmez votre esprit et accueillez un vers acrostiche précis, d\'Alpha à Oméga, pour éclairer l\'étape présente.</string>
+
+    <!-- Plateau interactif -->
+    <string name="astragal_drawing_tap_instruction">Touchez la coupe d\'offrande pour jeter les osselets</string>
+    <string name="astragal_drawing_shake_instruction">Secouez l\'appareil ou touchez la coupe pour jeter</string>
+    <string name="astragal_drawing_cup_title">Jeter %1$d Osselets</string>
+    <string name="astragal_drawing_cup_subtitle">Faces anatomiques I, III, IIII, VI — les faces opposées somment à 7</string>
+
+    <!-- Emplacements & Synthèse -->
+    <string name="astragal_slot_bone_title">Osselet</string>
+    <string name="astragal_slot_boura_desc">Appartient au jet sacré des 4 osselets de Boura.</string>
+    <string name="astragal_slot_asia_desc">Appartient au pilier oraculaire à 5 osselets d\'Asie Mineure.</string>
+    <string name="astragal_slot_alpha_desc">Indexe l\'un des 24 vers acrostiches de l\'alphabet grec.</string>
+
+    <string name="astragal_reading_complete_title">Verdict du Sanctuaire</string>
+    <string name="astragal_new_reading_button">Nouveau Jet</string>
+    <string name="astragal_synthesis_title">Sentence Oraculaire</string>
+    <string name="astragal_advice_label">Conseil Pratique</string>
+    <string name="astragal_deity_label">Divinité Tutélaire</string>
+    <string name="astragal_sum_label">Somme Totale</string>
+    <string name="astragal_pattern_label">Figure du Jet</string>
+    <string name="astragal_domain_label">Domaine Conseillé</string>
+    <string name="astragal_acrostic_word_label">Vers Acrostiche</string>
+    <string name="astragal_sorted_faces_label">Combinaison Triée</string>
+    <string name="astragal_probability_label">Poids Anatomique</string>
+    <string name="astragal_physics_badge_realistic">10 / 40 / 40 / 10 %</string>
+    <string name="astragal_physics_badge_uniform">Équiprobable 25 %</string>
+    <string name="astragal_table_tap_hint">Touchez un osselet sur la table de marbre pour inspecter sa face</string>
+    <string name="astragal_selected_bone_fmt">Osselet #%1$d</string>
+    <string name="astragal_sum_fmt">Σ %1$d</string>
+    <string name="astragal_inspect_symbol_desc">Inspecter %1$s dans le Codex</string>
+
+    <!-- Degrés d'augure -->
+    <string name="astragal_grade_auspicious">Très Favorable</string>
+    <string name="astragal_grade_favorable">Favorable</string>
+    <string name="astragal_grade_balanced">Neutre / Nuancé</string>
+    <string name="astragal_grade_caution">Prudence</string>
+    <string name="astragal_grade_unfavorable">Défavorable</string>
+
+    <!-- Domaines Asie Mineure -->
+    <string name="astragal_domain_travel">Voyage &amp; Déplacements</string>
+    <string name="astragal_domain_commerce">Commerce &amp; Projets</string>
+    <string name="astragal_domain_justice">Justice &amp; Décisions</string>
+    <string name="astragal_domain_sacred_fate">Destinée &amp; Vœux</string>
+
+    <!-- Figures structurelles -->
+    <string name="astragal_pattern_aphrodite">Coup d\'Aphrodite (4 Faces Distinctes)</string>
+    <string name="astragal_pattern_pure_same">Unisson Pur (Faces Identiques)</string>
+    <string name="astragal_pattern_four_kind">Carré Majeur (4 Identiques)</string>
+    <string name="astragal_pattern_full_house">Trio &amp; Paire Équilibrés</string>
+    <string name="astragal_pattern_double_pair">Double Paire</string>
+    <string name="astragal_pattern_dominant_chios">Dominance de Chios (1)</string>
+    <string name="astragal_pattern_dominant_koos">Dominance de Koos (6)</string>
+    <string name="astragal_pattern_balanced_middle">Équilibre des Faces Larges</string>
+
+    <!-- 4 Faces Anatomiques -->
+    <string name="astragal_face_1_name">Chios (1)</string>
+    <string name="astragal_face_1_greek">Grec : Chios / Kyôn</string>
+    <string name="astragal_face_1_latin">Latin : Planum (Étroite Plane)</string>
+    <string name="astragal_face_1_shape">Face dorsale étroite et plane • 10 % réaliste</string>
+    <string name="astragal_face_1_meaning">Face rare appelant au recentrage, à la vigilance devant un détail négligé et à l\'humilité avant d\'agir.</string>
+    <string name="astragal_face_1_shadow">Forcer l\'allure quand la prudence exige une pause, ou ignorer un avertissement discret.</string>
+
+    <string name="astragal_face_3_name">Hyptios (3)</string>
+    <string name="astragal_face_3_greek">Grec : Hyptios</string>
+    <string name="astragal_face_3_latin">Latin : Supinum (Large Creuse)</string>
+    <string name="astragal_face_3_shape">Face large et concave • 40 % réaliste</string>
+    <string name="astragal_face_3_meaning">Face réceptive en coupe invitant à l\'écoute, à la maturation intérieure et à la préparation patiente.</string>
+    <string name="astragal_face_3_shadow">Rester passif alors qu\'une réponse claire ou un geste concret devient nécessaire.</string>
+
+    <string name="astragal_face_4_name">Pranes (4)</string>
+    <string name="astragal_face_4_greek">Grec : Pranes</string>
+    <string name="astragal_face_4_latin">Latin : Pronum (Large Bombée)</string>
+    <string name="astragal_face_4_shape">Face large et convexe • 40 % réaliste</string>
+    <string name="astragal_face_4_meaning">Face active soutenant l\'élan constructif, le savoir-faire constant, l\'initiative posée et la fiabilité.</string>
+    <string name="astragal_face_4_shadow">S\'enfermer dans la routine ou pousser de l\'avant sans vérifier l\'alignement réel.</string>
+
+    <string name="astragal_face_6_name">Koos (6)</string>
+    <string name="astragal_face_6_greek">Grec : Koos</string>
+    <string name="astragal_face_6_latin">Latin : Tortuosum (Étroite Sinueuse)</string>
+    <string name="astragal_face_6_shape">Face ventrale étroite et sinueuse • 10 % réaliste</string>
+    <string name="astragal_face_6_meaning">Couronne rare d\'abondance, de noblesse d\'esprit, d\'ouverture décisive et d\'élévation méritée.</string>
+    <string name="astragal_face_6_shadow">Démesure (hybris) ou abandon de la discipline sous l\'effet d\'un succès favorable.</string>
+
+    <!-- 22 Divinités Tutélaires -->
+    <string name="astragal_deity_aphrodite">Aphrodite</string>
+    <string name="astragal_deity_zeus">Zeus</string>
+    <string name="astragal_deity_heracles">Héraclès</string>
+    <string name="astragal_deity_athena">Athéna</string>
+    <string name="astragal_deity_apollo">Apollon</string>
+    <string name="astragal_deity_hermes">Hermès</string>
+    <string name="astragal_deity_tyche">Tyché</string>
+    <string name="astragal_deity_artemis">Artémis</string>
+    <string name="astragal_deity_ares">Arès</string>
+    <string name="astragal_deity_cronus">Cronos</string>
+    <string name="astragal_deity_poseidon">Poséidon</string>
+    <string name="astragal_deity_demeter">Déméter</string>
+    <string name="astragal_deity_hephaestus">Héphaïstos</string>
+    <string name="astragal_deity_dionysus">Dionysos</string>
+    <string name="astragal_deity_hera">Héra</string>
+    <string name="astragal_deity_nike">Niké</string>
+    <string name="astragal_deity_themis">Thémis</string>
+    <string name="astragal_deity_asklepios">Asclépios</string>
+    <string name="astragal_deity_nemesis">Némésis</string>
+    <string name="astragal_deity_helios">Hélios</string>
+    <string name="astragal_deity_hestia">Hestia</string>
+    <string name="astragal_deity_kyon">Kyôn (Le Chien)</string>
+
+    <!-- Oracle de Boura (35 Combinaisons) -->
+    <string name="astragal_boura_1111_title">Coup du Chien (1-1-1-1)</string>
+    <string name="astragal_boura_1111_keywords">Arrêt • Retenue • Sauvegarde</string>
+    <string name="astragal_boura_1111_sentence">Quatre uns aboient au seuil : n\'engagez pas cette voie aujourd\'hui tandis que des courants contraires veillent.</string>
+    <string name="astragal_boura_1111_advice">Différez l\'action risquée, relisez vos engagements et attendez un signe plus clair.</string>
+
+    <string name="astragal_boura_1113_title">Balance de Némésis (1-1-1-3)</string>
+    <string name="astragal_boura_1113_keywords">Rectification • Humilité • Dette</string>
+    <string name="astragal_boura_1113_sentence">Némésis pèse les promesses inégales ; réglez ce qui demeure en suspens avant d\'exiger davantage.</string>
+    <string name="astragal_boura_1113_advice">Réparez un déséquilibre existant plutôt que d\'ouvrir un nouveau front.</string>
+
+    <string name="astragal_boura_1114_title">Carrefour d\'Hermès (1-1-1-4)</string>
+    <string name="astragal_boura_1114_keywords">Détour • Vérification • Messager</string>
+    <string name="astragal_boura_1114_sentence">Trois mises en garde entourent un pas ferme : vérifiez routes et messages avant de partir.</string>
+    <string name="astragal_boura_1114_advice">Contrôlez les détails écrits et prévoyez une solution de repli.</string>
+
+    <string name="astragal_boura_1116_title">Foudre Différée (1-1-1-6)</string>
+    <string name="astragal_boura_1116_keywords">Ambition • Délai • Mesure</string>
+    <string name="astragal_boura_1116_sentence">Un grand dessein brille derrière de hauts seuils ; Zeus n\'accorde la couronne qu\'à des bases solides.</string>
+    <string name="astragal_boura_1116_advice">Réduisez le premier palier afin que votre socle supporte l\'élan.</string>
+
+    <string name="astragal_boura_1133_title">Cendres du Foyer (1-1-3-3)</string>
+    <string name="astragal_boura_1133_keywords">Foyer • Retrait • Calme</string>
+    <string name="astragal_boura_1133_sentence">Veillez sur votre paix intérieure ; l\'agitation extérieure disperse la force due à votre maison.</string>
+    <string name="astragal_boura_1133_advice">Prenez soin de vos proches et de votre repos avant de répondre aux sollicitations.</string>
+
+    <string name="astragal_boura_1134_title">Sablier de Cronos (1-1-3-4)</string>
+    <string name="astragal_boura_1134_keywords">Temps • Maturation • Patience</string>
+    <string name="astragal_boura_1134_sentence">Ni refus ni précipitation : Cronos demande de laisser mûrir ce que votre effort a déjà semé.</string>
+    <string name="astragal_boura_1134_advice">Tenez le cap un cycle de plus sans chercher de raccourci hâtif.</string>
+
+    <string name="astragal_boura_1136_title">Flèche dans la Clairière (1-1-3-6)</string>
+    <string name="astragal_boura_1136_keywords">Concentration • Vigilance • Visée</string>
+    <string name="astragal_boura_1136_sentence">Artémis veille dans le bois calme ; gardez une seule cible et ne dispersez pas votre attention.</string>
+    <string name="astragal_boura_1136_advice">Écartez les distractions superflues et protégez votre autonomie.</string>
+
+    <string name="astragal_boura_1144_title">Pilier d\'Héra (1-1-4-4)</string>
+    <string name="astragal_boura_1144_keywords">Serment • Devoir • Réciprocité</string>
+    <string name="astragal_boura_1144_sentence">Des pierres appariées éprouvent la fidélité à la parole donnée ; l\'accord croît dans l\'équité.</string>
+    <string name="astragal_boura_1144_advice">Clarifiez les attentes mutuelles avec franchise et respect.</string>
+
+    <string name="astragal_boura_1146_title">Chouette à l\'Aube (1-1-4-6)</string>
+    <string name="astragal_boura_1146_keywords">Stratégie • Discernement • Précision</string>
+    <string name="astragal_boura_1146_sentence">Athéna change deux avertissements en tactique lucide ; l\'analyse calme ouvre un passage sûr.</string>
+    <string name="astragal_boura_1146_advice">Appuyez-vous sur une méthode rigoureuse et des faits vérifiés.</string>
+
+    <string name="astragal_boura_1166_title">Balance de Thémis (1-1-6-6)</string>
+    <string name="astragal_boura_1166_keywords">Loi • Symétrie • Arbitrage</string>
+    <string name="astragal_boura_1166_sentence">Deux uns répondent à deux six : la justice maintient le fléau droit entre risque et gain.</string>
+    <string name="astragal_boura_1166_advice">Cherchez un compromis équitable et formalisez chaque accord.</string>
+
+    <string name="astragal_boura_1333_title">Écho de Delphes (1-3-3-3)</string>
+    <string name="astragal_boura_1333_keywords">Écoute • Conseil • Nuance</string>
+    <string name="astragal_boura_1333_sentence">Apollon murmure au creux de trois coupes : la juste réponse naît d\'une écoute attentive.</string>
+    <string name="astragal_boura_1333_advice">Affinez votre question et observez les signaux discrets.</string>
+
+    <string name="astragal_boura_1334_title">Sandales Ailées (1-3-3-4)</string>
+    <string name="astragal_boura_1334_keywords">Échange • Souplesse • Passage</string>
+    <string name="astragal_boura_1334_sentence">Hermès ouvre une voie rapide par le dialogue et le négoce agile sitôt les petits doutes levés.</string>
+    <string name="astragal_boura_1334_advice">Prenez contact, négociez avec tact et adaptez-vous aux nouvelles données.</string>
+
+    <string name="astragal_boura_1336_title">Houle du Port (1-3-3-6)</string>
+    <string name="astragal_boura_1336_keywords">Marées • Traversée • Prudence</string>
+    <string name="astragal_boura_1336_sentence">Poséidon remue la rade : la traversée réussit au capitaine qui lit le vent avant d\'appareiller.</string>
+    <string name="astragal_boura_1336_advice">Choisissez l\'heure de départ avec soin et respectez les conditions mouvantes.</string>
+
+    <string name="astragal_boura_1344_title">Lyre d\'Harmonie (1-3-4-4)</string>
+    <string name="astragal_boura_1344_keywords">Clarté • Concorde • Mesure</string>
+    <string name="astragal_boura_1344_sentence">Apollon accorde des cordes inégales en mélodie ; patience et mesure assurent un progrès constant.</string>
+    <string name="astragal_boura_1344_advice">Gardez un ton posé et une cadence régulière.</string>
+
+    <string name="astragal_boura_1346_title">Coup d\'Aphrodite (1-3-4-6)</string>
+    <string name="astragal_boura_1346_keywords">Grâce • Union • Augure Suprême</string>
+    <string name="astragal_boura_1346_sentence">Les quatre faces brillent d\'un accord parfait : grâce, faveur et justesse s\'unissent pleinement.</string>
+    <string name="astragal_boura_1346_advice">Avancez avec gratitude, générosité et cœur ouvert.</string>
+
+    <string name="astragal_boura_1366_title">Ailes de Niké (1-3-6-6)</string>
+    <string name="astragal_boura_1366_keywords">Victoire • Élévation • Résolution</string>
+    <string name="astragal_boura_1366_sentence">Après une hésitation initiale, deux six déploient l\'étendard de Niké sur l\'effort sincère.</string>
+    <string name="astragal_boura_1366_advice">Avancez avec assurance et menez à terme ce qui est engagé.</string>
+
+    <string name="astragal_boura_1444_title">Bouclier d\'Arès (1-4-4-4)</string>
+    <string name="astragal_boura_1444_keywords">Friction • Garde • Courage</string>
+    <string name="astragal_boura_1444_sentence">Arès se tient derrière le bronze : la résistance éprouve votre fermeté avant le retour du calme.</string>
+    <string name="astragal_boura_1444_advice">Défendez vos limites sans envenimer une querelle inutile.</string>
+
+    <string name="astragal_boura_1446_title">Horizon Calme (1-4-4-6)</string>
+    <string name="astragal_boura_1446_keywords">Cap • Élan • Port</string>
+    <string name="astragal_boura_1446_sentence">Deux coques solides portent une proue brillante vers le port ; un cap régulier remporte la traversée.</string>
+    <string name="astragal_boura_1446_advice">Maintenez votre route et appuyez-vous sur des alliés fiables.</string>
+
+    <string name="astragal_boura_1466_title">Laurier d\'Or (1-4-6-6)</string>
+    <string name="astragal_boura_1466_keywords">Reconnaissance • Lumière • Maîtrise</string>
+    <string name="astragal_boura_1466_sentence">Apollon couronne le travail discipliné d\'une claire reconnaissance et d\'un crédit grandissant.</string>
+    <string name="astragal_boura_1466_advice">Montrez votre ouvrage au grand jour : sa qualité plaide pour vous.</string>
+
+    <string name="astragal_boura_1666_title">Char d\'Hélios (1-6-6-6)</string>
+    <string name="astragal_boura_1666_keywords">Rayonnement • Vérité • Ascension</string>
+    <string name="astragal_boura_1666_sentence">Trois six se lèvent comme l\'aurore sur une mince ombre : vérité et vitalité dissipent le doute.</string>
+    <string name="astragal_boura_1666_advice">Agissez en pleine lumière avec une entière transparence.</string>
+
+    <string name="astragal_boura_3333_title">Sanctuaire d\'Asclépios (3-3-3-3)</string>
+    <string name="astragal_boura_3333_keywords">Guérison • Renouveau • Sérénité</string>
+    <string name="astragal_boura_3333_sentence">Quatre coupes réceptives recueillent une restauration paisible ; corps et esprit s\'apaisent sans hâte.</string>
+    <string name="astragal_boura_3333_advice">Privilégiez le repos, la récupération et des rythmes doux.</string>
+
+    <string name="astragal_boura_3334_title">Gerbe de Déméter (3-3-3-4)</string>
+    <string name="astragal_boura_3334_keywords">Croissance • Moisson • Patience</string>
+    <string name="astragal_boura_3334_sentence">Les graines arrosées en silence percent vers le jour ; le soin patient offre des fruits durables.</string>
+    <string name="astragal_boura_3334_advice">Nourrissez vos projets en cours au lieu de tout déraciner trop tôt.</string>
+
+    <string name="astragal_boura_3336_title">Laurier Prophétique (3-3-3-6)</string>
+    <string name="astragal_boura_3336_keywords">Clarté • Vocation • Signe</string>
+    <string name="astragal_boura_3336_sentence">Apollon éclaire une préparation discrète par un signe net et lumineux.</string>
+    <string name="astragal_boura_3336_advice">Suivez l\'intuition qui apporte une conviction paisible.</string>
+
+    <string name="astragal_boura_3344_title">Flamme Sacrée (3-3-4-4)</string>
+    <string name="astragal_boura_3344_keywords">Équilibre • Foyer • Continuité</string>
+    <string name="astragal_boura_3344_sentence">Creux et dôme s\'équilibrent : Hestia bénit la continuité tranquille et l\'abri sûr.</string>
+    <string name="astragal_boura_3344_advice">Préservez vos ressources et consolidez ce qui fonctionne déjà.</string>
+
+    <string name="astragal_boura_3346_title">Roue de Tyché (3-3-4-6)</string>
+    <string name="astragal_boura_3346_keywords">Fortune • Juste Moment • Ouverture</string>
+    <string name="astragal_boura_3346_sentence">Tyché change une marée modeste en belle occasion dès que vous allez à sa rencontre.</string>
+    <string name="astragal_boura_3346_advice">Tenez-vous prêt à saisir une proposition opportune.</string>
+
+    <string name="astragal_boura_3366_title">Soleils Jumeaux (3-3-6-6)</string>
+    <string name="astragal_boura_3366_keywords">Illumination • Alliance • Joie</string>
+    <string name="astragal_boura_3366_sentence">Hélios double sa clarté sur un sol accueillant ; lucidité et chaleur accélèrent la réussite commune.</string>
+    <string name="astragal_boura_3366_advice">Entrez dans la lumière et célébrez les avancées partagées.</string>
+
+    <string name="astragal_boura_3444_title">Enclume d\'Héphaïstos (3-4-4-4)</string>
+    <string name="astragal_boura_3444_keywords">Artisanat • Persévérance • Forme</string>
+    <string name="astragal_boura_3444_sentence">Des coups précis façonnent un métal durable ; le métier patient surpasse les coups d\'éclat.</string>
+    <string name="astragal_boura_3444_advice">Affinez les détails et honorez l\'ouvrage pas à pas.</string>
+
+    <string name="astragal_boura_3446_title">Étoile du Marchand (3-4-4-6)</string>
+    <string name="astragal_boura_3446_keywords">Négoce • Voyage • Entente</string>
+    <string name="astragal_boura_3446_sentence">Hermès favorise les échanges justes, les déplacements sûrs et les accords féconds.</string>
+    <string name="astragal_boura_3446_advice">Transmettez votre proposition, appelez ou prenez la route.</string>
+
+    <string name="astragal_boura_3466_title">Égide de Sagesse (3-4-6-6)</string>
+    <string name="astragal_boura_3466_keywords">Discernement • Maîtrise • Succès</string>
+    <string name="astragal_boura_3466_sentence">Athéna unit prévoyance et couronne ; des choix réfléchis assurent un triomphe durable.</string>
+    <string name="astragal_boura_3466_advice">Engagez-vous sur la stratégie la plus solide à long terme.</string>
+
+    <string name="astragal_boura_3666_title">Fête de Dionysos (3-6-6-6)</string>
+    <string name="astragal_boura_3666_keywords">Vitalité • Inspiration • Abondance</string>
+    <string name="astragal_boura_3666_sentence">L\'élan créatif déborde la coupe ; joie et spontanéité dénouent les situations figées.</string>
+    <string name="astragal_boura_3666_advice">Faites confiance au flot créatif tout en gardant une douce mesure.</string>
+
+    <string name="astragal_boura_4444_title">Pierre de Cronos (4-4-4-4)</string>
+    <string name="astragal_boura_4444_keywords">Inertie • Endurance • Poids</string>
+    <string name="astragal_boura_4444_sentence">Quatre dômes lourds restent immobiles ; l\'entêtement bloque l\'issue tant que la méthode ne change pas.</string>
+    <string name="astragal_boura_4444_advice">Remettez en question vos habitudes avant de pousser contre le même mur.</string>
+
+    <string name="astragal_boura_4446_title">Sentier de Lune (4-4-4-6)</string>
+    <string name="astragal_boura_4446_keywords">Protection • Instinct • Voie</string>
+    <string name="astragal_boura_4446_sentence">Artémis guide des pas fermes vers une crête dégagée ; fiez-vous à votre instinct clair.</string>
+    <string name="astragal_boura_4446_advice">Voyagez léger et suivez fidèlement votre propre boussole.</string>
+
+    <string name="astragal_boura_4466_title">Coup d\'Héraclès (4-4-6-6)</string>
+    <string name="astragal_boura_4466_keywords">Force • Percée • Vaillance</string>
+    <string name="astragal_boura_4466_sentence">Héraclès couronne l\'endurance victorieuse ; l\'effort soutenu brise les obstacles tenaces.</string>
+    <string name="astragal_boura_4466_advice">Tenez bon sur la dernière étape : votre force rencontre sa récompense.</string>
+
+    <string name="astragal_boura_4666_title">Diadème d\'Héra (4-6-6-6)</string>
+    <string name="astragal_boura_4666_keywords">Dignité • Alliance • Honneur</string>
+    <string name="astragal_boura_4666_sentence">Héra accorde une dignité durable, des alliances loyales et une posture respectée.</string>
+    <string name="astragal_boura_4666_advice">Dirigez avec retenue et honorez vos engagements profonds.</string>
+
+    <string name="astragal_boura_6666_title">Coup de Zeus (6-6-6-6)</string>
+    <string name="astragal_boura_6666_keywords">Souveraineté • Triomphe Rare • Destin</string>
+    <string name="astragal_boura_6666_sentence">Quatre couronnes de Koos : une sanction royale éclaire les grandes visions et l\'accomplissement.</string>
+    <string name="astragal_boura_6666_advice">Assumez pleinement votre responsabilité et agissez avec grandeur d\'âme.</string>
+
+    <!-- Oracles Publics d'Asie Mineure (56 Combinaisons) -->
+    <string name="astragal_asia_11111_title">Pilier des Cinq Chiens (1-1-1-1-1)</string>
+    <string name="astragal_asia_11111_keywords">Arrêt • Silence • Abri</string>
+    <string name="astragal_asia_11111_sentence">Arrêtez-vous au seuil et inclinez la hâte : ce jour appartient au silence, non à l\'action.</string>
+    <string name="astragal_asia_11111_advice">Annulez les démarches risquées et attendez un présage apaisé.</string>
+
+    <string name="astragal_asia_11113_title">Pilier de Némésis (1-1-1-1-3)</string>
+    <string name="astragal_asia_11113_keywords">Restitution • Modestie • Contrôle</string>
+    <string name="astragal_asia_11113_sentence">L\'excès appelle la correction ; soldez vos dettes anciennes et modérez vos prétentions.</string>
+    <string name="astragal_asia_11113_advice">Vérifiez vos promesses et corrigez sans tarder les omissions.</string>
+
+    <string name="astragal_asia_11114_title">Pilier de Cronos (1-1-1-1-4)</string>
+    <string name="astragal_asia_11114_keywords">Délai • Hiver • Prévoyance</string>
+    <string name="astragal_asia_11114_sentence">Le temps gèle encore la route marchande ; gardez l\'argent au coffre jusqu\'au dégel.</string>
+    <string name="astragal_asia_11114_advice">Reportez les achats majeurs ou les contrats engageants.</string>
+
+    <string name="astragal_asia_11116_title">Pilier d\'Arès (1-1-1-1-6)</string>
+    <string name="astragal_asia_11116_keywords">Alerte • Friction • Escorte</string>
+    <string name="astragal_asia_11116_sentence">Une étincelle vive perce quatre faces étroites : voyagez gardé et évitez les querelles.</string>
+    <string name="astragal_asia_11116_advice">Assurez vos arrières et refusez toute provocation.</string>
+
+    <string name="astragal_asia_11133_title">Pilier d\'Hestia (1-1-1-3-3)</string>
+    <string name="astragal_asia_11133_keywords">Sanctuaire • Soin • Paix</string>
+    <string name="astragal_asia_11133_sentence">Gardez la lampe intérieure allumée quand souffle le vent ; l\'abri préserve vos forces.</string>
+    <string name="astragal_asia_11133_advice">Veillez au foyer et restaurez votre sérénité.</string>
+
+    <string name="astragal_asia_11134_title">Pilier d\'Hermès (1-1-1-3-4)</string>
+    <string name="astragal_asia_11134_keywords">Détour • Vérification • Courrier</string>
+    <string name="astragal_asia_11134_sentence">Un col sinueux réclame prudence ; vérifiez vos guides avant de prendre la route.</string>
+    <string name="astragal_asia_11134_advice">Confirmez les horaires et prévoyez de légers retards.</string>
+
+    <string name="astragal_asia_11136_title">Pilier de Poséidon (1-1-1-3-6)</string>
+    <string name="astragal_asia_11136_keywords">Houle • Traversée • Maîtrise</string>
+    <string name="astragal_asia_11136_sentence">La vague se lève avant de s\'apaiser ; des mains sûres gagnent malgré tout le rivage.</string>
+    <string name="astragal_asia_11136_advice">Avancez avec méthode et conservez des marges de sécurité.</string>
+
+    <string name="astragal_asia_11144_title">Pilier d\'Héphaïstos (1-1-1-4-4)</string>
+    <string name="astragal_asia_11144_keywords">Réparation • Outil • Patience</string>
+    <string name="astragal_asia_11144_sentence">Réparez la roue fendue avant de charger le chariot ; le soin prévient la perte.</string>
+    <string name="astragal_asia_11144_advice">Corrigez les défauts de base avant d\'élargir votre projet.</string>
+
+    <string name="astragal_asia_11146_title">Pilier de Thémis (1-1-1-4-6)</string>
+    <string name="astragal_asia_11146_keywords">Jugement • Équité • Mesure</string>
+    <string name="astragal_asia_11146_sentence">La loi préfère la vérité simple aux discours habiles ; laissez parler les faits nus.</string>
+    <string name="astragal_asia_11146_advice">Tenez des preuves nettes et jugez sans parti pris.</string>
+
+    <string name="astragal_asia_11166_title">Pilier d\'Apollon (1-1-1-6-6)</string>
+    <string name="astragal_asia_11166_keywords">Purification • Tournant • Clarté</string>
+    <string name="astragal_asia_11166_sentence">Trois épreuves cèdent devant deux couronnes de lumière dès que le flou se dissipe.</string>
+    <string name="astragal_asia_11166_advice">Demandez un avis lucide avant d\'amorcer le virage.</string>
+
+    <string name="astragal_asia_11333_title">Pilier d\'Asclépios (1-1-3-3-3)</string>
+    <string name="astragal_asia_11333_keywords">Rétablissement • Calme • Remède</string>
+    <string name="astragal_asia_11333_sentence">Le repos répare ce que la tension a usé ; la douceur guérit mieux que la contrainte.</string>
+    <string name="astragal_asia_11333_advice">Ralentissez la cadence et reconstituez vos réserves.</string>
+
+    <string name="astragal_asia_11334_title">Pilier de Déméter (1-1-3-3-4)</string>
+    <string name="astragal_asia_11334_keywords">Semence • Épargne • Récolte</string>
+    <string name="astragal_asia_11334_sentence">Des économies régulières emplissent le grenier avant la fin de l\'hiver.</string>
+    <string name="astragal_asia_11334_advice">Investissez prudemment et évitez la spéculation tapageuse.</string>
+
+    <string name="astragal_asia_11336_title">Pilier d\'Artémis (1-1-3-3-6)</string>
+    <string name="astragal_asia_11336_keywords">Sentier • Protection • Agilité</string>
+    <string name="astragal_asia_11336_sentence">Un pas léger franchit la forêt sans encombre ; suivez l\'étroit sentier avec confiance.</string>
+    <string name="astragal_asia_11336_advice">Avancez sobrement et comptez sur votre propre élan.</string>
+
+    <string name="astragal_asia_11344_title">Pilier d\'Héra (1-1-3-4-4)</string>
+    <string name="astragal_asia_11344_keywords">Accord • Maison • Loyauté</string>
+    <string name="astragal_asia_11344_sentence">Le partage des responsabilités affermit la maison et apaise les tensions muettes.</string>
+    <string name="astragal_asia_11344_advice">Honorez vos engagements mutuels avec équité.</string>
+
+    <string name="astragal_asia_11346_title">Pilier de Tyché (1-1-3-4-6)</string>
+    <string name="astragal_asia_11346_keywords">Gain • Vivacité • Opportunité</string>
+    <string name="astragal_asia_11346_sentence">Un moment propice récompense le marchand attentif quand deux portes s\'ouvrent.</string>
+    <string name="astragal_asia_11346_advice">Saisissez les progrès concrets sans attendre de miracle.</string>
+
+    <string name="astragal_asia_11366_title">Pilier d\'Athéna (1-1-3-6-6)</string>
+    <string name="astragal_asia_11366_keywords">Verdict • Prévoyance • Raison</string>
+    <string name="astragal_asia_11366_sentence">Une raison vive tranche un litige confus et garantit une issue juste.</string>
+    <string name="astragal_asia_11366_advice">Appuyez-vous sur des preuves solides et un propos structuré.</string>
+
+    <string name="astragal_asia_11444_title">Pilier de la Lance de Bronze (1-1-4-4-4)</string>
+    <string name="astragal_asia_11444_keywords">Limite • Fermeté • Tenue</string>
+    <string name="astragal_asia_11444_sentence">Tenez votre position avec calme discipline ; ne cédez ni par faiblesse ni par colère.</string>
+    <string name="astragal_asia_11444_advice">Posez des conditions claires et maintenez-les sereinement.</string>
+
+    <string name="astragal_asia_11446_title">Pilier d\'Héraclès (1-1-4-4-6)</string>
+    <string name="astragal_asia_11446_keywords">Labeur • Ténacité • Passage</string>
+    <string name="astragal_asia_11446_sentence">La route demande des épaules solides, mais l\'endurance vous fera passer le col.</string>
+    <string name="astragal_asia_11446_advice">Acceptez l\'effort et dosez régulièrement votre énergie.</string>
+
+    <string name="astragal_asia_11466_title">Pilier de Niké (1-1-4-6-6)</string>
+    <string name="astragal_asia_11466_keywords">Profit • Élan • Victoire</string>
+    <string name="astragal_asia_11466_sentence">Les frictions du début cèdent à un net succès commercial et à une estime accrue.</string>
+    <string name="astragal_asia_11466_advice">Avancez résolument sur vos propositions bien préparées.</string>
+
+    <string name="astragal_asia_11666_title">Pilier de Zeus Sôter (1-1-6-6-6)</string>
+    <string name="astragal_asia_11666_keywords">Secours • Autorité • Égide</string>
+    <string name="astragal_asia_11666_sentence">Après d\'étroites épreuves, une haute protection soutient la cause droite et la dignité.</string>
+    <string name="astragal_asia_11666_advice">Agissez avec droiture et réclamez des principes clairs.</string>
+
+    <string name="astragal_asia_13333_title">Pilier du Champ de Déméter (1-3-3-3-3)</string>
+    <string name="astragal_asia_13333_keywords">Rendement • Constance • Ressource</string>
+    <string name="astragal_asia_13333_sentence">Une terre patiente récompense la culture fidèle par une abondance fiable.</string>
+    <string name="astragal_asia_13333_advice">Restez constant face aux fruits à maturation lente.</string>
+
+    <string name="astragal_asia_13334_title">Pilier d\'Hermès Agora (1-3-3-3-4)</string>
+    <string name="astragal_asia_13334_keywords">Marché • Dialogue • Accord</string>
+    <string name="astragal_asia_13334_sentence">Une parole posée sur l\'agora conclut un échange équitable pour chacun.</string>
+    <string name="astragal_asia_13334_advice">Écoutez d\'abord, puis formulez une offre concrète.</string>
+
+    <string name="astragal_asia_13336_title">Pilier d\'Apollon Delphinios (1-3-3-3-6)</string>
+    <string name="astragal_asia_13336_keywords">Direction • Bon Port • Phare</string>
+    <string name="astragal_asia_13336_sentence">Un phare lumineux s\'élève sur le cap ; votre route s\'éclaire à mesure que vous avancez.</string>
+    <string name="astragal_asia_13336_advice">Suivez le cap indiqué avec une confiance sereine.</string>
+
+    <string name="astragal_asia_13344_title">Pilier du Foyer Paisible (1-3-3-4-4)</string>
+    <string name="astragal_asia_13344_keywords">Équilibre • Tradition • Grâce</string>
+    <string name="astragal_asia_13344_sentence">La mesure garde chaque vase intact ; l\'harmonie s\'installe dans vos affaires.</string>
+    <string name="astragal_asia_13344_advice">Préservez des habitudes équilibrées et une gratitude simple.</string>
+
+    <string name="astragal_asia_13346_title">Pilier d\'Aphrodite Uranie (1-3-3-4-6)</string>
+    <string name="astragal_asia_13346_keywords">Bénédiction • Faveur • Harmonie</string>
+    <string name="astragal_asia_13346_sentence">La grâce couronne l\'intention sincère ; les cœurs s\'apaisent et les obstacles fondent.</string>
+    <string name="astragal_asia_13346_advice">Accueillez la concorde et offrez librement votre bienveillance.</string>
+
+    <string name="astragal_asia_13366_title">Pilier d\'Hélios (1-3-3-6-6)</string>
+    <string name="astragal_asia_13366_keywords">Aurore • Clarté • Voyage</string>
+    <string name="astragal_asia_13366_sentence">La lumière du matin ouvre des routes nettes sur terre comme sur mer.</string>
+    <string name="astragal_asia_13366_advice">Partez tôt avec des intentions limpides.</string>
+
+    <string name="astragal_asia_13444_title">Pilier de la Forge (1-3-4-4-4)</string>
+    <string name="astragal_asia_13444_keywords">Habileté • Précision • Métier</string>
+    <string name="astragal_asia_13444_sentence">Un travail soigné rapporte un gain durable ; fiez-vous à la maîtrise plutôt qu\'à la hâte.</string>
+    <string name="astragal_asia_13444_advice">Polissez chaque détail avant de livrer votre projet.</string>
+
+    <string name="astragal_asia_13446_title">Pilier de Tyché Dorée (1-3-4-4-6)</string>
+    <string name="astragal_asia_13446_keywords">Prospérité • Aubaine • Initiative</string>
+    <string name="astragal_asia_13446_sentence">Des courants heureux portent l\'entreprise ; ce que vous lancez avec droiture prospère.</string>
+    <string name="astragal_asia_13446_advice">Agissez sans tarder tant que la fenêtre reste ouverte.</string>
+
+    <string name="astragal_asia_13466_title">Pilier de la Couronne d\'Aphrodite (1-3-4-6-6)</string>
+    <string name="astragal_asia_13466_keywords">Faveur Radieuse • Union • Accomplissement</string>
+    <string name="astragal_asia_13466_sentence">Beauté et réussite marchent de pair ; une faveur sacrée accompagne votre vœu.</string>
+    <string name="astragal_asia_13466_advice">Dites oui sans réserve et célébrez cette grâce.</string>
+
+    <string name="astragal_asia_13666_title">Pilier de la Victoire Ailée (1-3-6-6-6)</string>
+    <string name="astragal_asia_13666_keywords">Triomphe Rapide • Vitesse • Honneur</string>
+    <string name="astragal_asia_13666_sentence">Des ailes vives portent votre entreprise au-devant ; le voyage touche au but.</string>
+    <string name="astragal_asia_13666_advice">Entretenez l\'élan tout en restant généreux dans le succès.</string>
+
+    <string name="astragal_asia_14444_title">Pilier du Temps Lourd (1-4-4-4-4)</string>
+    <string name="astragal_asia_14444_keywords">Délibération • Loi • Patience</string>
+    <string name="astragal_asia_14444_sentence">Des formes rigides résistent aux verdicts hâtifs ; attendez que tous les témoins aient parlé.</string>
+    <string name="astragal_asia_14444_advice">Évitez de trancher ou de signer sous la pression.</string>
+
+    <string name="astragal_asia_14446_title">Pilier du Mât de Poséidon (1-4-4-4-6)</string>
+    <string name="astragal_asia_14446_keywords">Navigation • Gouvernail Sûr • Côte</string>
+    <string name="astragal_asia_14446_sentence">Un mât solide vous mène le long des côtes connues sous un vent favorable.</string>
+    <string name="astragal_asia_14446_advice">Restez attentif aux abords du port et gardez votre cap.</string>
+
+    <string name="astragal_asia_14466_title">Pilier de l\'Épreuve d\'Héraclès (1-4-4-6-6)</string>
+    <string name="astragal_asia_14466_keywords">Courage • Justice • Récompense</string>
+    <string name="astragal_asia_14466_sentence">La persévérance droite remporte la joute et fonde un respect durable.</string>
+    <string name="astragal_asia_14466_advice">Restez fidèle à la vérité et à votre parole.</string>
+
+    <string name="astragal_asia_14666_title">Pilier d\'Athéna Promachos (1-4-6-6-6)</string>
+    <string name="astragal_asia_14666_keywords">Maîtrise • Sagesse • Justification</string>
+    <string name="astragal_asia_14666_sentence">Un jugement clair assure la victoire au conseil, dans l\'étude et devant la loi.</string>
+    <string name="astragal_asia_14666_advice">Dirigez avec lucidité et préparation rigoureuse.</string>
+
+    <string name="astragal_asia_16666_title">Pilier du Soleil de Midi (1-6-6-6-6)</string>
+    <string name="astragal_asia_16666_keywords">Illumination • Splendeur • Bénédiction</string>
+    <string name="astragal_asia_16666_sentence">Quatre six rayonnent sous Hélios : clarté, vitalité et noble fortune couronnent la voie.</string>
+    <string name="astragal_asia_16666_advice">Avancez ouvertement avec gratitude et courage.</string>
+
+    <string name="astragal_asia_33333_title">Pilier de la Douce Guérison (3-3-3-3-3)</string>
+    <string name="astragal_asia_33333_keywords">Paix • Renouveau • Grâce</string>
+    <string name="astragal_asia_33333_sentence">Un calme profond répare les esprits las ; une douceur régulière restaure l\'unité.</string>
+    <string name="astragal_asia_33333_advice">Privilégiez la paix, le sommeil et la réflexion posée.</string>
+
+    <string name="astragal_asia_33334_title">Pilier du Grenier (3-3-3-3-4)</string>
+    <string name="astragal_asia_33334_keywords">Abondance • Provision • Ouvrage</string>
+    <string name="astragal_asia_33334_sentence">La culture patiente remplit les réserves sans bruit ni conflit.</string>
+    <string name="astragal_asia_33334_advice">Continuez de bâtir sereinement sur des bases éprouvées.</string>
+
+    <string name="astragal_asia_33336_title">Pilier de l\'Oracle d\'Apollon (3-3-3-3-6)</string>
+    <string name="astragal_asia_33336_keywords">Révélation • Musique • Destinée</string>
+    <string name="astragal_asia_33336_sentence">Du silence surgit un oracle lumineux pointant droit vers votre juste chemin.</string>
+    <string name="astragal_asia_33336_advice">Écoutez cet appel clair sans hésitation superflue.</string>
+
+    <string name="astragal_asia_33344_title">Pilier de Concorde (3-3-3-4-4)</string>
+    <string name="astragal_asia_33344_keywords">Calme • Équilibre • Abri</string>
+    <string name="astragal_asia_33344_sentence">Les forces réceptives et actives reposent en juste équilibre autour de votre foyer.</string>
+    <string name="astragal_asia_33344_advice">Préservez la simplicité et évitez les détours inutiles.</string>
+
+    <string name="astragal_asia_33346_title">Pilier du Juste Échange (3-3-3-4-6)</string>
+    <string name="astragal_asia_33346_keywords">Contrat • Gain • Tact</string>
+    <string name="astragal_asia_33346_sentence">Hermès ouvre un dialogue fructueux où l\'écoute rejoint la clarté de décision.</string>
+    <string name="astragal_asia_33346_advice">Relancez vos contacts et concluez proprement vos accords.</string>
+
+    <string name="astragal_asia_33366_title">Pilier d\'Artémis Agrotéra (3-3-3-6-6)</string>
+    <string name="astragal_asia_33366_keywords">Traversée Sûre • Liberté • Visée</string>
+    <string name="astragal_asia_33366_sentence">Un passage rapide et sans trouble s\'ouvre à travers collines et routes lointaines.</string>
+    <string name="astragal_asia_33366_advice">Voyagez léger et respectez votre rythme naturel.</string>
+
+    <string name="astragal_asia_33444_title">Pilier des Plateaux Droits (3-3-4-4-4)</string>
+    <string name="astragal_asia_33444_keywords">Ordre • Équité • Devoir</string>
+    <string name="astragal_asia_33444_sentence">Thémis tient la balance droite ; une conduite mesurée évite tout regret.</string>
+    <string name="astragal_asia_33444_advice">Respectez les formes et pesez chaque point équitablement.</string>
+
+    <string name="astragal_asia_33446_title">Pilier de la Voile de Tyché (3-3-4-4-6)</string>
+    <string name="astragal_asia_33446_keywords">Bon Vent • Profit • Juste Temps</string>
+    <string name="astragal_asia_33446_sentence">Un vent arrière constant gonfle les voiles du négoce ; les projets s\'étendent sans heurt.</string>
+    <string name="astragal_asia_33446_advice">Avancez tant que les conditions demeurent favorables.</string>
+
+    <string name="astragal_asia_33466_title">Pilier d\'Athéna Parthénos (3-3-4-6-6)</string>
+    <string name="astragal_asia_33466_keywords">Maîtrise • Conseil • Honneur</string>
+    <string name="astragal_asia_33466_sentence">La sagesse change l\'occasion favorable en réussite durable et en juste sentence.</string>
+    <string name="astragal_asia_33466_advice">Choisissez la qualité et l\'intégrité sur le long terme.</string>
+
+    <string name="astragal_asia_33666_title">Pilier de la Vigne de Dionysos (3-3-6-6-6)</string>
+    <string name="astragal_asia_33666_keywords">Joie • Foisonnement • Inspiration</string>
+    <string name="astragal_asia_33666_sentence">Une inspiration généreuse éclot ; la joie attire des alliés sincères à votre table.</string>
+    <string name="astragal_asia_33666_advice">Accueillez l\'élan créatif tout en restant ancré.</string>
+
+    <string name="astragal_asia_34444_title">Pilier du Travail du Bronze (3-4-4-4-4)</string>
+    <string name="astragal_asia_34444_keywords">Assiduité • Fiabilité • Savoir-Faire</string>
+    <string name="astragal_asia_34444_sentence">Un labeur patient produit des œuvres durables ; perfectionnez ce qui sert déjà bien.</string>
+    <string name="astragal_asia_34444_advice">Préférez l\'amélioration continue aux ruptures brutales.</string>
+
+    <string name="astragal_asia_34446_title">Pilier du Messager (3-4-4-4-6)</string>
+    <string name="astragal_asia_34446_keywords">Envoi • Route • Avancée</string>
+    <string name="astragal_asia_34446_sentence">Les bonnes nouvelles filent sur des voies dégagées ; les plans entrent aisément en mouvement.</string>
+    <string name="astragal_asia_34446_advice">Communiquez clairement et fixez les échéances.</string>
+
+    <string name="astragal_asia_34466_title">Pilier des Eaux Clémentes (3-4-4-6-6)</string>
+    <string name="astragal_asia_34466_keywords">Traversée • Sécurité • Fluidité</string>
+    <string name="astragal_asia_34466_sentence">Poséidon aplanit la route maritime ; voyages et projets lointains arrivent à bon port.</string>
+    <string name="astragal_asia_34466_advice">Poursuivez régulièrement avec des compagnons sûrs.</string>
+
+    <string name="astragal_asia_34666_title">Pilier de la Reine Héra (3-4-6-6-6)</string>
+    <string name="astragal_asia_34666_keywords">Souveraineté • Alliance • Dignité</string>
+    <string name="astragal_asia_34666_sentence">Les accords loyaux assurent honneur et considération durable parmi vos pairs.</string>
+    <string name="astragal_asia_34666_advice">Parlez avec noble retenue et tenez vos serments.</string>
+
+    <string name="astragal_asia_36666_title">Pilier du Thyrse d\'Or (3-6-6-6-6)</string>
+    <string name="astragal_asia_36666_keywords">Allégresse • Plénitude • Rayonnement</string>
+    <string name="astragal_asia_36666_sentence">Une vie abondante couronne votre quête de fête, de créativité et de portes ouvertes.</string>
+    <string name="astragal_asia_36666_advice">Recevez l\'abondance avec chaleur et partagez-la.</string>
+
+    <string name="astragal_asia_44444_title">Pilier de Fer (4-4-4-4-4)</string>
+    <string name="astragal_asia_44444_keywords">Impasse • Ténacité • Discipline</string>
+    <string name="astragal_asia_44444_sentence">Cinq dômes lourds se verrouillent : la force brute heurte une force égale sans céder.</string>
+    <string name="astragal_asia_44444_advice">Changez d\'angle ou négociez au lieu d\'attaquer de front.</string>
+
+    <string name="astragal_asia_44446_title">Pilier du Haut Col (4-4-4-4-6)</string>
+    <string name="astragal_asia_44446_keywords">Vigilance • Crête • Arrivée</string>
+    <string name="astragal_asia_44446_sentence">Artémis éclaire le sommet après un long effort ; la voie s\'ouvre au marcheur régulier.</string>
+    <string name="astragal_asia_44446_advice">Poursuivez avec calme vigilance jusqu\'à la crête.</string>
+
+    <string name="astragal_asia_44466_title">Pilier des Douze Travaux (4-4-4-6-6)</string>
+    <string name="astragal_asia_44466_keywords">Endurance • Réalisation • Gain</string>
+    <string name="astragal_asia_44466_sentence">Un effort loyal produit une prospérité tangible et un respect bâti sur les actes.</string>
+    <string name="astragal_asia_44466_advice">Restez fidèle à une exécution disciplinée.</string>
+
+    <string name="astragal_asia_44666_title">Pilier du Char de Niké (4-4-6-6-6)</string>
+    <string name="astragal_asia_44666_keywords">Triomphe • Vitesse • Honneur</string>
+    <string name="astragal_asia_44666_sentence">L\'élan s\'accélère : voyages, épreuves et grands projets atteignent un succès éclatant.</string>
+    <string name="astragal_asia_44666_advice">Avancez résolument et prenez votre juste place.</string>
+
+    <string name="astragal_asia_46666_title">Pilier d\'Héra Royale (4-6-6-6-6)</string>
+    <string name="astragal_asia_46666_keywords">Majesté • Justice • Faveur</string>
+    <string name="astragal_asia_46666_sentence">Une haute dignité bénit les alliances, les sentences et les engagements durables.</string>
+    <string name="astragal_asia_46666_advice">Agissez avec équité et autorité paisible.</string>
+
+    <string name="astragal_asia_66666_title">Pilier de Zeus Olympien (6-6-6-6-6)</string>
+    <string name="astragal_asia_66666_keywords">Couronne Suprême • Destin • Gloire</string>
+    <string name="astragal_asia_66666_sentence">Les cinq couronnes se dressent : une sanction souveraine bénit une noble destinée.</string>
+    <string name="astragal_asia_66666_advice">Marchez avec humilité, générosité et clarté sans crainte.</string>
+
+    <!-- Oracle Acrostiche Grec (24 Lettres Alpha-Oméga) -->
+    <string name="astragal_alpha_01_name">Alpha (Α)</string>
+    <string name="astragal_alpha_01_word">Α — Commencement &amp; Première Lumière</string>
+    <string name="astragal_alpha_01_keywords">Origine • Initiative • Porte Ouverte</string>
+    <string name="astragal_alpha_01_sentence">Commencez nettement : toute entreprise lancée dans la clarté reçoit une prompte faveur.</string>
+    <string name="astragal_alpha_01_advice">Faites le premier pas aujourd\'hui sans compliquer inutilement.</string>
+
+    <string name="astragal_alpha_02_name">Bêta (Β)</string>
+    <string name="astragal_alpha_02_word">Β — Soutien &amp; Piliers Jumeaux</string>
+    <string name="astragal_alpha_02_keywords">Alliance • Aide • Solidité</string>
+    <string name="astragal_alpha_02_sentence">Un appui se tient à vos côtés ; le conseil sûr d\'un allié affermit l\'œuvre.</string>
+    <string name="astragal_alpha_02_advice">Acceptez une collaboration fidèle et partagez la charge.</string>
+
+    <string name="astragal_alpha_03_name">Gamma (Γ)</string>
+    <string name="astragal_alpha_03_word">Γ — Terre &amp; Moisson</string>
+    <string name="astragal_alpha_03_keywords">Ancrage • Croissance • Abondance</string>
+    <string name="astragal_alpha_03_sentence">Une bonne terre accueille votre graine ; un soin régulier donne une belle récolte.</string>
+    <string name="astragal_alpha_03_advice">Ancrez vos projets dans la réalité concrète du quotidien.</string>
+
+    <string name="astragal_alpha_04_name">Delta (Δ)</string>
+    <string name="astragal_alpha_04_word">Δ — Justice &amp; Mesure</string>
+    <string name="astragal_alpha_04_keywords">Équilibre • Seuil • Loi</string>
+    <string name="astragal_alpha_04_sentence">Franchissez le seuil avec une juste mesure ; l\'équité protège l\'ensemble.</string>
+    <string name="astragal_alpha_04_advice">Pesez objectivement les choix avant de franchir le pas.</string>
+
+    <string name="astragal_alpha_05_name">Epsilon (Ε)</string>
+    <string name="astragal_alpha_05_word">Ε — Espoir &amp; Éveil</string>
+    <string name="astragal_alpha_05_keywords">Espoir • Renouveau • Souffle</string>
+    <string name="astragal_alpha_05_sentence">Un souffle neuf ranime les attentes lasses ; une confiance calme rend le cap.</string>
+    <string name="astragal_alpha_05_advice">Entretenez l\'élan par de petits gestes constants.</string>
+
+    <string name="astragal_alpha_06_name">Zêta (Ζ)</string>
+    <string name="astragal_alpha_06_word">Ζ — Vie &amp; Faveur de Zeus</string>
+    <string name="astragal_alpha_06_keywords">Vitalité • Ascension • Protection</string>
+    <string name="astragal_alpha_06_sentence">Une vigueur vivante anime votre voie ; une haute faveur garde les nobles élans.</string>
+    <string name="astragal_alpha_06_advice">Choisissez ce qui paraît véritablement vivant et droit.</string>
+
+    <string name="astragal_alpha_07_name">Êta (Η)</string>
+    <string name="astragal_alpha_07_word">Η — Aurore &amp; Sérénité</string>
+    <string name="astragal_alpha_07_keywords">Point du Jour • Paix • Clarté</string>
+    <string name="astragal_alpha_07_sentence">Une aurore douce lève la brume persistante ; le chemin s\'éclaire sous des yeux calmes.</string>
+    <string name="astragal_alpha_07_advice">Attendez la clarté paisible du matin avant de répondre.</string>
+
+    <string name="astragal_alpha_08_name">Thêta (Θ)</string>
+    <string name="astragal_alpha_08_word">Θ — Ordre Divin</string>
+    <string name="astragal_alpha_08_keywords">Vœu • Respect • Destin</string>
+    <string name="astragal_alpha_08_sentence">Honorez l\'ordre sacré et les lois tacites ; la patience révèle le sens caché.</string>
+    <string name="astragal_alpha_08_advice">Accordez vos choix à votre éthique la plus profonde.</string>
+
+    <string name="astragal_alpha_09_name">Iôta (Ι)</string>
+    <string name="astragal_alpha_09_word">Ι — Flèche Droite</string>
+    <string name="astragal_alpha_09_keywords">Droiture • Précision • Vivacité</string>
+    <string name="astragal_alpha_09_sentence">Allez droit au cœur du sujet ; une parole sobre obtient un assentiment rapide.</string>
+    <string name="astragal_alpha_09_advice">Supprimez le superflu et visez un seul objectif essentiel.</string>
+
+    <string name="astragal_alpha_10_name">Kappa (Κ)</string>
+    <string name="astragal_alpha_10_word">Κ — Houle &amp; Prudence</string>
+    <string name="astragal_alpha_10_keywords">Vague • Retenue • Vigilance</string>
+    <string name="astragal_alpha_10_sentence">La houle enfle au large ; réduisez la toile jusqu\'à ce que le tumulte passe.</string>
+    <string name="astragal_alpha_10_advice">Différez les affrontements risqués et vérifiez deux fois les faits.</string>
+
+    <string name="astragal_alpha_11_name">Lambda (Λ)</string>
+    <string name="astragal_alpha_11_word">Λ — Sentier Lumineux</string>
+    <string name="astragal_alpha_11_keywords">Éclat • Aisance • Accueil</string>
+    <string name="astragal_alpha_11_sentence">Des lanternes bordent la route ; de bonnes nouvelles et un accueil chaleureux attendent.</string>
+    <string name="astragal_alpha_11_advice">Accueillez les rencontres neuves et partagez votre clarté.</string>
+
+    <string name="astragal_alpha_12_name">Mu (Μ)</string>
+    <string name="astragal_alpha_12_word">Μ — Labeur &amp; Épreuve</string>
+    <string name="astragal_alpha_12_keywords">Effort • Soin • Patience</string>
+    <string name="astragal_alpha_12_sentence">La peine précède l\'aisance ; gardez-vous de la négligence quand vient la fatigue.</string>
+    <string name="astragal_alpha_12_advice">Ralentissez et vérifiez attentivement les points fragiles.</string>
+
+    <string name="astragal_alpha_13_name">Nu (Ν)</string>
+    <string name="astragal_alpha_13_word">Ν — Victoire &amp; Laurier</string>
+    <string name="astragal_alpha_13_keywords">Victoire • Esprit • Succès</string>
+    <string name="astragal_alpha_13_sentence">Un esprit clair et un courage ferme assurent le triomphe sur les derniers doutes.</string>
+    <string name="astragal_alpha_13_advice">Avancez avec sang-froid et achevez fermement l\'ouvrage.</string>
+
+    <string name="astragal_alpha_14_name">Xi (Ξ)</string>
+    <string name="astragal_alpha_14_word">Ξ — Hôte &amp; Voyage</string>
+    <string name="astragal_alpha_14_keywords">Voyage • Hôte • Nouveauté</string>
+    <string name="astragal_alpha_14_sentence">Un messager ou un déplacement imprévu bouscule la routine ; restez ouvert mais lucide.</string>
+    <string name="astragal_alpha_14_advice">Accueillez l\'inhabituel avec curiosité et discernement.</string>
+
+    <string name="astragal_alpha_15_name">Omicron (Ο)</string>
+    <string name="astragal_alpha_15_word">Ο — Cercle &amp; Totalité</string>
+    <string name="astragal_alpha_15_keywords">Unité • Cycle • Équilibre</string>
+    <string name="astragal_alpha_15_sentence">Ce qui tourne boucle paisiblement son anneau ; gardez l\'équilibre au centre.</string>
+    <string name="astragal_alpha_15_advice">Clôturez les boucles ouvertes avant d\'en lancer de nouvelles.</string>
+
+    <string name="astragal_alpha_16_name">Pi (Π)</string>
+    <string name="astragal_alpha_16_word">Π — Porte d\'Abondance</string>
+    <string name="astragal_alpha_16_keywords">Passage • Abondance • Ouvrage</string>
+    <string name="astragal_alpha_16_sentence">La porte de la cité s\'ouvre largement aux biens soignés et au travail loyal.</string>
+    <string name="astragal_alpha_16_advice">Présentez ouvertement votre savoir-faire là où l\'on échange.</string>
+
+    <string name="astragal_alpha_17_name">Rhô (Ρ)</string>
+    <string name="astragal_alpha_17_word">Ρ — Courant Vif</string>
+    <string name="astragal_alpha_17_keywords">Fluidité • Aisance • Renouveau</string>
+    <string name="astragal_alpha_17_sentence">L\'eau vive éclaircit les bassins stagnants ; l\'avance reprend dès que la crispation tombe.</string>
+    <string name="astragal_alpha_17_advice">Épousez le courant présent sans forcer par raideur.</string>
+
+    <string name="astragal_alpha_18_name">Sigma (Σ)</string>
+    <string name="astragal_alpha_18_word">Σ — Conseil Discret</string>
+    <string name="astragal_alpha_18_keywords">Sagesse • Silence • Sauvegarde</string>
+    <string name="astragal_alpha_18_sentence">Protégez vos projets dans un silence avisé tant que leurs racines s\'affermissent.</string>
+    <string name="astragal_alpha_18_advice">Ne confiez vos intentions qu\'aux alliés éprouvés.</string>
+
+    <string name="astragal_alpha_19_name">Tau (Τ)</string>
+    <string name="astragal_alpha_19_word">Τ — Honneur &amp; Stature</string>
+    <string name="astragal_alpha_19_keywords">Estime • Pilier • Vérité</string>
+    <string name="astragal_alpha_19_sentence">Une tenue droite vaut considération et respect durable auprès de vos pairs.</string>
+    <string name="astragal_alpha_19_advice">Défendez la qualité et gardez une parole irréprochable.</string>
+
+    <string name="astragal_alpha_20_name">Upsilon (Υ)</string>
+    <string name="astragal_alpha_20_word">Υ — Croisée des Chemins</string>
+    <string name="astragal_alpha_20_keywords">Choix • Carrefour • Vertu</string>
+    <string name="astragal_alpha_20_sentence">Deux routes s\'écartent devant vous : préférez l\'ascension vraie aux détours faciles.</string>
+    <string name="astragal_alpha_20_advice">Tranchez clairement au lieu de tarder au carrefour.</string>
+
+    <string name="astragal_alpha_21_name">Phi (Φ)</string>
+    <string name="astragal_alpha_21_word">Φ — Flambeau de Vérité</string>
+    <string name="astragal_alpha_21_keywords">Lumière • Amitié • Lucidité</string>
+    <string name="astragal_alpha_21_sentence">Une lueur chaleureuse unit les amis dans une compréhension claire et joyeuse.</string>
+    <string name="astragal_alpha_21_advice">Parlez franchement avec bienveillance et sincérité.</string>
+
+    <string name="astragal_alpha_22_name">Chi (Χ)</string>
+    <string name="astragal_alpha_22_word">Χ — Grâce &amp; Juste Temps</string>
+    <string name="astragal_alpha_22_keywords">Grâce • Gratitude • Moment</string>
+    <string name="astragal_alpha_22_sentence">La faveur arrive à l\'heure exacte ; la gratitude multiplie ce qui entre dans vos mains.</string>
+    <string name="astragal_alpha_22_advice">Reconnaissez l\'aide reçue et agissez au moment juste.</string>
+
+    <string name="astragal_alpha_23_name">Psi (Ψ)</string>
+    <string name="astragal_alpha_23_word">Ψ — Souffle de Psyché</string>
+    <string name="astragal_alpha_23_keywords">Âme • Prudence • Pause</string>
+    <string name="astragal_alpha_23_sentence">Regardez en vous avant de vous hâter au-dehors ; l\'émotion trouble encore le jugement.</string>
+    <string name="astragal_alpha_23_advice">Apaisez d\'abord l\'esprit et diffèrez les décisions lourdes.</string>
+
+    <string name="astragal_alpha_24_name">Oméga (Ω)</string>
+    <string name="astragal_alpha_24_word">Ω — Couronne &amp; Achèvement</string>
+    <string name="astragal_alpha_24_keywords">Accomplissement • Moisson • Maîtrise</string>
+    <string name="astragal_alpha_24_sentence">Le long arc atteint un achèvement lumineux ; recueillez le fruit d\'une endurance fidèle.</string>
+    <string name="astragal_alpha_24_advice">Honorez ce qui s\'achève et préparez sereinement la suite.</string>
+
+    <!-- Codex & Lore -->
+    <string name="codex_astragal_title">Codex d\'Astragalomancie</string>
+    <string name="codex_astragal_cat_faces">4 Faces</string>
+    <string name="codex_astragal_cat_boura">Boura (35)</string>
+    <string name="codex_astragal_cat_asia">Asie Mineure (56)</string>
+    <string name="codex_astragal_cat_alphabet">Alphabet (24)</string>
+    <string name="codex_astragal_lore_history">Dans la Grèce et la Rome antiques, les astragaloi (os du tarse de mouton ou de chèvre n\'ayant que 4 faces stables : 1, 3, 4 et 6) étaient jetés dans des sanctuaires publics comme la grotte d\'Héraclès à Boura (Pausanias) ou sur les piliers gravés d\'Asie Mineure (Termessos, Kibyra, Sagalassos).</string>
+    <string name="codex_astragal_lore_usage" formatted="false">1. Choisissez l\'Oracle de Boura (4 osselets, 35 combinaisons), les Piliers d\'Asie Mineure (5 osselets, 56 combinaisons) ou l\'Acrostiche Grec (24 lettres).\n2. Conservez la Physique Réaliste (10/40/40/10 %) pour respecter l\'anatomie réelle, ou passez en mode équiprobable 25 %.\n3. Touchez la coupe d\'offrande ou secouez l\'appareil pour jeter les osselets sur le marbre.\n4. Touchez un osselet ou ouvrez le Codex pour consulter la sentence complète.</string>
+    <string name="codex_astragal_lore_rules" formatted="false">Un astragale possède deux faces étroites (Chios 1 et Koos 6) et deux faces larges (Hyptios 3 et Pranes 4) : les probabilités réalistes sont 10 % / 40 % / 40 % / 10 % et les faces opposées somment à 7 (1↔6, 3↔4). Les valeurs 2 et 5 n\'existent pas. Chaque jet est trié en ordre croissant pour une recherche exacte parmi les 35 ou 56 oracles.</string>
+    <string name="codex_astragal_lore_tips" formatted="false">Repérez les figures remarquables comme le rarissime Coup d\'Aphrodite (1-3-4-6) et comparez vos fréquences observées à la courbe théorique 10/40/40/10 % dans les Statistiques.</string>
+    <string name="codex_astragal_meaning_section">Sentence Oraculaire &amp; Sens</string>
+    <string name="codex_astragal_advice_section">Conseil Pratique</string>
+
+    <!-- Stats (UX-4) -->
+    <string name="stats_astragal_face_hist_title" formatted="false">Distribution des Faces (Observé vs 10/40/40/10 %)</string>
+    <string name="stats_astragal_face_hist_hint" formatted="false">Points cyan = probabilités anatomiques théoriques (10 % / 40 % / 40 % / 10 %)</string>
+    <string name="stats_astragal_augury_stack_title">Répartition des Degrés d\'Augure</string>
+    <string name="stats_astragal_grade_trend_title">Tendance de Faveur d\'Augure (1–5)</string>
+    <string name="stats_astragal_top_deities_title">Divinités Tutélaires les Plus Invoquées</string>
+    <string name="stats_astragal_top_combos_title">Combinaisons Oraculaires Fréquentes</string>
+    <string name="stats_astragal_spreads_title">Formats d\'Oracles</string>
+    <string name="stats_astragal_avg_sum_fmt">Somme moy. : %1$.1f</string>
+    <string name="stats_astragal_aphrodite_count_fmt">Coups d\'Aphrodite : %1$d</string>
+    <string name="stats_astragal_grade_auspicious_short">Très fav.</string>
+    <string name="stats_astragal_grade_favorable_short">Favorable</string>
+    <string name="stats_astragal_grade_balanced_short">Nuancé</string>
+    <string name="stats_astragal_grade_caution_short">Prudence</string>
+    <string name="stats_astragal_grade_unfavorable_short">Défav.</string>
+</resources>

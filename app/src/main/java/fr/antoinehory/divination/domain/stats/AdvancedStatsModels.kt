@@ -221,6 +221,18 @@ data class ConchyomancyAdvancedStats(
     val spreadFormatBar: List<HorizontalBarItem>
 )
 
+data class AstragalomancyAdvancedStats(
+    val faceHistogram: HistogramData,
+    val auguryGradeBar: StackedBarData,
+    val gradeTrend: TrendSeriesData,
+    val topDeitiesBar: List<HorizontalBarItem>,
+    val topCombosBar: List<HorizontalBarItem>,
+    val spreadFormatBar: List<HorizontalBarItem>,
+    val averageSum: Float,
+    val aphroditeCount: Int,
+    val totalCasts: Int
+)
+
 /**
  * Complete domain-level analytics output across global hub and individual modules.
  */
@@ -233,6 +245,7 @@ data class AdvancedStatsSummary(
     val lithomancyStats: LithomancyAdvancedStats? = null,
     val charmCastingStats: CharmCastingAdvancedStats? = null,
     val conchyomancyStats: ConchyomancyAdvancedStats? = null,
+    val astragalomancyStats: AstragalomancyAdvancedStats? = null,
     val magicBallStats: MagicBallAdvancedStats?,
     val coinFlipStats: CoinFlipAdvancedStats?,
     val rpsStats: RpsAdvancedStats?,

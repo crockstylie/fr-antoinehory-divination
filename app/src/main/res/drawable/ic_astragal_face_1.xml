@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Narrow dorsal astragal silhouette (Chios / 1) -->
+    <path
+        android:fillColor="#F5E6C4"
+        android:pathData="M23,10 C20,8 17,12 19,17 C21,23 21,41 19,47 C17,52 20,56 23,54 C27,51 37,51 41,54 C44,56 47,52 45,47 C43,41 43,23 45,17 C47,12 44,8 41,10 C37,13 27,13 23,10 Z"
+        android:strokeColor="#C48F2A"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+    <!-- Slender longitudinal ridge highlight -->
+    <path
+        android:fillColor="#FFF5DF"
+        android:pathData="M26,15 C30,17 34,17 38,15 L37,49 C34,47 30,47 27,49 Z" />
+    <!-- Lateral articular shadow -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,20 L24,44 M40,20 L40,44"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#8A6329"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+    <!-- Engraved Roman I -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M28,24 L36,24 M32,24 L32,40 M28,40 L36,40"
+        android:strokeColor="#4A3318"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+    <!-- Single sacred gold dot -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,16 A2.4,2.4 0 1,1 31.99,16 Z" />
+</vector>

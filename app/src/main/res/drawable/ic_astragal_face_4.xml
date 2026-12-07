@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Wide convex domed astragal silhouette (Pranes / 4) -->
+    <path
+        android:fillColor="#F5E6C4"
+        android:pathData="M11,18 C8,12 15,8 22,12 C27,15 37,15 42,12 C49,8 56,12 53,18 C50,25 50,39 53,46 C56,52 49,56 42,52 C37,49 27,49 22,52 C15,56 8,52 11,46 C14,39 14,25 11,18 Z"
+        android:strokeColor="#FFC947"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+    <!-- Domed convex ridge highlight -->
+    <path
+        android:fillColor="#FFF7E4"
+        android:pathData="M17,22 C24,16 40,16 47,22 C45,29 45,35 47,42 C40,48 24,48 17,42 C19,35 19,29 17,22 Z" />
+    <!-- Subtle saddle crest -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M20,19 C28,17 36,17 44,19"
+        android:strokeAlpha="0.50"
+        android:strokeColor="#C48F2A"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+    <!-- Engraved Roman IIII -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M19,26 L45,26 M19,38 L45,38 M23,26 L23,38 M29,26 L29,38 M35,26 L35,38 M41,26 L41,38"
+        android:strokeColor="#4A3318"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+</vector>

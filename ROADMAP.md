@@ -15,7 +15,7 @@
 | **D3 (Livré)** | **Lithomancie (13/18 pierres)** | [`LITHOMANCIE_PIERRES_REFERENCE.md`](./docs/lithomancy/LITHOMANCIE_PIERRES_REFERENCE.md) | [`LITHOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/lithomancy/LITHOMANCIE_TIRAGES_ET_SYNTHESE.md) |
 | **D7 (Livré)** | **Charm Casting (Magpie Oracle)** | [`CHARM_CASTING_REFERENCE.md`](./docs/charm_casting/CHARM_CASTING_REFERENCE.md) | [`CHARM_CASTING_TIRAGES_ET_SYNTHESE.md`](./docs/charm_casting/CHARM_CASTING_TIRAGES_ET_SYNTHESE.md) |
 | **D9 (Livré)** | **Conchyomancie (Cauris)** | [`CONCHYOMANCIE_REFERENCE.md`](./docs/conchyomancy/CONCHYOMANCIE_REFERENCE.md) | [`CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/conchyomancy/CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md) |
-| **D4** | **Astragalomancie (Osselets)** | [`ASTRAGALOMANCIE_REFERENCE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_REFERENCE.md) | [`ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md) |
+| **D4 (Livré)** | **Astragalomancie (Osselets)** | [`ASTRAGALOMANCIE_REFERENCE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_REFERENCE.md) | [`ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md) |
 | **D8** | **Bâtonnets Taoïstes (Kau Cim)** | [`KAU_CIM_REFERENCE.md`](./docs/kau_cim/KAU_CIM_REFERENCE.md) | [`KAU_CIM_TIRAGES_ET_SYNTHESE.md`](./docs/kau_cim/KAU_CIM_TIRAGES_ET_SYNTHESE.md) |
 | **D5** | **Astrologie Complète** | [`ASTROLOGIE_REFERENTIEL.md`](./docs/astrology/ASTROLOGIE_REFERENTIEL.md) | [`ASTROLOGIE_CALCULS_ET_SYNTHESE.md`](./docs/astrology/ASTROLOGIE_CALCULS_ET_SYNTHESE.md) |
 | **D6** | **Numérologie Pythagoricienne** | [`NUMEROLOGIE_REFERENCE.md`](./docs/numerology/NUMEROLOGIE_REFERENCE.md) | [`NUMEROLOGIE_CALCULS_ET_SYNTHESE.md`](./docs/numerology/NUMEROLOGIE_CALCULS_ET_SYNTHESE.md) |
@@ -264,21 +264,21 @@ flowchart TB
 
 ---
 
-### Lot D4 — Astragalomancie (Osselets Antiques)
+### Lot D4 — Astragalomancie (Osselets Antiques) — **[Livré]**
 **Specs :** [`ASTRAGALOMANCIE_REFERENCE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_REFERENCE.md) • [`ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md)
 
-- [ ] **D4.1 — Domaine Pur Kotlin (`domain/divination/astragalomancy/`)** :
+- [x] **D4.1 — Domaine Pur Kotlin (`domain/divination/astragalomancy/`)** :
   - `AstragalFace` (`CHIOS_1`, `HYPTIOS_3`, `PRANES_4`, `KOOS_6`) avec distribution pondérée réaliste (`10/40/40/10 %`) ou équiprobable (`25 %`).
   - Tables complètes **Oracle de Boura (35 combinaisons à 4 osselets)**, **Asie Mineure (56 combinaisons à 5 osselets)** et **24 Lettres grecques**.
   - `InterpretAstragalomancyUseCase` (lookup tuple trié, nom mythologique, degré d'augure, conseil).
-- [ ] **D4.2 — Assets & Localisation** :
+- [x] **D4.2 — Assets & Localisation** :
   - 4 VectorDrawables anatomiques d'osselet (`ic_astragal_face_1/3/4/6.xml`), `AstragalTableCanvas` (marbre gravé + rebond), `ic_astragalomancy_menu.xml`.
   - `strings_astragalomancy.xml` dans les 5 locales.
-- [ ] **D4.3 — UI, Codex, Stats & Recette** :
-  - `GameType.ASTRAGALOMANCY`, `AstragalomancyScreen` (`Tap/Shake` + `SHA-256`).
+- [x] **D4.3 — UI, Codex, Stats & Recette** :
+  - `GameType.ASTRAGALOMANCY`, `AstragalomancyDrawScreen` (`Tap/Shake` + `SHA-256`).
   - **Codex & Lore (`UX-3`)** : catalogue complet des 4 faces d'osselet, des 35 coups de Boura, des 56 oracles d'Asie Mineure et des 24 lettres grecques avec pop-up de sentence & mythologie + guide *Histoire & Probabilités antiques*.
   - **Stats (`UX-4`)** : *Histogramme comparatif* des faces obtenues (`1, 3, 4, 6`) **Observé vs Théorique (`10/40/40/10 %`)**, *Courbe* du degré d'augure, *Barres horizontales* des combinaisons/divinités les plus fréquentes.
-  - Tests JVM vérifiant l'exhaustivité exacte des 35 et 56 combinaisons, `lintDebug`.
+  - Tests JVM vérifiant l'exhaustivité exacte des 35 et 56 combinaisons (`AstragalomancyDomainTest`, `AstragalomancyDrawViewModelTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`), `lintDebug`, R8 Release.
 
 ---
 
@@ -340,6 +340,6 @@ flowchart TB
 1. **Phase A — Fondation UX/UI (`Lot UX-1` + `Lot UX-2`)** : assainir le menu principal, la navigation basse et l'ergonomie des dés *avant* d'ajouter de nouveaux écrans pour éviter de propager la dette UX *(Livré)*.
 2. **Phase B — Socles Transverses Immédiats (`Lot UX-3` + `Lot UX-4` + `Lot UX-5`)** : livrer le **Codex + Pop-ups + Guide Histoire/Utilisation**, déployer la **bibliothèque de graphiques (`Barres, Courbes, Araignée, Histogrammes`) + Stats avancées** et ajouter la **guidance d'intention pendant la pioche (`OracleIntentionGuidanceCard`)** *(Livré)*.
 3. **Phase C — Socles Textuels & Visuels (`Lot D1 Tarot` [Livré] → `Lot D2 Yi Jing` [Livré])** : les deux grands classiques les plus attendus, qui réutilisent directement l'architecture `divination_readings`, `UX-3`, `UX-4` et `UX-5` sans migration Room.
-4. **Phase D — Socle Spatial 2D (`Lot D3 Lithomancie` [Livré] → `Lot D7 Charm Casting` [Livré] → `Lot D9 Conchyomancie`)** : création du moteur partagé `CastObjectsOnMatUseCase` en D3, amorti immédiatement sur D7 et D9.
-5. **Phase E — Rituels & Cléromancie (`Lot D4 Astragalomancie` → `Lot D8 Kau Cim`)** : mécaniques de lancer pondéré / rituel en 2 temps.
+4. **Phase D — Socle Spatial 2D (`Lot D3 Lithomancie` [Livré] → `Lot D7 Charm Casting` [Livré] → `Lot D9 Conchyomancie` [Livré])** : création du moteur partagé `CastObjectsOnMatUseCase` en D3, amorti immédiatement sur D7 et D9.
+5. **Phase E — Rituels & Cléromancie (`Lot D4 Astragalomancie` [Livré] → `Lot D8 Kau Cim`)** : mécaniques de lancer pondéré / rituel en 2 temps.
 6. **Phase F — Moteurs Analytiques & Profils (`Lot D5 Astrologie` → `Lot D6 Numérologie`)** : introduction unique de `MIGRATION_4_5` (`user_profiles`), amortie entre les deux modules.

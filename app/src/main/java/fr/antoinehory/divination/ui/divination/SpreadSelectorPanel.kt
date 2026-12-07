@@ -397,6 +397,12 @@ fun SpreadMiniDiagram(
                 drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.30f, h * 0.70f))
                 drawCircle(color = accentColor, radius = dotR, center = Offset(w * 0.70f, h * 0.70f))
             }
+            SpreadLayoutType.QUAD_4 -> {
+                drawSlot(w * 0.30f, h * 0.30f)
+                drawSlot(w * 0.70f, h * 0.30f)
+                drawSlot(w * 0.30f, h * 0.70f)
+                drawSlot(w * 0.70f, h * 0.70f)
+            }
             SpreadLayoutType.BINARY_TWO -> {
                 drawCircle(
                     color = OrakniumGold,

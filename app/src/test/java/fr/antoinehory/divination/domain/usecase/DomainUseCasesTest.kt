@@ -6,10 +6,17 @@ import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.DiceConfig
 import fr.antoinehory.divination.data.model.DiceType
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalAuguryGrade
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalDeity
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalFace
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalSpreadType
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalTables
+import fr.antoinehory.divination.domain.divination.astragalomancy.GreekOracleLetter
 import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancySpreadType
 import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
 import fr.antoinehory.divination.domain.divination.conchyomancy.OduSign
 import fr.antoinehory.divination.domain.divination.conchyomancy.ShellSymbol
+import fr.antoinehory.divination.ui.divination.astragalomancy.parseAstragalLaunchLogResult
 import fr.antoinehory.divination.ui.divination.conchyomancy.parseConchyLaunchLogResult
 import fr.antoinehory.divination.ui.divination.runes.formatRuneLaunchLogResult
 import fr.antoinehory.divination.ui.divination.runes.parseRuneLaunchLogResult
@@ -247,5 +254,39 @@ class DomainUseCasesTest {
             "CONCHY_SHELL_PICK:SHELL_COWRIE,SHELL_SCALLOP,SHELL_CONCH,POL=IRE"
         )
         assertEquals(listOf(ShellSymbol.COWRIE, ShellSymbol.SCALLOP, ShellSymbol.CONCH), parsedShells.shells)
+    }
+
+    @Test
+    fun computeGameStats_aggregatesAstragalomancyBySpreadIdAndParsesLogs() {
+        val useCase = ComputeGameStatsUseCase()
+        val logs = listOf(
+            LaunchLog(1, GameType.ASTRAGALOMANCY, "ASTRAGAL_BOURA_4:FACES=1-3-4-6,SUM=14,DEITY=APHRODITE,GRADE=AUSPICIOUS,REAL=1,KEY=B_1_3_4_6", Date(1000L)),
+            LaunchLog(2, GameType.ASTRAGALOMANCY, "ASTRAGAL_ASIA_MINOR_5:FACES=3-3-4-4-6,SUM=20,DEITY=TYCHE,GRADE=FAVORABLE,REAL=1,KEY=AM_3_3_4_4_6", Date(2000L)),
+            LaunchLog(3, GameType.ASTRAGALOMANCY, "ASTRAGAL_ALPHABET_24:FACES=1-1-3-4,SUM=9,DEITY=CRONUS,GRADE=BALANCED,REAL=0,ALPHA=OMEGA", Date(3000L))
+        )
+
+        val astraStats = useCase(logs, specificGameType = GameType.ASTRAGALOMANCY, unknownDiceSetLabel = "Unknown")
+        assertEquals(3, astraStats.totalPlays)
+        val bySpread = astraStats.statEntries.associate { it.resultKey to it.count }
+        assertEquals(1, bySpread[AstragalSpreadType.BOURA_4.id])
+        assertEquals(1, bySpread[AstragalSpreadType.ASIA_MINOR_5.id])
+        assertEquals(1, bySpread[AstragalSpreadType.ALPHABET_24.id])
+
+        val parsedBoura = parseAstragalLaunchLogResult(logs[0].result)
+        assertEquals(AstragalSpreadType.BOURA_4, parsedBoura.spread)
+        assertEquals(
+            listOf(AstragalFace.CHIOS_1, AstragalFace.HYPTIOS_3, AstragalFace.PRANES_4, AstragalFace.KOOS_6),
+            parsedBoura.faces
+        )
+        assertEquals(14, parsedBoura.sum)
+        assertEquals(AstragalDeity.APHRODITE, parsedBoura.deity)
+        assertEquals(AstragalAuguryGrade.AUSPICIOUS, parsedBoura.grade)
+        assertTrue(parsedBoura.realisticPhysics)
+        assertEquals(AstragalTables.BOURA_BY_KEY["B_1_3_4_6"], parsedBoura.bouraEntry)
+
+        val parsedAlpha = parseAstragalLaunchLogResult(logs[2].result)
+        assertEquals(AstragalSpreadType.ALPHABET_24, parsedAlpha.spread)
+        assertFalse(parsedAlpha.realisticPhysics)
+        assertEquals(GreekOracleLetter.OMEGA, parsedAlpha.greekLetter)
     }
 }

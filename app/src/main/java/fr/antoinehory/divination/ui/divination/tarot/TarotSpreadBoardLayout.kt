@@ -277,6 +277,7 @@ fun TarotSpreadBoardLayout(
             SpreadLayoutType.SPATIAL_MAT,
             SpreadLayoutType.TIMELINE_BANDS,
             SpreadLayoutType.LIFE_QUADRANTS,
+            SpreadLayoutType.QUAD_4,
             SpreadLayoutType.BINARY_TWO -> Unit
         }
     }

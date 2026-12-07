@@ -6,6 +6,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.stringResource
 import fr.antoinehory.divination.R
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalFace
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalTables
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalomancyCodexProvider
+import fr.antoinehory.divination.domain.divination.astragalomancy.GreekOracleLetter
 import fr.antoinehory.divination.domain.divination.charms.CharmCategory
 import fr.antoinehory.divination.domain.divination.charms.CharmCodexProvider
 import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
@@ -34,6 +38,14 @@ import fr.antoinehory.divination.domain.divination.tarot.TarotSuit
 import fr.antoinehory.divination.domain.divination.yijing.YiJingCodexProvider
 import fr.antoinehory.divination.domain.divination.yijing.YiJingHexagram
 import fr.antoinehory.divination.domain.divination.yijing.YiJingTrigram
+import fr.antoinehory.divination.ui.divination.astragalomancy.drawableRes as astragalFaceDrawableRes
+import fr.antoinehory.divination.ui.divination.astragalomancy.greekNameRes as astragalFaceGreekNameRes
+import fr.antoinehory.divination.ui.divination.astragalomancy.meaningRes as astragalFaceMeaningRes
+import fr.antoinehory.divination.ui.divination.astragalomancy.nameRes as astragalDeityNameRes
+import fr.antoinehory.divination.ui.divination.astragalomancy.nameRes as astragalFaceNameRes
+import fr.antoinehory.divination.ui.divination.astragalomancy.resBundle as astragalResBundle
+import fr.antoinehory.divination.ui.divination.astragalomancy.shadowRes as astragalFaceShadowRes
+import fr.antoinehory.divination.ui.divination.astragalomancy.shapeRes as astragalFaceShapeRes
 import fr.antoinehory.divination.ui.divination.charms.drawableRes
 import fr.antoinehory.divination.ui.divination.charms.keywordsRes
 import fr.antoinehory.divination.ui.divination.charms.nameRes
@@ -198,6 +210,12 @@ fun OracleLoreInfo.resolveUiResources(): ResolvedOracleLore = when (system) {
         rulesSummaryRes = R.string.codex_conchy_lore_rules,
         tipsRes = R.string.codex_conchy_lore_tips
     )
+    DivinationSystem.ASTRAGALOMANCY -> ResolvedOracleLore(
+        historyRes = R.string.codex_astragal_lore_history,
+        usageGuideRes = R.string.codex_astragal_lore_usage,
+        rulesSummaryRes = R.string.codex_astragal_lore_rules,
+        tipsRes = R.string.codex_astragal_lore_tips
+    )
 }
 
 fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodexEntry? = when (system) {
@@ -253,6 +271,14 @@ fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodex
             categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.CONCHYOMANCY, domainEntry.categoryId)
         )
     }
+    DivinationSystem.ASTRAGALOMANCY -> {
+        val catalog = AstragalomancyCodexProvider.buildCatalog()
+        val domainEntry = catalog.entries.firstOrNull { it.id == symbolId } ?: return null
+        domainEntry.resolveUiResources(
+            system = DivinationSystem.ASTRAGALOMANCY,
+            categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.ASTRAGALOMANCY, domainEntry.categoryId)
+        )
+    }
 }
 
 fun resolveCatalogTitleRes(system: DivinationSystem): Int = when (system) {
@@ -262,6 +288,7 @@ fun resolveCatalogTitleRes(system: DivinationSystem): Int = when (system) {
     DivinationSystem.LITHOMANCY -> R.string.codex_lithomancy_title
     DivinationSystem.CHARM_CASTING -> R.string.codex_charms_title
     DivinationSystem.CONCHYOMANCY -> R.string.codex_conchy_title
+    DivinationSystem.ASTRAGALOMANCY -> R.string.codex_astragal_title
 }
 
 private fun OracleCodexCategory.resolveCategory(system: DivinationSystem): ResolvedCodexCategory =
@@ -316,6 +343,13 @@ private fun resolveCategoryLabelRes(system: DivinationSystem, categoryId: String
         ConchyomancyCodexProvider.CATEGORY_OBI -> R.string.codex_conchy_cat_obi
         ConchyomancyCodexProvider.CATEGORY_ODU -> R.string.codex_conchy_cat_odu
         ConchyomancyCodexProvider.CATEGORY_SHELLS -> R.string.codex_conchy_cat_shells
+        else -> R.string.codex_filter_all
+    }
+    DivinationSystem.ASTRAGALOMANCY -> when (categoryId) {
+        AstragalomancyCodexProvider.CATEGORY_FACES -> R.string.codex_astragal_cat_faces
+        AstragalomancyCodexProvider.CATEGORY_BOURA -> R.string.codex_astragal_cat_boura
+        AstragalomancyCodexProvider.CATEGORY_ASIA_MINOR -> R.string.codex_astragal_cat_asia
+        AstragalomancyCodexProvider.CATEGORY_ALPHABET -> R.string.codex_astragal_cat_alphabet
         else -> R.string.codex_filter_all
     }
 }
@@ -551,6 +585,107 @@ private fun OracleCodexEntry.resolveUiResources(
                 useOriginalColors = true,
                 uprightTitleOverrideRes = R.string.codex_conchy_light_section,
                 secondaryTitleOverrideRes = R.string.codex_conchy_shadow_section
+            )
+        }
+    }
+    DivinationSystem.ASTRAGALOMANCY -> when {
+        id.startsWith(AstragalomancyCodexProvider.ENTRY_PREFIX_FACE) -> {
+            val face = AstragalFace.fromId(id.removePrefix(AstragalomancyCodexProvider.ENTRY_PREFIX_FACE))
+                ?: return null
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = face.astragalFaceDrawableRes,
+                nameRes = face.astragalFaceNameRes,
+                literalRes = face.astragalFaceGreekNameRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = null,
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = face.astragalFaceShapeRes,
+                uprightRes = face.astragalFaceMeaningRes,
+                reversedRes = face.astragalFaceShadowRes,
+                canBeReversed = false,
+                useOriginalColors = true,
+                uprightTitleOverrideRes = R.string.codex_astragal_meaning_section,
+                secondaryTitleOverrideRes = R.string.codex_lithomancy_shadow_section
+            )
+        }
+        id.startsWith(AstragalomancyCodexProvider.ENTRY_PREFIX_BOURA) -> {
+            val boura = AstragalTables.BOURA_BY_KEY[id.removePrefix(AstragalomancyCodexProvider.ENTRY_PREFIX_BOURA)]
+                ?: return null
+            val bundle = boura.astragalResBundle
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = R.drawable.ic_astragalomancy_menu,
+                nameRes = bundle.titleRes,
+                literalRes = boura.deity.astragalDeityNameRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = null,
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = bundle.keywordsRes,
+                uprightRes = bundle.sentenceRes,
+                reversedRes = bundle.adviceRes,
+                canBeReversed = false,
+                useOriginalColors = false,
+                uprightTitleOverrideRes = R.string.codex_astragal_meaning_section,
+                secondaryTitleOverrideRes = R.string.codex_astragal_advice_section
+            )
+        }
+        id.startsWith(AstragalomancyCodexProvider.ENTRY_PREFIX_ASIA) -> {
+            val asia = AstragalTables.ASIA_MINOR_BY_KEY[id.removePrefix(AstragalomancyCodexProvider.ENTRY_PREFIX_ASIA)]
+                ?: return null
+            val bundle = asia.astragalResBundle
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = R.drawable.ic_astragalomancy_menu,
+                nameRes = bundle.titleRes,
+                literalRes = asia.deity.astragalDeityNameRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = null,
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = bundle.keywordsRes,
+                uprightRes = bundle.sentenceRes,
+                reversedRes = bundle.adviceRes,
+                canBeReversed = false,
+                useOriginalColors = false,
+                uprightTitleOverrideRes = R.string.codex_astragal_meaning_section,
+                secondaryTitleOverrideRes = R.string.codex_astragal_advice_section
+            )
+        }
+        else -> {
+            val letter = GreekOracleLetter.fromId(id.removePrefix(AstragalomancyCodexProvider.ENTRY_PREFIX_ALPHA))
+                ?: return null
+            val bundle = letter.astragalResBundle
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = R.drawable.ic_astragalomancy_menu,
+                nameRes = bundle.nameRes,
+                literalRes = bundle.wordRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = null,
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = bundle.keywordsRes,
+                uprightRes = bundle.sentenceRes,
+                reversedRes = bundle.adviceRes,
+                canBeReversed = false,
+                useOriginalColors = false,
+                uprightTitleOverrideRes = R.string.codex_astragal_meaning_section,
+                secondaryTitleOverrideRes = R.string.codex_astragal_advice_section
             )
         }
     }

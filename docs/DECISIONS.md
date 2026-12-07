@@ -183,5 +183,17 @@
   3. **Codex (`UX-3`) & Analytics (`UX-4`)** : `ConchyomancyCodexProvider` expose 28 entrées (`5 Obi + 17 Odu + 6 Coquillages`) avec aperçus vectoriels dédiés (`ConchyPatternCanvas` + 6 `ic_shell_*.xml`), et `ComputeAdvancedStatsUseCase` / `GameStatsScreen` ajoutent l'histogramme des *Odu* / *Obi*, les barres empilées *Cauris Ouverts vs Fermés* et *Iré vs Osogbo*, ainsi que la courbe de polarité *Oui / Nuancé / Non*.
 - **Conséquences** : Dernier module spatial livré sans migration Room (`version = 4`), persistance historique propre sans doublon lors des confirmations *Obi*, 5 locales synchronisées et validation complète par `ConchyomancyDomainTest`, `ConchyomancyDrawViewModelTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `lintDebug` et R8 Release.
 
+---
+
+## ADR-024 : Module Astragalomancie (Osselets Antiques — Boura 35, Asie Mineure 56 & Acrostiche Grec 24) (`Lot D4`)
+- **Date** : 2026-12-07
+- **Contexte** : Intégrer l'Astragalomancie antique (osselets à 4 faces anatomiques `1, 3, 4, 6` sans `2` ni `5`, lois physiques historiques `10/40/40/10 %`, tables exhaustives de **Boura 35** à 4 osselets, des **Piliers d'Asie Mineure 56** à 5 osselets et de l'**Acrostiche Grec à 24 lettres**) dans l'Oracle Engine sans nouvelle migration Room.
+- **Décision** :
+  1. **Modélisation probabiliste duale & tables O(1) (`domain/divination/astragalomancy/`)** : `AstragalFace` encode les 4 faces anatomiques (`CHIOS_1 = 10%`, `HYPTIOS_3 = 40%`, `PRANES_4 = 40%`, `KOOS_6 = 10%`, faces opposées sommant à `7`) avec option UI/domaine permettant de basculer vers un tirage équiprobable `25 %` persistée via `allowReversals` dans `divination_readings` (`systemType = "ASTRAGALOMANCY"` — zéro migration Room). `AstragalTables` pré-indexe par tuple trié en `O(1)` les 35 combinaisons de Boura ($C_{4+4-1}^4$) et les 56 d'Asie Mineure ($C_{5+4-1}^5$), et associe de façon déterministe chaque lancer ordonné de 4 osselets à l'une des 24 lettres grecques `Α–Ω` via `(f0*64 + f1*16 + f2*4 + f3) mod 24` (relecture exacte depuis `slotIndex = 0..3`).
+  2. **Rendu marbre gravé & 4 VectorDrawables anatomiques** : création de `ic_astragal_face_1/3/4/6.xml` et du plateau interactif `AstragalTableCanvas` (`Tap`/`Shake` + SHA-256, coordonnées `(x, y, angleDeg)` sauvegardées dans `DrawnItemsJsonCodec` pour relecture spatiale fidèle) accompagné d'`OracleIntentionGuidanceCard` (`UX-5`).
+  3. **Codex (`UX-3`) & Histogramme Observé vs Théorique (`UX-4`)** : `AstragalomancyCodexProvider` expose un catalogue complet de 119 entrées (`4 Faces + 35 Boura + 56 Asie Mineure + 24 Lettres grecques`), tandis que `ComputeAdvancedStatsUseCase` et `GameStatsScreen` ajoutent un `MysticHistogramChart` comparant les fréquences observées des faces `(1, 3, 4, 6)` à leurs repères théoriques `10/40/40/10 %`, la courbe du degré d'augure (`1–5`), les divinités tutélaires et les combinaisons favorites.
+- **Conséquences** : Couverture mathématique et encyclopédique complète des 3 grands rituels d'astragalomancie, 5 locales synchronisées sans avertissement de formatage (`formatted="false"`), et validation par `AstragalomancyDomainTest`, `AstragalomancyDrawViewModelTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `lintDebug` et R8 Release.
+
+
 
 

@@ -18,6 +18,7 @@ enum class SlotCategory {
 enum class SpreadLayoutType {
     SINGLE,
     LINE_3,
+    QUAD_4,
     CROSS_5,
     ODIN_6_PLUS_1,
     CELTIC_CROSS_10,

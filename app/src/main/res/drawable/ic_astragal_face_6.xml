@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Narrow grooved ventral astragal silhouette (Koos / 6) -->
+    <path
+        android:fillColor="#F5E6C4"
+        android:pathData="M21,10 C18,8 15,12 18,17 C20,22 20,42 18,47 C15,52 18,56 21,54 C26,50 38,50 43,54 C46,56 49,52 46,47 C44,42 44,22 46,17 C49,12 46,8 43,10 C38,14 26,14 21,10 Z"
+        android:strokeColor="#FFC947"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+    <!-- Twin grooved condyle shading -->
+    <path
+        android:fillColor="#E3CE9E"
+        android:pathData="M23,17 L28,17 L28,47 L23,47 Z M36,17 L41,17 L41,47 L36,47 Z" />
+    <!-- Gold crown accent dot -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,16 A2.4,2.4 0 1,1 31.99,16 Z" />
+    <!-- Engraved Roman VI -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M23,25 L28,39 L33,25 M37,25 L42,25 M39.5,25 L39.5,39 M37,39 L42,39"
+        android:strokeColor="#4A3318"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.6" />
+</vector>

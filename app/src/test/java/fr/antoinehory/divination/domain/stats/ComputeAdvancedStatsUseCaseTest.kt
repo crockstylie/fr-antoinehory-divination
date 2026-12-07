@@ -5,6 +5,11 @@ import fr.antoinehory.divination.data.database.entity.DrawnItemRecord
 import fr.antoinehory.divination.data.database.entity.DrawnItemsJsonCodec
 import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalAuguryGrade
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalDeity
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalFace
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalSpreadType
+import fr.antoinehory.divination.domain.divination.astragalomancy.GreekOracleLetter
 import fr.antoinehory.divination.domain.divination.charms.CharmElement
 import fr.antoinehory.divination.domain.divination.charms.CharmMatZone
 import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
@@ -31,6 +36,7 @@ import fr.antoinehory.divination.domain.divination.yijing.YiJingLineSymbol
 import fr.antoinehory.divination.domain.divination.yijing.YiJingTrigram
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDateTime
 import java.time.ZoneOffset
@@ -650,5 +656,100 @@ class ComputeAdvancedStatsUseCaseTest {
 
         val poleAxes = summary.globalStats.hubPoleRadar.axes.associateBy { it.key }
         assertEquals(2f, poleAxes["CASTING"]?.value)
+    }
+
+    @Test
+    fun astragalomancyStats_computesFaceHistogramTheoreticalCountsAphroditeAndCastingPole() {
+        // 1) Boura Aphrodite (1, 3, 4, 6) -> sum = 14, deity = APHRODITE, grade = AUSPICIOUS
+        val bouraAphrodite = DivinationReadingEntity(
+            id = 70L,
+            systemType = DivinationSystem.ASTRAGALOMANCY.name,
+            spreadId = AstragalSpreadType.BOURA_4.id,
+            allowReversals = true,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                listOf(
+                    DrawnItemRecord(AstragalFace.CHIOS_1.id, 0, isReversed = false),
+                    DrawnItemRecord(AstragalFace.HYPTIOS_3.id, 1, isReversed = false),
+                    DrawnItemRecord(AstragalFace.PRANES_4.id, 2, isReversed = false),
+                    DrawnItemRecord(AstragalFace.KOOS_6.id, 3, isReversed = false)
+                )
+            ),
+            dominantGroup = "BOURA_B_1_3_4_6",
+            fluidityLevel = FluidityLevel.FLOWING.name,
+            seedHex = "ASTR01",
+            timestamp = dateAt(1)
+        )
+        // 2) Asia Minor (3, 3, 4, 4, 6) -> sum = 20, deity = TYCHE, grade = FAVORABLE
+        val asiaThrow = DivinationReadingEntity(
+            id = 71L,
+            systemType = DivinationSystem.ASTRAGALOMANCY.name,
+            spreadId = AstragalSpreadType.ASIA_MINOR_5.id,
+            allowReversals = true,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                listOf(
+                    DrawnItemRecord(AstragalFace.HYPTIOS_3.id, 0, isReversed = false),
+                    DrawnItemRecord(AstragalFace.HYPTIOS_3.id, 1, isReversed = false),
+                    DrawnItemRecord(AstragalFace.PRANES_4.id, 2, isReversed = false),
+                    DrawnItemRecord(AstragalFace.PRANES_4.id, 3, isReversed = false),
+                    DrawnItemRecord(AstragalFace.KOOS_6.id, 4, isReversed = false)
+                )
+            ),
+            dominantGroup = "ASIA_AM_3_3_4_4_6",
+            fluidityLevel = FluidityLevel.FLOWING.name,
+            seedHex = "ASTR02",
+            timestamp = dateAt(0)
+        )
+
+        val summary = useCase(
+            allLogs = listOf(
+                LaunchLog(70, GameType.ASTRAGALOMANCY, "ASTRAGAL_BOURA_4:FACES=1-3-4-6,SUM=14,DEITY=APHRODITE,GRADE=AUSPICIOUS,REAL=1,KEY=B_1_3_4_6", dateAt(1)),
+                LaunchLog(71, GameType.ASTRAGALOMANCY, "ASTRAGAL_ASIA_MINOR_5:FACES=3-3-4-4-6,SUM=20,DEITY=TYCHE,GRADE=FAVORABLE,REAL=1,KEY=AM_3_3_4_4_6", dateAt(0))
+            ),
+            allReadings = listOf(bouraAphrodite, asiaThrow),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+
+        val astra = requireNotNull(summary.astragalomancyStats)
+        assertEquals(2, astra.totalCasts)
+        assertEquals(1, astra.aphroditeCount)
+        assertEquals(17.0f, astra.averageSum, 0.01f)
+
+        // 9 faces total: CHIOS_1=1, HYPTIOS_3=3, PRANES_4=3, KOOS_6=2
+        val bins = astra.faceHistogram.bins.associateBy { it.key }
+        assertEquals(1, bins[AstragalFace.CHIOS_1.id]?.count)
+        assertEquals(0.9f, requireNotNull(bins[AstragalFace.CHIOS_1.id]?.theoreticalCount), 0.01f)
+        assertEquals(3, bins[AstragalFace.HYPTIOS_3.id]?.count)
+        assertEquals(3.6f, requireNotNull(bins[AstragalFace.HYPTIOS_3.id]?.theoreticalCount), 0.01f)
+        assertEquals(3, bins[AstragalFace.PRANES_4.id]?.count)
+        assertEquals(2, bins[AstragalFace.KOOS_6.id]?.count)
+
+        assertEquals(1, astra.auguryGradeBar.segments.first { it.key == AstragalAuguryGrade.AUSPICIOUS.name }.count)
+        assertEquals(1, astra.auguryGradeBar.segments.first { it.key == AstragalAuguryGrade.FAVORABLE.name }.count)
+        assertTrue(astra.topDeitiesBar.any { it.key == AstragalDeity.APHRODITE.name })
+        assertTrue(astra.topDeitiesBar.any { it.key == AstragalDeity.TYCHE.name })
+        assertEquals(2, astra.spreadFormatBar.size)
+
+        val poleAxes = summary.globalStats.hubPoleRadar.axes.associateBy { it.key }
+        assertEquals(2f, poleAxes["CASTING"]?.value)
+        assertEquals(2, summary.globalStats.categoryMixBar.segments.first { it.key == "DIVINATION" }.count)
+
+        // Fallback path when only LaunchLogs exist
+        val logOnlySummary = useCase(
+            allLogs = listOf(
+                LaunchLog(72, GameType.ASTRAGALOMANCY, "ASTRAGAL_ALPHABET_24:FACES=1-3-4-6,SUM=14,DEITY=APHRODITE,GRADE=AUSPICIOUS,REAL=1,ALPHA=${GreekOracleLetter.ALPHA.name}", dateAt(0))
+            ),
+            allReadings = emptyList(),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+        val astraFallback = requireNotNull(logOnlySummary.astragalomancyStats)
+        assertEquals(1, astraFallback.totalCasts)
+        assertEquals(1, astraFallback.aphroditeCount)
+        assertEquals("ALPHA:${GreekOracleLetter.ALPHA.name}", astraFallback.topCombosBar.first().key)
     }
 }

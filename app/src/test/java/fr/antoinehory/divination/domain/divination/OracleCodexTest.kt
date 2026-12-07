@@ -1,6 +1,7 @@
 package fr.antoinehory.divination.domain.divination
 
 import androidx.lifecycle.SavedStateHandle
+import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.charms.CharmCategory
 import fr.antoinehory.divination.domain.divination.charms.CharmCodexProvider
 import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
@@ -238,6 +239,35 @@ class OracleCodexTest {
         assertEquals(5, useCaseCatalog.entries.count { it.categoryId == ConchyomancyCodexProvider.CATEGORY_OBI })
         assertEquals(17, useCaseCatalog.entries.count { it.categoryId == ConchyomancyCodexProvider.CATEGORY_ODU })
         assertEquals(6, useCaseCatalog.entries.count { it.categoryId == ConchyomancyCodexProvider.CATEGORY_SHELLS })
+        assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.tipsResKey.isNotBlank())
+    }
+
+    @Test
+    fun astragalomancyCodexProvider_andUseCase_returnComplete119EntryCatalog() {
+        val directCatalog = AstragalomancyCodexProvider.buildCatalog()
+        val useCaseCatalog = GetOracleCodexCatalogUseCase().invoke(DivinationSystem.ASTRAGALOMANCY)
+
+        assertEquals(directCatalog, useCaseCatalog)
+        assertEquals(DivinationSystem.ASTRAGALOMANCY, useCaseCatalog.system)
+        assertEquals("codex_astragal_title", useCaseCatalog.titleResKey)
+        assertEquals(4, useCaseCatalog.categories.size)
+        assertEquals(
+            listOf(
+                AstragalomancyCodexProvider.CATEGORY_FACES,
+                AstragalomancyCodexProvider.CATEGORY_BOURA,
+                AstragalomancyCodexProvider.CATEGORY_ASIA_MINOR,
+                AstragalomancyCodexProvider.CATEGORY_ALPHABET
+            ),
+            useCaseCatalog.categories.map { it.id }
+        )
+        assertEquals(119, useCaseCatalog.entries.size)
+        assertEquals(4, useCaseCatalog.entries.count { it.categoryId == AstragalomancyCodexProvider.CATEGORY_FACES })
+        assertEquals(35, useCaseCatalog.entries.count { it.categoryId == AstragalomancyCodexProvider.CATEGORY_BOURA })
+        assertEquals(56, useCaseCatalog.entries.count { it.categoryId == AstragalomancyCodexProvider.CATEGORY_ASIA_MINOR })
+        assertEquals(24, useCaseCatalog.entries.count { it.categoryId == AstragalomancyCodexProvider.CATEGORY_ALPHABET })
         assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())

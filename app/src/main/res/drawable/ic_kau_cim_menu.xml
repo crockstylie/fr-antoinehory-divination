@@ -1,0 +1,48 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Subtle halo ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,7 A25,25 0 1,1 31.99,7 Z"
+        android:strokeAlpha="0.38"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8" />
+    <!-- Qiantong bamboo cylinder body -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M21,28 L21,50 C21,53 43,53 43,50 L43,28"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+    <!-- Cylinder rim ellipse -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M21,28 A11,3.5 0 1,0 43,28 A11,3.5 0 1,0 21,28 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.2" />
+    <!-- Bamboo ring node -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M21,39 C26,41.5 38,41.5 43,39"
+        android:strokeAlpha="0.78"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8" />
+    <!-- Fortune sticks rising from tube -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M25,28 L23,14 M30,27 L30,11 M35,27 L38,13 M40,28 L44,16"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.3" />
+    <!-- Jiaobei crescent accent below right -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M45,45 C49,42 54,44 54,49 C51,48 48,49 45,45 Z"
+        android:strokeAlpha="0.90"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

@@ -21,6 +21,7 @@ import fr.antoinehory.divination.ui.screens.astragalomancy.AstragalomancyDrawScr
 import fr.antoinehory.divination.ui.screens.charms.CharmCastingDrawScreen
 import fr.antoinehory.divination.ui.screens.coinflip.CoinFlipScreen
 import fr.antoinehory.divination.ui.screens.conchyomancy.ConchyomancyDrawScreen
+import fr.antoinehory.divination.ui.screens.kaucim.KauCimDrawScreen
 import fr.antoinehory.divination.ui.screens.lithomancy.LithomancyDrawScreen
 import fr.antoinehory.divination.ui.screens.magicball.MagicBallScreen
 import fr.antoinehory.divination.ui.screens.rps.RockPaperScissorsScreen
@@ -58,6 +59,8 @@ object AppDestinations {
     const val CONCHYOMANCY_ROUTE = "conchyomancy"
     /** Route for the Astragalomancy (Antique Knucklebones) divination screen. */
     const val ASTRAGALOMANCY_ROUTE = "astragalomancy"
+    /** Route for the Kau Cim (Taoist Fortune Sticks) divination screen. */
+    const val KAU_CIM_ROUTE = "kau_cim"
     /** Route for the information screen. */
     const val INFO_ROUTE = "info"
     /** Route for the settings screen. */
@@ -143,6 +146,7 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateToCharmCasting = { navController.navigate(AppDestinations.CHARM_CASTING_ROUTE) },
                 onNavigateToConchyomancy = { navController.navigate(AppDestinations.CONCHYOMANCY_ROUTE) },
                 onNavigateToAstragalomancy = { navController.navigate(AppDestinations.ASTRAGALOMANCY_ROUTE) },
+                onNavigateToKauCim = { navController.navigate(AppDestinations.KAU_CIM_ROUTE) },
                 onNavigateToHub = onNavigateToHub
             )
         }
@@ -253,6 +257,17 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.ASTRAGALOMANCY.name}")
+                }
+            )
+        }
+        composable(AppDestinations.KAU_CIM_ROUTE) {
+            KauCimDrawScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateToStats = { gameType ->
+                    navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
+                },
+                onNavigateToCodex = {
+                    navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.KAU_CIM.name}")
                 }
             )
         }

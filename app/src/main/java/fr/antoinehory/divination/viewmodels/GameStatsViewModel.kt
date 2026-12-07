@@ -22,6 +22,9 @@ import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
 import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
 import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancySpreadType
 import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimFortuneGrade
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimSpreadType
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimTopic
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
@@ -54,6 +57,8 @@ import fr.antoinehory.divination.ui.divination.charms.nameRes as charmNameRes
 import fr.antoinehory.divination.ui.divination.charms.titleRes as charmTitleRes
 import fr.antoinehory.divination.ui.divination.conchyomancy.conchyTitleRes
 import fr.antoinehory.divination.ui.divination.conchyomancy.obiNameRes
+import fr.antoinehory.divination.ui.divination.kaucim.kauCimTitleRes
+import fr.antoinehory.divination.ui.divination.kaucim.labelRes as kauCimTopicLabelRes
 import fr.antoinehory.divination.ui.divination.lithomancy.labelRes as lithoZoneLabelRes
 import fr.antoinehory.divination.ui.divination.lithomancy.nameRes as lithoStoneNameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.titleRes as lithoTitleRes
@@ -546,6 +551,35 @@ class GameStatsViewModel internal constructor(
             )
         }
 
+        val localizedKauCim = raw.kauCimStats?.let { kc ->
+            kc.copy(
+                gradeHistogram = kc.gradeHistogram.localize { key ->
+                    when (KauCimFortuneGrade.fromId(key)) {
+                        KauCimFortuneGrade.SHANG_SHANG -> stringProvider.getString(R.string.stats_kau_cim_grade_ss_short)
+                        KauCimFortuneGrade.SHANG_JI -> stringProvider.getString(R.string.stats_kau_cim_grade_sj_short)
+                        KauCimFortuneGrade.ZHONG_JI -> stringProvider.getString(R.string.stats_kau_cim_grade_zj_short)
+                        KauCimFortuneGrade.ZHONG_PING -> stringProvider.getString(R.string.stats_kau_cim_grade_zp_short)
+                        KauCimFortuneGrade.XIA_XIA -> stringProvider.getString(R.string.stats_kau_cim_grade_xx_short)
+                        null -> key
+                    }
+                },
+                jiaobeiBar = kc.jiaobeiBar?.localize { key ->
+                    when (key) {
+                        "SHENG_JIAO" -> stringProvider.getString(R.string.stats_kau_cim_sheng_short)
+                        "XIAO_JIAO" -> stringProvider.getString(R.string.stats_kau_cim_xiao_short)
+                        "YIN_JIAO" -> stringProvider.getString(R.string.stats_kau_cim_yin_short)
+                        else -> key
+                    }
+                },
+                topTopicsBar = kc.topTopicsBar.localize { key ->
+                    KauCimTopic.fromId(key)?.let { stringProvider.getString(it.kauCimTopicLabelRes) } ?: key
+                },
+                spreadFormatBar = kc.spreadFormatBar.localize { key ->
+                    KauCimSpreadType.fromId(key)?.let { stringProvider.getString(it.kauCimTitleRes) } ?: key
+                }
+            )
+        }
+
         return raw.copy(
             globalStats = localizedGlobal,
             runesStats = localizedRunes,
@@ -555,6 +589,7 @@ class GameStatsViewModel internal constructor(
             charmCastingStats = localizedCharmCasting,
             conchyomancyStats = localizedConchyomancy,
             astragalomancyStats = localizedAstragalomancy,
+            kauCimStats = localizedKauCim,
             magicBallStats = localizedMagicBall,
             coinFlipStats = localizedCoinFlip,
             rpsStats = localizedRps
@@ -651,6 +686,14 @@ class GameStatsViewModel internal constructor(
                 val spread = AstragalSpreadType.fromId(resultKey)
                 if (spread != null) {
                     stringProvider.getString(spread.astragalTitleRes)
+                } else {
+                    resultKey
+                }
+            }
+            GameType.KAU_CIM -> {
+                val spread = KauCimSpreadType.fromId(resultKey)
+                if (spread != null) {
+                    stringProvider.getString(spread.kauCimTitleRes)
                 } else {
                     resultKey
                 }

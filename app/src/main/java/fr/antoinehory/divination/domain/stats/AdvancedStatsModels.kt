@@ -233,6 +233,17 @@ data class AstragalomancyAdvancedStats(
     val totalCasts: Int
 )
 
+data class KauCimAdvancedStats(
+    val gradeHistogram: HistogramData,
+    val jiaobeiBar: StackedBarData?,
+    val fortuneTrend: TrendSeriesData,
+    val topTopicsBar: List<HorizontalBarItem>,
+    val spreadFormatBar: List<HorizontalBarItem>,
+    val averageGradeScore: Float,
+    val shengJiaoRatePercent: Float,
+    val totalDraws: Int
+)
+
 /**
  * Complete domain-level analytics output across global hub and individual modules.
  */
@@ -246,6 +257,7 @@ data class AdvancedStatsSummary(
     val charmCastingStats: CharmCastingAdvancedStats? = null,
     val conchyomancyStats: ConchyomancyAdvancedStats? = null,
     val astragalomancyStats: AstragalomancyAdvancedStats? = null,
+    val kauCimStats: KauCimAdvancedStats? = null,
     val magicBallStats: MagicBallAdvancedStats?,
     val coinFlipStats: CoinFlipAdvancedStats?,
     val rpsStats: RpsAdvancedStats?,

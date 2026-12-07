@@ -1,0 +1,928 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu & Screen Header -->
+    <string name="kau_cim_screen_title">Kau Cim (Qiu Qian)</string>
+    <string name="menu_button_kau_cim">Kau Cim</string>
+    <string name="menu_subtitle_kau_cim">Taoist Fortune Sticks • 100 Qianshi &amp; Jiaobei</string>
+
+    <!-- Spread Selection & Ritual Options -->
+    <string name="kau_cim_choose_spread_title">Enter the Taoist Sanctuary</string>
+    <string name="kau_cim_choose_spread_subtitle">Shake the bamboo Qiantong cylinder to draw one of 100 Qianshi slips, then confirm its truth with the crescent Jiaobei moon blocks.</string>
+
+    <string name="kau_cim_spread_ritual_title">Temple Ritual (Qiantong + Jiaobei)</string>
+    <string name="kau_cim_spread_ritual_level">Authentic • 2 Steps</string>
+    <string name="kau_cim_spread_ritual_desc">Shake out a numbered bamboo stick, then cast the crescent Jiaobei blocks to confirm Sheng Jiao before reading your Qianshi.</string>
+
+    <string name="kau_cim_spread_quick_title">Direct Slip (Quick Draw)</string>
+    <string name="kau_cim_spread_quick_level">Instant • 1 Gesture</string>
+    <string name="kau_cim_spread_quick_desc">Draw a validated fortune slip immediately for daily reflection or rapid guidance.</string>
+
+    <string name="kau_cim_topic_section_title">Focus Domain (Jieqian)</string>
+    <string name="kau_cim_topic_general">General</string>
+    <string name="kau_cim_topic_career">Career &amp; Projects</string>
+    <string name="kau_cim_topic_love">Love &amp; Bonds</string>
+    <string name="kau_cim_topic_finance">Finance &amp; Wealth</string>
+    <string name="kau_cim_topic_health_travel">Health &amp; Travel</string>
+
+    <string name="kau_cim_three_sheng_title">Purist Mode: 3 Consecutive Sheng Jiao</string>
+    <string name="kau_cim_three_sheng_subtitle">Requires three straight Sheng Jiao confirmations (1-in-8 chance) like major temple vows. Includes a direct bypass button anytime.</string>
+
+    <string name="kau_cim_start_ritual_button">Begin the Ritual</string>
+    <string name="kau_cim_recent_readings_title">Recent Kau Cim Readings</string>
+
+    <!-- Intention Guidance (UX-5) -->
+    <string name="kau_cim_intention_ritual">Hold one clear, sincere question in your heart as you shake the bamboo cylinder. Only a stick confirmed by Sheng Jiao carries your answer.</string>
+    <string name="kau_cim_intention_quick">Take one calm breath and focus on the theme of your day before drawing a single bamboo slip.</string>
+    <string name="kau_cim_intention_jiaobei">Look at the fallen stick and cast the two crescent Jiaobei blocks: ask silently whether this lot truly answers your question.</string>
+
+    <!-- Step 1: Qiantong Tube Shaking -->
+    <string name="kau_cim_step1_badge">Step 1 of 2 • Qiantong Cylinder</string>
+    <string name="kau_cim_tube_tap_instruction">Tap the bamboo cylinder to shake out a stick</string>
+    <string name="kau_cim_tube_shake_instruction">Shake your device or tap the cylinder to draw</string>
+    <string name="kau_cim_tube_excluded_fmt">%1$d refused stick(s) set aside this session</string>
+    <string name="kau_cim_tube_refused_notice_fmt">Yin Jiao refused Stick #%1$d (%2$s). It has been set aside—shake again for the true slip.</string>
+    <string name="kau_cim_quick_draw_instruction_tap">Tap the bamboo cylinder to reveal today\'s slip</string>
+    <string name="kau_cim_quick_draw_instruction_shake">Shake your device or tap the cylinder to draw</string>
+
+    <!-- Step 2: Jiaobei Confirmation -->
+    <string name="kau_cim_step2_badge">Step 2 of 2 • Jiaobei Confirmation</string>
+    <string name="kau_cim_candidate_stick_fmt">Fallen Stick #%1$d (%2$s)</string>
+    <string name="kau_cim_jiaobei_tap_instruction">Tap the crescent blocks to cast Jiaobei</string>
+    <string name="kau_cim_jiaobei_shake_instruction">Shake your device or tap the blocks to cast</string>
+    <string name="kau_cim_jiaobei_streak_fmt">Purist Progress: %1$d / 3 Sheng Jiao</string>
+    <string name="kau_cim_jiaobei_bypass_button">Validate Directly</string>
+    <string name="kau_cim_jiaobei_return_tube_button">Return to Cylinder</string>
+    <string name="kau_cim_jiaobei_xiao_banner">Xiao Jiao (Laughing Gods): The oracle smiles—refine your question and cast the Jiaobei blocks once more.</string>
+    <string name="kau_cim_jiaobei_sheng_progress_banner">Sheng Jiao! Cast again to complete 3 consecutive confirmations.</string>
+
+    <string name="kau_cim_jiaobei_sheng_name">Sheng Jiao (1 Yang + 1 Yin)</string>
+    <string name="kau_cim_jiaobei_sheng_desc" formatted="false">Sacred Yes (~50%): One flat face and one curved face confirm the bamboo stick is valid.</string>
+    <string name="kau_cim_jiaobei_xiao_name">Xiao Jiao (2 Yang Flat)</string>
+    <string name="kau_cim_jiaobei_xiao_desc" formatted="false">Laughing Divination (~25%): Both flat faces turn up. Clarify your intention or smile at the obvious, then rethrow.</string>
+    <string name="kau_cim_jiaobei_yin_name">Yin Jiao (2 Yin Curved)</string>
+    <string name="kau_cim_jiaobei_yin_desc" formatted="false">Refusal (~25%): Both curved backs turn up. This stick is not your answer; draw another from the cylinder.</string>
+
+    <!-- Slots & Grades -->
+    <string name="kau_cim_slot_stick_title">Qianshi Fortune Slip</string>
+    <string name="kau_cim_slot_ritual_desc">Drawn from the 100-stick bamboo Qiantong and confirmed by Jiaobei.</string>
+    <string name="kau_cim_slot_quick_desc">Direct single-slip draw from the 100-stick Qiantong.</string>
+
+    <string name="kau_cim_grade_shang_shang">Supreme Fortune</string>
+    <string name="kau_cim_grade_shang_ji">Good Fortune</string>
+    <string name="kau_cim_grade_zhong_ji">Moderate-Good</string>
+    <string name="kau_cim_grade_zhong_ping">Neutral Balance</string>
+    <string name="kau_cim_grade_xia_xia">Caution &amp; Trial</string>
+
+    <string name="kau_cim_tempo_shang_shang">Way wide open — act with noble confidence and gratitude.</string>
+    <string name="kau_cim_tempo_shang_ji">Favorable winds — move forward steadily and accept support.</string>
+    <string name="kau_cim_tempo_zhong_ji">Gradual progress — patience and honest craft carry you through.</string>
+    <string name="kau_cim_tempo_zhong_ping">Equilibrium — outcome hinges entirely on prudence and measure.</string>
+    <string name="kau_cim_tempo_xia_xia">Protective pause — postpone bold risks and cultivate humility.</string>
+
+    <string name="kau_cim_advice_shang_shang">Harmony aligns heaven, earth, and timing. Advance cleanly, share your good fortune generously, and avoid arrogance.</string>
+    <string name="kau_cim_advice_shang_ji">Conditions favor steady growth. Honor commitments, welcome trusted mentors, and keep a grateful, grounded heart.</string>
+    <string name="kau_cim_advice_zhong_ji">Progress unfolds step by step like spring water carving stone. Stay patient, refine details, and trust steady effort.</string>
+    <string name="kau_cim_advice_zhong_ping">Neither push forcefully nor abandon your post. Observe quietly, keep accounts clear, and wait for a clearer sign before risking more.</string>
+    <string name="kau_cim_advice_xia_xia">Treat this warning as a lantern before a steep path. Pause speculative plans, guard health and speech, and let storms pass.</string>
+
+    <!-- Result Screen Labels -->
+    <string name="kau_cim_reading_complete_title">Qianshi Temple Slip</string>
+    <string name="kau_cim_new_reading_button">New Ritual</string>
+    <string name="kau_cim_poem_section_title">Classical Quatrain</string>
+    <string name="kau_cim_jieqian_section_title">Jieqian — Thematic Guidance</string>
+    <string name="kau_cim_synthesis_title">Taoist Counsel (Wu Wei)</string>
+    <string name="kau_cim_jiaobei_trail_title">Jiaobei Validation Trail</string>
+    <string name="kau_cim_jiaobei_direct_badge">Direct Validation</string>
+    <string name="kau_cim_jiaobei_quick_badge">Direct Draw</string>
+    <string name="kau_cim_rejected_count_fmt">Refused sticks: %1$d</string>
+    <string name="kau_cim_inspect_lot_desc">Inspect Stick #%1$d in Codex</string>
+    <string name="kau_cim_lot_number_fmt">Lot #%1$d</string>
+
+    <!-- Codex & Lore -->
+    <string name="codex_kau_cim_title">Kau Cim Codex (100 Qianshi)</string>
+    <string name="codex_kau_cim_poem_section">Classical Quatrain</string>
+    <string name="codex_kau_cim_advice_section">Taoist Counsel</string>
+    <string name="codex_kau_cim_lore_history">Practiced for centuries in Chinese Taoist and Buddhist temples—most famously at Wong Tai Sin and through the 100 Guanyin Lingqian poems—Kau Cim (Qiu Qian, literally \"requesting a bamboo slip\") pairs shaking a bamboo Qiantong cylinder with confirmation via the wooden crescent Jiaobei moon blocks.</string>
+    <string name="codex_kau_cim_lore_usage" formatted="false">1. Select Temple Ritual (2 steps) or Direct Slip, and optionally highlight your question\'s domain (Career, Love, Finance, Health/Travel).\n2. Focus on one sincere question and shake your device or tap the bamboo cylinder until one numbered stick (1–100) drops.\n3. Cast the crescent Jiaobei blocks: Sheng Jiao validates the slip, Xiao Jiao asks you to clarify and rethrow, and Yin Jiao refuses that stick so you draw another.\n4. Read the red fortune seal (上上 to 下下), the 4-line poem, and the 4 Jieqian domains.</string>
+    <string name="codex_kau_cim_lore_rules" formatted="false">The 100 Qianshi follow the authentic temple distribution: 6% Supreme Fortune (上上), 24% Good Fortune (上吉), 30% Moderate-Good (中吉), 26% Neutral Balance (中平), and 14% Caution (下下). Independent Jiaobei throws yield Sheng Jiao (~50%), Xiao Jiao (~25%), and Yin Jiao (~25%). Refused sticks are temporarily removed during the session to guarantee convergence.</string>
+    <string name="codex_kau_cim_lore_tips">Do not repeat the same question endlessly after a validated slip. Even a 下下 (Caution) slip is a protective gift showing where patience and Wu Wei (effortless timing) prevent loss.</string>
+
+    <!-- Stats (UX-4) -->
+    <string name="stats_kau_cim_grade_hist_title" formatted="false">Fortune Grade Distribution (Observed vs 6/24/30/26/14%)</string>
+    <string name="stats_kau_cim_grade_hist_hint" formatted="false">Cyan dots = traditional 100-slip temple distribution</string>
+    <string name="stats_kau_cim_jiaobei_title">Jiaobei Confirmation Outcomes</string>
+    <string name="stats_kau_cim_fortune_trend_title">Fortune Evolution (1–5)</string>
+    <string name="stats_kau_cim_topics_title">Most Consulted Domains</string>
+    <string name="stats_kau_cim_spreads_title">Ritual Modes</string>
+    <string name="stats_kau_cim_avg_score_fmt">Avg Fortune: %1$.2f / 5</string>
+    <string name="stats_kau_cim_sheng_rate_fmt">Sheng Jiao Rate: %1$.0f%%</string>
+    <string name="stats_kau_cim_grade_ss_short">上上</string>
+    <string name="stats_kau_cim_grade_sj_short">上吉</string>
+    <string name="stats_kau_cim_grade_zj_short">中吉</string>
+    <string name="stats_kau_cim_grade_zp_short">中平</string>
+    <string name="stats_kau_cim_grade_xx_short">下下</string>
+    <string name="stats_kau_cim_sheng_short">Sheng Jiao</string>
+    <string name="stats_kau_cim_xiao_short">Xiao Jiao</string>
+    <string name="stats_kau_cim_yin_short">Yin Jiao</string>
+
+    <!-- 100 Qianshi Slips -->
+    <string name="kau_cim_lot_001_title">The Moon Breaks Through the Clouds</string>
+    <string name="kau_cim_lot_001_keywords">Clarity • Mandate • Dawn</string>
+    <string name="kau_cim_lot_001_poem">At dawn the eastern sky opens bright and clear;\nDark clouds scatter as the jade moon rises high.\nEvery noble path unfolds without a knot;\nPeace and honor crown the house at journey\'s end.</string>
+    <string name="kau_cim_lot_001_career">Major advancement and clear recognition arrive; launch initiatives boldly.</string>
+    <string name="kau_cim_lot_001_love">Sincerity unites hearts smoothly; vows and reconciliations flourish.</string>
+    <string name="kau_cim_lot_001_finance">Honest gains multiply steadily; auspicious time for sound agreements.</string>
+    <string name="kau_cim_lot_001_health">Vitality restores quickly; journeys proceed safely under fair skies.</string>
+
+    <string name="kau_cim_lot_002_title">The Carp Leaps the Dragon Gate</string>
+    <string name="kau_cim_lot_002_keywords">Breakthrough • Persistence • Merit</string>
+    <string name="kau_cim_lot_002_poem">A whale rides the flood through the surging gorge;\nLong years of quiet swimming meet their spring tide.\nLift your head and pass the ancient dragon gate;\nThe storm behind turns into silver mist.</string>
+    <string name="kau_cim_lot_002_career">Hard preparation pays off in exams, promotions, or bold transitions.</string>
+    <string name="kau_cim_lot_002_love">A warm turning point opens deeper trust and shared purpose.</string>
+    <string name="kau_cim_lot_002_finance">Resources expand after patient saving; avoid greedy shortcuts.</string>
+    <string name="kau_cim_lot_002_health">Steady recovery rewards disciplined habits; travel brings good news.</string>
+
+    <string name="kau_cim_lot_003_title">Swallows Return to the Old Beam</string>
+    <string name="kau_cim_lot_003_keywords">Constancy • Effort • Home</string>
+    <string name="kau_cim_lot_003_poem">Through wind and rain the swallow carries mud;\nMouthful by mouthful it builds the nest anew.\nWait until the willow leaves turn deep jade green;\nThen joy returns to the quiet courtyard.</string>
+    <string name="kau_cim_lot_003_career">Step-by-step diligence secures stability; results mature later this season.</string>
+    <string name="kau_cim_lot_003_love">Patience and gentle care rebuild warmth in lasting bonds.</string>
+    <string name="kau_cim_lot_003_finance">Modest, dependable income; save bit by bit rather than speculating.</string>
+    <string name="kau_cim_lot_003_health">Rest and daily routine soothe fatigue; keep travels unhurried.</string>
+
+    <string name="kau_cim_lot_004_title">The Jade Mirror Gathers Dust</string>
+    <string name="kau_cim_lot_004_keywords">Reflection • Patience • Polish</string>
+    <string name="kau_cim_lot_004_poem">A luminous mirror lies veiled in autumn dust;\nIts true gleam sleeps beneath a silent cloth.\nTake time to wipe the surface with steady hands;\nOnly then will its light answer yours.</string>
+    <string name="kau_cim_lot_004_career">Clarify roles and fix overlooked flaws before presenting work.</string>
+    <string name="kau_cim_lot_004_love">Clear away small misunderstandings through calm, honest conversation.</string>
+    <string name="kau_cim_lot_004_finance">Review contracts carefully; hold cash until terms become transparent.</string>
+    <string name="kau_cim_lot_004_health">Tend minor symptoms early; delay non-essential trips.</string>
+
+    <string name="kau_cim_lot_005_title">Spring Rain Awakens the Bamboo Shoot</string>
+    <string name="kau_cim_lot_005_keywords">Renewal • Growth • Timing</string>
+    <string name="kau_cim_lot_005_poem">A gentle night rain softens the hillside earth;\nBeneath dry leaves the green shoot breaks through.\nHeaven nourishes roots kept hidden through winter;\nStand tall as the morning mist lifts.</string>
+    <string name="kau_cim_lot_005_career">Fresh projects sprout effortlessly; mentors back your vision.</string>
+    <string name="kau_cim_lot_005_love">Affection blossoms naturally; welcome a new chapter warmly.</string>
+    <string name="kau_cim_lot_005_finance">New revenue streams take root; nurture them with measure.</string>
+    <string name="kau_cim_lot_005_health">Renewed energy returns; outdoor air aids swift recovery.</string>
+
+    <string name="kau_cim_lot_006_title">The Fisherman Casts at Dawn</string>
+    <string name="kau_cim_lot_006_keywords">Craft • Calm • Timing</string>
+    <string name="kau_cim_lot_006_poem">A single reed boat drifts on misty waters;\nThe old angler watches ripples without haste.\nHe knows the hour when silver schools rise;\nPatience fills the basket before noon.</string>
+    <string name="kau_cim_lot_006_career">Strategic patience outperforms rushing; wait for the right opening.</string>
+    <string name="kau_cim_lot_006_love">Gentle presence wins quiet affection without forcing answers.</string>
+    <string name="kau_cim_lot_006_finance">Steady return on thoughtful investments; avoid impulsive trades.</string>
+    <string name="kau_cim_lot_006_health">Calm mind strengthens the body; pleasant short journeys.</string>
+
+    <string name="kau_cim_lot_007_title">Crossing the Thin Frost Bridge</string>
+    <string name="kau_cim_lot_007_keywords">Vigilance • Restraint • Shelter</string>
+    <string name="kau_cim_lot_007_poem">Cold frost whitens the narrow wooden planks;\nA swift step risks slipping into deep current.\nStay beside the hearth until the sun climbs high;\nCaution preserves what haste would lose.</string>
+    <string name="kau_cim_lot_007_career">Postpone risky resignations or confrontations; protect your current base.</string>
+    <string name="kau_cim_lot_007_love">Avoid sharp words in moments of tension; choose quiet space.</string>
+    <string name="kau_cim_lot_007_finance">Guard savings tightly; decline untested loans or ventures.</string>
+    <string name="kau_cim_lot_007_health">Prioritize warmth and rest; postpone long journeys if possible.</string>
+
+    <string name="kau_cim_lot_008_title">The Pine Stands in Evening Wind</string>
+    <string name="kau_cim_lot_008_keywords">Resilience • Poise • Steadiness</string>
+    <string name="kau_cim_lot_008_poem">High on the ridge the old pine neither bends nor boasts;\nThrough shifting gusts its needles keep their green.\nHold to your quiet course without complaint;\nTime itself tests and proves true weight.</string>
+    <string name="kau_cim_lot_008_career">Maintain steady standards amid office changes; consistency protects you.</string>
+    <string name="kau_cim_lot_008_love">Loyalty endures passing moods; keep promises simple and true.</string>
+    <string name="kau_cim_lot_008_finance">Balanced budget holds firm; neither major windfall nor loss.</string>
+    <string name="kau_cim_lot_008_health">Stable condition; regular sleep keeps stress at bay.</string>
+
+    <string name="kau_cim_lot_009_title">Liu Bei Visits the Thatched Cottage</string>
+    <string name="kau_cim_lot_009_keywords">Humility • Alliance • Wisdom</string>
+    <string name="kau_cim_lot_009_poem">Three journeys through snow to the sage\'s gate;\nSincere respect opens a mind of rare counsel.\nWhen worthy allies unite in clear purpose;\nMountains part before steady resolve.</string>
+    <string name="kau_cim_lot_009_career">Seek expert counsel or partnership; sincere humility wins vital backing.</string>
+    <string name="kau_cim_lot_009_love">Mutual respect deepens harmony; take time to listen truly.</string>
+    <string name="kau_cim_lot_009_finance">Trusted advisors bring fruitful prospects; honor fair shares.</string>
+    <string name="kau_cim_lot_009_health">Consult a skilled practitioner; purposeful travel succeeds.</string>
+
+    <string name="kau_cim_lot_010_title">The Stone Lantern in the Bamboo Grove</string>
+    <string name="kau_cim_lot_010_keywords">Focus • Guidance • Order</string>
+    <string name="kau_cim_lot_010_poem">A quiet lantern glows beside mossy steps;\nThough mist deepens, the stone path stays clear.\nFollow one steady light rather than ten shadows;\nStep by step you reach the inner gate.</string>
+    <string name="kau_cim_lot_010_career">Focus on one core priority; methodical progress pays off.</string>
+    <string name="kau_cim_lot_010_love">Steady gestures foster lasting security and warm trust.</string>
+    <string name="kau_cim_lot_010_finance">Orderly planning keeps expenses light and reserves safe.</string>
+    <string name="kau_cim_lot_010_health">Gentle pace heals fatigue; smooth local errands.</string>
+
+    <string name="kau_cim_lot_011_title">Wild Geese Seek a Calm Marsh</string>
+    <string name="kau_cim_lot_011_keywords">Pause • Transition • Prudence</string>
+    <string name="kau_cim_lot_011_poem">Autumn winds scatter reeds across the sandbar;\nThe flock circles twice before touching the shore.\nDo not settle hastily on unfamiliar ground;\nWait until the waters grow still.</string>
+    <string name="kau_cim_lot_011_career">Observe workplace shifts carefully before committing to a side.</string>
+    <string name="kau_cim_lot_011_love">Take time to know intentions; avoid rushing promises.</string>
+    <string name="kau_cim_lot_011_finance">Hold liquid reserves; compare options before purchasing.</string>
+    <string name="kau_cim_lot_011_health">Guard against seasonal chills; check itineraries twice.</string>
+
+    <string name="kau_cim_lot_012_title">The Oriole Sings on the Peach Branch</string>
+    <string name="kau_cim_lot_012_keywords">Good News • Harmony • Joy</string>
+    <string name="kau_cim_lot_012_poem">Soft blossoms open along the sunlit wall;\nA golden oriole brings glad tidings at noon.\nLong-awaited letters cross the river swiftly;\nDoors open to warm welcome and ease.</string>
+    <string name="kau_cim_lot_012_career">Good news regarding applications, offers, or recognition arrives.</string>
+    <string name="kau_cim_lot_012_love">Joyful encounters and warm messages brighten relationships.</string>
+    <string name="kau_cim_lot_012_finance">Pleasant gains and smoother cash flow; share modestly.</string>
+    <string name="kau_cim_lot_012_health">Bright spirits support quick recovery; pleasant travel ahead.</string>
+
+    <string name="kau_cim_lot_013_title">Polishing Iron into a Fine Needle</string>
+    <string name="kau_cim_lot_013_keywords">Perseverance • Skill • Fruit</string>
+    <string name="kau_cim_lot_013_poem">An iron bar seems stubborn beside the stream;\nDay after day the stone wears it thin.\nDo not despise slow, faithful labor;\nWhat seemed impossible yields to craft.</string>
+    <string name="kau_cim_lot_013_career">Sustained skill-building overcomes tough hurdles and earns respect.</string>
+    <string name="kau_cim_lot_013_love">Dedicated small kindnesses melt lingering distance.</string>
+    <string name="kau_cim_lot_013_finance">Gradual accumulation builds real security over time.</string>
+    <string name="kau_cim_lot_013_health">Consistent therapy or exercise restores strength steadily.</string>
+
+    <string name="kau_cim_lot_014_title">The Ferry Boat Waits in Heavy Fog</string>
+    <string name="kau_cim_lot_014_keywords">Delay • Obscurity • Humility</string>
+    <string name="kau_cim_lot_014_poem">White fog blankets both banks of the wide river;\nOars strike blindly when landmarks vanish.\nTie the skiff safely beside the willow bank;\nWait for wind to lift the veil.</string>
+    <string name="kau_cim_lot_014_career">Plans lack clear facts; delay binding signatures until visibility returns.</string>
+    <string name="kau_cim_lot_014_love">Unclear signals create worry; wait calmly before forcing clarity.</string>
+    <string name="kau_cim_lot_014_finance">Avoid blind investments; protect existing capital.</string>
+    <string name="kau_cim_lot_014_health">Rest indoors; postpone foggy or rushed trips.</string>
+
+    <string name="kau_cim_lot_015_title">Moonlight Reflected in a Quiet Well</string>
+    <string name="kau_cim_lot_015_keywords">Stillness • Appearance • Depth</string>
+    <string name="kau_cim_lot_015_poem">The round moon shines clear on still well water;\nReach down to grasp it and ripples break the face.\nDistinguish true substance from fleeting reflection;\nCalm discernment keeps the heart whole.</string>
+    <string name="kau_cim_lot_015_career">Look beyond flattering promises; verify concrete deliverables.</string>
+    <string name="kau_cim_lot_015_love">Seek genuine depth rather than surface charm.</string>
+    <string name="kau_cim_lot_015_finance">Keep money anchored in tangible value; skip illusions.</string>
+    <string name="kau_cim_lot_015_health">Calm emotional stress through quiet meditation.</string>
+
+    <string name="kau_cim_lot_016_title">Clouds Part Around the Jade Peak</string>
+    <string name="kau_cim_lot_016_keywords">Relief • Clarity • Ascent</string>
+    <string name="kau_cim_lot_016_poem">Mist clung long to the steep mountain pass;\nSudden autumn breezes sweep the summit clean.\nPast doubts dissolve like morning dew;\nYour path rises clear toward sunlit heights.</string>
+    <string name="kau_cim_lot_016_career">Obstacles clear swiftly; leadership welcomes your solutions.</string>
+    <string name="kau_cim_lot_016_love">Renewed honesty restores lightness and warmth.</string>
+    <string name="kau_cim_lot_016_finance">Delayed payments arrive; financial outlook brightens.</string>
+    <string name="kau_cim_lot_016_health">Recovery accelerates; safe mountain or distant travel.</string>
+
+    <string name="kau_cim_lot_017_title">Ploughing the South Field Before Rain</string>
+    <string name="kau_cim_lot_017_keywords">Preparation • Industry • Harvest</string>
+    <string name="kau_cim_lot_017_poem">Clear furrows run straight beneath gray clouds;\nWise farmers sow before the showers fall.\nThough sweat marks today\'s quiet labor;\nGolden grain awaits the autumn granary.</string>
+    <string name="kau_cim_lot_017_career">Preparation today secures future promotion and solid results.</string>
+    <string name="kau_cim_lot_017_love">Invest thoughtful effort into shared daily life.</string>
+    <string name="kau_cim_lot_017_finance">Lay steady foundations; returns follow disciplined work.</string>
+    <string name="kau_cim_lot_017_health">Maintain balanced nutrition and active routines.</string>
+
+    <string name="kau_cim_lot_018_title">The Golden Phoenix Rests on Wutong</string>
+    <string name="kau_cim_lot_018_keywords">Auspice • Nobility • Alignment</string>
+    <string name="kau_cim_lot_018_poem">High in the Wutong branches the phoenix folds its wings;\nHundred birds gather to salute clear virtue.\nHeaven and human timing answer in one accord;\nNoble enterprises bloom with lasting grace.</string>
+    <string name="kau_cim_lot_018_career">Exceptional breakthroughs, honors, and inspiring partnerships align.</string>
+    <string name="kau_cim_lot_018_love">Deep harmony and auspicious milestones bless union and family.</string>
+    <string name="kau_cim_lot_018_finance">Prosperity flows cleanly through honorable ventures.</string>
+    <string name="kau_cim_lot_018_health">Radiant vitality; joyful and blessed journeys.</string>
+
+    <string name="kau_cim_lot_019_title">Measuring Water with a Bamboo Ladle</string>
+    <string name="kau_cim_lot_019_keywords">Moderation • Limits • Realism</string>
+    <string name="kau_cim_lot_019_poem">A small gourd ladle cannot drain the eastern sea;\nEach vessel holds according to its true measure.\nKnow your proper scope and act with quiet skill;\nContentment keeps the mind untroubled.</string>
+    <string name="kau_cim_lot_019_career">Set realistic milestones; avoid overpromising resources.</string>
+    <string name="kau_cim_lot_019_love">Accept partners as they are rather than demanding perfection.</string>
+    <string name="kau_cim_lot_019_finance">Live comfortably within your means; skip oversized debts.</string>
+    <string name="kau_cim_lot_019_health">Respect physical limits and sleep enough.</string>
+
+    <string name="kau_cim_lot_020_title">Lanterns Reflected Along the Canal</string>
+    <string name="kau_cim_lot_020_keywords">Celebration • Support • Ease</string>
+    <string name="kau_cim_lot_020_poem">Red lanterns shimmer along the evening canal;\nGentle oars carry guests to a welcoming hall.\nGood friends speak kindly of your name;\nSmooth currents bear your skiff safely home.</string>
+    <string name="kau_cim_lot_020_career">Teamwork and warm reputation open helpful doors.</string>
+    <string name="kau_cim_lot_020_love">Warm gatherings nurture romance and mutual joy.</string>
+    <string name="kau_cim_lot_020_finance">Favorable commerce and generous mutual support.</string>
+    <string name="kau_cim_lot_020_health">Uplifting company restores vigor; pleasant trips.</string>
+
+    <string name="kau_cim_lot_021_title">The Potter Shapes Clay on the Wheel</string>
+    <string name="kau_cim_lot_021_keywords">Refinement • Patience • Form</string>
+    <string name="kau_cim_lot_021_poem">Soft clay turns steadily beneath calm palms;\nToo much force tears the rising rim.\nGuide the shape with gentle, patient touch;\nThen firing turns humble earth to porcelain.</string>
+    <string name="kau_cim_lot_021_career">Refine drafts carefully; disciplined iterations build lasting quality.</string>
+    <string name="kau_cim_lot_021_love">Gentle dialogue shapes lasting understanding.</string>
+    <string name="kau_cim_lot_021_finance">Gradual improvement through steady budgeting.</string>
+    <string name="kau_cim_lot_021_health">Steady rehabilitation brings dependable comfort.</string>
+
+    <string name="kau_cim_lot_022_title">Waiting for Tide at the Sandbar</string>
+    <string name="kau_cim_lot_022_keywords">Timing • Wait • Tide</string>
+    <string name="kau_cim_lot_022_poem">The heavy junk rests dry upon low sand;\nPushing by brute strength strains hull and crew.\nRest on deck until the evening tide rises;\nSoon deep water lifts the keel effortlessly.</string>
+    <string name="kau_cim_lot_022_career">Timing is not yet ripe; prepare quietly for next week\'s opening.</string>
+    <string name="kau_cim_lot_022_love">Do not force an answer today; allow feelings to settle.</string>
+    <string name="kau_cim_lot_022_finance">Wait for better market terms before moving capital.</string>
+    <string name="kau_cim_lot_022_health">Conserve strength; delay strenuous journeys.</string>
+
+    <string name="kau_cim_lot_023_title">Dry Leaves Sweep the Stone Courtyard</string>
+    <string name="kau_cim_lot_023_keywords">Letting Go • Caution • Quiet</string>
+    <string name="kau_cim_lot_023_poem">North winds rattle dry leaves across empty tiles;\nClinging to withered branches serves no spring.\nSweep the steps clean and close the outer gate;\nIn stillness the root preserves its life.</string>
+    <string name="kau_cim_lot_023_career">Step back from draining disputes; protect core duties quietly.</string>
+    <string name="kau_cim_lot_023_love">Release pride and let heated feelings cool down.</string>
+    <string name="kau_cim_lot_023_finance">Cut unnecessary drains; avoid speculative risks.</string>
+    <string name="kau_cim_lot_023_health">Rest deeply and avoid overexertion.</string>
+
+    <string name="kau_cim_lot_024_title">Incense Rises Straight in Calm Air</string>
+    <string name="kau_cim_lot_024_keywords">Sincerity • Integrity • Peace</string>
+    <string name="kau_cim_lot_024_poem">Where the hall is still, incense climbs unbroken;\nAn upright heart needs no ornate plea.\nWalk cleanly through bright noon and quiet night;\nGood fortune follows genuine virtue.</string>
+    <string name="kau_cim_lot_024_career">Integrity earns lasting trust from superiors and clients.</string>
+    <string name="kau_cim_lot_024_love">Honest, serene devotion brings peace at home.</string>
+    <string name="kau_cim_lot_024_finance">Clean dealings flourish steadily without hidden trouble.</string>
+    <string name="kau_cim_lot_024_health">Calm nerves aid rapid healing; safe journeys.</string>
+
+    <string name="kau_cim_lot_025_title">The Carpenter\'s Square and Line</string>
+    <string name="kau_cim_lot_025_keywords">Order • Craft • Reliability</string>
+    <string name="kau_cim_lot_025_poem">Before raising beams, snap the ink line straight;\nTrue corners hold against wind and years.\nFollow proven rules with quiet pride;\nThe finished roof shelters generations.</string>
+    <string name="kau_cim_lot_025_career">Stick to solid methodology and clear documentation.</string>
+    <string name="kau_cim_lot_025_love">Fairness and dependability keep bonds strong.</string>
+    <string name="kau_cim_lot_025_finance">Sound accounting protects and grows assets.</string>
+    <string name="kau_cim_lot_025_health">Consistent routines maintain balanced energy.</string>
+
+    <string name="kau_cim_lot_026_title">Cloud Shadows Cross the Rice Terrace</string>
+    <string name="kau_cim_lot_026_keywords">Fluctuation • Patience • Poise</string>
+    <string name="kau_cim_lot_026_poem">Sunlight and cloud shade chase across green terraces;\nNeither gloom nor glare remains for long.\nKeep tending the water channels calmly;\nPassing shadows cannot harm deep roots.</string>
+    <string name="kau_cim_lot_026_career">Ignore minor rumors; stay steady on daily execution.</string>
+    <string name="kau_cim_lot_026_love">Passing moods settle naturally with patience.</string>
+    <string name="kau_cim_lot_026_finance">Expect modest ups and downs; stay conservative.</string>
+    <string name="kau_cim_lot_026_health">Manage stress gently; travel stays routine.</string>
+
+    <string name="kau_cim_lot_027_title">The Crane Drinks at the Mountain Pool</string>
+    <string name="kau_cim_lot_027_keywords">Grace • Solitude • Clarity</string>
+    <string name="kau_cim_lot_027_poem">A white crane stands still by clear spring water;\nFar from noisy markets its feathers gleam pure.\nChoose quality over crowded clamor;\nSerene focus reveals the right answer.</string>
+    <string name="kau_cim_lot_027_career">Deep independent work brings respected breakthroughs.</string>
+    <string name="kau_cim_lot_027_love">Quiet, sincere companionship outweighs superficial crowds.</string>
+    <string name="kau_cim_lot_027_finance">Prudent, selective choices yield clean stability.</string>
+    <string name="kau_cim_lot_027_health">Peaceful rest restores clarity and breath.</string>
+
+    <string name="kau_cim_lot_028_title">Plum Blossoms Greet Late Snow</string>
+    <string name="kau_cim_lot_028_keywords">Courage • Fragrance • Victory</string>
+    <string name="kau_cim_lot_028_poem">Though late frost lingers on the garden wall;\nRed plum blossoms open first with sweet scent.\nAfter quiet endurance through cold days;\nHonor arrives ahead of the crowd.</string>
+    <string name="kau_cim_lot_028_career">Resilience through tough seasons now brings bright reward.</string>
+    <string name="kau_cim_lot_028_love">Faithful affection blossoms warmly after past trials.</string>
+    <string name="kau_cim_lot_028_finance">Early recovery turns prior effort into profit.</string>
+    <string name="kau_cim_lot_028_health">Strength returns cleanly; journeys bring welcome relief.</string>
+
+    <string name="kau_cim_lot_029_title">Mending the Fishing Net Before Noon</string>
+    <string name="kau_cim_lot_029_keywords">Repair • Foresight • Readiness</string>
+    <string name="kau_cim_lot_029_poem">Torn meshes lose the catch at the boat\'s edge;\nSmart fishers mend cord while skies are clear.\nPatch small gaps before launching out;\nThen deep waters reward careful hands.</string>
+    <string name="kau_cim_lot_029_career">Fix workflow bottlenecks first; success follows clean prep.</string>
+    <string name="kau_cim_lot_029_love">Address small resentments early with gentle grace.</string>
+    <string name="kau_cim_lot_029_finance">Close small leaks in recurring expenses.</string>
+    <string name="kau_cim_lot_029_health">Preventive checkups keep minor issues small.</string>
+
+    <string name="kau_cim_lot_030_title">The Broken Oar in Midstream</string>
+    <string name="kau_cim_lot_030_keywords">Warning • Backup • Restraint</string>
+    <string name="kau_cim_lot_030_poem">Halfway across the rapids a paddle cracks;\nPushing harder against the current invites danger.\nDrop anchor in the lee of the nearest shoal;\nRepair your gear before crossing onward.</string>
+    <string name="kau_cim_lot_030_career">Pause overambitious expansion; check weak links immediately.</string>
+    <string name="kau_cim_lot_030_love">Step back from arguments; rebuild basic trust first.</string>
+    <string name="kau_cim_lot_030_finance">Halt risky outlays and protect essential reserves.</string>
+    <string name="kau_cim_lot_030_health">Rest and avoid strain; delay risky travel.</string>
+
+    <string name="kau_cim_lot_031_title">Counting Stars Through Bamboo Leaves</string>
+    <string name="kau_cim_lot_031_keywords">Partial View • Patience • Inquiry</string>
+    <string name="kau_cim_lot_031_poem">Through swaying bamboo only half the sky appears;\nEach breeze shifts the pattern of bright stars.\nDo not judge the whole night from one glimpse;\nStep onto open ground before deciding.</string>
+    <string name="kau_cim_lot_031_career">Gather complete data before finalizing a strategy.</string>
+    <string name="kau_cim_lot_031_love">Avoid jumping to conclusions; ask openly and listen.</string>
+    <string name="kau_cim_lot_031_finance">Verify hidden fees and fine print carefully.</string>
+    <string name="kau_cim_lot_031_health">Seek a clear diagnosis rather than guessing.</string>
+
+    <string name="kau_cim_lot_032_title">Warm Wind Unlocks the Frozen River</string>
+    <string name="kau_cim_lot_032_keywords">Thaw • Momentum • Renewal</string>
+    <string name="kau_cim_lot_032_poem">Southern breezes soften the winter ice;\nClear currents murmur beneath cracking plates.\nWhat stood stalled begins to move freely;\nGuide the flow with cheerful confidence.</string>
+    <string name="kau_cim_lot_032_career">Stalled negotiations resume smoothly; momentum builds.</string>
+    <string name="kau_cim_lot_032_love">Emotional distance melts into warm closeness.</string>
+    <string name="kau_cim_lot_032_finance">Frozen funds or delayed projects begin yielding again.</string>
+    <string name="kau_cim_lot_032_health">Circulation and mood lift; favorable travel conditions.</string>
+
+    <string name="kau_cim_lot_033_title">Weaving Silk Under the Quiet Lamp</string>
+    <string name="kau_cim_lot_033_keywords">Diligence • Detail • Value</string>
+    <string name="kau_cim_lot_033_poem">Shuttle passes shuttle through fine silk thread;\nNight hours turn patience into gleaming brocade.\nEvery quiet stitch adds lasting worth;\nCompletion brings calm pride to the maker.</string>
+    <string name="kau_cim_lot_033_career">Attention to craft distinguishes your work cleanly.</string>
+    <string name="kau_cim_lot_033_love">Thoughtful daily care builds durable intimacy.</string>
+    <string name="kau_cim_lot_033_finance">Earned income grows steadily through skill.</string>
+    <string name="kau_cim_lot_033_health">Protect eyesight and posture during long focus.</string>
+
+    <string name="kau_cim_lot_034_title">The Bell Rings Softly at Dusk</string>
+    <string name="kau_cim_lot_034_keywords">Reflection • Peace • Closure</string>
+    <string name="kau_cim_lot_034_poem">Across misty hills the temple bell resounds;\nWorkers lay down tools as twilight settles.\nHonor what has already been accomplished;\nRest prepares clear sight for tomorrow.</string>
+    <string name="kau_cim_lot_034_career">Wrap up current chapters cleanly before taking on new tasks.</string>
+    <string name="kau_cim_lot_034_love">Peaceful evenings restore harmony and mutual gratitude.</string>
+    <string name="kau_cim_lot_034_finance">Consolidate accounts rather than chasing fresh ventures.</string>
+    <string name="kau_cim_lot_034_health">Prioritize restful sleep and quiet breathing.</string>
+
+    <string name="kau_cim_lot_035_title">Wild Ducks Split at the Creek Bend</string>
+    <string name="kau_cim_lot_035_keywords">Crossroads • Choice • Measure</string>
+    <string name="kau_cim_lot_035_poem">Two streams part around a mossy boulder;\nEach channel leads through different valleys.\nWeigh both routes with calm detachment;\nAttempting both at once wastes strength.</string>
+    <string name="kau_cim_lot_035_career">Choose one clear direction instead of splitting focus.</string>
+    <string name="kau_cim_lot_035_love">Clarify expectations so both walk the same path.</string>
+    <string name="kau_cim_lot_035_finance">Avoid over-diversifying small capital; keep it simple.</string>
+    <string name="kau_cim_lot_035_health">Pick one sustainable routine and stick to it.</string>
+
+    <string name="kau_cim_lot_036_title">Dragon Soars Above the Nine Heavens</string>
+    <string name="kau_cim_lot_036_keywords">Triumph • Vision • Favor</string>
+    <string name="kau_cim_lot_036_poem">Mist parts before the ascending jade dragon;\nThunder heralds generous rain across fertile plains.\nGreat undertakings find rare cosmic timing;\nWalk upright and bless those beneath your wing.</string>
+    <string name="kau_cim_lot_036_career">Peak recognition, leadership, and bold milestones succeed gloriously.</string>
+    <string name="kau_cim_lot_036_love">Radiant devotion, auspicious celebrations, and lasting joy.</string>
+    <string name="kau_cim_lot_036_finance">Abundant returns and prosperous expansion.</string>
+    <string name="kau_cim_lot_036_health">High vitality; safe and rewarding distant journeys.</string>
+
+    <string name="kau_cim_lot_037_title">The Swallow Brings Tidings from Afar</string>
+    <string name="kau_cim_lot_037_keywords">Messages • Travel • Reunion</string>
+    <string name="kau_cim_lot_037_poem">Swift wings cross mountain and misty sea;\nA welcome letter rests beneath the eaves.\nDistant friends remember vows faithfully;\nWarm news lifts lingering quiet.</string>
+    <string name="kau_cim_lot_037_career">Positive replies from distant contacts or clients arrive.</string>
+    <string name="kau_cim_lot_037_love">Reunion, warm messages, or long-distance harmony.</string>
+    <string name="kau_cim_lot_037_finance">Profitable exchanges across regions or networks.</string>
+    <string name="kau_cim_lot_037_health">Travel brings refreshment and good spirits.</string>
+
+    <string name="kau_cim_lot_038_title">Sifting River Sand for Gold</string>
+    <string name="kau_cim_lot_038_keywords">Discernment • Patience • Gain</string>
+    <string name="kau_cim_lot_038_poem">Cold river water washes through wicker sieves;\nA hundred scoops yield gravel and clear sand.\nYet steady hands find the true bright grain;\nPatience separates lasting worth from chaff.</string>
+    <string name="kau_cim_lot_038_career">Careful screening reveals one jewel among ordinary offers.</string>
+    <string name="kau_cim_lot_038_love">True sincerity stands out clearly over time.</string>
+    <string name="kau_cim_lot_038_finance">Patient research uncovers solid value.</string>
+    <string name="kau_cim_lot_038_health">Gradual progress; keep refining healthy habits.</string>
+
+    <string name="kau_cim_lot_039_title">Autumn Frost Wilts the Unshielded Blossom</string>
+    <string name="kau_cim_lot_039_keywords">Protection • Prudence • Retreat</string>
+    <string name="kau_cim_lot_039_poem">Sudden frost settles on open garden beds;\nTender blooms droop before cold dawn air.\nCover the roots and wait inside warm walls;\nProtection now saves next spring\'s flower.</string>
+    <string name="kau_cim_lot_039_career">Shield projects from premature exposure; wait for safer ground.</string>
+    <string name="kau_cim_lot_039_love">Guard privacy and avoid stirring fragile feelings.</string>
+    <string name="kau_cim_lot_039_finance">Avoid risky commitments; tighten protective reserves.</string>
+    <string name="kau_cim_lot_039_health">Dress warmly, rest early, and skip cold journeys.</string>
+
+    <string name="kau_cim_lot_040_title">The Ox Rests Beside the Clear Stream</string>
+    <string name="kau_cim_lot_040_keywords">Pace • Rest • Balance</string>
+    <string name="kau_cim_lot_040_poem">After long furrows the patient ox pauses to drink;\nCool shade refreshes heavy shoulders.\nDo not whip a faithful steed beyond measure;\nMeasured rest sustains the whole harvest.</string>
+    <string name="kau_cim_lot_040_career">Pace your workload; sustainable rhythm beats burnout.</string>
+    <string name="kau_cim_lot_040_love">Share quiet downtime free of heavy demands.</string>
+    <string name="kau_cim_lot_040_finance">Hold steady; avoid unnecessary new burdens.</string>
+    <string name="kau_cim_lot_040_health">Rest restores strength cleanly; gentle recovery.</string>
+
+    <string name="kau_cim_lot_041_title">Lanterns Brighten the Mountain Inn</string>
+    <string name="kau_cim_lot_041_keywords">Hospitality • Aid • Relief</string>
+    <string name="kau_cim_lot_041_poem">Travelers weary of steep winding trails;\nRound the bend warm light greets their eyes.\nKind hosts set tea and steady counsel before you;\nHelp arrives right when steps grow heavy.</string>
+    <string name="kau_cim_lot_041_career">Unexpected support from colleagues or mentors eases progress.</string>
+    <string name="kau_cim_lot_041_love">Warmth and hospitality draw people closer together.</string>
+    <string name="kau_cim_lot_041_finance">Timely assistance stabilizes plans smoothly.</string>
+    <string name="kau_cim_lot_041_health">Comfort and good care speed healing; safe arrivals.</string>
+
+    <string name="kau_cim_lot_042_title">The Archer Aims When Wind Falls Still</string>
+    <string name="kau_cim_lot_042_keywords">Precision • Calm • Hit</string>
+    <string name="kau_cim_lot_042_poem">Bent bow waits poised above the reed marsh;\nEyes steady, breath settled at the heart.\nRelease the string only when gusts subside;\nOne true arrow reaches the center mark.</string>
+    <string name="kau_cim_lot_042_career">Wait for the calm window, then act decisively on one target.</string>
+    <string name="kau_cim_lot_042_love">Sincere, well-timed honesty hits the mark gently.</string>
+    <string name="kau_cim_lot_042_finance">Targeted, disciplined moves outperform scattered bets.</string>
+    <string name="kau_cim_lot_042_health">Focused care resolves lingering discomfort cleanly.</string>
+
+    <string name="kau_cim_lot_043_title">Waterwheels Turn With the Stream</string>
+    <string name="kau_cim_lot_043_keywords">Cycle • Cooperation • Steady</string>
+    <string name="kau_cim_lot_043_poem">Wooden paddles dip smoothly into flowing water;\nNeither rushing ahead nor fighting the current.\nEach turn lifts clear water to high fields;\nQuiet rhythm brings steady abundance.</string>
+    <string name="kau_cim_lot_043_career">Align with existing workflows and team cadence for smooth gains.</string>
+    <string name="kau_cim_lot_043_love">Harmonious give-and-take keeps bonds flowing warmly.</string>
+    <string name="kau_cim_lot_043_finance">Consistent cash flow rewards steady operations.</string>
+    <string name="kau_cim_lot_043_health">Regular movement keeps energy circulating well.</string>
+
+    <string name="kau_cim_lot_044_title">Heavy Rain Overloads the Mountain Creek</string>
+    <string name="kau_cim_lot_044_keywords">Caution • Overflow • Wait</string>
+    <string name="kau_cim_lot_044_poem">Sudden downpours swell the narrow gorge;\nMuddy waters roar across stepping stones.\nDo not wade into turbulent currents today;\nHigher ground keeps traveler and pack dry.</string>
+    <string name="kau_cim_lot_044_career">Avoid heated clashes or hasty commitments in chaotic moments.</string>
+    <string name="kau_cim_lot_044_love">Step back when emotions surge; speak once waters calm.</string>
+    <string name="kau_cim_lot_044_finance">Pause impulsive spending and guard against sudden surprises.</string>
+    <string name="kau_cim_lot_044_health">Prioritize safety and postpone stormy travels.</string>
+
+    <string name="kau_cim_lot_045_title">Bamboo Leaves Shelter the Moonlit Pavilion</string>
+    <string name="kau_cim_lot_045_keywords">Serenity • Protection • Grace</string>
+    <string name="kau_cim_lot_045_poem">Emerald bamboo murmurs around quiet eaves;\nSilver moonlight fills the courtyard floor.\nFree from envy and restless hurry;\nPeaceful shelter guards your honest work.</string>
+    <string name="kau_cim_lot_045_career">Steady recognition in a supportive environment.</string>
+    <string name="kau_cim_lot_045_love">Gentle devotion brings deep emotional security.</string>
+    <string name="kau_cim_lot_045_finance">Protected savings and comfortable sufficiency.</string>
+    <string name="kau_cim_lot_045_health">Restful balance and tranquil journeys.</string>
+
+    <string name="kau_cim_lot_046_title">Unrolling an Ancient Ink Scroll</string>
+    <string name="kau_cim_lot_046_keywords">Study • Heritage • Patience</string>
+    <string name="kau_cim_lot_046_poem">Old brush strokes speak softly from yellowed silk;\nMeaning reveals itself only to unhurried eyes.\nRead slowly before adding your own ink;\nWisdom hides inside proven lessons.</string>
+    <string name="kau_cim_lot_046_career">Consult precedents and past records before innovating.</string>
+    <string name="kau_cim_lot_046_love">Reflect on shared lessons to understand present feelings.</string>
+    <string name="kau_cim_lot_046_finance">Conservative, time-tested choices preserve value.</string>
+    <string name="kau_cim_lot_046_health">Traditional, gentle care suits your needs today.</string>
+
+    <string name="kau_cim_lot_047_title">The Bellmaker Tests Bronze Tone</string>
+    <string name="kau_cim_lot_047_keywords">Quality • Integrity • Resonance</string>
+    <string name="kau_cim_lot_047_poem">True bronze rings clear across seven valleys;\nA hidden crack betrays itself at first strike.\nRefine your craft until the note rings pure;\nAuthentic quality needs no loud praise.</string>
+    <string name="kau_cim_lot_047_career">High standards make your work stand the test of scrutiny.</string>
+    <string name="kau_cim_lot_047_love">Genuine honesty resonates deeper than grand gestures.</string>
+    <string name="kau_cim_lot_047_finance">Sound value endures; test claims before paying.</string>
+    <string name="kau_cim_lot_047_health">Listen closely to subtle bodily signals.</string>
+
+    <string name="kau_cim_lot_048_title">Morning Dew Glitters on Lotus Leaves</string>
+    <string name="kau_cim_lot_048_keywords">Purity • Detachment • Freshness</string>
+    <string name="kau_cim_lot_048_poem">Clear drops roll like pearls on green lotus pads;\nThough rooted in mud, the flower rises clean.\nStay untainted by petty gossip around you;\nQuiet dignity keeps your path luminous.</string>
+    <string name="kau_cim_lot_048_career">Rise above workplace politics through clean execution.</string>
+    <string name="kau_cim_lot_048_love">Sincere hearts stay clear despite outside noise.</string>
+    <string name="kau_cim_lot_048_finance">Clean, transparent dealings bring steady comfort.</string>
+    <string name="kau_cim_lot_048_health">Hydration and fresh morning air renew vitality.</string>
+
+    <string name="kau_cim_lot_049_title">The Jade Seal Returns to the Hall</string>
+    <string name="kau_cim_lot_049_keywords">Restitution • Honor • Approval</string>
+    <string name="kau_cim_lot_049_poem">What was mislaid returns cleanly to its rightful case;\nRed wax seals confirm honest stewardship.\nDoubts clear before witnesses in broad daylight;\nLong patience receives rightful vindication.</string>
+    <string name="kau_cim_lot_049_career">Approvals, lost credits, or formal authorizations come through.</string>
+    <string name="kau_cim_lot_049_love">Mutual trust is restored; misunderstandings heal completely.</string>
+    <string name="kau_cim_lot_049_finance">Recovered funds, settled claims, or favorable rulings.</string>
+    <string name="kau_cim_lot_049_health">Steady healing restores full confidence; safe travel.</string>
+
+    <string name="kau_cim_lot_050_title">The Ferryman Checks the Wind</string>
+    <string name="kau_cim_lot_050_keywords">Measure • Preparation • Neutrality</string>
+    <string name="kau_cim_lot_050_poem">Sails remain furled while crosswinds shift;\nAn experienced boatman reads every ripple first.\nNeither rashly departing nor giving up the crossing;\nMeasured vigilance keeps crew safe.</string>
+    <string name="kau_cim_lot_050_career">Keep plans flexible; watch conditions before locking dates.</string>
+    <string name="kau_cim_lot_050_love">Stay calm and attentive without forcing big talks today.</string>
+    <string name="kau_cim_lot_050_finance">Maintain balanced reserves; await clearer signals.</string>
+    <string name="kau_cim_lot_050_health">Moderate pace; check travel weather carefully.</string>
+
+    <string name="kau_cim_lot_051_title">The Kite String Snaps in High Gusts</string>
+    <string name="kau_cim_lot_051_keywords">Overreach • Caution • Grounding</string>
+    <string name="kau_cim_lot_051_poem">Too high in fierce wind the paper kite strains;\nA sudden gust snaps the taut silk cord.\nReel in ambition before pride pulls too hard;\nFeet on firm earth guard what remains.</string>
+    <string name="kau_cim_lot_051_career">Scale back overextended commitments before something breaks.</string>
+    <string name="kau_cim_lot_051_love">Avoid stubborn ultimatums that sever fragile connection.</string>
+    <string name="kau_cim_lot_051_finance">Cut speculative exposure immediately; safeguard core assets.</string>
+    <string name="kau_cim_lot_051_health">Slow down; overwork drains nervous reserves.</string>
+
+    <string name="kau_cim_lot_052_title">Warm Tea Shared Under Wisteria</string>
+    <string name="kau_cim_lot_052_keywords">Fellowship • Ease • Counsel</string>
+    <string name="kau_cim_lot_052_poem">Purple blossoms shade the stone table at noon;\nFragrant tea warms honest conversation.\nGood counsel flows naturally among trusted friends;\nSimple concord lightens heavy cares.</string>
+    <string name="kau_cim_lot_052_career">Collaborative brainstorming yields practical answers.</string>
+    <string name="kau_cim_lot_052_love">Friendly warmth deepens affection effortlessly.</string>
+    <string name="kau_cim_lot_052_finance">Steady mutual arrangements hold fair balance.</string>
+    <string name="kau_cim_lot_052_health">Relaxation with kind company restores well-being.</string>
+
+    <string name="kau_cim_lot_053_title">Clear Springs Meet the Wide River</string>
+    <string name="kau_cim_lot_053_keywords">Convergence • Growth • Flow</string>
+    <string name="kau_cim_lot_053_poem">Small mountain brooks join at the valley floor;\nTogether they swell into a broad navigable river.\nCombined strengths carry heavy timber smoothly;\nShared purpose multiplies your reach.</string>
+    <string name="kau_cim_lot_053_career">Alliances and cross-team efforts bring bright momentum.</string>
+    <string name="kau_cim_lot_053_love">Shared goals draw partners into deeper harmony.</string>
+    <string name="kau_cim_lot_053_finance">Joint ventures and pooled resources prosper cleanly.</string>
+    <string name="kau_cim_lot_053_health">Vitality grows steadily; smooth journeys ahead.</string>
+
+    <string name="kau_cim_lot_054_title">A Lone Lantern Beyond the City Gate</string>
+    <string name="kau_cim_lot_054_keywords">Autonomy • Caution • Vigilance</string>
+    <string name="kau_cim_lot_054_poem">Outside evening walls the road grows quiet;\nOnly one lantern lights the traveler\'s sleeve.\nRely on your own clear judgment tonight;\nDo not lean blindly on passing strangers.</string>
+    <string name="kau_cim_lot_054_career">Verify facts independently rather than trusting hearsay.</string>
+    <string name="kau_cim_lot_054_love">Maintain healthy boundaries and emotional clarity.</string>
+    <string name="kau_cim_lot_054_finance">Manage your own accounts carefully; avoid co-signing.</string>
+    <string name="kau_cim_lot_054_health">Stay attentive on solitary or evening commutes.</string>
+
+    <string name="kau_cim_lot_055_title">Sculpting Stone Along Natural Grain</string>
+    <string name="kau_cim_lot_055_keywords">Wu Wei • Tact • Mastery</string>
+    <string name="kau_cim_lot_055_poem">A wise carver studies veins inside rough jade;\nStriking crosswise shatters noble stone.\nFollow the natural grain with patient chisel;\nHidden beauty emerges almost of itself.</string>
+    <string name="kau_cim_lot_055_career">Work with existing strengths rather than forcing unnatural paths.</string>
+    <string name="kau_cim_lot_055_love">Respect each other\'s rhythm; tenderness works wonders.</string>
+    <string name="kau_cim_lot_055_finance">Steady organic growth beats forced restructuring.</string>
+    <string name="kau_cim_lot_055_health">Listen to natural energy cycles and rest accordingly.</string>
+
+    <string name="kau_cim_lot_056_title">The Sun Dial Marks Even Noon</string>
+    <string name="kau_cim_lot_056_keywords">Fairness • Clarity • Measure</string>
+    <string name="kau_cim_lot_056_poem">At high noon the bronze gnomon casts a short true shadow;\nNeither east nor west claims unfair length.\nSpeak plainly and keep promises balanced;\nClean measure brings calm standing.</string>
+    <string name="kau_cim_lot_056_career">Clear, fair negotiations earn lasting credibility.</string>
+    <string name="kau_cim_lot_056_love">Honest openness keeps mutual trust intact.</string>
+    <string name="kau_cim_lot_056_finance">Equitable deals satisfy all parties without hidden debt.</string>
+    <string name="kau_cim_lot_056_health">Balanced diet and regular hours sustain steadiness.</string>
+
+    <string name="kau_cim_lot_057_title">Golden Orioles Nest in the Courtyard</string>
+    <string name="kau_cim_lot_057_keywords">Blessing • Home • Joy</string>
+    <string name="kau_cim_lot_057_poem">Beneath quiet eaves twin birds weave warm moss;\nMorning song fills the courtyard with ease.\nFamily concord invites bright fortune inside;\nKindness shared multiplies peace at home.</string>
+    <string name="kau_cim_lot_057_career">Harmonious workplace culture supports steady advancement.</string>
+    <string name="kau_cim_lot_057_love">Domestic bliss, warm reunions, and joyful family news.</string>
+    <string name="kau_cim_lot_057_finance">Prosperity grows around home, property, or family enterprises.</string>
+    <string name="kau_cim_lot_057_health">Cheerful environment boosts recovery; happy visits.</string>
+
+    <string name="kau_cim_lot_058_title">Reading Tracks on Wet Snow</string>
+    <string name="kau_cim_lot_058_keywords">Observation • Caution • Clue</string>
+    <string name="kau_cim_lot_058_poem">Fresh footprints cross the northern pass at dawn;\nSome turn back while others climb the ridge.\nRead signs carefully before choosing trail;\nQuiet observation prevents wasted miles.</string>
+    <string name="kau_cim_lot_058_career">Track actual outcomes, not intentions, before pivoting.</string>
+    <string name="kau_cim_lot_058_love">Notice actions over sweet words.</string>
+    <string name="kau_cim_lot_058_finance">Audit past numbers carefully before committing new funds.</string>
+    <string name="kau_cim_lot_058_health">Monitor symptoms steadily; cautious travel.</string>
+
+    <string name="kau_cim_lot_059_title">The Cracked Cup Leaks Quietly</string>
+    <string name="kau_cim_lot_059_keywords">Loss • Vigilance • Repair</string>
+    <string name="kau_cim_lot_059_poem">A hairline flaw beneath bright glaze escapes the eye;\nDrop by drop the fragrant wine drains away.\nPause to seal quiet leaks before pouring more;\nNeglecting small cracks empties the jar.</string>
+    <string name="kau_cim_lot_059_career">Fix overlooked mistakes or weak trust before scaling up.</string>
+    <string name="kau_cim_lot_059_love">Quiet neglect harms closeness; tend wounds honestly now.</string>
+    <string name="kau_cim_lot_059_finance">Stop silent financial drains; postpone major purchases.</string>
+    <string name="kau_cim_lot_059_health">Address nagging fatigue early before it worsens.</string>
+
+    <string name="kau_cim_lot_060_title">The Watchtower Guards the Mountain Pass</string>
+    <string name="kau_cim_lot_060_keywords">Preparedness • Duty • Security</string>
+    <string name="kau_cim_lot_060_poem">Stone ramparts command clear view of valley roads;\nAlert sentries keep peaceful sleep below.\nSteady vigilance turns threat aside unseen;\nDisciplined order safeguards every gain.</string>
+    <string name="kau_cim_lot_060_career">Thorough preparation protects deadlines and reputation.</string>
+    <string name="kau_cim_lot_060_love">Protective care reassures loved ones quietly.</string>
+    <string name="kau_cim_lot_060_finance">Solid reserves defend against unforeseen shifts.</string>
+    <string name="kau_cim_lot_060_health">Keep healthy habits strong; safe, well-planned travel.</string>
+
+    <string name="kau_cim_lot_061_title">Silver Moonbeams on Autumn Chrysanthemums</string>
+    <string name="kau_cim_lot_061_keywords">Dignity • Ripeness • Fulfillment</string>
+    <string name="kau_cim_lot_061_poem">While summer blooms fade beside the stone fence;\nGolden chrysanthemums open proudly in cool air.\nLate-ripening fruit carries the sweetest core;\nHonorable endurance blooms into quiet triumph.</string>
+    <string name="kau_cim_lot_061_career">Long-term projects mature handsomely; seniority shines.</string>
+    <string name="kau_cim_lot_061_love">Mature, loyal devotion deepens gracefully.</string>
+    <string name="kau_cim_lot_061_finance">Long-held investments yield satisfying returns.</string>
+    <string name="kau_cim_lot_061_health">Calm vigor and restorative autumn journeys.</string>
+
+    <string name="kau_cim_lot_062_title">Shadows Lengthen Beneath the Old Banyan</string>
+    <string name="kau_cim_lot_062_keywords">Patience • Shelter • Stillness</string>
+    <string name="kau_cim_lot_062_poem">Broad boughs shelter travelers from midday glare;\nYet beneath thick shade new seeds sprout slow.\nAppreciate present protection without growing idle;\nPrepare quietly for brighter open fields.</string>
+    <string name="kau_cim_lot_062_career">Current shelter buys time to sharpen skills; do not stagnate.</string>
+    <string name="kau_cim_lot_062_love">Comfort is steady; keep curiosity alive together.</string>
+    <string name="kau_cim_lot_062_finance">Stable upkeep; modest prospects if passive.</string>
+    <string name="kau_cim_lot_062_health">Restful shade heals heat; keep gentle daily walks.</string>
+
+    <string name="kau_cim_lot_063_title">Pushing the Millstone With Even Step</string>
+    <string name="kau_cim_lot_063_keywords">Routine • Honesty • Provision</string>
+    <string name="kau_cim_lot_063_poem">Round and round turns heavy granite grain;\nNeither flashy nor swift, yet feeding the household.\nHonor humble work done with clear heart;\nSteady grain fills every earthen jar.</string>
+    <string name="kau_cim_lot_063_career">Dependable daily work builds unshakeable standing.</string>
+    <string name="kau_cim_lot_063_love">Faithful small actions keep warmth steady.</string>
+    <string name="kau_cim_lot_063_finance">Reliable steady earnings cover needs comfortably.</string>
+    <string name="kau_cim_lot_063_health">Consistent moderation sustains good stamina.</string>
+
+    <string name="kau_cim_lot_064_title">Hundred Rivers Pay Homage to the Sea</string>
+    <string name="kau_cim_lot_064_keywords">Magnitude • Generosity • Crown</string>
+    <string name="kau_cim_lot_064_poem">Taking the lowest place, the vast sea receives all streams;\nUnmeasured depth embraces mountain rain and brook.\nLead with humility and wide compassion;\nEvery noble effort converges into lasting success.</string>
+    <string name="kau_cim_lot_064_career">Landmark achievements and widespread goodwill converge seamlessly.</string>
+    <string name="kau_cim_lot_064_love">Deep generosity crowns union with lasting devotion.</string>
+    <string name="kau_cim_lot_064_finance">Rich, sustainable abundance from broad goodwill.</string>
+    <string name="kau_cim_lot_064_health">Vibrant vitality; blessed voyages by land or sea.</string>
+
+    <string name="kau_cim_lot_065_title">The Scribe Sharpens His Inkstick</string>
+    <string name="kau_cim_lot_065_keywords">Readiness • Clarity • Expression</string>
+    <string name="kau_cim_lot_065_poem">Pine soot and spring water grind dark and smooth;\nBefore writing one character, calm the wrist.\nClear thought shapes persuasive words;\nPrepared expression settles tangled disputes.</string>
+    <string name="kau_cim_lot_065_career">Proposals, exams, and written communications succeed cleanly.</string>
+    <string name="kau_cim_lot_065_love">Thoughtful letters or calm talks clear lingering knots.</string>
+    <string name="kau_cim_lot_065_finance">Clear contracts protect fair rewards.</string>
+    <string name="kau_cim_lot_065_health">Mental clarity brings calm; smooth errands.</string>
+
+    <string name="kau_cim_lot_066_title">A Clear Bell Breaks the Morning Mist</string>
+    <string name="kau_cim_lot_066_keywords">Awakening • News • Momentum</string>
+    <string name="kau_cim_lot_066_poem">Through valley cloud one crisp chime rings far;\nSleepers wake as golden light gilds the ridge.\nDoubts scatter at the voice of truth;\nStep forward briskly while the road opens wide.</string>
+    <string name="kau_cim_lot_066_career">Timely announcement unlocks stalled opportunities.</string>
+    <string name="kau_cim_lot_066_love">Honest realization sparks warm renewal.</string>
+    <string name="kau_cim_lot_066_finance">Clear opening rewards swift, orderly action.</string>
+    <string name="kau_cim_lot_066_health">Renewed alertness and smoother recovery.</string>
+
+    <string name="kau_cim_lot_067_title">Two Boats Pass in the Narrow Lock</string>
+    <string name="kau_cim_lot_067_keywords">Courtesy • Yielding • Passage</string>
+    <string name="kau_cim_lot_067_poem">Narrow stone walls allow one prow at a time;\nIf both push forward, timbers splinter in mud.\nYield half a boat-length with calm courtesy;\nBoth vessels glide safely to open lake.</string>
+    <string name="kau_cim_lot_067_career">Tactful compromise prevents deadlock with peers.</string>
+    <string name="kau_cim_lot_067_love">Yielding gently dissolves unnecessary ego clashes.</string>
+    <string name="kau_cim_lot_067_finance">Patient negotiation avoids costly friction.</string>
+    <string name="kau_cim_lot_067_health">Slow down in traffic and busy schedules.</string>
+
+    <string name="kau_cim_lot_068_title">The Empty Boat Drifts Without Rudder</string>
+    <string name="kau_cim_lot_068_keywords">Drift • Warning • Anchor</string>
+    <string name="kau_cim_lot_068_poem">Untied at dusk, a rudderless skiff spins in eddies;\nChasing passing gusts leads far from shore.\nTake the tiller firmly before darkness deepens;\nWithout clear direction, effort scatters in foam.</string>
+    <string name="kau_cim_lot_068_career">Lack of plan invites setbacks; pause and reset priorities now.</string>
+    <string name="kau_cim_lot_068_love">Drifting uncertainty needs honest grounding, not avoidance.</string>
+    <string name="kau_cim_lot_068_finance">Halt unbudgeted spending immediately.</string>
+    <string name="kau_cim_lot_068_health">Restore sleep rhythm; skip unplanned trips.</string>
+
+    <string name="kau_cim_lot_069_title">The Herbalist Gathers Dew at Dawn</string>
+    <string name="kau_cim_lot_069_keywords">Care • Healing • Subtlety</string>
+    <string name="kau_cim_lot_069_poem">Before harsh noon dries the hillside herbs;\nDeft fingers gather leaves rich with quiet virtue.\nSmall remedies applied at the right hour;\nOutweigh heavy cures arrived too late.</string>
+    <string name="kau_cim_lot_069_career">Timely subtle adjustments keep projects healthy.</string>
+    <string name="kau_cim_lot_069_love">Gentle attentiveness heals silent distances.</string>
+    <string name="kau_cim_lot_069_finance">Small disciplined habits steadily improve outlook.</string>
+    <string name="kau_cim_lot_069_health">Natural remedies and early care bring gentle relief.</string>
+
+    <string name="kau_cim_lot_070_title">Willows Bend Gracefully Along the Dike</string>
+    <string name="kau_cim_lot_070_keywords">Flexibility • Charm • Ease</string>
+    <string name="kau_cim_lot_070_poem">Supple willow branches dance with every gale;\nRigid oaks snap while soft boughs endure.\nAdapt with grace while holding deep roots;\nFavorable winds carry your name far.</string>
+    <string name="kau_cim_lot_070_career">Adaptability turns sudden changes into clear advantages.</string>
+    <string name="kau_cim_lot_070_love">Playful warmth and flexibility enrich intimacy.</string>
+    <string name="kau_cim_lot_070_finance">Agile adjustments bring pleasant gains.</string>
+    <string name="kau_cim_lot_070_health">Light stretching and calm breath ease tension.</string>
+
+    <string name="kau_cim_lot_071_title">Counting Beads on an Amber Strand</string>
+    <string name="kau_cim_lot_071_keywords">Steadiness • Review • Neutral</string>
+    <string name="kau_cim_lot_071_poem">Amber beads slip smoothly between calm thumbs;\nOne by one thoughts settle into clear order.\nNeither leap ahead nor lament yesterday;\nQuiet steadiness preserves inner balance.</string>
+    <string name="kau_cim_lot_071_career">Handle routine tasks patiently while awaiting news.</string>
+    <string name="kau_cim_lot_071_love">Calm consistency keeps things peaceful, if quiet.</string>
+    <string name="kau_cim_lot_071_finance">Hold steady without major moves.</string>
+    <string name="kau_cim_lot_071_health">Steady nerves support quiet maintenance.</string>
+
+    <string name="kau_cim_lot_072_title">The Watchman\'s Drum Strikes Third Watch</string>
+    <string name="kau_cim_lot_072_keywords">Discipline • Turning Point • Dawn</string>
+    <string name="kau_cim_lot_072_poem">Through deep night the steady drum keeps hours;\nDarkness feels longest before first light.\nStay faithful at your post one hour more;\nAlready the rooster stirs beneath eastern eaves.</string>
+    <string name="kau_cim_lot_072_career">Breakthrough nears after persistent night-shift effort.</string>
+    <string name="kau_cim_lot_072_love">Enduring loyalty carries you past a quiet spell.</string>
+    <string name="kau_cim_lot_072_finance">Patience through tight cash flow turns toward relief.</string>
+    <string name="kau_cim_lot_072_health">Stay consistent with rest; improvement approaches.</string>
+
+    <string name="kau_cim_lot_073_title">Clearing Moss From the Courtyard Well</string>
+    <string name="kau_cim_lot_073_keywords">Renewal • Effort • Purity</string>
+    <string name="kau_cim_lot_073_poem">Old stones grew slippery with damp green moss;\nDraw out the stagnant bucket and scrub the rim.\nFresh spring water rises cold and sweet;\nEffort spent cleaning restores abundant flow.</string>
+    <string name="kau_cim_lot_073_career">Clear clutter and legacy debt to unlock fresh productivity.</string>
+    <string name="kau_cim_lot_073_love">Honest apology refreshes stale routines.</string>
+    <string name="kau_cim_lot_073_finance">Clear old bills to restore clean momentum.</string>
+    <string name="kau_cim_lot_073_health">Detox habits and fresh water boost vitality.</string>
+
+    <string name="kau_cim_lot_074_title">A Spark Falls Near Dry Reed Grass</string>
+    <string name="kau_cim_lot_074_keywords">Temper • Caution • Prevention</string>
+    <string name="kau_cim_lot_074_poem">Careless embers drift toward dry autumn reeds;\nOne unguarded word ignites fierce smoke.\nStamp out small sparks before wind rises;\nSilence today spares weeks of regret.</string>
+    <string name="kau_cim_lot_074_career">De-escalate conflicts early; avoid impulsive replies.</string>
+    <string name="kau_cim_lot_074_love">Hold sharp criticism; cool tempers before speaking.</string>
+    <string name="kau_cim_lot_074_finance">Avoid urgent pressure sales and emotional purchases.</string>
+    <string name="kau_cim_lot_074_health">Watch stress and inflammation; rest calmly.</string>
+
+    <string name="kau_cim_lot_075_title">Moonlight Guides the Midnight Caravan</string>
+    <string name="kau_cim_lot_075_keywords">Protection • Journey • Aid</string>
+    <string name="kau_cim_lot_075_poem">Camel bells chime softly across pale sands;\nBright moonlight turns night miles smooth.\nNoble protection travels ahead of the caravan;\nDistant goals yield to calm, steady stride.</string>
+    <string name="kau_cim_lot_075_career">Long-term ventures and business travel succeed safely.</string>
+    <string name="kau_cim_lot_075_love">Faithful accompaniment lights uncertain paths.</string>
+    <string name="kau_cim_lot_075_finance">Distant ventures and trade bring fair profit.</string>
+    <string name="kau_cim_lot_075_health">Safe journeys and steady endurance.</string>
+
+    <string name="kau_cim_lot_076_title">The Sparrow Pecks at the Granary Door</string>
+    <string name="kau_cim_lot_076_keywords">Modesty • Contentment • Small Gain</string>
+    <string name="kau_cim_lot_076_poem">Scattered rice grains shine beside the threshold;\nSmall birds gather enough without grand schemes.\nAccept modest blessings gracefully today;\nOverreaching spoils simple peace.</string>
+    <string name="kau_cim_lot_076_career">Routine tasks hold steady; don\'t force giant leaps now.</string>
+    <string name="kau_cim_lot_076_love">Appreciate simple everyday tenderness.</string>
+    <string name="kau_cim_lot_076_finance">Small steady savings; no windfall expected today.</string>
+    <string name="kau_cim_lot_076_health">Moderate portions and calm rest.</string>
+
+    <string name="kau_cim_lot_077_title">Repairing the Garden Bamboo Fence</string>
+    <string name="kau_cim_lot_077_keywords">Boundaries • Craft • Peace</string>
+    <string name="kau_cim_lot_077_poem">Wind loosened two stakes beside the herb patch;\nBind them neatly with fresh hemp twine.\nClear boundaries keep peace with neighbors;\nInside the gate, young shoots grow undisturbed.</string>
+    <string name="kau_cim_lot_077_career">Clarify responsibilities to prevent friction.</string>
+    <string name="kau_cim_lot_077_love">Respectful boundaries strengthen trust.</string>
+    <string name="kau_cim_lot_077_finance">Protect assets through clear agreements.</string>
+    <string name="kau_cim_lot_077_health">Guard personal rest hours firmly.</string>
+
+    <string name="kau_cim_lot_078_title">Warm Hearth on a Snowy Evening</string>
+    <string name="kau_cim_lot_078_keywords">Sanctuary • Inner Wealth • Calm</string>
+    <string name="kau_cim_lot_078_poem">White flakes drift softly outside paper windows;\nInside, glowing charcoal warms an earthen pot.\nThough winter rules the high road outside;\nTrue wealth gathers safely within your walls.</string>
+    <string name="kau_cim_lot_078_career">Consolidate inner team strengths; avoid outside distractions.</string>
+    <string name="kau_cim_lot_078_love">Cozy intimacy comforts weary hearts.</string>
+    <string name="kau_cim_lot_078_finance">Conserve and enjoy what you already hold securely.</string>
+    <string name="kau_cim_lot_078_health">Stay warm and well-nourished at home.</string>
+
+    <string name="kau_cim_lot_079_title">Twin Cranes Ascend Through Morning Clouds</string>
+    <string name="kau_cim_lot_079_keywords">Partnership • Elevation • Harmony</string>
+    <string name="kau_cim_lot_079_poem">Side by side white wings beat crisp sky;\nEach bird rides the updraft of the other.\nMatched minds climb higher than either alone;\nAuspicious concord crowns joint endeavors.</string>
+    <string name="kau_cim_lot_079_career">Co-founders and partners achieve mutual elevation.</string>
+    <string name="kau_cim_lot_079_love">Deep harmony, shared ideals, and joyous commitment.</string>
+    <string name="kau_cim_lot_079_finance">Cooperative ventures prosper handsomely.</string>
+    <string name="kau_cim_lot_079_health">Shared activities lift vitality; joyful trips together.</string>
+
+    <string name="kau_cim_lot_080_title">The Scale Balances Brass Weights</string>
+    <string name="kau_cim_lot_080_keywords">Justice • Equivalence • Caution</string>
+    <string name="kau_cim_lot_080_poem">The beam hovers level above the market stall;\nNeither buyer nor seller tilts the cord.\nGive exact measure and ask only what is fair;\nBalance decides the day\'s quiet outcome.</string>
+    <string name="kau_cim_lot_080_career">Objective evaluation rules; fairness keeps you safe.</string>
+    <string name="kau_cim_lot_080_love">Keep give and take balanced to avoid quiet resentment.</string>
+    <string name="kau_cim_lot_080_finance">Fair pricing and break-even steadiness.</string>
+    <string name="kau_cim_lot_080_health">Balance activity with equal rest.</string>
+
+    <string name="kau_cim_lot_081_title">Thunder Shakes the Loose Mountain Stone</string>
+    <string name="kau_cim_lot_081_keywords">Caution • Stability • Humility</string>
+    <string name="kau_cim_lot_081_poem">Distant thunder rumbles beneath steep cliffs;\nUnstable boulders tremble along the scree.\nDo not linger beneath proud, fragile heights;\nHumble valleys offer safe footing tonight.</string>
+    <string name="kau_cim_lot_081_career">Avoid ego battles or shaky ventures; stay grounded.</string>
+    <string name="kau_cim_lot_081_love">Step away from dramatic confrontations.</string>
+    <string name="kau_cim_lot_081_finance">Steer clear of volatile bets; hold safe cash.</string>
+    <string name="kau_cim_lot_081_health">Avoid hazardous paths and high stress.</string>
+
+    <string name="kau_cim_lot_082_title">Digging a Deeper Well in Summer</string>
+    <string name="kau_cim_lot_082_keywords">Depth • Perseverance • Source</string>
+    <string name="kau_cim_lot_082_poem">Shallow ditches dry swiftly under July sun;\nPatient spades reach cool stone aquifers below.\nGo deeper rather than starting ten shallow pits;\nOne true well sustains the whole village.</string>
+    <string name="kau_cim_lot_082_career">Commit deeply to mastering one domain rather than jumping ship.</string>
+    <string name="kau_cim_lot_082_love">Deepen commitment through honest vulnerability.</string>
+    <string name="kau_cim_lot_082_finance">Focus resources on one solid long-term pillar.</string>
+    <string name="kau_cim_lot_082_health">Hydration and deep restorative habits pay off.</string>
+
+    <string name="kau_cim_lot_083_title">The Peach Garden Swears Fellowship</string>
+    <string name="kau_cim_lot_083_keywords">Loyalty • Brotherhood • Success</string>
+    <string name="kau_cim_lot_083_poem">Blossoms fall softly over shared wine bowls;\nFaithful hearts pledge courage through thick and thin.\nWhen true friends stand shoulder to shoulder;\nNo distant pass remains barred for long.</string>
+    <string name="kau_cim_lot_083_career">Loyal allies and team spirit deliver strong victories.</string>
+    <string name="kau_cim_lot_083_love">Devoted loyalty and warm celebratory bonds.</string>
+    <string name="kau_cim_lot_083_finance">Trustworthy partnerships bring thriving rewards.</string>
+    <string name="kau_cim_lot_083_health">Strong social support lifts energy; safe group travel.</string>
+
+    <string name="kau_cim_lot_084_title">Wind Turns the Prayer Wheel Gently</string>
+    <string name="kau_cim_lot_084_keywords">Acceptance • Cycle • Calm</string>
+    <string name="kau_cim_lot_084_poem">High passes carry quiet prayers in crisp air;\nThe brass wheel turns without hurry or strain.\nRelease anxious gripping over what you cannot steer;\nCalm trust invites steady equilibrium.</string>
+    <string name="kau_cim_lot_084_career">Focus on your part cleanly; let external timing unfold.</string>
+    <string name="kau_cim_lot_084_love">Ease control and let affection breathe naturally.</string>
+    <string name="kau_cim_lot_084_finance">Maintain steady habits without anxious tinkering.</string>
+    <string name="kau_cim_lot_084_health">Breathwork and calm mind ease lingering worry.</string>
+
+    <string name="kau_cim_lot_085_title">Lighting Firewood With Dry Kindling</string>
+    <string name="kau_cim_lot_085_keywords">Sequence • Spark • Patience</string>
+    <string name="kau_cim_lot_085_poem">Thick logs resist a lone match in damp air;\nPlace fine shavings beneath split cedar first.\nFollow natural order from small to great;\nSoon cheerful flames warm the entire hall.</string>
+    <string name="kau_cim_lot_085_career">Build small wins sequentially before pitching big expansions.</string>
+    <string name="kau_cim_lot_085_love">Small thoughtful gestures warm distant hearts.</string>
+    <string name="kau_cim_lot_085_finance">Start with modest steps before scaling investments.</string>
+    <string name="kau_cim_lot_085_health">Warm up gently before vigorous exercise.</string>
+
+    <string name="kau_cim_lot_086_title">The Wild Goose Drops a Feather in Gale</string>
+    <string name="kau_cim_lot_086_keywords">Setback • Humility • Shelter</string>
+    <string name="kau_cim_lot_086_poem">Crosswinds strike hard over barren reeds;\nEven strong wings lose height against the squall.\nRest among rushes until fierce gusts pass;\nYielding briefly preserves flight for tomorrow.</string>
+    <string name="kau_cim_lot_086_career">Accept temporary delays gracefully; avoid forcing headwinds.</string>
+    <string name="kau_cim_lot_086_love">Give space during strained moments; don\'t push replies.</string>
+    <string name="kau_cim_lot_086_finance">Trim risk and wait out market turbulence.</string>
+    <string name="kau_cim_lot_086_health">Rest completely and postpone exhausting travel.</string>
+
+    <string name="kau_cim_lot_087_title">Golden Harvest Fills the Stone Granary</string>
+    <string name="kau_cim_lot_087_keywords">Abundance • Gratitude • Merit</string>
+    <string name="kau_cim_lot_087_poem">Heavy sheaves bow gladly under autumn sun;\nCart wheels sing along the village lane.\nFaithful labor meets generous reward;\nShare first fruits and guard against waste.</string>
+    <string name="kau_cim_lot_087_career">Harvest time arrives for dedicated work and reviews.</string>
+    <string name="kau_cim_lot_087_love">Warmth, generosity, and happy milestones at home.</string>
+    <string name="kau_cim_lot_087_finance">Strong returns and welcome bonuses; save wisely.</string>
+    <string name="kau_cim_lot_087_health">Nourished strength and prosperous travel.</string>
+
+    <string name="kau_cim_lot_088_title">The Jade Qilin Appears in Peaceful Spring</string>
+    <string name="kau_cim_lot_088_keywords">Grace • Benevolence • Crown</string>
+    <string name="kau_cim_lot_088_poem">Auspicious mist trails light across green meadows;\nGentle steps harm neither blade nor blossom.\nRare grace honors an upright, generous heart;\nLong-cherished hopes flower beyond expectation.</string>
+    <string name="kau_cim_lot_088_career">Rare opportunities and honored leadership align gracefully.</string>
+    <string name="kau_cim_lot_088_love">Blessed harmony, devotion, and joyous family milestones.</string>
+    <string name="kau_cim_lot_088_finance">Abundant, honorable prosperity flows steadily.</string>
+    <string name="kau_cim_lot_088_health">Deep serenity and radiant health; blessed journeys.</string>
+
+    <string name="kau_cim_lot_089_title">The Boatman Sounds the Shoals With Pole</string>
+    <string name="kau_cim_lot_089_keywords">Testing • Care • Neutral</string>
+    <string name="kau_cim_lot_089_poem">Long bamboo poles probe hidden river stones;\nCalm hands feel every ridge beneath murky water.\nTest each step before committing full weight;\nSteady care brings safe, if modest, passage.</string>
+    <string name="kau_cim_lot_089_career">Pilot projects gently before committing full budget.</string>
+    <string name="kau_cim_lot_089_love">Proceed gently and read emotional waters with care.</string>
+    <string name="kau_cim_lot_089_finance">Test small amounts first; verify counter-parties.</string>
+    <string name="kau_cim_lot_089_health">Check pace carefully during recovery.</string>
+
+    <string name="kau_cim_lot_090_title">Fresh Ink Dries on the Spring Couplet</string>
+    <string name="kau_cim_lot_090_keywords">Initiative • Promise • Order</string>
+    <string name="kau_cim_lot_090_poem">Crimson paper gleams beside the newly swept gate;\nBold calligraphy welcomes a fresh season.\nState good intentions plainly from day one;\nOrderly beginnings draw steady encouragement.</string>
+    <string name="kau_cim_lot_090_career">Strong start for new roles or reorganized workflows.</string>
+    <string name="kau_cim_lot_090_love">Fresh honesty opens cheerful warmth.</string>
+    <string name="kau_cim_lot_090_finance">Clean budgeting starts a healthier cycle.</string>
+    <string name="kau_cim_lot_090_health">New wholesome habits take hold smoothly.</string>
+
+    <string name="kau_cim_lot_091_title">Waiting for Clouds to Gather Rain</string>
+    <string name="kau_cim_lot_091_keywords">Anticipation • Delay • Faith</string>
+    <string name="kau_cim_lot_091_poem">Distant ridges darken softly at twilight;\nThirsty seedlings lift leaves toward rising breeze.\nThough rain has not fallen yet tonight;\nKeep furrows clean to catch tomorrow\'s shower.</string>
+    <string name="kau_cim_lot_091_career">Pending answers take a little longer; stay ready.</string>
+    <string name="kau_cim_lot_091_love">Patience allows quiet feelings to ripen naturally.</string>
+    <string name="kau_cim_lot_091_finance">Hold steady; expected gains arrive later than hoped.</string>
+    <string name="kau_cim_lot_091_health">Maintain steady self-care without impatience.</string>
+
+    <string name="kau_cim_lot_092_title">The Jade Flute Answers Across the Lake</string>
+    <string name="kau_cim_lot_092_keywords">Resonance • Kindred • Joy</string>
+    <string name="kau_cim_lot_092_poem">Clear notes drift gently across evening water;\nFrom the far pavilion a matching chord replies.\nKindred spirits recognize one another swiftly;\nEffortless harmony crowns shared endeavors.</string>
+    <string name="kau_cim_lot_092_career">Ideal collaborators echo your vision smoothly.</string>
+    <string name="kau_cim_lot_092_love">Deep mutual understanding and sweet resonance.</string>
+    <string name="kau_cim_lot_092_finance">Harmonious agreements bring steady gains.</string>
+    <string name="kau_cim_lot_092_health">Joyful calm lifts spirits and eases tension.</string>
+
+    <string name="kau_cim_lot_093_title">Weighing Old Coins Under Pale Light</string>
+    <string name="kau_cim_lot_093_keywords">Audit • Measure • Neutral</string>
+    <string name="kau_cim_lot_093_poem">Worn copper cash rests on the wooden counter;\nSome strings hold true while others lack weight.\nCheck old ledgers calmly without resentment;\nClear reckoning spares future misunderstandings.</string>
+    <string name="kau_cim_lot_093_career">Review past obligations and clarify exact terms.</string>
+    <string name="kau_cim_lot_093_love">Settle lingering practical matters fairly.</string>
+    <string name="kau_cim_lot_093_finance">Audit accounts carefully; steady, neither rich nor lean.</string>
+    <string name="kau_cim_lot_093_health">Check routine prescriptions and rest schedule.</string>
+
+    <string name="kau_cim_lot_094_title">Loose Tiles Clatter in North Wind</string>
+    <string name="kau_cim_lot_094_keywords">Warning • Repair • Restraint</string>
+    <string name="kau_cim_lot_094_poem">Cold gusts rattle loose eaves above the gate;\nNeglected rafters groan before winter storm.\nAnchor what is loose and avoid reckless boasts;\nHumble repair averts bitter loss.</string>
+    <string name="kau_cim_lot_094_career">Protect vulnerable deliverables; postpone public confrontations.</string>
+    <string name="kau_cim_lot_094_love">Repair household peace gently; avoid harsh pride.</string>
+    <string name="kau_cim_lot_094_finance">Avoid debt or flashy spending; reinforce savings.</string>
+    <string name="kau_cim_lot_094_health">Guard against drafts and fatigue; skip long trips.</string>
+
+    <string name="kau_cim_lot_095_title">The Crane Rests on a Quiet Pine</string>
+    <string name="kau_cim_lot_095_keywords">Poise • Neutrality • Watch</string>
+    <string name="kau_cim_lot_095_poem">High above dusty roads the white crane folds one leg;\nCool wind stirs feathers while markets bustle below.\nWatch shifting crowds with calm detachment;\nYour turn arrives once noise settles.</string>
+    <string name="kau_cim_lot_095_career">Stay above hasty office drama; preserve composure.</string>
+    <string name="kau_cim_lot_095_love">Quiet self-possession keeps peace steady.</string>
+    <string name="kau_cim_lot_095_finance">Keep funds untouched; watch opportunities quietly.</string>
+    <string name="kau_cim_lot_095_health">Peaceful stillness restores clear breath.</string>
+
+    <string name="kau_cim_lot_096_title">A Thousand Lanterns Climb the City Wall</string>
+    <string name="kau_cim_lot_096_keywords">Success • Visibility • Celebration</string>
+    <string name="kau_cim_lot_096_poem">Festive lights trace golden garlands down the street;\nLong darkness gives way to cheerful acclaim.\nYour faithful effort steps into warm light;\nRejoice modestly and share bread with companions.</string>
+    <string name="kau_cim_lot_096_career">Public praise, project launch, or well-earned success arrives.</string>
+    <string name="kau_cim_lot_096_love">Bright celebrations and shared warmth flourish.</string>
+    <string name="kau_cim_lot_096_finance">Prosperous season; reward faithful contributors fairly.</string>
+    <string name="kau_cim_lot_096_health">High spirits support vitality; joyful travel.</string>
+
+    <string name="kau_cim_lot_097_title">Reading Clouds From the Stone Terrace</string>
+    <string name="kau_cim_lot_097_keywords">Discernment • Patience • Balance</string>
+    <string name="kau_cim_lot_097_poem">Evening clouds drift slowly across distant peaks;\nNeither storm nor clear sun dominates the sky.\nReserve judgment while forms continue shifting;\nPatient neutrality guards your freedom.</string>
+    <string name="kau_cim_lot_097_career">Stay adaptable; wait before locking long commitments.</string>
+    <string name="kau_cim_lot_097_love">Keep communication gentle and unhurried.</string>
+    <string name="kau_cim_lot_097_finance">Maintain cautious balance; avoid extremes.</string>
+    <string name="kau_cim_lot_097_health">Steady routine keeps body comfortable.</string>
+
+    <string name="kau_cim_lot_098_title">The Sunken Anchor Snags on Reefs</string>
+    <string name="kau_cim_lot_098_keywords">Entanglement • Patience • Release</string>
+    <string name="kau_cim_lot_098_poem">Beneath dark swells iron flukes catch coral stone;\nHauling blindly only frays the hemp cable.\nSlack the line and wait for shifting tide;\nGentle release frees the vessel unharmed.</string>
+    <string name="kau_cim_lot_098_career">Do not force deadlocked disputes; change angle or pause.</string>
+    <string name="kau_cim_lot_098_love">Stop pulling on old grievances; loosen grip gently.</string>
+    <string name="kau_cim_lot_098_finance">Avoid sunk-cost traps; cut losses calmly.</string>
+    <string name="kau_cim_lot_098_health">Ease muscle tension and stress; avoid rushed journeys.</string>
+
+    <string name="kau_cim_lot_099_title">Half-Opened Lotus Awaits Morning Sun</string>
+    <string name="kau_cim_lot_099_keywords">Ripening • Restraint • Promise</string>
+    <string name="kau_cim_lot_099_poem">Pink petals curl gently above quiet pond water;\nSweetness waits folded for dawn\'s warm ray.\nDo not pry open buds before their hour;\nNature completes her work in quiet time.</string>
+    <string name="kau_cim_lot_099_career">Promising seeds are set; let reviews mature naturally.</string>
+    <string name="kau_cim_lot_099_love">Affection deepens gently without rushing labels.</string>
+    <string name="kau_cim_lot_099_finance">Modest patience protects growing value.</string>
+    <string name="kau_cim_lot_099_health">Gentle convalescence progresses quietly.</string>
+
+    <string name="kau_cim_lot_100_title">The Great Circle Completes in Peace</string>
+    <string name="kau_cim_lot_100_keywords">Completion • Tao • Supreme Grace</string>
+    <string name="kau_cim_lot_100_poem">Hundred streams return safely to the boundless source;\nEvery season yields its timely, fitting fruit.\nWalk softly with gratitude and open palms;\nPeace surrounds the house at full completion.</string>
+    <string name="kau_cim_lot_100_career">Full cycle culminates in honored mastery and bright new horizons.</string>
+    <string name="kau_cim_lot_100_love">Wholehearted devotion, peace, and auspicious fulfillment.</string>
+    <string name="kau_cim_lot_100_finance">Enduring prosperity secured through wisdom and integrity.</string>
+    <string name="kau_cim_lot_100_health">Deep harmony of body and mind; blessed journeys home.</string>
+</resources>

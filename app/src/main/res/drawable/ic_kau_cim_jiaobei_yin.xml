@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Curved Yin face of crescent moon block (deep red temple lacquer) -->
+    <path
+        android:fillColor="#B8292F"
+        android:pathData="M11,40 C17,20 38,14 53,24 C46,38 28,46 11,40 Z"
+        android:strokeColor="#FFC947"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.0" />
+    <!-- Curved specular dome highlight -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18,32 C24,23 36,20 46,24"
+        android:strokeAlpha="0.65"
+        android:strokeColor="#FF8A80"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <!-- Inner shadow arc -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M19,38 C29,40 40,36 48,28"
+        android:strokeAlpha="0.55"
+        android:strokeColor="#5A0F14"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
+</vector>

@@ -282,19 +282,19 @@ flowchart TB
 
 ---
 
-### Lot D8 — Bâtonnets Taoïstes (Kau Cim / Qiu Qian + Jiaobei)
+### Lot D8 — Bâtonnets Taoïstes (Kau Cim / Qiu Qian + Jiaobei) — **[Livré]**
 **Specs :** [`KAU_CIM_REFERENCE.md`](./docs/kau_cim/KAU_CIM_REFERENCE.md) • [`KAU_CIM_TIRAGES_ET_SYNTHESE.md`](./docs/kau_cim/KAU_CIM_TIRAGES_ET_SYNTHESE.md)
 
-- [ ] **D8.1 — Domaine Pur Kotlin (`domain/divination/kaucim/`)** :
+- [x] **D8.1 — Domaine Pur Kotlin (`domain/divination/kaucim/`)** :
   - `KauCimLot` (`1..100` lots), `KauCimFortuneGrade` (`SHANG_SHANG` .. `XIA_XIA`), `JiaobeiResult` (`SHENG_JIAO`, `XIAO_JIAO`, `YIN_JIAO`).
   - `DrawKauCimStickUseCase` & `ThrowJiaobeiUseCase` (machine à états rituelle 2 temps avec écartement des bâtonnets refusés en session).
   - `InterpretKauCimUseCase` (sceau de fortune + poème + allusion + grille thématique *Jieqian* ciblée).
-- [ ] **D8.2 — Assets, UI, Codex, Stats & Recette** :
+- [x] **D8.2 — Assets, UI, Codex, Stats & Recette** :
   - `QiantongCanvas` (tube de bambou secouable animé), `ic_kau_cim_jiaobei_yang/yin.xml`, `QianshiPaperCard`, `ic_kau_cim_menu.xml`.
   - `strings_kau_cim.xml` (corpus complet des 100 poèmes & grilles *Jieqian* dans les 5 locales).
   - **Codex & Lore (`UX-3`)** : recueil consultable des **100 Bâtonnets *Qianshi*** (filtre par niveau de fortune *Shang-Shang → Xia-Xia* ou recherche par numéro) avec pop-up poème + *Jieqian*, + guide *Histoire des temples taoïstes & Rituel Jiaobei*.
   - **Stats (`UX-4`)** : *Histogramme* des **5 Niveaux de Fortune** tirés, *Barre empilée* du taux de validation **Jiaobei** (*Sheng / Xiao / Yin Jiao*), *Courbe* d'évolution de la fortune.
-  - `GameType.KAU_CIM`, `KauCimDrawScreen` (`Tap/Shake` + `SHA-256`), tests JVM + `lintDebug`.
+  - `GameType.KAU_CIM`, `KauCimDrawScreen` (`Tap/Shake` + `SHA-256`), tests JVM (`KauCimDomainTest`, `KauCimDrawViewModelTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`) + `lintDebug`, R8 Release.
 
 ---
 
@@ -341,5 +341,5 @@ flowchart TB
 2. **Phase B — Socles Transverses Immédiats (`Lot UX-3` + `Lot UX-4` + `Lot UX-5`)** : livrer le **Codex + Pop-ups + Guide Histoire/Utilisation**, déployer la **bibliothèque de graphiques (`Barres, Courbes, Araignée, Histogrammes`) + Stats avancées** et ajouter la **guidance d'intention pendant la pioche (`OracleIntentionGuidanceCard`)** *(Livré)*.
 3. **Phase C — Socles Textuels & Visuels (`Lot D1 Tarot` [Livré] → `Lot D2 Yi Jing` [Livré])** : les deux grands classiques les plus attendus, qui réutilisent directement l'architecture `divination_readings`, `UX-3`, `UX-4` et `UX-5` sans migration Room.
 4. **Phase D — Socle Spatial 2D (`Lot D3 Lithomancie` [Livré] → `Lot D7 Charm Casting` [Livré] → `Lot D9 Conchyomancie` [Livré])** : création du moteur partagé `CastObjectsOnMatUseCase` en D3, amorti immédiatement sur D7 et D9.
-5. **Phase E — Rituels & Cléromancie (`Lot D4 Astragalomancie` [Livré] → `Lot D8 Kau Cim`)** : mécaniques de lancer pondéré / rituel en 2 temps.
+5. **Phase E — Rituels & Cléromancie (`Lot D4 Astragalomancie` [Livré] → `Lot D8 Kau Cim` [Livré])** : mécaniques de lancer pondéré / rituel en 2 temps.
 6. **Phase F — Moteurs Analytiques & Profils (`Lot D5 Astrologie` → `Lot D6 Numérologie`)** : introduction unique de `MIGRATION_4_5` (`user_profiles`), amortie entre les deux modules.

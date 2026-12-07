@@ -133,6 +133,7 @@ fun MenuScreen(
     onNavigateToCharmCasting: () -> Unit = {},
     onNavigateToConchyomancy: () -> Unit = {},
     onNavigateToAstragalomancy: () -> Unit = {},
+    onNavigateToKauCim: () -> Unit = {},
     onNavigateToHub: (HubDestination) -> Unit = {},
     menuViewModel: MenuViewModel = hiltViewModel()
 ) {
@@ -158,6 +159,7 @@ fun MenuScreen(
         onNavigateToCharmCasting = onNavigateToCharmCasting,
         onNavigateToConchyomancy = onNavigateToConchyomancy,
         onNavigateToAstragalomancy = onNavigateToAstragalomancy,
+        onNavigateToKauCim = onNavigateToKauCim,
         onNavigateToHub = onNavigateToHub
     )
 }
@@ -179,6 +181,7 @@ private fun MenuScreenContent(
     onNavigateToCharmCasting: () -> Unit,
     onNavigateToConchyomancy: () -> Unit,
     onNavigateToAstragalomancy: () -> Unit,
+    onNavigateToKauCim: () -> Unit,
     onNavigateToHub: (HubDestination) -> Unit
 ) {
     var selectedCategory by rememberSaveable { mutableStateOf(MenuCategory.ALL) }
@@ -215,6 +218,16 @@ private fun MenuScreenContent(
             drawableRes = R.drawable.ic_yijing_bagua,
             tintDrawableWithAccent = true,
             onOpen = onNavigateToYiJing
+        ),
+        MenuModuleSpec(
+            gameType = GameType.KAU_CIM,
+            category = MenuCategory.ORACLES,
+            title = stringResource(id = R.string.menu_button_kau_cim),
+            subtitle = stringResource(id = R.string.menu_subtitle_kau_cim),
+            accentColor = OrakniumGold,
+            drawableRes = R.drawable.ic_kau_cim_menu,
+            tintDrawableWithAccent = true,
+            onOpen = onNavigateToKauCim
         ),
         MenuModuleSpec(
             gameType = GameType.LITHOMANCY,
@@ -766,6 +779,7 @@ fun MenuScreenPreviewPortrait() {
             onNavigateToCharmCasting = {},
             onNavigateToConchyomancy = {},
             onNavigateToAstragalomancy = {},
+            onNavigateToKauCim = {},
             onNavigateToHub = {}
         )
     }
@@ -791,6 +805,7 @@ fun MenuScreenPreviewLandscape() {
             onNavigateToCharmCasting = {},
             onNavigateToConchyomancy = {},
             onNavigateToAstragalomancy = {},
+            onNavigateToKauCim = {},
             onNavigateToHub = {}
         )
     }

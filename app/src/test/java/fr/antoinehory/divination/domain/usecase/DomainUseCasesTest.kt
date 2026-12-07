@@ -16,8 +16,13 @@ import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancySpre
 import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
 import fr.antoinehory.divination.domain.divination.conchyomancy.OduSign
 import fr.antoinehory.divination.domain.divination.conchyomancy.ShellSymbol
+import fr.antoinehory.divination.domain.divination.kaucim.JiaobeiResult
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimFortuneGrade
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimSpreadType
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimTopic
 import fr.antoinehory.divination.ui.divination.astragalomancy.parseAstragalLaunchLogResult
 import fr.antoinehory.divination.ui.divination.conchyomancy.parseConchyLaunchLogResult
+import fr.antoinehory.divination.ui.divination.kaucim.parseKauCimLaunchLogResult
 import fr.antoinehory.divination.ui.divination.runes.formatRuneLaunchLogResult
 import fr.antoinehory.divination.ui.divination.runes.parseRuneLaunchLogResult
 import fr.antoinehory.divination.domain.divination.runes.Rune
@@ -288,5 +293,34 @@ class DomainUseCasesTest {
         assertEquals(AstragalSpreadType.ALPHABET_24, parsedAlpha.spread)
         assertFalse(parsedAlpha.realisticPhysics)
         assertEquals(GreekOracleLetter.OMEGA, parsedAlpha.greekLetter)
+    }
+
+    @Test
+    fun computeGameStats_aggregatesKauCimBySpreadIdAndParsesLogs() {
+        val useCase = ComputeGameStatsUseCase()
+        val logs = listOf(
+            LaunchLog(1, GameType.KAU_CIM, "KAU_CIM_TEMPLE_RITUAL:LOT=1,GRADE=SHANG_SHANG,TOPIC=CAREER,JIAOBEI=YIN_JIAO-SHENG_JIAO,REJECTED=1", Date(1000L)),
+            LaunchLog(2, GameType.KAU_CIM, "KAU_CIM_QUICK_DRAW:LOT=36,GRADE=SHANG_SHANG,TOPIC=GENERAL,JIAOBEI=,REJECTED=0", Date(2000L)),
+            LaunchLog(3, GameType.KAU_CIM, "KAU_CIM_TEMPLE_RITUAL:LOT=7,GRADE=XIA_XIA,TOPIC=FINANCE,JIAOBEI=SHENG_JIAO,REJECTED=0", Date(3000L))
+        )
+
+        val kcStats = useCase(logs, specificGameType = GameType.KAU_CIM, unknownDiceSetLabel = "Unknown")
+        assertEquals(3, kcStats.totalPlays)
+        val bySpread = kcStats.statEntries.associate { it.resultKey to it.count }
+        assertEquals(2, bySpread[KauCimSpreadType.TEMPLE_RITUAL.id])
+        assertEquals(1, bySpread[KauCimSpreadType.QUICK_DRAW.id])
+
+        val parsedRitual = parseKauCimLaunchLogResult(logs[0].result)
+        assertEquals(KauCimSpreadType.TEMPLE_RITUAL, parsedRitual.spread)
+        assertEquals(1, parsedRitual.lot?.number)
+        assertEquals(KauCimFortuneGrade.SHANG_SHANG, parsedRitual.grade)
+        assertEquals(KauCimTopic.CAREER, parsedRitual.topic)
+        assertEquals(listOf(JiaobeiResult.YIN_JIAO, JiaobeiResult.SHENG_JIAO), parsedRitual.jiaobeiThrows)
+        assertEquals(1, parsedRitual.rejectedLotsCount)
+
+        val parsedQuick = parseKauCimLaunchLogResult(logs[1].result)
+        assertEquals(KauCimSpreadType.QUICK_DRAW, parsedQuick.spread)
+        assertEquals(36, parsedQuick.lot?.number)
+        assertTrue(parsedQuick.jiaobeiThrows.isEmpty())
     }
 }

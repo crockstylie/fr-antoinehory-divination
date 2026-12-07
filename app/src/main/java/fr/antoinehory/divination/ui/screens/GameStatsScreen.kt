@@ -64,6 +64,7 @@ import fr.antoinehory.divination.domain.stats.CoinFlipAdvancedStats
 import fr.antoinehory.divination.domain.stats.ConchyomancyAdvancedStats
 import fr.antoinehory.divination.domain.stats.DiceRollAdvancedStats
 import fr.antoinehory.divination.domain.stats.GlobalAdvancedStats
+import fr.antoinehory.divination.domain.stats.KauCimAdvancedStats
 import fr.antoinehory.divination.domain.stats.LithomancyAdvancedStats
 import fr.antoinehory.divination.domain.stats.MagicBallAdvancedStats
 import fr.antoinehory.divination.domain.stats.RpsAdvancedStats
@@ -621,6 +622,7 @@ private fun SpecificGameAdvancedChartsSection(
             GameType.CHARM_CASTING -> summary.charmCastingStats?.let { CharmCastingChartsBlock(it) }
             GameType.CONCHYOMANCY -> summary.conchyomancyStats?.let { ConchyomancyChartsBlock(it) }
             GameType.ASTRAGALOMANCY -> summary.astragalomancyStats?.let { AstragalomancyChartsBlock(it) }
+            GameType.KAU_CIM -> summary.kauCimStats?.let { KauCimChartsBlock(it) }
             GameType.MAGIC_EIGHT_BALL -> summary.magicBallStats?.let { MagicBallChartsBlock(it) }
             GameType.COIN_FLIP -> summary.coinFlipStats?.let { CoinFlipChartsBlock(it) }
             GameType.ROCK_PAPER_SCISSORS -> summary.rpsStats?.let { RpsChartsBlock(it) }
@@ -911,6 +913,86 @@ private fun AstragalomancyChartsBlock(stats: AstragalomancyAdvancedStats) {
     if (stats.spreadFormatBar.isNotEmpty()) {
         ChartCard(title = stringResource(id = R.string.stats_astragal_spreads_title)) {
             MysticHorizontalBarChart(items = stats.spreadFormatBar, accentColor = OrakniumGold)
+        }
+    }
+}
+
+@Composable
+private fun KauCimChartsBlock(stats: KauCimAdvancedStats) {
+    val ssLabel = stringResource(id = R.string.stats_kau_cim_grade_ss_short)
+    val sjLabel = stringResource(id = R.string.stats_kau_cim_grade_sj_short)
+    val zjLabel = stringResource(id = R.string.stats_kau_cim_grade_zj_short)
+    val zpLabel = stringResource(id = R.string.stats_kau_cim_grade_zp_short)
+    val xxLabel = stringResource(id = R.string.stats_kau_cim_grade_xx_short)
+
+    ChartCard(title = stringResource(id = R.string.stats_kau_cim_grade_hist_title)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(id = R.string.stats_kau_cim_avg_score_fmt, stats.averageGradeScore),
+                style = MaterialTheme.typography.labelMedium,
+                color = OrakniumGold,
+                fontWeight = FontWeight.SemiBold
+            )
+            if (stats.jiaobeiBar != null) {
+                Text(
+                    text = stringResource(id = R.string.stats_kau_cim_sheng_rate_fmt, stats.shengJiaoRatePercent),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = OrakniumEmerald,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        }
+        Text(
+            text = stringResource(id = R.string.stats_kau_cim_grade_hist_hint),
+            style = MaterialTheme.typography.labelSmall,
+            color = OrakniumCyan,
+            modifier = Modifier.padding(bottom = 8.dp)
+        )
+        MysticHistogramChart(data = stats.gradeHistogram, accentColor = OrakniumGold)
+    }
+
+    stats.jiaobeiBar?.let { jiaobei ->
+        ChartCard(title = stringResource(id = R.string.stats_kau_cim_jiaobei_title)) {
+            MysticStackedBarChart(
+                data = jiaobei,
+                segmentColors = listOf(OrakniumEmerald, OrakniumGold, OrakniumError)
+            )
+        }
+    }
+
+    if (stats.fortuneTrend.points.size >= 2) {
+        ChartCard(title = stringResource(id = R.string.stats_kau_cim_fortune_trend_title)) {
+            MysticTrendLineChart(
+                data = stats.fortuneTrend,
+                accentColor = OrakniumEmerald,
+                valueFormatter = { v ->
+                    when {
+                        v >= 4.5f -> ssLabel
+                        v >= 3.5f -> sjLabel
+                        v >= 2.5f -> zjLabel
+                        v >= 1.5f -> zpLabel
+                        else -> xxLabel
+                    }
+                }
+            )
+        }
+    }
+
+    if (stats.topTopicsBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_kau_cim_topics_title)) {
+            MysticHorizontalBarChart(items = stats.topTopicsBar, accentColor = OrakniumGold)
+        }
+    }
+
+    if (stats.spreadFormatBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_kau_cim_spreads_title)) {
+            MysticHorizontalBarChart(items = stats.spreadFormatBar, accentColor = OrakniumCyan)
         }
     }
 }

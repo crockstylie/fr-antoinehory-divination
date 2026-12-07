@@ -28,7 +28,9 @@ enum class GameType {
     /** Represents the Conchyomancy (Cowries & Sea Shells) divination. */
     CONCHYOMANCY,
     /** Represents the Astragalomancy (Antique Knucklebones) divination. */
-    ASTRAGALOMANCY
+    ASTRAGALOMANCY,
+    /** Represents the Kau Cim / Qiu Qian (Taoist Fortune Sticks + Jiaobei) divination. */
+    KAU_CIM
 }
 
 /**
@@ -48,4 +50,5 @@ val GameType.displayNameResourceId: Int
         GameType.CHARM_CASTING -> R.string.charm_casting_screen_title
         GameType.CONCHYOMANCY -> R.string.conchy_screen_title
         GameType.ASTRAGALOMANCY -> R.string.astragal_screen_title
+        GameType.KAU_CIM -> R.string.kau_cim_screen_title
     }

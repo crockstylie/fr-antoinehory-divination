@@ -7,6 +7,8 @@ import fr.antoinehory.divination.domain.divination.charms.CharmCodexProvider
 import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
 import fr.antoinehory.divination.domain.divination.codex.GetOracleCodexCatalogUseCase
 import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancyCodexProvider
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimCodexProvider
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimFortuneGrade
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyGroup
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
@@ -268,6 +270,32 @@ class OracleCodexTest {
         assertEquals(35, useCaseCatalog.entries.count { it.categoryId == AstragalomancyCodexProvider.CATEGORY_BOURA })
         assertEquals(56, useCaseCatalog.entries.count { it.categoryId == AstragalomancyCodexProvider.CATEGORY_ASIA_MINOR })
         assertEquals(24, useCaseCatalog.entries.count { it.categoryId == AstragalomancyCodexProvider.CATEGORY_ALPHABET })
+        assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.tipsResKey.isNotBlank())
+    }
+
+    @Test
+    fun kauCimCodexProvider_andUseCase_returnComplete100LotCatalog() {
+        val directCatalog = KauCimCodexProvider.buildCatalog()
+        val useCaseCatalog = GetOracleCodexCatalogUseCase().invoke(DivinationSystem.KAU_CIM)
+
+        assertEquals(directCatalog, useCaseCatalog)
+        assertEquals(DivinationSystem.KAU_CIM, useCaseCatalog.system)
+        assertEquals("codex_kau_cim_title", useCaseCatalog.titleResKey)
+        assertEquals(5, useCaseCatalog.categories.size)
+        assertEquals(
+            KauCimFortuneGrade.entries.map { it.name },
+            useCaseCatalog.categories.map { it.id }
+        )
+        assertEquals(100, useCaseCatalog.entries.size)
+        assertEquals(6, useCaseCatalog.entries.count { it.categoryId == KauCimFortuneGrade.SHANG_SHANG.name })
+        assertEquals(24, useCaseCatalog.entries.count { it.categoryId == KauCimFortuneGrade.SHANG_JI.name })
+        assertEquals(30, useCaseCatalog.entries.count { it.categoryId == KauCimFortuneGrade.ZHONG_JI.name })
+        assertEquals(26, useCaseCatalog.entries.count { it.categoryId == KauCimFortuneGrade.ZHONG_PING.name })
+        assertEquals(14, useCaseCatalog.entries.count { it.categoryId == KauCimFortuneGrade.XIA_XIA.name })
+        assertTrue(useCaseCatalog.entries.none { it.canBeReversed })
         assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())

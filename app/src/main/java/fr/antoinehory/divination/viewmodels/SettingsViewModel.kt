@@ -76,6 +76,7 @@ class SettingsViewModel @Inject constructor(
                         GameType.CHARM_CASTING -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.CHARM_CASTING)
                         GameType.CONCHYOMANCY -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.CONCHYOMANCY)
                         GameType.ASTRAGALOMANCY -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.ASTRAGALOMANCY)
+                        GameType.KAU_CIM -> divinationReadingRepository?.deleteReadingsBySystem(DivinationSystem.KAU_CIM)
                         else -> Unit
                     }
                 }

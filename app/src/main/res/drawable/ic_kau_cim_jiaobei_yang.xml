@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Flat Yang face of crescent moon block (warm pale natural wood) -->
+    <path
+        android:fillColor="#F0CE8D"
+        android:pathData="M11,40 C17,22 36,15 53,24 C45,35 28,43 11,40 Z"
+        android:strokeColor="#B8292F"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+    <!-- Subtle wood grain lines on flat face -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M19,35 C25,28 36,25 46,26 M23,37 C29,33 37,31 44,30"
+        android:strokeAlpha="0.65"
+        android:strokeColor="#9C6B30"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.5" />
+    <!-- Small Yang symbol dot -->
+    <path
+        android:fillColor="#B8292F"
+        android:pathData="M31,29 A2.2,2.2 0 1,1 30.99,29 Z" />
+</vector>

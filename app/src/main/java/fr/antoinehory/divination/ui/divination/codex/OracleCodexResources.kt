@@ -21,6 +21,9 @@ import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancyCode
 import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
 import fr.antoinehory.divination.domain.divination.conchyomancy.OduSign
 import fr.antoinehory.divination.domain.divination.conchyomancy.ShellSymbol
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimCodexProvider
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimFortuneGrade
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimLots
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyGroup
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
@@ -68,6 +71,8 @@ import fr.antoinehory.divination.ui.divination.conchyomancy.shellNameRes
 import fr.antoinehory.divination.ui.divination.conchyomancy.shellShadowRes
 import fr.antoinehory.divination.ui.divination.conchyomancy.shellThemeRes
 import fr.antoinehory.divination.ui.divination.conchyomancy.shellUprightRes
+import fr.antoinehory.divination.ui.divination.kaucim.labelRes as kauCimGradeLabelRes
+import fr.antoinehory.divination.ui.divination.kaucim.resBundle as kauCimResBundle
 import fr.antoinehory.divination.ui.divination.lithomancy.keywordsRes
 import fr.antoinehory.divination.ui.divination.lithomancy.nameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.shadowRes
@@ -216,6 +221,12 @@ fun OracleLoreInfo.resolveUiResources(): ResolvedOracleLore = when (system) {
         rulesSummaryRes = R.string.codex_astragal_lore_rules,
         tipsRes = R.string.codex_astragal_lore_tips
     )
+    DivinationSystem.KAU_CIM -> ResolvedOracleLore(
+        historyRes = R.string.codex_kau_cim_lore_history,
+        usageGuideRes = R.string.codex_kau_cim_lore_usage,
+        rulesSummaryRes = R.string.codex_kau_cim_lore_rules,
+        tipsRes = R.string.codex_kau_cim_lore_tips
+    )
 }
 
 fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodexEntry? = when (system) {
@@ -279,6 +290,15 @@ fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodex
             categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.ASTRAGALOMANCY, domainEntry.categoryId)
         )
     }
+    DivinationSystem.KAU_CIM -> {
+        val lot = KauCimLots.fromId(symbolId) ?: return null
+        val catalog = KauCimCodexProvider.buildCatalog()
+        val domainEntry = catalog.entries.firstOrNull { it.id == lot.id } ?: return null
+        domainEntry.resolveUiResources(
+            system = DivinationSystem.KAU_CIM,
+            categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.KAU_CIM, domainEntry.categoryId)
+        )
+    }
 }
 
 fun resolveCatalogTitleRes(system: DivinationSystem): Int = when (system) {
@@ -289,6 +309,7 @@ fun resolveCatalogTitleRes(system: DivinationSystem): Int = when (system) {
     DivinationSystem.CHARM_CASTING -> R.string.codex_charms_title
     DivinationSystem.CONCHYOMANCY -> R.string.codex_conchy_title
     DivinationSystem.ASTRAGALOMANCY -> R.string.codex_astragal_title
+    DivinationSystem.KAU_CIM -> R.string.codex_kau_cim_title
 }
 
 private fun OracleCodexCategory.resolveCategory(system: DivinationSystem): ResolvedCodexCategory =
@@ -352,6 +373,8 @@ private fun resolveCategoryLabelRes(system: DivinationSystem, categoryId: String
         AstragalomancyCodexProvider.CATEGORY_ALPHABET -> R.string.codex_astragal_cat_alphabet
         else -> R.string.codex_filter_all
     }
+    DivinationSystem.KAU_CIM -> KauCimFortuneGrade.fromId(categoryId)?.kauCimGradeLabelRes
+        ?: R.string.codex_filter_all
 }
 
 private fun OracleCodexEntry.resolveUiResources(
@@ -688,6 +711,36 @@ private fun OracleCodexEntry.resolveUiResources(
                 secondaryTitleOverrideRes = R.string.codex_astragal_advice_section
             )
         }
+    }
+    DivinationSystem.KAU_CIM -> {
+        val lot = KauCimLots.fromId(id) ?: return null
+        val bundle = lot.kauCimResBundle
+        ResolvedCodexEntry(
+            id = id,
+            order = order,
+            categoryId = categoryId,
+            categoryLabelRes = categoryLabelRes,
+            drawableRes = R.drawable.ic_kau_cim_stick,
+            nameRes = bundle.titleRes,
+            literalRes = lot.grade.kauCimGradeLabelRes,
+            glyphBadge = glyphBadge,
+            phoneticBadge = phoneticBadge,
+            elementRes = null,
+            polarityRes = resolvePolarityRes(polarityKey),
+            keywordsRes = bundle.keywordsRes,
+            uprightRes = bundle.poemRes,
+            reversedRes = when (lot.grade) {
+                KauCimFortuneGrade.SHANG_SHANG -> R.string.kau_cim_advice_shang_shang
+                KauCimFortuneGrade.SHANG_JI -> R.string.kau_cim_advice_shang_ji
+                KauCimFortuneGrade.ZHONG_JI -> R.string.kau_cim_advice_zhong_ji
+                KauCimFortuneGrade.ZHONG_PING -> R.string.kau_cim_advice_zhong_ping
+                KauCimFortuneGrade.XIA_XIA -> R.string.kau_cim_advice_xia_xia
+            },
+            canBeReversed = false,
+            useOriginalColors = true,
+            uprightTitleOverrideRes = R.string.codex_kau_cim_poem_section,
+            secondaryTitleOverrideRes = R.string.codex_kau_cim_advice_section
+        )
     }
 }
 

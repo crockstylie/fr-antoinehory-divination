@@ -18,6 +18,11 @@ import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancySpre
 import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
 import fr.antoinehory.divination.domain.divination.conchyomancy.OduSign
 import fr.antoinehory.divination.domain.divination.conchyomancy.ShellSymbol
+import fr.antoinehory.divination.domain.divination.kaucim.InterpretKauCimUseCase
+import fr.antoinehory.divination.domain.divination.kaucim.JiaobeiResult
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimFortuneGrade
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimLots
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimTopic
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
@@ -121,6 +126,11 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             astragalReadings = filteredReadings.filter { it.systemType == DivinationSystem.ASTRAGALOMANCY.name }
         )
 
+        val kauCimStats = computeKauCimStats(
+            kauCimLogs = filteredLogs.filter { it.gameType == GameType.KAU_CIM },
+            kauCimReadings = filteredReadings.filter { it.systemType == DivinationSystem.KAU_CIM.name }
+        )
+
         val magicBallStats = computeMagicBallStats(
             logs = filteredLogs.filter { it.gameType == GameType.MAGIC_EIGHT_BALL }
         )
@@ -148,6 +158,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             charmCastingStats = charmCastingStats,
             conchyomancyStats = conchyomancyStats,
             astragalomancyStats = astragalomancyStats,
+            kauCimStats = kauCimStats,
             magicBallStats = magicBallStats,
             coinFlipStats = coinFlipStats,
             rpsStats = rpsStats,
@@ -190,7 +201,8 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                 it.gameType == GameType.LITHOMANCY ||
                 it.gameType == GameType.CHARM_CASTING ||
                 it.gameType == GameType.CONCHYOMANCY ||
-                it.gameType == GameType.ASTRAGALOMANCY
+                it.gameType == GameType.ASTRAGALOMANCY ||
+                it.gameType == GameType.KAU_CIM
         }
         val miniGameCount = filteredLogs.size - divinationCount
         val total = filteredLogs.size.coerceAtLeast(1)
@@ -217,7 +229,10 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
 
         // Hub Pole Radar: 4 axes (Oracles, Casting, Stars & Numbers, Mini-Games)
         val oraclesCount = filteredLogs.count {
-            it.gameType == GameType.RUNES || it.gameType == GameType.TAROT || it.gameType == GameType.YIJING
+            it.gameType == GameType.RUNES ||
+                it.gameType == GameType.TAROT ||
+                it.gameType == GameType.YIJING ||
+                it.gameType == GameType.KAU_CIM
         }.toFloat()
         val castingCount = filteredLogs.count {
             it.gameType == GameType.LITHOMANCY ||
@@ -1744,6 +1759,189 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             averageSum = avgSum,
             aphroditeCount = aphroditeCount,
             totalCasts = totalCasts
+        )
+    }
+
+    private fun computeKauCimStats(
+        kauCimLogs: List<LaunchLog>,
+        kauCimReadings: List<DivinationReadingEntity>
+    ): KauCimAdvancedStats? {
+        if (kauCimLogs.isEmpty() && kauCimReadings.isEmpty()) return null
+
+        val gradeCounts = mutableMapOf<KauCimFortuneGrade, Int>()
+        val jiaobeiCounts = mutableMapOf<JiaobeiResult, Int>()
+        val topicCounts = mutableMapOf<KauCimTopic, Int>()
+        val spreadCounts = mutableMapOf<String, Int>()
+        val trendPoints = mutableListOf<TrendPoint>()
+        var totalScore = 0
+        var totalDraws = 0
+
+        if (kauCimReadings.isNotEmpty()) {
+            kauCimReadings.forEachIndexed { idx, entity ->
+                totalDraws++
+                if (entity.spreadId.isNotBlank()) {
+                    spreadCounts[entity.spreadId] = (spreadCounts[entity.spreadId] ?: 0) + 1
+                }
+                val firstRec = DrawnItemsJsonCodec.decode(entity.drawnItemsJson)
+                    .sortedBy { it.slotIndex }
+                    .firstOrNull()
+                val lot = firstRec?.let { KauCimLots.fromId(it.symbolId) }
+                val grade = lot?.grade
+                    ?: KauCimFortuneGrade.fromId(entity.dominantGroup)
+                    ?: KauCimFortuneGrade.ZHONG_JI
+                val meta = InterpretKauCimUseCase.decodeZoneMeta(firstRec?.zone)
+
+                gradeCounts[grade] = (gradeCounts[grade] ?: 0) + 1
+                totalScore += grade.score
+                topicCounts[meta.topic] = (topicCounts[meta.topic] ?: 0) + 1
+                meta.jiaobeiThrows.forEach { throwResult ->
+                    jiaobeiCounts[throwResult] = (jiaobeiCounts[throwResult] ?: 0) + 1
+                }
+                trendPoints.add(
+                    TrendPoint(
+                        key = "kc_${entity.id}_$idx",
+                        label = "#${idx + 1}",
+                        value = grade.score.toFloat()
+                    )
+                )
+            }
+        } else {
+            kauCimLogs.forEachIndexed { idx, log ->
+                totalDraws++
+                val parts = log.result.split(':')
+                val spreadId = parts.getOrNull(0)?.trim().orEmpty()
+                if (spreadId.isNotBlank()) {
+                    spreadCounts[spreadId] = (spreadCounts[spreadId] ?: 0) + 1
+                }
+                val payload = parts.getOrNull(1)?.trim().orEmpty()
+                val tokens = payload.split(',')
+                var parsedLotNumber: Int? = null
+                var parsedGrade: KauCimFortuneGrade? = null
+                var parsedTopic: KauCimTopic? = null
+                val parsedJiaobei = mutableListOf<JiaobeiResult>()
+
+                tokens.forEach { rawToken ->
+                    val token = rawToken.trim()
+                    when {
+                        token.startsWith("LOT=") -> {
+                            parsedLotNumber = token.removePrefix("LOT=").toIntOrNull()
+                        }
+                        token.startsWith("GRADE=") -> {
+                            parsedGrade = KauCimFortuneGrade.fromId(token.removePrefix("GRADE="))
+                        }
+                        token.startsWith("TOPIC=") -> {
+                            parsedTopic = KauCimTopic.fromId(token.removePrefix("TOPIC="))
+                        }
+                        token.startsWith("JIAOBEI=") -> {
+                            val rawThrows = token.removePrefix("JIAOBEI=")
+                            if (rawThrows.isNotBlank()) {
+                                rawThrows.split('-').forEach { j ->
+                                    JiaobeiResult.fromId(j.trim())?.let { parsedJiaobei.add(it) }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                val lot = parsedLotNumber?.let { KauCimLots.fromNumber(it) }
+                val grade = parsedGrade ?: lot?.grade ?: KauCimFortuneGrade.ZHONG_JI
+                val topic = parsedTopic ?: KauCimTopic.GENERAL
+
+                gradeCounts[grade] = (gradeCounts[grade] ?: 0) + 1
+                totalScore += grade.score
+                topicCounts[topic] = (topicCounts[topic] ?: 0) + 1
+                parsedJiaobei.forEach { throwResult ->
+                    jiaobeiCounts[throwResult] = (jiaobeiCounts[throwResult] ?: 0) + 1
+                }
+                trendPoints.add(
+                    TrendPoint(
+                        key = "kc_log_${log.id}_$idx",
+                        label = "#${idx + 1}",
+                        value = grade.score.toFloat()
+                    )
+                )
+            }
+        }
+
+        val gradeHistogram = HistogramData(
+            bins = KauCimFortuneGrade.entries.map { grade ->
+                HistogramBin(
+                    key = grade.name,
+                    label = grade.chineseBadge,
+                    count = gradeCounts[grade] ?: 0,
+                    theoreticalCount = if (totalDraws > 0) {
+                        totalDraws.toFloat() * (grade.theoreticalPercent / 100f)
+                    } else {
+                        null
+                    }
+                )
+            }
+        )
+
+        val totalJiaobei = jiaobeiCounts.values.sum()
+        val shengCount = jiaobeiCounts[JiaobeiResult.SHENG_JIAO] ?: 0
+        val jiaobeiBar = if (totalJiaobei > 0) {
+            StackedBarData(
+                segments = JiaobeiResult.entries.map { result ->
+                    val count = jiaobeiCounts[result] ?: 0
+                    StackedBarSegment(
+                        key = result.name,
+                        label = result.name,
+                        count = count,
+                        percentage = (count.toFloat() / totalJiaobei.toFloat()) * 100f
+                    )
+                }
+            )
+        } else {
+            null
+        }
+        val shengJiaoRatePercent = if (totalJiaobei > 0) {
+            (shengCount.toFloat() / totalJiaobei.toFloat()) * 100f
+        } else {
+            0f
+        }
+
+        val totalTopics = topicCounts.values.sum().coerceAtLeast(1)
+        val topTopicsBar = topicCounts.entries
+            .sortedWith(compareByDescending<Map.Entry<KauCimTopic, Int>> { it.value }.thenBy { it.key.ordinal })
+            .take(5)
+            .map { (topic, count) ->
+                HorizontalBarItem(
+                    key = topic.name,
+                    label = topic.name,
+                    count = count,
+                    percentage = (count.toFloat() / totalTopics.toFloat()) * 100f
+                )
+            }
+
+        val totalSpreads = spreadCounts.values.sum().coerceAtLeast(1)
+        val spreadFormatBar = spreadCounts.entries
+            .sortedByDescending { it.value }
+            .map { (spreadId, count) ->
+                HorizontalBarItem(
+                    key = spreadId,
+                    label = spreadId,
+                    count = count,
+                    percentage = (count.toFloat() / totalSpreads.toFloat()) * 100f
+                )
+            }
+
+        val averageScore = if (totalDraws > 0) totalScore.toFloat() / totalDraws.toFloat() else 0f
+
+        return KauCimAdvancedStats(
+            gradeHistogram = gradeHistogram,
+            jiaobeiBar = jiaobeiBar,
+            fortuneTrend = TrendSeriesData(
+                points = trendPoints.takeLast(16),
+                minValue = 1f,
+                maxValue = 5f,
+                referenceLineValue = 3f
+            ),
+            topTopicsBar = topTopicsBar,
+            spreadFormatBar = spreadFormatBar,
+            averageGradeScore = averageScore,
+            shengJiaoRatePercent = shengJiaoRatePercent,
+            totalDraws = totalDraws
         )
     }
 

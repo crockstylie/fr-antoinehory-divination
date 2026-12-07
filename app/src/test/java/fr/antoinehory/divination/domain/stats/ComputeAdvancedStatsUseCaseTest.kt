@@ -18,6 +18,12 @@ import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancySpre
 import fr.antoinehory.divination.domain.divination.conchyomancy.CowrieToken
 import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
 import fr.antoinehory.divination.domain.divination.conchyomancy.OduSign
+import fr.antoinehory.divination.domain.divination.kaucim.InterpretKauCimUseCase
+import fr.antoinehory.divination.domain.divination.kaucim.JiaobeiResult
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimFortuneGrade
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimLots
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimSpreadType
+import fr.antoinehory.divination.domain.divination.kaucim.KauCimTopic
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
@@ -751,5 +757,113 @@ class ComputeAdvancedStatsUseCaseTest {
         assertEquals(1, astraFallback.totalCasts)
         assertEquals(1, astraFallback.aphroditeCount)
         assertEquals("ALPHA:${GreekOracleLetter.ALPHA.name}", astraFallback.topCombosBar.first().key)
+    }
+
+    @Test
+    fun kauCimStats_computesGradeHistogramTheoreticalCountsJiaobeiAndOraclesPole() {
+        val lot1 = KauCimLots.fromNumber(1)!! // SHANG_SHANG (score 5)
+        val lot7 = KauCimLots.fromNumber(7)!! // XIA_XIA (score 1)
+
+        val ritualReading = DivinationReadingEntity(
+            id = 80L,
+            systemType = DivinationSystem.KAU_CIM.name,
+            spreadId = KauCimSpreadType.TEMPLE_RITUAL.id,
+            allowReversals = false,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                listOf(
+                    DrawnItemRecord(
+                        symbolId = lot1.id,
+                        slotIndex = 0,
+                        isReversed = false,
+                        zone = InterpretKauCimUseCase.encodeZoneMeta(
+                            topic = KauCimTopic.CAREER,
+                            jiaobeiThrows = listOf(JiaobeiResult.YIN_JIAO, JiaobeiResult.SHENG_JIAO),
+                            rejectedLotsCount = 1
+                        )
+                    )
+                )
+            ),
+            dominantGroup = lot1.grade.name,
+            fluidityLevel = FluidityLevel.FLOWING.name,
+            seedHex = "KC0001",
+            timestamp = dateAt(1)
+        )
+        val quickReading = DivinationReadingEntity(
+            id = 81L,
+            systemType = DivinationSystem.KAU_CIM.name,
+            spreadId = KauCimSpreadType.QUICK_DRAW.id,
+            allowReversals = false,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                listOf(
+                    DrawnItemRecord(
+                        symbolId = lot7.id,
+                        slotIndex = 0,
+                        isReversed = false,
+                        zone = InterpretKauCimUseCase.encodeZoneMeta(
+                            topic = KauCimTopic.FINANCE,
+                            jiaobeiThrows = emptyList(),
+                            rejectedLotsCount = 0
+                        )
+                    )
+                )
+            ),
+            dominantGroup = lot7.grade.name,
+            fluidityLevel = FluidityLevel.CHALLENGING.name,
+            seedHex = "KC0002",
+            timestamp = dateAt(0)
+        )
+
+        val summary = useCase(
+            allLogs = listOf(
+                LaunchLog(80, GameType.KAU_CIM, "KAU_CIM_TEMPLE_RITUAL:LOT=1,GRADE=SHANG_SHANG,TOPIC=CAREER,JIAOBEI=YIN_JIAO-SHENG_JIAO,REJECTED=1", dateAt(1)),
+                LaunchLog(81, GameType.KAU_CIM, "KAU_CIM_QUICK_DRAW:LOT=7,GRADE=XIA_XIA,TOPIC=FINANCE,JIAOBEI=,REJECTED=0", dateAt(0))
+            ),
+            allReadings = listOf(ritualReading, quickReading),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+
+        val kc = requireNotNull(summary.kauCimStats)
+        assertEquals(2, kc.totalDraws)
+        assertEquals(3.0f, kc.averageGradeScore, 0.01f)
+        assertEquals(50.0f, kc.shengJiaoRatePercent, 0.01f)
+
+        val bins = kc.gradeHistogram.bins.associateBy { it.key }
+        assertEquals(1, bins[KauCimFortuneGrade.SHANG_SHANG.name]?.count)
+        assertEquals(0.12f, requireNotNull(bins[KauCimFortuneGrade.SHANG_SHANG.name]?.theoreticalCount), 0.01f)
+        assertEquals(1, bins[KauCimFortuneGrade.XIA_XIA.name]?.count)
+        assertEquals(0.28f, requireNotNull(bins[KauCimFortuneGrade.XIA_XIA.name]?.theoreticalCount), 0.01f)
+        assertEquals(0.60f, requireNotNull(bins[KauCimFortuneGrade.ZHONG_JI.name]?.theoreticalCount), 0.01f)
+
+        val jiaobei = requireNotNull(kc.jiaobeiBar)
+        assertEquals(1, jiaobei.segments.first { it.key == JiaobeiResult.SHENG_JIAO.name }.count)
+        assertEquals(0, jiaobei.segments.first { it.key == JiaobeiResult.XIAO_JIAO.name }.count)
+        assertEquals(1, jiaobei.segments.first { it.key == JiaobeiResult.YIN_JIAO.name }.count)
+        assertEquals(2, kc.fortuneTrend.points.size)
+        assertEquals(2, kc.topTopicsBar.size)
+        assertEquals(2, kc.spreadFormatBar.size)
+
+        val poleAxes = summary.globalStats.hubPoleRadar.axes.associateBy { it.key }
+        assertEquals(2f, poleAxes["ORACLES"]?.value)
+        assertEquals(2, summary.globalStats.categoryMixBar.segments.first { it.key == "DIVINATION" }.count)
+
+        // Fallback path when only LaunchLogs exist
+        val logOnly = useCase(
+            allLogs = listOf(
+                LaunchLog(82, GameType.KAU_CIM, "KAU_CIM_TEMPLE_RITUAL:LOT=18,GRADE=SHANG_SHANG,TOPIC=LOVE,JIAOBEI=XIAO_JIAO-SHENG_JIAO,REJECTED=0", dateAt(0))
+            ),
+            allReadings = emptyList(),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+        val kcFallback = requireNotNull(logOnly.kauCimStats)
+        assertEquals(1, kcFallback.totalDraws)
+        assertEquals(5.0f, kcFallback.averageGradeScore, 0.01f)
+        assertEquals(50.0f, kcFallback.shengJiaoRatePercent, 0.01f)
+        assertEquals(KauCimTopic.LOVE.name, kcFallback.topTopicsBar.first().key)
     }
 }

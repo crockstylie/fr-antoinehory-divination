@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Bamboo stick body -->
+    <path
+        android:fillColor="#E9CA8E"
+        android:pathData="M27,9 L37,9 L37,54 L32,57 L27,54 Z"
+        android:strokeColor="#FFC947"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.6" />
+    <!-- Red painted tip -->
+    <path
+        android:fillColor="#C93338"
+        android:pathData="M27,9 L37,9 L37,18 L27,18 Z" />
+    <!-- Inner engraved lines -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,23 L32,45 M29.5,27 L34.5,27 M29.5,35 L34.5,35 M29.5,43 L34.5,43"
+        android:strokeColor="#6B3D1E"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+    <!-- Red seal square near bottom -->
+    <path
+        android:fillColor="#C93338"
+        android:pathData="M29.5,47 L34.5,47 L34.5,52 L29.5,52 Z" />
+</vector>

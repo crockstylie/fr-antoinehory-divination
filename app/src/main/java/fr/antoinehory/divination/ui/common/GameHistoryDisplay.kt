@@ -42,6 +42,10 @@ import fr.antoinehory.divination.ui.divination.conchyomancy.obiNameRes
 import fr.antoinehory.divination.ui.divination.conchyomancy.oduNameRes
 import fr.antoinehory.divination.ui.divination.conchyomancy.parseConchyLaunchLogResult
 import fr.antoinehory.divination.ui.divination.conchyomancy.shellNameRes
+import fr.antoinehory.divination.ui.divination.kaucim.kauCimTitleRes
+import fr.antoinehory.divination.ui.divination.kaucim.labelRes as kauCimGradeLabelRes
+import fr.antoinehory.divination.ui.divination.kaucim.parseKauCimLaunchLogResult
+import fr.antoinehory.divination.ui.divination.kaucim.resBundle as kauCimResBundle
 import fr.antoinehory.divination.ui.divination.lithomancy.labelRes
 import fr.antoinehory.divination.ui.divination.lithomancy.nameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.parseLithomancyLaunchLogResult
@@ -247,6 +251,20 @@ fun defaultLogResultFormatter(): LogResultFormatter {
                     } else {
                         "$spreadTitle: $faceStr"
                     }
+                } else {
+                    logResult
+                }
+            }
+            GameType.KAU_CIM -> {
+                val parsed = parseKauCimLaunchLogResult(logResult)
+                if (parsed.lot != null) {
+                    val spreadTitle = parsed.spread?.let { resources.getString(it.kauCimTitleRes) }
+                    val lotTitle = resources.getString(parsed.lot.kauCimResBundle.titleRes)
+                    val gradeLabel = parsed.grade?.let {
+                        "${it.chineseBadge} ${resources.getString(it.kauCimGradeLabelRes)}"
+                    }.orEmpty()
+                    val body = "#${parsed.lot.number} $lotTitle" + if (gradeLabel.isNotEmpty()) " — $gradeLabel" else ""
+                    if (spreadTitle != null) "$spreadTitle: $body" else body
                 } else {
                     logResult
                 }

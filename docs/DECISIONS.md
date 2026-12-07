@@ -194,6 +194,18 @@
   3. **Codex (`UX-3`) & Histogramme Observé vs Théorique (`UX-4`)** : `AstragalomancyCodexProvider` expose un catalogue complet de 119 entrées (`4 Faces + 35 Boura + 56 Asie Mineure + 24 Lettres grecques`), tandis que `ComputeAdvancedStatsUseCase` et `GameStatsScreen` ajoutent un `MysticHistogramChart` comparant les fréquences observées des faces `(1, 3, 4, 6)` à leurs repères théoriques `10/40/40/10 %`, la courbe du degré d'augure (`1–5`), les divinités tutélaires et les combinaisons favorites.
 - **Conséquences** : Couverture mathématique et encyclopédique complète des 3 grands rituels d'astragalomancie, 5 locales synchronisées sans avertissement de formatage (`formatted="false"`), et validation par `AstragalomancyDomainTest`, `AstragalomancyDrawViewModelTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `lintDebug` et R8 Release.
 
+---
+
+## ADR-025 : Module Kau Cim / Qiu Qian (100 Qianshi, Qiantong & Validation Jiaobei) (`Lot D8`)
+- **Date** : 2026-12-07
+- **Contexte** : Implémenter les bâtonnets taoïstes **Kau Cim (Qiu Qian)** dans l'Oracle Engine avec les 100 poèmes *Qianshi*, leur répartition traditionnelle (`6% 上上 / 24% 上吉 / 30% 中吉 / 26% 中平 / 14% 下下`), le rituel authentique en 2 temps (**Qiantong** puis blocs lunaires **Jiaobei**), la grille thématique *Jieqian* et le suivi statistique sans migration Room.
+- **Décision** :
+  1. **Machine à états rituelle 2 temps & convergence garantie (`domain/divination/kaucim/`)** : `KauCimDrawViewModel` orchestre `ShakingTube` → `JiaobeiConfirmation` → `ReadingComplete` (ou saut immédiat en mode *Tirage Direct*). Sur **Yin Jiao** (`25 %`), le bâtonnet candidat est ajouté à `excludedLotNumbers` pour la session en cours et `DrawKauCimStickUseCase` garantit une convergence sans remise répétitive (repli sur les 100 bâtonnets si tous étaient exclus). Sur **Xiao Jiao** (`25 %`), le pratiquant reste sur le même bâtonnet pour affiner son intention et relancer. Option **Mode Puriste (3 Sheng Jiao consécutifs)** persistée via `allowReversals` dans `DivinationReadingEntity`, avec bouton *Valider directement* évitant tout blocage UX.
+  2. **Persistance sans migration Room (`v4`)** : réutilisation de `DivinationReadingEntity` (`systemType = "KAU_CIM"`) en encodant le thème *Jieqian* consulté, l'historique complet des lancers *Jiaobei* et le compteur de bâtonnets refusés dans `DrawnItemRecord.zone` via `InterpretKauCimUseCase.encodeZoneMeta` / `decodeZoneMeta`, assurant relecture exacte et agrégation statistique JVM sans nouvelle migration.
+  3. **Rendu Canvas, Codex 100 Qianshi (`UX-3`) & Analytics (`UX-4`)** : `QiantongCanvas` (tube de bambou secouable animé), `QianshiPaperCard` (parchemin vertical à sceau vermillon `上上..下下` et quatrain classique), 5 locales synchronisées (`strings_kau_cim.xml`), `KauCimCodexProvider` exposant les 100 lots filtrables par niveau de fortune, et `ComputeAdvancedStatsUseCase` / `GameStatsScreen` affichant l'histogramme observé vs théorique (`6/24/30/26/14 %`), la barre empilée *Sheng/Xiao/Yin Jiao*, la courbe d'évolution (`1–5`) et les domaines *Jieqian* favoris.
+- **Conséquences** : Dernier module de la Phase E livré sans migration Room (`version = 4`), 100 % testable sur JVM (`KauCimDomainTest`, `KauCimDrawViewModelTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`), 0 erreur `lintDebug` et build R8 Release validé.
+
+
 
 
 

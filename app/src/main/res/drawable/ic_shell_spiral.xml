@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Turret / Nautilus spiral -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,10 L42,32 L38,49 L26,49 L22,32 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M26,22 L38,20 M24,29 L40,26 M23,36 L41,33 M25,43 L39,40"
+        android:strokeColor="#251146"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M32,47 A3.5,3.5 0 1,1 31.99,47 Z" />
+</vector>

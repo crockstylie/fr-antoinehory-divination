@@ -14,6 +14,8 @@ import fr.antoinehory.divination.domain.divination.charms.CharmElement
 import fr.antoinehory.divination.domain.divination.charms.CharmMatZone
 import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
 import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
+import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancySpreadType
+import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
@@ -30,6 +32,7 @@ import fr.antoinehory.divination.domain.divination.yijing.YiJingSpreadType
 import fr.antoinehory.divination.domain.divination.yijing.YiJingTrigram
 import fr.antoinehory.divination.domain.stats.AdvancedStatsSummary
 import fr.antoinehory.divination.domain.stats.ComputeAdvancedStatsUseCase
+import fr.antoinehory.divination.domain.stats.HistogramData
 import fr.antoinehory.divination.domain.stats.HorizontalBarItem
 import fr.antoinehory.divination.domain.stats.RadarChartData
 import fr.antoinehory.divination.domain.stats.StackedBarData
@@ -40,6 +43,8 @@ import fr.antoinehory.divination.ui.common.StringProvider
 import fr.antoinehory.divination.ui.divination.charms.labelRes as charmZoneLabelRes
 import fr.antoinehory.divination.ui.divination.charms.nameRes as charmNameRes
 import fr.antoinehory.divination.ui.divination.charms.titleRes as charmTitleRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.conchyTitleRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.obiNameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.labelRes as lithoZoneLabelRes
 import fr.antoinehory.divination.ui.divination.lithomancy.nameRes as lithoStoneNameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.titleRes as lithoTitleRes
@@ -452,6 +457,32 @@ class GameStatsViewModel internal constructor(
             )
         }
 
+        val localizedConchyomancy = raw.conchyomancyStats?.let { conchy ->
+            conchy.copy(
+                openClosedBar = conchy.openClosedBar?.localize { key ->
+                    when (key) {
+                        "COWRIE_OPEN" -> stringProvider.getString(R.string.stats_conchy_open_short)
+                        "COWRIE_CLOSED" -> stringProvider.getString(R.string.stats_conchy_closed_short)
+                        else -> key
+                    }
+                },
+                ireOsogboBar = conchy.ireOsogboBar.localize { key ->
+                    when (key) {
+                        "IRE" -> stringProvider.getString(R.string.stats_conchy_ire_short)
+                        "BALANCED" -> stringProvider.getString(R.string.stats_conchy_balanced_short)
+                        "OSOGBO" -> stringProvider.getString(R.string.stats_conchy_osogbo_short)
+                        else -> key
+                    }
+                },
+                obiHistogram = conchy.obiHistogram?.localize { key ->
+                    ObiFigure.fromId(key)?.let { stringProvider.getString(it.obiNameRes) } ?: key
+                },
+                spreadFormatBar = conchy.spreadFormatBar.localize { key ->
+                    ConchyomancySpreadType.fromId(key)?.let { stringProvider.getString(it.conchyTitleRes) } ?: key
+                }
+            )
+        }
+
         return raw.copy(
             globalStats = localizedGlobal,
             runesStats = localizedRunes,
@@ -459,6 +490,7 @@ class GameStatsViewModel internal constructor(
             yijingStats = localizedYiJing,
             lithomancyStats = localizedLithomancy,
             charmCastingStats = localizedCharmCasting,
+            conchyomancyStats = localizedConchyomancy,
             magicBallStats = localizedMagicBall,
             coinFlipStats = localizedCoinFlip,
             rpsStats = localizedRps
@@ -467,6 +499,9 @@ class GameStatsViewModel internal constructor(
 
     private fun StackedBarData.localize(mapper: (String) -> String): StackedBarData =
         copy(segments = segments.map { it.copy(label = mapper(it.key)) })
+
+    private fun HistogramData.localize(mapper: (String) -> String): HistogramData =
+        copy(bins = bins.map { it.copy(label = mapper(it.key)) })
 
     private fun RadarChartData.localize(mapper: (String) -> String): RadarChartData =
         copy(axes = axes.map { it.copy(label = mapper(it.key)) })
@@ -536,6 +571,14 @@ class GameStatsViewModel internal constructor(
                 val spread = CharmSpreadType.fromId(resultKey)
                 if (spread != null) {
                     stringProvider.getString(spread.charmTitleRes)
+                } else {
+                    resultKey
+                }
+            }
+            GameType.CONCHYOMANCY -> {
+                val spread = ConchyomancySpreadType.fromId(resultKey)
+                if (spread != null) {
+                    stringProvider.getString(spread.conchyTitleRes)
                 } else {
                     resultKey
                 }

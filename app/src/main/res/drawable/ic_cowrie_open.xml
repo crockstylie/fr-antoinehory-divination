@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Outer ivory-gold cowrie rim -->
+    <path
+        android:fillColor="#F8ECD4"
+        android:pathData="M32,7 C45,7 53,18 53,32 C53,46 45,57 32,57 C19,57 11,46 11,32 C11,18 19,7 32,7 Z"
+        android:strokeColor="#FFC947"
+        android:strokeWidth="2.6" />
+    <!-- Warm inner lip shading -->
+    <path
+        android:fillColor="#E9D3A6"
+        android:pathData="M32,12 C41,12 47,20 47,32 C47,44 41,52 32,52 C23,52 17,44 17,32 C17,20 23,12 32,12 Z" />
+    <!-- Serrated central mouth slit -->
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,14 C35.5,20 35.5,44 32,50 C28.5,44 28.5,20 32,14 Z" />
+    <!-- Serrated teeth marks -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,20 L29,21 M35,21 L40,20 M22,26 L28,27 M36,27 L42,26 M21,32 L28,32 M36,32 L43,32 M22,38 L28,37 M36,37 L42,38 M24,44 L29,43 M35,43 L40,44"
+        android:strokeColor="#C48F2A"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
+</vector>

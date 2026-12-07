@@ -14,7 +14,7 @@
 | **D2 (Livré)** | **Yi Jing (64 hexagrammes)** | [`YIJING_HEXAGRAMMES_REFERENCE.md`](./docs/yijing/YIJING_HEXAGRAMMES_REFERENCE.md) | [`YIJING_TIRAGES_ET_SYNTHESE.md`](./docs/yijing/YIJING_TIRAGES_ET_SYNTHESE.md) |
 | **D3 (Livré)** | **Lithomancie (13/18 pierres)** | [`LITHOMANCIE_PIERRES_REFERENCE.md`](./docs/lithomancy/LITHOMANCIE_PIERRES_REFERENCE.md) | [`LITHOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/lithomancy/LITHOMANCIE_TIRAGES_ET_SYNTHESE.md) |
 | **D7 (Livré)** | **Charm Casting (Magpie Oracle)** | [`CHARM_CASTING_REFERENCE.md`](./docs/charm_casting/CHARM_CASTING_REFERENCE.md) | [`CHARM_CASTING_TIRAGES_ET_SYNTHESE.md`](./docs/charm_casting/CHARM_CASTING_TIRAGES_ET_SYNTHESE.md) |
-| **D9** | **Conchyomancie (Cauris)** | [`CONCHYOMANCIE_REFERENCE.md`](./docs/conchyomancy/CONCHYOMANCIE_REFERENCE.md) | [`CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/conchyomancy/CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md) |
+| **D9 (Livré)** | **Conchyomancie (Cauris)** | [`CONCHYOMANCIE_REFERENCE.md`](./docs/conchyomancy/CONCHYOMANCIE_REFERENCE.md) | [`CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/conchyomancy/CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md) |
 | **D4** | **Astragalomancie (Osselets)** | [`ASTRAGALOMANCIE_REFERENCE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_REFERENCE.md) | [`ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/astragalomancy/ASTRAGALOMANCIE_TIRAGES_ET_SYNTHESE.md) |
 | **D8** | **Bâtonnets Taoïstes (Kau Cim)** | [`KAU_CIM_REFERENCE.md`](./docs/kau_cim/KAU_CIM_REFERENCE.md) | [`KAU_CIM_TIRAGES_ET_SYNTHESE.md`](./docs/kau_cim/KAU_CIM_TIRAGES_ET_SYNTHESE.md) |
 | **D5** | **Astrologie Complète** | [`ASTROLOGIE_REFERENTIEL.md`](./docs/astrology/ASTROLOGIE_REFERENTIEL.md) | [`ASTROLOGIE_CALCULS_ET_SYNTHESE.md`](./docs/astrology/ASTROLOGIE_CALCULS_ET_SYNTHESE.md) |
@@ -248,14 +248,14 @@ flowchart TB
 
 ---
 
-### Lot D9 — Conchyomancie (Cauris & Coquillages)
+### Lot D9 — Conchyomancie (Cauris & Coquillages) — **[Livré]**
 **Specs :** [`CONCHYOMANCIE_REFERENCE.md`](./docs/conchyomancy/CONCHYOMANCIE_REFERENCE.md) • [`CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md`](./docs/conchyomancy/CONCHYOMANCIE_TIRAGES_ET_SYNTHESE.md)
 
-- [ ] **D9.1 — Domaine Pur Kotlin (`domain/divination/conchyomancy/`)** :
+- [x] **D9.1 — Domaine Pur Kotlin (`domain/divination/conchyomancy/`)** :
   - `ObiFigure` (5 figures à 4 cauris + règle de confirmation sur *Alafia* / *Etawa*), `OduSign` (16 *Odu* du *Merindinlogun* + *Opira*, mode simple & double 256 chemins), `ShellSymbol` (tirage intuitif 3 coquillages).
   - Réutilisation de `CastObjectsOnMatUseCase` (D3/D7) sur la natte *Ate* pour le lancer à 16 cauris (détection *Iré* vs *Osogbo* et *Dedans vs Dehors*).
   - `InterpretConchyomancyUseCase`.
-- [ ] **D9.2 — Assets, UI, Codex, Stats & Recette** :
+- [x] **D9.2 — Assets, UI, Codex, Stats & Recette** :
   - `ic_cowrie_open.xml`, `ic_cowrie_closed.xml`, `CowrieMatCanvas`, 6 VectorDrawables coquillages intuitifs, `ic_conchyomancy_menu.xml`.
   - `strings_conchyomancy.xml` (5 locales).
   - **Codex & Lore (`UX-3`)** : encyclopédie des **5 figures *Obi***, **16+1 *Odu* du *Merindinlogun*** et **6 Coquillages intuitifs** avec pop-up détaillé + guide *Histoire des cauris & Systèmes divinatoires*.

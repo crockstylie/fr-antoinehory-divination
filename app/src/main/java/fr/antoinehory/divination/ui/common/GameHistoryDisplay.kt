@@ -32,6 +32,12 @@ import fr.antoinehory.divination.domain.divination.tarot.TarotCard
 import fr.antoinehory.divination.ui.divination.charms.nameRes as charmNameRes
 import fr.antoinehory.divination.ui.divination.charms.parseCharmLaunchLogResult
 import fr.antoinehory.divination.ui.divination.charms.titleRes as charmTitleRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.conchyTitleRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.labelRes as conchyPolarityLabelRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.obiNameRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.oduNameRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.parseConchyLaunchLogResult
+import fr.antoinehory.divination.ui.divination.conchyomancy.shellNameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.labelRes
 import fr.antoinehory.divination.ui.divination.lithomancy.nameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.parseLithomancyLaunchLogResult
@@ -167,6 +173,51 @@ fun defaultLogResultFormatter(): LogResultFormatter {
                     }
                     val suffix = if (parsed.charms.size > 3) " (+${parsed.charms.size - 3})" else ""
                     "$spreadTitle: $shownCharms$suffix"
+                } else {
+                    logResult
+                }
+            }
+            GameType.CONCHYOMANCY -> {
+                val parsed = parseConchyLaunchLogResult(logResult)
+                if (parsed.spread != null) {
+                    val spreadTitle = resources.getString(parsed.spread.conchyTitleRes)
+                    when {
+                        parsed.obiPrimary != null -> {
+                            val primary = resources.getString(parsed.obiPrimary.obiNameRes)
+                            val confirm = parsed.obiConfirmation?.let {
+                                " → ${resources.getString(it.obiNameRes)}"
+                            }.orEmpty()
+                            "$spreadTitle: $primary$confirm"
+                        }
+                        parsed.oduPrimary != null -> {
+                            val primary = "${parsed.oduPrimary.openCount} ${resources.getString(parsed.oduPrimary.oduNameRes)}"
+                            val secondary = parsed.oduSecondary?.let {
+                                " / ${it.openCount} ${resources.getString(it.oduNameRes)}"
+                            }.orEmpty()
+                            val pol = parsed.polarity?.let {
+                                " — ${resources.getString(it.conchyPolarityLabelRes)}"
+                            }.orEmpty()
+                            "$spreadTitle: $primary$secondary$pol"
+                        }
+                        parsed.shells.isNotEmpty() -> {
+                            val shellNames = parsed.shells.joinToString(", ") {
+                                resources.getString(it.shellNameRes)
+                            }
+                            "$spreadTitle: $shellNames"
+                        }
+                        parsed.openCount != null && parsed.closedCount != null -> {
+                            val counts = resources.getString(
+                                R.string.conchy_cowrie_count_fmt,
+                                parsed.openCount,
+                                parsed.closedCount
+                            )
+                            val pol = parsed.polarity?.let {
+                                " — ${resources.getString(it.conchyPolarityLabelRes)}"
+                            }.orEmpty()
+                            "$spreadTitle: $counts$pol"
+                        }
+                        else -> logResult
+                    }
                 } else {
                     logResult
                 }

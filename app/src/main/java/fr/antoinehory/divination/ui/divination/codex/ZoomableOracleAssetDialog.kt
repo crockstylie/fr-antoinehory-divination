@@ -63,6 +63,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.domain.divination.tarot.TarotCard
+import fr.antoinehory.divination.ui.divination.conchyomancy.ObiPatternCanvas
+import fr.antoinehory.divination.ui.divination.conchyomancy.OduPatternCanvas
 import fr.antoinehory.divination.ui.divination.lithomancy.OrakniumStoneCanvas
 import fr.antoinehory.divination.ui.divination.tarot.TarotCardFace
 import fr.antoinehory.divination.ui.divination.yijing.YiJingPolarityLinesCanvas
@@ -249,6 +251,56 @@ fun ZoomableOracleAssetDialog(
                                         OrakniumStoneCanvas(
                                             stone = entry.lithomancyStone,
                                             isSelected = true,
+                                            modifier = Modifier.fillMaxSize()
+                                        )
+                                    }
+                                }
+
+                                entry.obiFigure != null -> {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(250.dp)
+                                            .clip(CircleShape)
+                                            .background(
+                                                Brush.radialGradient(
+                                                    colors = listOf(
+                                                        accentColor.copy(alpha = 0.24f),
+                                                        OrakniumSurfaceElevated
+                                                    )
+                                                )
+                                            )
+                                            .border(2.dp, accentColor.copy(alpha = 0.7f), CircleShape)
+                                            .padding(36.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        ObiPatternCanvas(
+                                            figure = entry.obiFigure,
+                                            modifier = Modifier.fillMaxSize()
+                                        )
+                                    }
+                                }
+
+                                entry.oduSign != null -> {
+                                    Box(
+                                        modifier = Modifier
+                                            .widthIn(max = 280.dp)
+                                            .fillMaxWidth(0.74f)
+                                            .aspectRatio(1f)
+                                            .clip(RoundedCornerShape(24.dp))
+                                            .background(
+                                                Brush.radialGradient(
+                                                    colors = listOf(
+                                                        accentColor.copy(alpha = 0.22f),
+                                                        OrakniumSurfaceElevated
+                                                    )
+                                                )
+                                            )
+                                            .border(2.dp, accentColor.copy(alpha = 0.6f), RoundedCornerShape(24.dp))
+                                            .padding(24.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        OduPatternCanvas(
+                                            odu = entry.oduSign,
                                             modifier = Modifier.fillMaxSize()
                                         )
                                     }

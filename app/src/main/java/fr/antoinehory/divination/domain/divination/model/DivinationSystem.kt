@@ -10,5 +10,6 @@ enum class DivinationSystem {
     TAROT,
     YIJING,
     LITHOMANCY,
-    CHARM_CASTING
+    CHARM_CASTING,
+    CONCHYOMANCY
 }

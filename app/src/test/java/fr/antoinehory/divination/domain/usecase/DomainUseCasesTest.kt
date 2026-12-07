@@ -6,6 +6,11 @@ import fr.antoinehory.divination.data.database.entity.LaunchLog
 import fr.antoinehory.divination.data.model.DiceConfig
 import fr.antoinehory.divination.data.model.DiceType
 import fr.antoinehory.divination.data.model.GameType
+import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancySpreadType
+import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
+import fr.antoinehory.divination.domain.divination.conchyomancy.OduSign
+import fr.antoinehory.divination.domain.divination.conchyomancy.ShellSymbol
+import fr.antoinehory.divination.ui.divination.conchyomancy.parseConchyLaunchLogResult
 import fr.antoinehory.divination.ui.divination.runes.formatRuneLaunchLogResult
 import fr.antoinehory.divination.ui.divination.runes.parseRuneLaunchLogResult
 import fr.antoinehory.divination.domain.divination.runes.Rune
@@ -211,5 +216,36 @@ class DomainUseCasesTest {
             listOf(Rune.FEHU to false, Rune.GEBO to false, Rune.OTHALA to true),
             parsedRunes
         )
+    }
+
+    @Test
+    fun computeGameStats_aggregatesConchyomancyBySpreadId() {
+        val useCase = ComputeGameStatsUseCase()
+        val logs = listOf(
+            LaunchLog(1, GameType.CONCHYOMANCY, "CONCHY_OBI_FOUR:OBI=EYEIFE,OPEN=2,CLOSED=2,POL=IRE", Date(1000L)),
+            LaunchLog(2, GameType.CONCHYOMANCY, "CONCHY_ODU_SIXTEEN:ODU=EJIONLE,OPEN=8,CLOSED=8,POL=IRE", Date(2000L)),
+            LaunchLog(3, GameType.CONCHYOMANCY, "CONCHY_ODU_SIXTEEN:ODU=OSHE,ODU2=OBARA,OPEN=11,CLOSED=21,POL=IRE", Date(3000L))
+        )
+
+        val conchyStats = useCase(logs, specificGameType = GameType.CONCHYOMANCY, unknownDiceSetLabel = "Unknown")
+        assertEquals(3, conchyStats.totalPlays)
+        val bySpread = conchyStats.statEntries.associate { it.resultKey to it.count }
+        assertEquals(1, bySpread["CONCHY_OBI_FOUR"])
+        assertEquals(2, bySpread["CONCHY_ODU_SIXTEEN"])
+
+        val parsedObi = parseConchyLaunchLogResult(logs[0].result)
+        assertEquals(ConchyomancySpreadType.CONCHY_OBI_FOUR, parsedObi.spread)
+        assertEquals(ObiFigure.EYEIFE, parsedObi.obiPrimary)
+        assertEquals(2, parsedObi.openCount)
+
+        val parsedDoubleOdu = parseConchyLaunchLogResult(logs[2].result)
+        assertEquals(ConchyomancySpreadType.CONCHY_ODU_SIXTEEN, parsedDoubleOdu.spread)
+        assertEquals(OduSign.OSHE, parsedDoubleOdu.oduPrimary)
+        assertEquals(OduSign.OBARA, parsedDoubleOdu.oduSecondary)
+
+        val parsedShells = parseConchyLaunchLogResult(
+            "CONCHY_SHELL_PICK:SHELL_COWRIE,SHELL_SCALLOP,SHELL_CONCH,POL=IRE"
+        )
+        assertEquals(listOf(ShellSymbol.COWRIE, ShellSymbol.SCALLOP, ShellSymbol.CONCH), parsedShells.shells)
     }
 }

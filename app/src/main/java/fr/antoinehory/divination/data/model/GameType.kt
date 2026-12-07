@@ -24,7 +24,9 @@ enum class GameType {
     /** Represents the Lithomancy stones & crystals divination. */
     LITHOMANCY,
     /** Represents the Charm Casting (Magpie Oracle) divination. */
-    CHARM_CASTING
+    CHARM_CASTING,
+    /** Represents the Conchyomancy (Cowries & Sea Shells) divination. */
+    CONCHYOMANCY
 }
 
 /**
@@ -42,4 +44,5 @@ val GameType.displayNameResourceId: Int
         GameType.YIJING -> R.string.yijing_screen_title
         GameType.LITHOMANCY -> R.string.lithomancy_screen_title
         GameType.CHARM_CASTING -> R.string.charm_casting_screen_title
+        GameType.CONCHYOMANCY -> R.string.conchy_screen_title
     }

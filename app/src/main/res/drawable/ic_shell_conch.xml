@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Spiral conch body -->
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M32,11 L39,19 L46,27 C49,35 45,45 36,48 L32,53 L26,48 C18,44 15,34 19,26 L26,18 Z" />
+    <path
+        android:fillColor="#F8ECD4"
+        android:pathData="M33,24 C40,24 44,30 43,38 C42,43 37,47 32,47 C27,47 26,41 28,34 C29,28 31,24 33,24 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,22 L40,22 M21,28 L44,28 M29,48 L36,48"
+        android:strokeColor="#251146"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
+</vector>

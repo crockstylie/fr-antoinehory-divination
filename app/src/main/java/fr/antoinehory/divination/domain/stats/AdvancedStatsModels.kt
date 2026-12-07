@@ -212,6 +212,15 @@ data class CharmCastingAdvancedStats(
     val spreadFormatBar: List<HorizontalBarItem>
 )
 
+data class ConchyomancyAdvancedStats(
+    val openClosedBar: StackedBarData?,
+    val ireOsogboBar: StackedBarData,
+    val yesNoTrend: TrendSeriesData,
+    val obiHistogram: HistogramData?,
+    val oduHistogram: HistogramData?,
+    val spreadFormatBar: List<HorizontalBarItem>
+)
+
 /**
  * Complete domain-level analytics output across global hub and individual modules.
  */
@@ -223,6 +232,7 @@ data class AdvancedStatsSummary(
     val yijingStats: YiJingAdvancedStats? = null,
     val lithomancyStats: LithomancyAdvancedStats? = null,
     val charmCastingStats: CharmCastingAdvancedStats? = null,
+    val conchyomancyStats: ConchyomancyAdvancedStats? = null,
     val magicBallStats: MagicBallAdvancedStats?,
     val coinFlipStats: CoinFlipAdvancedStats?,
     val rpsStats: RpsAdvancedStats?,

@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Left valve -->
+    <path
+        android:fillColor="#F8ECD4"
+        android:pathData="M30,49 C20,49 12,41 12,30 C12,21 19,15 28,17 C31,26 31,40 30,49 Z"
+        android:strokeColor="#FFC947"
+        android:strokeWidth="1.8" />
+    <!-- Right valve -->
+    <path
+        android:fillColor="#4CD994"
+        android:pathData="M34,49 C44,49 52,41 52,30 C52,21 45,15 36,17 C33,26 33,40 34,49 Z"
+        android:strokeColor="#5CE1E6"
+        android:strokeWidth="1.8" />
+    <!-- Pearl between twin valves -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,27 A5,5 0 1,1 31.99,27 Z" />
+</vector>

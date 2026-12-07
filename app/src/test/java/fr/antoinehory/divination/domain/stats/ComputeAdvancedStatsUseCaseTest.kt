@@ -9,6 +9,10 @@ import fr.antoinehory.divination.domain.divination.charms.CharmElement
 import fr.antoinehory.divination.domain.divination.charms.CharmMatZone
 import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
 import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
+import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancySpreadType
+import fr.antoinehory.divination.domain.divination.conchyomancy.CowrieToken
+import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
+import fr.antoinehory.divination.domain.divination.conchyomancy.OduSign
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
@@ -584,5 +588,67 @@ class ComputeAdvancedStatsUseCaseTest {
         assertEquals(3f, requireNotNull(globalElAxes[RuneElement.FIRE.name]?.value), 0.01f)
         assertEquals(1f, requireNotNull(globalElAxes[RuneElement.EARTH.name]?.value), 0.01f)
         assertEquals(1f, requireNotNull(globalElAxes[RuneElement.WATER.name]?.value), 0.01f)
+    }
+
+    @Test
+    fun conchyomancyStats_computesOpenClosedIreOsogboObiOduAndCastingPole() {
+        // 1) Obi Alafia (4 open, 0 closed) -> IRE / dominantGroupKey = OBI_ALAFIA
+        val obiReading = DivinationReadingEntity(
+            id = 60L,
+            systemType = DivinationSystem.CONCHYOMANCY.name,
+            spreadId = ConchyomancySpreadType.CONCHY_OBI_FOUR.id,
+            allowReversals = true,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                CowrieToken.FOUR.mapIndexed { idx, token ->
+                    DrawnItemRecord(symbolId = token.id, slotIndex = idx, isReversed = false)
+                }
+            ),
+            dominantGroup = "OBI_${ObiFigure.ALAFIA.name}",
+            fluidityLevel = FluidityLevel.FLOWING.name,
+            seedHex = "CNCH01",
+            timestamp = dateAt(1)
+        )
+        // 2) Merindinlogun 16 cowries: 3 open, 13 closed (Ogunda) -> OSOGBO / dominantGroupKey = ODU_OGUNDA
+        val oduReading = DivinationReadingEntity(
+            id = 61L,
+            systemType = DivinationSystem.CONCHYOMANCY.name,
+            spreadId = ConchyomancySpreadType.CONCHY_ODU_SIXTEEN.id,
+            allowReversals = true,
+            drawnItemsJson = DrawnItemsJsonCodec.encode(
+                CowrieToken.ALL_SIXTEEN.mapIndexed { idx, token ->
+                    DrawnItemRecord(symbolId = token.id, slotIndex = idx, isReversed = idx >= 3)
+                }
+            ),
+            dominantGroup = "ODU_${OduSign.OGUNDA.name}",
+            fluidityLevel = FluidityLevel.CHALLENGING.name,
+            seedHex = "CNCH02",
+            timestamp = dateAt(0)
+        )
+
+        val summary = useCase(
+            allLogs = listOf(
+                LaunchLog(60, GameType.CONCHYOMANCY, "${ConchyomancySpreadType.CONCHY_OBI_FOUR.id}:OBI=ALAFIA,OPEN=4,CLOSED=0,POL=IRE", dateAt(1)),
+                LaunchLog(61, GameType.CONCHYOMANCY, "${ConchyomancySpreadType.CONCHY_ODU_SIXTEEN.id}:ODU=OGUNDA,OPEN=3,CLOSED=13,POL=OSOGBO", dateAt(0))
+            ),
+            allReadings = listOf(obiReading, oduReading),
+            timeFilter = StatsTimeFilter.ALL,
+            unknownDiceSetLabel = "Unknown",
+            nowMillis = nowMillis,
+            zoneId = utcZone
+        )
+
+        val conchy = requireNotNull(summary.conchyomancyStats)
+        val openClosed = requireNotNull(conchy.openClosedBar)
+        assertEquals(7, openClosed.segments.first { it.key == "COWRIE_OPEN" }.count)
+        assertEquals(13, openClosed.segments.first { it.key == "COWRIE_CLOSED" }.count)
+
+        assertEquals(1, conchy.ireOsogboBar.segments.first { it.key == "IRE" }.count)
+        assertEquals(1, conchy.ireOsogboBar.segments.first { it.key == "OSOGBO" }.count)
+        assertEquals(1, conchy.obiHistogram?.bins?.first { it.key == ObiFigure.ALAFIA.id }?.count)
+        assertEquals(1, conchy.oduHistogram?.bins?.first { it.key == OduSign.OGUNDA.id }?.count)
+        assertEquals(2, conchy.spreadFormatBar.size)
+
+        val poleAxes = summary.globalStats.hubPoleRadar.axes.associateBy { it.key }
+        assertEquals(2f, poleAxes["CASTING"]?.value)
     }
 }

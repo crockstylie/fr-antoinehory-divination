@@ -131,6 +131,7 @@ fun MenuScreen(
     onNavigateToYiJing: () -> Unit = {},
     onNavigateToLithomancy: () -> Unit = {},
     onNavigateToCharmCasting: () -> Unit = {},
+    onNavigateToConchyomancy: () -> Unit = {},
     onNavigateToHub: (HubDestination) -> Unit = {},
     menuViewModel: MenuViewModel = hiltViewModel()
 ) {
@@ -154,6 +155,7 @@ fun MenuScreen(
         onNavigateToYiJing = onNavigateToYiJing,
         onNavigateToLithomancy = onNavigateToLithomancy,
         onNavigateToCharmCasting = onNavigateToCharmCasting,
+        onNavigateToConchyomancy = onNavigateToConchyomancy,
         onNavigateToHub = onNavigateToHub
     )
 }
@@ -173,6 +175,7 @@ private fun MenuScreenContent(
     onNavigateToYiJing: () -> Unit,
     onNavigateToLithomancy: () -> Unit,
     onNavigateToCharmCasting: () -> Unit,
+    onNavigateToConchyomancy: () -> Unit,
     onNavigateToHub: (HubDestination) -> Unit
 ) {
     var selectedCategory by rememberSaveable { mutableStateOf(MenuCategory.ALL) }
@@ -229,6 +232,16 @@ private fun MenuScreenContent(
             drawableRes = R.drawable.ic_charm_casting_menu,
             tintDrawableWithAccent = true,
             onOpen = onNavigateToCharmCasting
+        ),
+        MenuModuleSpec(
+            gameType = GameType.CONCHYOMANCY,
+            category = MenuCategory.CASTING,
+            title = stringResource(id = R.string.menu_button_conchyomancy),
+            subtitle = stringResource(id = R.string.menu_subtitle_conchyomancy),
+            accentColor = OrakniumGold,
+            drawableRes = R.drawable.ic_conchyomancy_menu,
+            tintDrawableWithAccent = true,
+            onOpen = onNavigateToConchyomancy
         ),
         MenuModuleSpec(
             gameType = GameType.MAGIC_EIGHT_BALL,
@@ -738,6 +751,7 @@ fun MenuScreenPreviewPortrait() {
             onNavigateToYiJing = {},
             onNavigateToLithomancy = {},
             onNavigateToCharmCasting = {},
+            onNavigateToConchyomancy = {},
             onNavigateToHub = {}
         )
     }
@@ -761,6 +775,7 @@ fun MenuScreenPreviewLandscape() {
             onNavigateToYiJing = {},
             onNavigateToLithomancy = {},
             onNavigateToCharmCasting = {},
+            onNavigateToConchyomancy = {},
             onNavigateToHub = {}
         )
     }

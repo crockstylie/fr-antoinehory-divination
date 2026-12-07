@@ -81,7 +81,8 @@ class ComputeGameStatsUseCase @Inject constructor() {
                 gameType == GameType.TAROT ||
                 gameType == GameType.YIJING ||
                 gameType == GameType.LITHOMANCY ||
-                gameType == GameType.CHARM_CASTING
+                gameType == GameType.CHARM_CASTING ||
+                gameType == GameType.CONCHYOMANCY
             ) {
                 val spreadCounts = mutableMapOf<String, Int>()
                 logsForGameType.forEach { log ->

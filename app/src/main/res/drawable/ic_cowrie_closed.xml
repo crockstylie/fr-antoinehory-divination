@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Domed amethyst-pearl cowrie back -->
+    <path
+        android:fillColor="#3C216B"
+        android:pathData="M32,7 C45,7 53,18 53,32 C53,46 45,57 32,57 C19,57 11,46 11,32 C11,18 19,7 32,7 Z"
+        android:strokeColor="#5CE1E6"
+        android:strokeWidth="2.4" />
+    <!-- Subtle inner dome contour -->
+    <path
+        android:fillColor="#55348E"
+        android:pathData="M31,11 C40,11 46,19 46,31 C46,42 40,49 31,49 C22,49 17,42 17,31 C17,19 22,11 31,11 Z" />
+    <!-- Pearl highlight curve -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M23,18 C20,24 20,35 24,42"
+        android:strokeAlpha="0.85"
+        android:strokeColor="#F8ECD4"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+    <!-- Mottled spot -->
+    <path
+        android:fillColor="#F8ECD4"
+        android:fillAlpha="0.28"
+        android:pathData="M37,24 A5,7 0 1,1 36.99,24 Z" />
+</vector>

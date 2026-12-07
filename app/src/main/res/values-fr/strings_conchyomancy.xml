@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu & Screen Header -->
+    <string name="conchy_screen_title">Conchyomancie</string>
+    <string name="menu_button_conchyomancy">Conchyomancie</string>
+    <string name="menu_subtitle_conchyomancy">Cauris • Obi, Odu &amp; Coquillages</string>
+
+    <!-- Spread Selection & Options -->
+    <string name="conchy_choose_spread_title">Choisissez votre Tirage de Cauris</string>
+    <string name="conchy_choose_spread_subtitle">Lancez les cauris sur la natte tressée Ate pour un oracle Obi ou Merindinlogun, ou piochez des coquillages marins.</string>
+
+    <string name="conchy_spread_obi_title">Oracle Obi (4 Cauris)</string>
+    <string name="conchy_spread_obi_level">Rapide • 4 cauris</string>
+    <string name="conchy_spread_obi_desc">Réponse Oui/Non nuancée selon les 5 figures Obi classiques, avec 2e lancer de confirmation si nécessaire.</string>
+
+    <string name="conchy_spread_cross_title">Croix à 8 Cauris</string>
+    <string name="conchy_spread_cross_level">Directionnel • 8 cauris</string>
+    <string name="conchy_spread_cross_desc">Quatre axes cardinaux (Protection, Ancrage, Passé, Avenir) révélant soutiens, blocages et ratio ouvert/fermé.</string>
+
+    <string name="conchy_spread_odu_title">Merindinlogun (16 Cauris)</string>
+    <string name="conchy_spread_odu_level">Spatial • 16 cauris</string>
+    <string name="conchy_spread_odu_desc">Lance 16 cauris sur la natte Ate pour révéler votre Odu, l\'équilibre dedans/dehors et les amas Iré/Osogbo.</string>
+
+    <string name="conchy_spread_shells_title">Coquillages Intuitifs (3 Coquillages)</string>
+    <string name="conchy_spread_shells_level">Intuitif • 3 coquillages</string>
+    <string name="conchy_spread_shells_desc">Pioche séquentielle de 3 coquillages symboliques sur Passé, Présent et Conseil.</string>
+
+    <string name="conchy_double_odu_title">Mode Double Odu (256 Chemins)</string>
+    <string name="conchy_double_odu_subtitle">Lance 16 cauris deux fois pour croiser l\'Odu principal et l\'Odu d\'aboutissement parmi 256 chemins.</string>
+    <string name="conchy_start_draw_button">Rassembler les Coquillages</string>
+    <string name="conchy_recent_readings_title">Tirages Récents de Conchyomancie</string>
+
+    <!-- Intention Guidance (UX-5) -->
+    <string name="conchy_intention_obi">Formulez une question Oui/Non claire et directe avant de relâcher les quatre cauris.</string>
+    <string name="conchy_intention_cross">Respirez posément et demandez comment vos racines, votre ancrage et votre protection éclairent la suite.</string>
+    <string name="conchy_intention_odu">Maintenez votre intention au-dessus de la natte Ate et laissez parler les bouches ouvertes et leurs regroupements.</string>
+    <string name="conchy_intention_shells">Faites le calme intérieur et choisissez trois coquillages au fil de l\'eau : Passé, Présent et Conseil.</string>
+
+    <!-- Interactive Cast / Draw Tray -->
+    <string name="conchy_drawing_cast_tap_instruction">Touchez la vannerie pour lancer les cauris</string>
+    <string name="conchy_drawing_cast_shake_instruction">Secouez l\'appareil ou touchez la vannerie pour lancer</string>
+    <string name="conchy_drawing_obi_confirm_tap_instruction">Touchez pour effectuer le 2e lancer de confirmation Obi</string>
+    <string name="conchy_drawing_obi_confirm_shake_instruction">Secouez ou touchez pour le 2e lancer de confirmation Obi</string>
+    <string name="conchy_drawing_odu_second_tap_instruction">Touchez pour lancer le 2e Odu de 16 cauris</string>
+    <string name="conchy_drawing_odu_second_shake_instruction">Secouez ou touchez pour le 2e Odu de 16 cauris</string>
+    <string name="conchy_drawing_shells_tap_instruction">Touchez un coquillage pour le piocher (%1$d / %2$d)</string>
+    <string name="conchy_drawing_shells_shake_instruction">Secouez l\'appareil ou touchez un coquillage (%1$d / %2$d)</string>
+    <string name="conchy_drawing_cast_pouch_title">Lancer %1$d Cauris</string>
+    <string name="conchy_drawing_cast_pouch_subtitle">Les bouches ouvertes révèlent l\'Iré manifeste ; les dos bombés invitent à la prudence</string>
+    <string name="conchy_drawing_shells_progress_fmt">Coquillage %1$d / %2$d</string>
+    <string name="conchy_obi_confirm_cta">Lancer de Confirmation (4 Cauris)</string>
+    <string name="conchy_obi_confirm_badge">Nécessite un 2e lancer de confirmation</string>
+    <string name="conchy_obi_primary_throw_label">1er Lancer</string>
+    <string name="conchy_obi_confirm_throw_label">Confirmation</string>
+    <string name="conchy_odu_primary_throw_label">1er Odu</string>
+    <string name="conchy_odu_secondary_throw_label">2e Odu</string>
+    <string name="conchy_odu_double_path_fmt">Chemin n°%1$d / 256</string>
+
+    <!-- Spread Slots & Board -->
+    <string name="conchy_slot_obi_title">Cauri Obi</string>
+    <string name="conchy_slot_obi_desc">Fait partie de la réponse Obi à 4 cauris.</string>
+    <string name="conchy_slot_obi_confirm_title">Cauri de Confirmation</string>
+    <string name="conchy_slot_obi_confirm_desc">Valide ou nuance Alafia / Etawa.</string>
+    <string name="conchy_slot_cross_top_title">Nord • Protection</string>
+    <string name="conchy_slot_cross_top_desc">Appui spirituel et abri favorable au-dessus de la situation.</string>
+    <string name="conchy_slot_cross_bottom_title">Sud • Ancrage / Blocage</string>
+    <string name="conchy_slot_cross_bottom_desc">Stabilité de base ou friction discrète sous vos pas.</string>
+    <string name="conchy_slot_cross_left_title">Ouest • Passé</string>
+    <string name="conchy_slot_cross_left_desc">Influences et acquis portés depuis le passé.</string>
+    <string name="conchy_slot_cross_right_title">Est • Avenir</string>
+    <string name="conchy_slot_cross_right_desc">Mouvement émergent et dénouement à court terme.</string>
+    <string name="conchy_slot_odu_title">Natte Ate Principale</string>
+    <string name="conchy_slot_odu_desc">Interprété selon l\'Odu, les cercles dedans/dehors et les amas.</string>
+    <string name="conchy_slot_odu_secondary_title">Natte Ate Secondaire</string>
+    <string name="conchy_slot_odu_secondary_desc">Précise l\'issue finale en mode Double Odu.</string>
+    <string name="conchy_slot_shell_1_title">1. Reflux &amp; Passé</string>
+    <string name="conchy_slot_shell_1_desc">Ce que la marée descendante laisse comme expérience.</string>
+    <string name="conchy_slot_shell_2_title">2. Crête &amp; Présent</string>
+    <string name="conchy_slot_shell_2_desc">Le courant vivant qui façonne l\'instant présent.</string>
+    <string name="conchy_slot_shell_3_title">3. Rivage &amp; Conseil</string>
+    <string name="conchy_slot_shell_3_desc">L\'attitude sage à adopter lorsque la vague se pose.</string>
+
+    <string name="conchy_cowrie_open_label">Ouvert (Bouche)</string>
+    <string name="conchy_cowrie_closed_label">Fermé (Dos)</string>
+    <string name="conchy_cowrie_count_fmt">%1$d Ouverts • %2$d Fermés</string>
+    <string name="conchy_polarity_ire">Iré (Flux favorable)</string>
+    <string name="conchy_polarity_balanced">Équilibre</string>
+    <string name="conchy_polarity_osogbo">Osogbo (Vigilance)</string>
+    <string name="conchy_mat_inner_label">Vie personnelle</string>
+    <string name="conchy_mat_outer_label">Influences externes</string>
+    <string name="conchy_mat_outside_label">Hors-natte</string>
+    <string name="conchy_mat_tap_hint">Touchez un cauri sur la natte Ate pour voir sa zone et sa face</string>
+    <string name="conchy_mat_inside_stats_fmt">Cercle intérieur : %1$d Ouverts / %2$d Fermés</string>
+    <string name="conchy_mat_outside_stats_fmt">Extérieur &amp; bord : %1$d Ouverts / %2$d Fermés</string>
+    <string name="conchy_cluster_ire_badge_fmt">%1$d amas Iré</string>
+    <string name="conchy_cluster_osogbo_badge_fmt">%1$d amas Osogbo</string>
+    <string name="conchy_inspect_symbol_desc">Inspecter %1$s dans le Codex</string>
+    <string name="conchy_reading_complete_title">Lecture de l\'Oracle</string>
+    <string name="conchy_new_reading_button">Nouveau Tirage</string>
+    <string name="conchy_synthesis_title">Synthèse de l\'Oracle</string>
+    <string name="conchy_advice_label">Conseil Pratique</string>
+    <string name="conchy_cross_axis_summary_fmt">%1$d ouverts / %2$d fermés</string>
+    <string name="conchy_selected_cowrie_fmt">Cauri n°%1$d</string>
+
+    <!-- 5 Obi Figures -->
+    <string name="conchy_obi_alafia_name">Alafia</string>
+    <string name="conchy_obi_alafia_answer">Oui lumineux (à confirmer)</string>
+    <string name="conchy_obi_alafia_keywords">Paix • Bénédiction • Ouverture</string>
+    <string name="conchy_obi_alafia_meaning">Quatre bouches ouvertes rayonnent de paix, d\'ouverture fluide et d\'abondance. La tradition invite à un 2e lancer pour en vérifier la stabilité.</string>
+    <string name="conchy_obi_alafia_shadow">Excès de confiance ou négligence des détails pratiques face à un beau présage.</string>
+
+    <string name="conchy_obi_etawa_name">Etawa (Itagua)</string>
+    <string name="conchy_obi_etawa_answer">Oui nuancé / Instable</string>
+    <string name="conchy_obi_etawa_keywords">Presque prêt • Ajustement • Confirmation</string>
+    <string name="conchy_obi_etawa_meaning">Trois cauris ouverts et un fermé montrent une belle lancée où il manque encore une pièce ; lancez une confirmation ou ajustez une condition.</string>
+    <string name="conchy_obi_etawa_shadow">Impatience devant un contretemps mineur ou oubli d\'un prérequis concret.</string>
+
+    <string name="conchy_obi_eyeife_name">Eyeife</string>
+    <string name="conchy_obi_eyeife_answer">OUI catégorique &amp; stable</string>
+    <string name="conchy_obi_eyeife_keywords">Stabilité • Harmonie • Oui ferme</string>
+    <string name="conchy_obi_eyeife_meaning">Deux ouverts et deux fermés incarnent l\'équilibre parfait entre visible et caché : réponse ferme, claire et définitive sans relancer.</string>
+    <string name="conchy_obi_eyeife_shadow">Se reposer sur l\'accord obtenu au lieu d\'agir avec une régularité sereine.</string>
+
+    <string name="conchy_obi_okana_name">Okana</string>
+    <string name="conchy_obi_okana_answer">NON / Vigilance</string>
+    <string name="conchy_obi_okana_keywords">Mise en garde • Friction • Réorienter</string>
+    <string name="conchy_obi_okana_meaning">Un ouvert contre trois fermés signale un obstacle, un malentendu ou un déséquilibre : corrigez la trajectoire avant d\'insister.</string>
+    <string name="conchy_obi_okana_shadow">Forcer une porte close ou réagir à vif alors que la prudence s\'imposait.</string>
+
+    <string name="conchy_obi_oyekun_name">Oyekun</string>
+    <string name="conchy_obi_oyekun_answer">Non absolu / Silence</string>
+    <string name="conchy_obi_oyekun_keywords">Clôture • Repos • Écoute intérieure</string>
+    <string name="conchy_obi_oyekun_meaning">Quatre dos fermés marquent une fermeture totale ou un cycle achevé ; le moment invite à la prudence, au repos et au recueillement.</string>
+    <string name="conchy_obi_oyekun_shadow">Peur du silence ou confusion entre une pause protectrice et un échec définitif.</string>
+
+    <!-- 17 Odu Signs (00..16) -->
+    <string name="conchy_odu_00_name">Opira</string>
+    <string name="conchy_odu_00_archetype">Silence profond</string>
+    <string name="conchy_odu_00_keywords">Retrait • Purification • Pause</string>
+    <string name="conchy_odu_00_message">Zéro cauri ouvert : refus de réponse immédiate. Lâchez prise, purifiez vos intentions et revenez l\'esprit apaisé.</string>
+    <string name="conchy_odu_00_shadow">Ignorer le besoin de repos ou exiger une réponse dans l\'agitation.</string>
+
+    <string name="conchy_odu_01_name">Okanran</string>
+    <string name="conchy_odu_01_archetype">L\'Éclair &amp; L\'Avertissement</string>
+    <string name="conchy_odu_01_keywords">Alerte • Nouvelle vive • Maîtrise</string>
+    <string name="conchy_odu_01_message">Un cauri ouvert annonce tension, parole impulsive ou nouvelle inattendue : gardez votre calme et votre mesure.</string>
+    <string name="conchy_odu_01_shadow">Réactions impulsives, querelles inutiles ou paroles hâtives non vérifiées.</string>
+
+    <string name="conchy_odu_02_name">Ejioko</string>
+    <string name="conchy_odu_02_archetype">Les Jumeaux / Dualité</string>
+    <string name="conchy_odu_02_keywords">Dualité • Association • Choix</string>
+    <string name="conchy_odu_02_message">Deux cauris ouverts éclairent une association, une hésitation entre deux voies et un besoin de fermeté et d\'unité.</string>
+    <string name="conchy_odu_02_shadow">Indécision prolongée, rivalité entre alliés ou loyauté partagée.</string>
+
+    <string name="conchy_odu_03_name">Ogunda</string>
+    <string name="conchy_odu_03_archetype">Le Fer / L\'Action</string>
+    <string name="conchy_odu_03_keywords">Courage • Percée • Décision</string>
+    <string name="conchy_odu_03_message">Trois cauris ouverts appellent à trancher un obstacle avec courage actif et avancée nette tout en évitant la colère.</string>
+    <string name="conchy_odu_03_shadow">Confrontation sèche ou confusion entre force maîtrisée et entêtement.</string>
+
+    <string name="conchy_odu_04_name">Irosun</string>
+    <string name="conchy_odu_04_archetype">Le Feu / L\'Éclat</string>
+    <string name="conchy_odu_04_keywords">Lucidité • Patience • Foyer</string>
+    <string name="conchy_odu_04_message">Quatre cauris ouverts invitent à la lucidité face aux apparences, à la patience dans les épreuves et à la vigilance familiale.</string>
+    <string name="conchy_odu_04_shadow">Illusions, fatigue à porter les autres ou non-dits pesants.</string>
+
+    <string name="conchy_odu_05_name">Oshe</string>
+    <string name="conchy_odu_05_archetype">L\'Eau Douce / La Grâce</string>
+    <string name="conchy_odu_05_keywords">Charme • Créativité • Réconciliation</string>
+    <string name="conchy_odu_05_message">Cinq cauris ouverts apportent douceur, abondance, créativité et réconciliation par la grâce plutôt que par la lutte.</string>
+    <string name="conchy_odu_05_shadow">Flatterie superficielle, évitement des limites ou dispersion affective.</string>
+
+    <string name="conchy_odu_06_name">Obara</string>
+    <string name="conchy_odu_06_archetype">L\'Abondance / La Parole</string>
+    <string name="conchy_odu_06_keywords">Prospérité • Conviction • Droiture</string>
+    <string name="conchy_odu_06_message">Six cauris ouverts annoncent une prospérité méritée et une forte conviction ; restez attentif aux promesses irréalistes.</string>
+    <string name="conchy_odu_06_shadow">Exagération, dépenses dispersées ou engagements impossibles à tenir.</string>
+
+    <string name="conchy_odu_07_name">Odi</string>
+    <string name="conchy_odu_07_archetype">Le Seuil / La Protection</string>
+    <string name="conchy_odu_07_keywords">Clôture • Foyer • Préservation</string>
+    <string name="conchy_odu_07_message">Sept cauris ouverts marquent la clôture d\'un passage, la protection du foyer et le besoin de se préserver.</string>
+    <string name="conchy_odu_07_shadow">Rancœurs tenaces ou repli défensif qui éloigne vos soutiens.</string>
+
+    <string name="conchy_odu_08_name">Ejionle</string>
+    <string name="conchy_odu_08_archetype">La Couronne / La Clarté</string>
+    <string name="conchy_odu_08_keywords">Alignement • Réussite • Rectitude</string>
+    <string name="conchy_odu_08_message">Huit cauris ouverts : présage très favorable de paix d\'esprit, rectitude morale, réussite et solide soutien.</string>
+    <string name="conchy_odu_08_shadow">Orgueil de certitude ou oubli de l\'humilité lorsque la voie s\'ouvre.</string>
+
+    <string name="conchy_odu_09_name">Osa</string>
+    <string name="conchy_odu_09_archetype">Le Vent / Le Mouvement</string>
+    <string name="conchy_odu_09_keywords">Changement • Voyage • Libération</string>
+    <string name="conchy_odu_09_message">Neuf cauris ouverts annoncent un changement rapide, un déplacement ou la libération d\'une inquiétude ancienne.</string>
+    <string name="conchy_odu_09_shadow">Agitation nerveuse, fuite des responsabilités ou dispersion.</string>
+
+    <string name="conchy_odu_10_name">Ofun</string>
+    <string name="conchy_odu_10_archetype">La Lumière Blanche</string>
+    <string name="conchy_odu_10_keywords">Sagesse • Bénédiction • Sérénité</string>
+    <string name="conchy_odu_10_message">Dix cauris ouverts rayonnent de sagesse, de bénédiction, de patience récompensée et de droiture éthique.</string>
+    <string name="conchy_odu_10_shadow">Rigidité morale ou attente excessive de perfection avant d\'agir.</string>
+
+    <string name="conchy_odu_11_name">Owonrin</string>
+    <string name="conchy_odu_11_archetype">Le Tourbillon / L\'Imprévu</string>
+    <string name="conchy_odu_11_keywords">Retournement • Adaptabilité • Imprévu</string>
+    <string name="conchy_odu_11_message">Onze cauris ouverts signalent une instabilité passagère ou un retournement de situation demandant souplesse et sang-froid.</string>
+    <string name="conchy_odu_11_shadow">Agitation désordonnée ou décisions prises sous le coup de la nervosité.</string>
+
+    <string name="conchy_odu_12_name">Ejila Sebora</string>
+    <string name="conchy_odu_12_archetype">Le Tonnerre / La Victoire</string>
+    <string name="conchy_odu_12_keywords">Justice • Triomphe • Leadership</string>
+    <string name="conchy_odu_12_message">Douze cauris ouverts promettent justice rendue, triomphe après l\'effort et leadership assumé avec droiture.</string>
+    <string name="conchy_odu_12_shadow">Autoritarisme ou précipitation à crier victoire avant la fin de l\'ouvrage.</string>
+
+    <string name="conchy_odu_13_name">Metanla</string>
+    <string name="conchy_odu_13_archetype">La Transformation / Le Soin</string>
+    <string name="conchy_odu_13_keywords">Guérison • Soin • Remise en ordre</string>
+    <string name="conchy_odu_13_message">Treize cauris ouverts ouvrent un temps de guérison et de remise en ordre physique ou émotionnelle.</string>
+    <string name="conchy_odu_13_shadow">Ignorer les signaux de fatigue ou vouloir brûler les étapes du rétablissement.</string>
+
+    <string name="conchy_odu_14_name">Merinla</string>
+    <string name="conchy_odu_14_archetype">Le Calme Profond</string>
+    <string name="conchy_odu_14_keywords">Apaisement • Recueillement • Protection</string>
+    <string name="conchy_odu_14_message">Quatorze cauris ouverts apportent l\'apaisement après la tempête, le recueillement et une protection discrète.</string>
+    <string name="conchy_odu_14_shadow">Passivité prolongée quand un geste simple mais clair demeure utile.</string>
+
+    <string name="conchy_odu_15_name">Marunla</string>
+    <string name="conchy_odu_15_archetype">L\'Ouverture</string>
+    <string name="conchy_odu_15_keywords">Opportunités • Horizon • Préparation</string>
+    <string name="conchy_odu_15_message">Quinze cauris ouverts annoncent de nouvelles opportunités en approche : préparez le terrain avec patience.</string>
+    <string name="conchy_odu_15_shadow">Attendre passivement que la chance frappe sans consolider vos bases.</string>
+
+    <string name="conchy_odu_16_name">Merindinlogun</string>
+    <string name="conchy_odu_16_archetype">La Plénitude</string>
+    <string name="conchy_odu_16_keywords">Accomplissement • Sagesse • Alignement</string>
+    <string name="conchy_odu_16_message">Les seize cauris tombent tous ouverts : signe rarissime d\'accomplissement, de sagesse achevée et d\'alignement global.</string>
+    <string name="conchy_odu_16_shadow">Autosatisfaction au sommet ou oubli de la gratitude envers vos alliés.</string>
+
+    <!-- 6 Intuitive Sea Shells -->
+    <string name="conchy_shell_cowrie_name">Cauri</string>
+    <string name="conchy_shell_cowrie_theme">Abondance • Échange</string>
+    <string name="conchy_shell_cowrie_keywords">Prospérité • Valeur • Confiance</string>
+    <string name="conchy_shell_cowrie_upright">Symbole de monnaie ancienne et d\'abondance partagée ; honore l\'échange juste, la valeur concrète et la prospérité sereine.</string>
+    <string name="conchy_shell_cowrie_shadow">Peur du manque ou valeur personnelle réduite à des critères matériels.</string>
+
+    <string name="conchy_shell_scallop_name">Saint-Jacques</string>
+    <string name="conchy_shell_scallop_theme">Voyage • Cap</string>
+    <string name="conchy_shell_scallop_keywords">Pèlerinage • Rayonnement • Direction</string>
+    <string name="conchy_shell_scallop_upright">Ses stries rayonnantes montrent un voyage porteur, un cap clair et un élan sûr vers l\'horizon.</string>
+    <string name="conchy_shell_scallop_shadow">Errance sans boussole ou report d\'un départ nécessaire.</string>
+
+    <string name="conchy_shell_conch_name">Conque</string>
+    <string name="conchy_shell_conch_theme">Parole • Résonance</string>
+    <string name="conchy_shell_conch_keywords">Clarté • Annonce • Écoute</string>
+    <string name="conchy_shell_conch_upright">Porte le souffle marin : exprimez votre vérité avec clarté, écoutez les courants profonds et faites entendre votre voix.</string>
+    <string name="conchy_shell_conch_shadow">Parole cassante ou bruit extérieur couvrant l\'intuition calme.</string>
+
+    <string name="conchy_shell_abalone_name">Ormeau</string>
+    <string name="conchy_shell_abalone_theme">Protection • Soin</string>
+    <string name="conchy_shell_abalone_keywords">Purification • Nacre • Refuge</string>
+    <string name="conchy_shell_abalone_upright">Coupe de nacre irisée abritant la sensibilité ; apporte purification douce, guérison émotionnelle et protection apaisante.</string>
+    <string name="conchy_shell_abalone_shadow">Absorber les émotions d\'autrui sans préserver votre propre espace.</string>
+
+    <string name="conchy_shell_spiral_name">Spirale</string>
+    <string name="conchy_shell_spiral_theme">Évolution • Cycles</string>
+    <string name="conchy_shell_spiral_keywords">Croissance • Élévation • Continuité</string>
+    <string name="conchy_shell_spiral_upright">L\'évolution suit une spirale fertile plutôt qu\'une ligne droite : retrouvez des thèmes connus avec un regard plus élevé.</string>
+    <string name="conchy_shell_spiral_shadow">Impression de tourner en rond faute de percevoir les progrès subtils.</string>
+
+    <string name="conchy_shell_bivalve_name">Bivalve</string>
+    <string name="conchy_shell_bivalve_theme">Union • Perle Secrète</string>
+    <string name="conchy_shell_bivalve_keywords">Alliance • Fidélité • Trésor intérieur</string>
+    <string name="conchy_shell_bivalve_upright">Deux valves jumelles protégeant une perle patiente ; célèbre l\'alliance équilibrée, la loyauté et la maturation discrète.</string>
+    <string name="conchy_shell_bivalve_shadow">Fermeture par peur de souffrir ou retenue là où le dialogue éclairerait.</string>
+
+    <!-- Synthesis Archetypes, Narratives & Advice -->
+    <string name="conchy_archetype_obi_alafia">Ouverture Radieuse • Alafia</string>
+    <string name="conchy_archetype_obi_etawa">Élan Perfectible • Etawa</string>
+    <string name="conchy_archetype_obi_eyeife">Accord Inébranlable • Eyeife</string>
+    <string name="conchy_archetype_obi_okana">Appel à Réorienter • Okana</string>
+    <string name="conchy_archetype_obi_oyekun">Silence Protecteur • Oyekun</string>
+
+    <string name="conchy_archetype_cross_ire">Ouverture Cardinale (Iré)</string>
+    <string name="conchy_archetype_cross_balanced">Équilibre des Quatre Vents</string>
+    <string name="conchy_archetype_cross_osogbo">Ancrage &amp; Vigilance (Osogbo)</string>
+
+    <string name="conchy_archetype_odu_opira">Seuil du Silence • Opira</string>
+    <string name="conchy_archetype_odu_okanran">Éclair de Vigilance • Okanran</string>
+    <string name="conchy_archetype_odu_ejioko">Alliance en Miroir • Ejioko</string>
+    <string name="conchy_archetype_odu_ogunda">Percée du Fer • Ogunda</string>
+    <string name="conchy_archetype_odu_irosun">Lucidité du Foyer • Irosun</string>
+    <string name="conchy_archetype_odu_oshe">Grâce des Eaux • Oshe</string>
+    <string name="conchy_archetype_odu_obara">Abondance Méritée • Obara</string>
+    <string name="conchy_archetype_odu_odi">Seuil Protégé • Odi</string>
+    <string name="conchy_archetype_odu_ejionle">Couronne de Clarté • Ejionle</string>
+    <string name="conchy_archetype_odu_osa">Souffle du Changement • Osa</string>
+    <string name="conchy_archetype_odu_ofun">Lumière de Sagesse • Ofun</string>
+    <string name="conchy_archetype_odu_owonrin">Tourbillon des Marées • Owonrin</string>
+    <string name="conchy_archetype_odu_ejila_sebora">Victoire du Tonnerre • Ejila Sebora</string>
+    <string name="conchy_archetype_odu_metanla">Temps de Soin • Metanla</string>
+    <string name="conchy_archetype_odu_merinla">Calme Profond • Merinla</string>
+    <string name="conchy_archetype_odu_marunla">Horizon Ouvert • Marunla</string>
+    <string name="conchy_archetype_odu_merindinlogun">Plénitude Sacrée • Merindinlogun</string>
+
+    <string name="conchy_archetype_shell_water">Marée d\'Intuition &amp; de Soin</string>
+    <string name="conchy_archetype_shell_earth">Rivage de Stabilité &amp; Valeur</string>
+    <string name="conchy_archetype_shell_fire">Spirale de Transformation</string>
+    <string name="conchy_archetype_shell_air">Parole Claire &amp; Horizon</string>
+
+    <string name="conchy_narrative_obi_confirmed_yes_bright">Le second lancer confirme et scelle votre ouverture initiale en un Oui radieux. Avancez avec confiance.</string>
+    <string name="conchy_narrative_obi_confirmed_yes_nuanced">La confirmation soutient votre élan tout en vous invitant à ajuster le rythme avec discernement.</string>
+    <string name="conchy_narrative_obi_confirmed_yes_firm">Après vérification du premier jet, le lancer de confirmation stabilise la réponse en un Oui solide.</string>
+    <string name="conchy_narrative_obi_confirmed_no_warning">Malgré un premier jet ouvert, la confirmation appelle à la prudence : vérifiez les détails cachés avant d\'agir.</string>
+    <string name="conchy_narrative_obi_confirmed_no_silence">Le second lancer referme la voie pour l\'instant : respectez cette pause avant toute nouvelle démarche.</string>
+    <string name="conchy_narrative_obi_needs_confirm_alafia">Alafia (4 ouverts) est lumineux mais délicat ; effectuez le 2e lancer de confirmation ci-dessous pour valider sa stabilité.</string>
+    <string name="conchy_narrative_obi_needs_confirm_etawa">Etawa (3 ouverts / 1 fermé) penche vers Oui avec un ajustement ; effectuez le 2e lancer ci-dessous pour confirmer.</string>
+    <string name="conchy_narrative_obi_eyeife">Eyeife (2 ouverts / 2 fermés) offre un équilibre parfait et un Oui catégorique sans besoin de relancer.</string>
+    <string name="conchy_narrative_obi_okana">Okana (1 ouvert / 3 fermés) signale un frein ou un décalage de rythme : réajustez votre approche avant de poursuivre.</string>
+    <string name="conchy_narrative_obi_oyekun">Oyekun (0 ouvert / 4 fermés) clôt la demande dans un silence protecteur ; privilégiez le repos et l\'écoute.</string>
+
+    <string name="conchy_narrative_cross_ire">Les faces ouvertes dominent les quatre directions, révélant une protection bienveillante et un élan fluide vers l\'avenir.</string>
+    <string name="conchy_narrative_cross_balanced">Cauris ouverts et fermés s\'équilibrent sur la croix : observez quel axe vous soutient et lequel demande un ancrage.</string>
+    <string name="conchy_narrative_cross_osogbo">Les dos fermés l\'emportent sur la croix, invitant à consolider vos appuis, alléger le passé et avancer avec patience.</string>
+
+    <string name="conchy_narrative_odu_double_ire">Les deux Odu et la natte Ate s\'accordent en Iré : le signe principal ouvre la route et le second en confirme l\'aboutissement.</string>
+    <string name="conchy_narrative_odu_double_balanced">Le chemin croisé entre premier et second Odu nuance votre initiative personnelle face aux circonstances extérieures.</string>
+    <string name="conchy_narrative_odu_double_osogbo">Le double chemin invite à la vigilance entre cercle intérieur et influences externes avant d\'accélérer.</string>
+    <string name="conchy_narrative_odu_ire_cluster">Un amas dense de cauris ouverts (Iré) se forme sur la natte Ate, amplifiant la synergie favorable autour de votre Odu.</string>
+    <string name="conchy_narrative_odu_osogbo_cluster">Un regroupement de cauris fermés (Osogbo) apparaît sur la natte, signalant un domaine qui gagne à être protégé.</string>
+    <string name="conchy_narrative_odu_ire">La natte Ate reflète un courant ouvert qui soutient votre Odu entre intention personnelle et contexte ambiant.</string>
+    <string name="conchy_narrative_odu_balanced">Votre Odu s\'inscrit dans un juste équilibre entre votre élan intérieur et les influences extérieures sur la natte.</string>
+    <string name="conchy_narrative_odu_osogbo">Les cauris fermés dominent la natte Ate aujourd\'hui, conseillant protection, patience et préparation posée.</string>
+    <string name="conchy_narrative_shells">Les trois coquillages choisis dessinent une marée cohérente, des acquis du passé jusqu\'au conseil sur le rivage.</string>
+
+    <string name="conchy_advice_obi_yes_bright">Avancez avec fluidité, gratitude et clarté d\'intention.</string>
+    <string name="conchy_advice_obi_yes_nuanced">Progressez par étapes et vérifiez les détails pratiques encore perfectibles.</string>
+    <string name="conchy_advice_obi_yes_firm">Engagez-vous sereinement : l\'équilibre entre effort et timing vous soutient.</string>
+    <string name="conchy_advice_obi_no_warning">Temporisez, clarifiez les zones d\'ombre et renforcez vos bases.</string>
+    <string name="conchy_advice_obi_no_silence">Ne forcez rien aujourd\'hui ; accordez-vous du recul pour laisser émerger la clarté.</string>
+    <string name="conchy_advice_ire">Accueillez ces ouvertures avec humilité et posez un acte concret et ancré.</string>
+    <string name="conchy_advice_balanced">Pesez votre clarté intérieure face aux réalités extérieures avant d\'investir votre énergie.</string>
+    <string name="conchy_advice_osogbo">Ralentissez, protégez votre énergie et réglez une priorité essentielle à la fois.</string>
+    <string name="conchy_advice_shell_cowrie">Honorez la juste valeur et laissez la confiance bâtir une prospérité durable.</string>
+    <string name="conchy_advice_shell_scallop">Choisissez un cap net et posez calmement le premier pas dans cette direction.</string>
+    <string name="conchy_advice_shell_conch">Parlez vrai avec douceur tout en écoutant ce qui vous répond en écho.</string>
+    <string name="conchy_advice_shell_abalone">Préservez votre espace sensible et accordez la priorité au ressourcement.</string>
+    <string name="conchy_advice_shell_spiral">Faites confiance aux progrès graduels : chaque tour élève votre regard.</string>
+    <string name="conchy_advice_shell_bivalve">Cultivez la loyauté mutuelle et veillez patiemment sur ce qui compte.</string>
+
+    <!-- Codex & Lore -->
+    <string name="codex_conchy_title">Codex de Conchyomancie</string>
+    <string name="codex_conchy_cat_obi">Obi (5 Figures)</string>
+    <string name="codex_conchy_cat_odu">Odu (16 + Opira)</string>
+    <string name="codex_conchy_cat_shells">Coquillages (6)</string>
+    <string name="codex_conchy_lore_history">La divination par les cauris (Monetaria moneta) et coquillages marins est attestée sur tous les littoraux et rayonne dans les traditions ouest-africaines Yoruba (Obi à 4 cauris, Merindinlogun à 16 cauris) et afro-brésiliennes (Jogo de Búzios), où la fente (« bouche qui parle ») s\'oppose au dos bombé.</string>
+    <string name="codex_conchy_lore_usage">1. Choisissez l\'Oracle Obi (4 cauris), la Croix (8 cauris), le Merindinlogun (16 cauris sur natte Ate, mode Simple ou Double 256 chemins) ou les Coquillages Intuitifs (3 coquillages).\n2. Maintenez votre question et touchez ou secouez pour lancer.\n3. En Obi, effectuez le 2e lancer de confirmation si Alafia ou Etawa sort.\n4. Touchez un coquillage ou badge Odu pour voir son détail et la trace SHA-256.</string>
+    <string name="codex_conchy_lore_rules" formatted="false">Chaque cauri retombe Ouvert (50 %) ou Fermé (50 %) via l\'entropie matérielle + SHA-256. Le Merindinlogun projette 16 cauris sur la natte Ate (cercle intérieur Vie personnelle r ≤ 0,62 vs extérieur) et repère les amas Iré (≥3 ouverts) ou Osogbo (≥3 fermés).</string>
+    <string name="codex_conchy_lore_tips">Privilégiez Obi pour une question Oui/Non directe et Merindinlogun pour nuancer votre état personnel et le contexte extérieur.</string>
+    <string name="codex_conchy_light_section">Message &amp; Versant Lumineux</string>
+    <string name="codex_conchy_shadow_section">Vigilance &amp; Versant d\'Ombre</string>
+
+    <!-- Stats (UX-4) -->
+    <string name="stats_conchy_open_closed_title">Cauris Ouverts vs Fermés</string>
+    <string name="stats_conchy_open_short">Ouverts</string>
+    <string name="stats_conchy_closed_short">Fermés</string>
+    <string name="stats_conchy_ire_osogbo_title">Polarité Iré vs Osogbo</string>
+    <string name="stats_conchy_ire_short">Iré</string>
+    <string name="stats_conchy_balanced_short">Équilibré</string>
+    <string name="stats_conchy_osogbo_short">Osogbo</string>
+    <string name="stats_conchy_trend_title">Tendance Polarité (Oui / Nuancé / Non)</string>
+    <string name="stats_conchy_trend_yes">Oui / Iré</string>
+    <string name="stats_conchy_trend_nuanced">Nuancé</string>
+    <string name="stats_conchy_trend_no">Non / Osogbo</string>
+    <string name="stats_conchy_obi_hist_title">Histogramme des Figures Obi</string>
+    <string name="stats_conchy_odu_hist_title">Histogramme des 16+1 Odu (Ouverts)</string>
+    <string name="stats_conchy_spreads_title">Formats de Tirage</string>
+</resources>

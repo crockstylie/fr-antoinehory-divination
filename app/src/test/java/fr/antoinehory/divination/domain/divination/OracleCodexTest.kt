@@ -5,6 +5,7 @@ import fr.antoinehory.divination.domain.divination.charms.CharmCategory
 import fr.antoinehory.divination.domain.divination.charms.CharmCodexProvider
 import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
 import fr.antoinehory.divination.domain.divination.codex.GetOracleCodexCatalogUseCase
+import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyGroup
 import fr.antoinehory.divination.domain.divination.model.DivinationSystem
@@ -210,6 +211,33 @@ class OracleCodexTest {
         )
         assertEquals(8, useCaseCatalog.entries.count { CharmCodexProvider.CATEGORY_DIRECTIONAL in it.filterTags })
         assertTrue(useCaseCatalog.entries.all { it.canBeReversed })
+        assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())
+        assertTrue(useCaseCatalog.lore.tipsResKey.isNotBlank())
+    }
+
+    @Test
+    fun conchyomancyCodexProvider_andUseCase_returnComplete28EntryCatalog() {
+        val directCatalog = ConchyomancyCodexProvider.buildCatalog()
+        val useCaseCatalog = GetOracleCodexCatalogUseCase().invoke(DivinationSystem.CONCHYOMANCY)
+
+        assertEquals(directCatalog, useCaseCatalog)
+        assertEquals(DivinationSystem.CONCHYOMANCY, useCaseCatalog.system)
+        assertEquals("codex_conchy_title", useCaseCatalog.titleResKey)
+        assertEquals(3, useCaseCatalog.categories.size)
+        assertEquals(
+            listOf(
+                ConchyomancyCodexProvider.CATEGORY_OBI,
+                ConchyomancyCodexProvider.CATEGORY_ODU,
+                ConchyomancyCodexProvider.CATEGORY_SHELLS
+            ),
+            useCaseCatalog.categories.map { it.id }
+        )
+        assertEquals(28, useCaseCatalog.entries.size)
+        assertEquals(5, useCaseCatalog.entries.count { it.categoryId == ConchyomancyCodexProvider.CATEGORY_OBI })
+        assertEquals(17, useCaseCatalog.entries.count { it.categoryId == ConchyomancyCodexProvider.CATEGORY_ODU })
+        assertEquals(6, useCaseCatalog.entries.count { it.categoryId == ConchyomancyCodexProvider.CATEGORY_SHELLS })
         assertTrue(useCaseCatalog.lore.historyResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.usageGuideResKey.isNotBlank())
         assertTrue(useCaseCatalog.lore.rulesSummaryResKey.isNotBlank())

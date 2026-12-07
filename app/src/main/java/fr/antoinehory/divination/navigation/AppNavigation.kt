@@ -19,6 +19,7 @@ import fr.antoinehory.divination.ui.screens.MenuScreen
 import fr.antoinehory.divination.ui.screens.SettingsScreen
 import fr.antoinehory.divination.ui.screens.charms.CharmCastingDrawScreen
 import fr.antoinehory.divination.ui.screens.coinflip.CoinFlipScreen
+import fr.antoinehory.divination.ui.screens.conchyomancy.ConchyomancyDrawScreen
 import fr.antoinehory.divination.ui.screens.lithomancy.LithomancyDrawScreen
 import fr.antoinehory.divination.ui.screens.magicball.MagicBallScreen
 import fr.antoinehory.divination.ui.screens.rps.RockPaperScissorsScreen
@@ -52,6 +53,8 @@ object AppDestinations {
     const val LITHOMANCY_ROUTE = "lithomancy"
     /** Route for the Charm Casting (Magpie Oracle) divination screen. */
     const val CHARM_CASTING_ROUTE = "charm_casting"
+    /** Route for the Conchyomancy (Cowries & Sea Shells) divination screen. */
+    const val CONCHYOMANCY_ROUTE = "conchyomancy"
     /** Route for the information screen. */
     const val INFO_ROUTE = "info"
     /** Route for the settings screen. */
@@ -135,6 +138,7 @@ fun AppNavigation(navController: NavHostController) {
                 onNavigateToYiJing = { navController.navigate(AppDestinations.YIJING_ROUTE) },
                 onNavigateToLithomancy = { navController.navigate(AppDestinations.LITHOMANCY_ROUTE) },
                 onNavigateToCharmCasting = { navController.navigate(AppDestinations.CHARM_CASTING_ROUTE) },
+                onNavigateToConchyomancy = { navController.navigate(AppDestinations.CONCHYOMANCY_ROUTE) },
                 onNavigateToHub = onNavigateToHub
             )
         }
@@ -223,6 +227,17 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onNavigateToCodex = {
                     navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.CHARM_CASTING.name}")
+                }
+            )
+        }
+        composable(AppDestinations.CONCHYOMANCY_ROUTE) {
+            ConchyomancyDrawScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateToStats = { gameType ->
+                    navController.navigate("${AppDestinations.STATS_BASE_ROUTE}?${AppDestinations.STATS_GAME_TYPE_ARG}=${gameType.name}")
+                },
+                onNavigateToCodex = {
+                    navController.navigate("${AppDestinations.ORACLE_CODEX_BASE_ROUTE}?${AppDestinations.ORACLE_CODEX_SYSTEM_ARG}=${DivinationSystem.CONCHYOMANCY.name}")
                 }
             )
         }

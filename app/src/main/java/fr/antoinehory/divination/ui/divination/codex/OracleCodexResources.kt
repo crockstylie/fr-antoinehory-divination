@@ -13,6 +13,10 @@ import fr.antoinehory.divination.domain.divination.codex.OracleCodexCatalog
 import fr.antoinehory.divination.domain.divination.codex.OracleCodexCategory
 import fr.antoinehory.divination.domain.divination.codex.OracleCodexEntry
 import fr.antoinehory.divination.domain.divination.codex.OracleLoreInfo
+import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancyCodexProvider
+import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
+import fr.antoinehory.divination.domain.divination.conchyomancy.OduSign
+import fr.antoinehory.divination.domain.divination.conchyomancy.ShellSymbol
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyCodexProvider
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyGroup
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
@@ -36,6 +40,22 @@ import fr.antoinehory.divination.ui.divination.charms.nameRes
 import fr.antoinehory.divination.ui.divination.charms.shadowRes
 import fr.antoinehory.divination.ui.divination.charms.themeRes
 import fr.antoinehory.divination.ui.divination.charms.uprightRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.obiAnswerRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.obiKeywordsRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.obiMeaningRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.obiNameRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.obiShadowRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.oduArchetypeRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.oduKeywordsRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.oduMessageRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.oduNameRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.oduShadowRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.shellDrawableRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.shellKeywordsRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.shellNameRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.shellShadowRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.shellThemeRes
+import fr.antoinehory.divination.ui.divination.conchyomancy.shellUprightRes
 import fr.antoinehory.divination.ui.divination.lithomancy.keywordsRes
 import fr.antoinehory.divination.ui.divination.lithomancy.nameRes
 import fr.antoinehory.divination.ui.divination.lithomancy.shadowRes
@@ -99,6 +119,8 @@ data class ResolvedCodexEntry(
     val useOriginalColors: Boolean = false,
     val yijingLines: List<Boolean>? = null,
     val lithomancyStone: LithomancyStone? = null,
+    val obiFigure: ObiFigure? = null,
+    val oduSign: OduSign? = null,
     val filterTags: List<String> = emptyList(),
     @param:StringRes val uprightTitleOverrideRes: Int? = null,
     @param:StringRes val secondaryTitleOverrideRes: Int? = null
@@ -170,6 +192,12 @@ fun OracleLoreInfo.resolveUiResources(): ResolvedOracleLore = when (system) {
         rulesSummaryRes = R.string.codex_charms_lore_rules,
         tipsRes = R.string.codex_charms_lore_tips
     )
+    DivinationSystem.CONCHYOMANCY -> ResolvedOracleLore(
+        historyRes = R.string.codex_conchy_lore_history,
+        usageGuideRes = R.string.codex_conchy_lore_usage,
+        rulesSummaryRes = R.string.codex_conchy_lore_rules,
+        tipsRes = R.string.codex_conchy_lore_tips
+    )
 }
 
 fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodexEntry? = when (system) {
@@ -217,6 +245,14 @@ fun resolveCodexEntry(system: DivinationSystem, symbolId: String): ResolvedCodex
             categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.CHARM_CASTING, domainEntry.categoryId)
         )
     }
+    DivinationSystem.CONCHYOMANCY -> {
+        val catalog = ConchyomancyCodexProvider.buildCatalog()
+        val domainEntry = catalog.entries.firstOrNull { it.id == symbolId } ?: return null
+        domainEntry.resolveUiResources(
+            system = DivinationSystem.CONCHYOMANCY,
+            categoryLabelRes = resolveCategoryLabelRes(DivinationSystem.CONCHYOMANCY, domainEntry.categoryId)
+        )
+    }
 }
 
 fun resolveCatalogTitleRes(system: DivinationSystem): Int = when (system) {
@@ -225,6 +261,7 @@ fun resolveCatalogTitleRes(system: DivinationSystem): Int = when (system) {
     DivinationSystem.YIJING -> R.string.codex_yijing_title
     DivinationSystem.LITHOMANCY -> R.string.codex_lithomancy_title
     DivinationSystem.CHARM_CASTING -> R.string.codex_charms_title
+    DivinationSystem.CONCHYOMANCY -> R.string.codex_conchy_title
 }
 
 private fun OracleCodexCategory.resolveCategory(system: DivinationSystem): ResolvedCodexCategory =
@@ -273,6 +310,12 @@ private fun resolveCategoryLabelRes(system: DivinationSystem, categoryId: String
         CharmCategory.HEART_AND_FOUNDATION.name -> R.string.codex_charms_cat_foundation
         CharmCategory.CHALLENGE.name -> R.string.codex_charms_cat_challenge
         CharmCodexProvider.CATEGORY_DIRECTIONAL -> R.string.codex_charms_cat_directional
+        else -> R.string.codex_filter_all
+    }
+    DivinationSystem.CONCHYOMANCY -> when (categoryId) {
+        ConchyomancyCodexProvider.CATEGORY_OBI -> R.string.codex_conchy_cat_obi
+        ConchyomancyCodexProvider.CATEGORY_ODU -> R.string.codex_conchy_cat_odu
+        ConchyomancyCodexProvider.CATEGORY_SHELLS -> R.string.codex_conchy_cat_shells
         else -> R.string.codex_filter_all
     }
 }
@@ -437,6 +480,79 @@ private fun OracleCodexEntry.resolveUiResources(
             uprightTitleOverrideRes = R.string.codex_charms_face_up_section,
             secondaryTitleOverrideRes = R.string.codex_charms_face_down_section
         )
+    }
+    DivinationSystem.CONCHYOMANCY -> when {
+        id.startsWith(ConchyomancyCodexProvider.ENTRY_PREFIX_OBI) -> {
+            val figure = ObiFigure.fromId(id.removePrefix(ConchyomancyCodexProvider.ENTRY_PREFIX_OBI))
+                ?: return null
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = R.drawable.ic_cowrie_open,
+                nameRes = figure.obiNameRes,
+                literalRes = figure.obiAnswerRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = resolveElementRes(elementKey),
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = figure.obiKeywordsRes,
+                uprightRes = figure.obiMeaningRes,
+                reversedRes = figure.obiShadowRes,
+                canBeReversed = false,
+                obiFigure = figure,
+                uprightTitleOverrideRes = R.string.codex_conchy_light_section,
+                secondaryTitleOverrideRes = R.string.codex_conchy_shadow_section
+            )
+        }
+        id.startsWith(ConchyomancyCodexProvider.ENTRY_PREFIX_ODU) -> {
+            val odu = OduSign.fromId(id.removePrefix(ConchyomancyCodexProvider.ENTRY_PREFIX_ODU))
+                ?: return null
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = R.drawable.ic_cowrie_open,
+                nameRes = odu.oduNameRes,
+                literalRes = odu.oduArchetypeRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = resolveElementRes(elementKey),
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = odu.oduKeywordsRes,
+                uprightRes = odu.oduMessageRes,
+                reversedRes = odu.oduShadowRes,
+                canBeReversed = false,
+                oduSign = odu,
+                uprightTitleOverrideRes = R.string.codex_conchy_light_section,
+                secondaryTitleOverrideRes = R.string.codex_conchy_shadow_section
+            )
+        }
+        else -> {
+            val shell = ShellSymbol.fromId(id) ?: return null
+            ResolvedCodexEntry(
+                id = id,
+                order = order,
+                categoryId = categoryId,
+                categoryLabelRes = categoryLabelRes,
+                drawableRes = shell.shellDrawableRes,
+                nameRes = shell.shellNameRes,
+                literalRes = shell.shellThemeRes,
+                glyphBadge = glyphBadge,
+                phoneticBadge = phoneticBadge,
+                elementRes = resolveElementRes(elementKey),
+                polarityRes = resolvePolarityRes(polarityKey),
+                keywordsRes = shell.shellKeywordsRes,
+                uprightRes = shell.shellUprightRes,
+                reversedRes = shell.shellShadowRes,
+                canBeReversed = false,
+                useOriginalColors = true,
+                uprightTitleOverrideRes = R.string.codex_conchy_light_section,
+                secondaryTitleOverrideRes = R.string.codex_conchy_shadow_section
+            )
+        }
     }
 }
 

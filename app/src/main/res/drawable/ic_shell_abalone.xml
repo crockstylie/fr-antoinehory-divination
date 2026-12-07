@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Iridescent abalone bowl -->
+    <path
+        android:fillColor="#4CD994"
+        android:pathData="M34,13 C45,14 51,23 50,35 C49,45 40,51 28,50 C18,49 13,40 15,29 C17,18 24,12 34,13 Z" />
+    <path
+        android:fillColor="#5CE1E6"
+        android:fillAlpha="0.65"
+        android:pathData="M33,18 C41,19 45,25 44,34 C43,41 36,45 28,44 C21,43 18,37 20,29 C21,22 26,17 33,18 Z" />
+    <!-- Respiratory pores -->
+    <path
+        android:fillColor="#251146"
+        android:pathData="M23,21 A2,2 0 1,1 22.99,21 Z M28,18 A2,2 0 1,1 27.99,18 Z M34,17 A2,2 0 1,1 33.99,17 Z M40,19 A2,2 0 1,1 39.99,19 Z" />
+    <!-- Spiral whorl -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M38,38 C35,41 30,41 28,37 C26,33 30,29 34,30"
+        android:strokeColor="#F8ECD4"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+</vector>

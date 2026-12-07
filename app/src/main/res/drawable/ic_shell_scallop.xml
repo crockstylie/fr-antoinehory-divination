@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#251146"
+        android:pathData="M32,6 A26,26 0 1,1 31.99,6 Z" />
+    <!-- Scallop fan -->
+    <path
+        android:fillColor="#FFC947"
+        android:pathData="M32,48 L24,52 L25,46 C15,43 11,31 15,21 C19,14 25,12 32,12 C39,12 45,14 49,21 C53,31 49,43 39,46 L40,52 Z" />
+    <!-- Radiating ribs -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,47 L32,14 M32,47 L22,16 M32,47 L42,16 M32,47 L16,25 M32,47 L48,25"
+        android:strokeColor="#251146"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
+    <path
+        android:fillColor="#5CE1E6"
+        android:pathData="M32,44 A4,3 0 1,1 31.99,44 Z" />
+</vector>

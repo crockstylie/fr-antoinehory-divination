@@ -8,6 +8,11 @@ import fr.antoinehory.divination.domain.divination.charms.CharmElement
 import fr.antoinehory.divination.domain.divination.charms.CharmMatZone
 import fr.antoinehory.divination.domain.divination.charms.CharmSpreadType
 import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
+import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyElement
+import fr.antoinehory.divination.domain.divination.conchyomancy.ConchyomancySpreadType
+import fr.antoinehory.divination.domain.divination.conchyomancy.ObiFigure
+import fr.antoinehory.divination.domain.divination.conchyomancy.OduSign
+import fr.antoinehory.divination.domain.divination.conchyomancy.ShellSymbol
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyElement
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancySpreadType
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
@@ -101,6 +106,11 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             charmReadings = filteredReadings.filter { it.systemType == DivinationSystem.CHARM_CASTING.name }
         )
 
+        val conchyomancyStats = computeConchyomancyStats(
+            conchyLogs = filteredLogs.filter { it.gameType == GameType.CONCHYOMANCY },
+            conchyReadings = filteredReadings.filter { it.systemType == DivinationSystem.CONCHYOMANCY.name }
+        )
+
         val magicBallStats = computeMagicBallStats(
             logs = filteredLogs.filter { it.gameType == GameType.MAGIC_EIGHT_BALL }
         )
@@ -126,6 +136,7 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             yijingStats = yijingStats,
             lithomancyStats = lithomancyStats,
             charmCastingStats = charmCastingStats,
+            conchyomancyStats = conchyomancyStats,
             magicBallStats = magicBallStats,
             coinFlipStats = coinFlipStats,
             rpsStats = rpsStats,
@@ -166,7 +177,8 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                 it.gameType == GameType.TAROT ||
                 it.gameType == GameType.YIJING ||
                 it.gameType == GameType.LITHOMANCY ||
-                it.gameType == GameType.CHARM_CASTING
+                it.gameType == GameType.CHARM_CASTING ||
+                it.gameType == GameType.CONCHYOMANCY
         }
         val miniGameCount = filteredLogs.size - divinationCount
         val total = filteredLogs.size.coerceAtLeast(1)
@@ -196,7 +208,9 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             it.gameType == GameType.RUNES || it.gameType == GameType.TAROT || it.gameType == GameType.YIJING
         }.toFloat()
         val castingCount = filteredLogs.count {
-            it.gameType == GameType.LITHOMANCY || it.gameType == GameType.CHARM_CASTING
+            it.gameType == GameType.LITHOMANCY ||
+                it.gameType == GameType.CHARM_CASTING ||
+                it.gameType == GameType.CONCHYOMANCY
         }.toFloat()
         val starsNumbersCount = 0f
         val miniGamesCount = miniGameCount.toFloat()
@@ -405,6 +419,25 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
                                 CharmElement.WATER -> RuneElement.WATER
                             }
                             elementCounts[mapped] = (elementCounts[mapped] ?: 0f) + zoneMultiplier
+                            totalSymbols++
+                        }
+                    }
+                }
+                DivinationSystem.CONCHYOMANCY.name -> {
+                    DrawnItemsJsonCodec.decode(entity.drawnItemsJson).forEach { record ->
+                        val shell = ShellSymbol.fromId(record.symbolId)
+                        if (shell != null) {
+                            val mapped = when (shell.element) {
+                                ConchyElement.FIRE -> RuneElement.FIRE
+                                ConchyElement.EARTH -> RuneElement.EARTH
+                                ConchyElement.AIR -> RuneElement.AIR
+                                ConchyElement.WATER -> RuneElement.WATER
+                            }
+                            elementCounts[mapped] = (elementCounts[mapped] ?: 0f) + 1f
+                            totalSymbols++
+                        } else {
+                            val mapped = if (record.isReversed) RuneElement.EARTH else RuneElement.WATER
+                            elementCounts[mapped] = (elementCounts[mapped] ?: 0f) + 1f
                             totalSymbols++
                         }
                     }
@@ -1215,6 +1248,237 @@ class ComputeAdvancedStatsUseCase @Inject constructor() {
             faceOrientationBar = faceOrientationBar,
             zoneBar = zoneBar,
             topCharmsBar = topCharmsBar,
+            spreadFormatBar = spreadFormatBar
+        )
+    }
+
+    private fun computeConchyomancyStats(
+        conchyLogs: List<LaunchLog>,
+        conchyReadings: List<DivinationReadingEntity>
+    ): ConchyomancyAdvancedStats? {
+        if (conchyLogs.isEmpty() && conchyReadings.isEmpty()) return null
+
+        var openCount = 0
+        var closedCount = 0
+        var ireCount = 0
+        var balancedCount = 0
+        var osogboCount = 0
+        val obiCounts = mutableMapOf<ObiFigure, Int>()
+        val oduCounts = mutableMapOf<OduSign, Int>()
+        val spreadCounts = mutableMapOf<String, Int>()
+        val trendPoints = mutableListOf<TrendPoint>()
+
+        if (conchyReadings.isNotEmpty()) {
+            conchyReadings.forEachIndexed { idx, entity ->
+                spreadCounts[entity.spreadId] = (spreadCounts[entity.spreadId] ?: 0) + 1
+                val records = DrawnItemsJsonCodec.decode(entity.drawnItemsJson)
+                if (entity.spreadId != ConchyomancySpreadType.CONCHY_SHELL_PICK.id) {
+                    val readingOpen = records.count { !it.isReversed }
+                    val readingClosed = records.count { it.isReversed }
+                    openCount += readingOpen
+                    closedCount += readingClosed
+                }
+
+                when (entity.fluidityLevel) {
+                    FluidityLevel.FLOWING.name -> ireCount++
+                    FluidityLevel.CHALLENGING.name -> osogboCount++
+                    else -> balancedCount++
+                }
+                val trendValue = when (entity.fluidityLevel) {
+                    FluidityLevel.FLOWING.name -> 3f
+                    FluidityLevel.CHALLENGING.name -> 1f
+                    else -> 2f
+                }
+                trendPoints.add(
+                    TrendPoint(
+                        key = "conchy_${entity.id}_$idx",
+                        label = "#${idx + 1}",
+                        value = trendValue
+                    )
+                )
+
+                val dom = entity.dominantGroup
+                if (dom.startsWith("OBI_")) {
+                    val parts = dom.removePrefix("OBI_").split("_")
+                    ObiFigure.fromId(parts.firstOrNull().orEmpty())?.let { fig ->
+                        obiCounts[fig] = (obiCounts[fig] ?: 0) + 1
+                    }
+                } else if (dom.startsWith("ODU_")) {
+                    val raw = dom.removePrefix("ODU_")
+                    val firstOdu = OduSign.entries.firstOrNull { raw == it.name || raw.startsWith("${it.name}_") }
+                    firstOdu?.let { odu ->
+                        oduCounts[odu] = (oduCounts[odu] ?: 0) + 1
+                    }
+                }
+            }
+        } else {
+            conchyLogs.forEachIndexed { idx, log ->
+                val parts = log.result.split(':')
+                val spreadId = parts.getOrNull(0)?.trim().orEmpty()
+                if (spreadId.isNotEmpty()) {
+                    spreadCounts[spreadId] = (spreadCounts[spreadId] ?: 0) + 1
+                }
+                val payload = parts.getOrNull(1)?.trim().orEmpty()
+                val tokens = payload.split(',')
+                var inferredScore = 2f
+                tokens.forEach { rawToken ->
+                    val token = rawToken.trim()
+                    when {
+                        token.startsWith("OPEN=") -> openCount += token.removePrefix("OPEN=").toIntOrNull() ?: 0
+                        token.startsWith("CLOSED=") -> closedCount += token.removePrefix("CLOSED=").toIntOrNull() ?: 0
+                        token.startsWith("OBI=") -> {
+                            ObiFigure.fromId(token.removePrefix("OBI="))?.let { fig ->
+                                obiCounts[fig] = (obiCounts[fig] ?: 0) + 1
+                                inferredScore = when (fig) {
+                                    ObiFigure.ALAFIA, ObiFigure.EYEIFE -> 3f
+                                    ObiFigure.ETAWA -> 2f
+                                    ObiFigure.OKANA, ObiFigure.OYEKUN -> 1f
+                                }
+                            }
+                        }
+                        token.startsWith("ODU=") -> {
+                            OduSign.fromId(token.removePrefix("ODU="))?.let { odu ->
+                                oduCounts[odu] = (oduCounts[odu] ?: 0) + 1
+                                inferredScore = if (odu.isFavorable) 3f else 1f
+                            }
+                        }
+                        token.startsWith("POL=") -> {
+                            when (token.removePrefix("POL=")) {
+                                "IRE" -> {
+                                    ireCount++
+                                    inferredScore = 3f
+                                }
+                                "OSOGBO" -> {
+                                    osogboCount++
+                                    inferredScore = 1f
+                                }
+                                else -> {
+                                    balancedCount++
+                                    inferredScore = 2f
+                                }
+                            }
+                        }
+                    }
+                }
+                if (spreadId == ConchyomancySpreadType.CONCHY_SHELL_PICK.id && !payload.contains("POL=")) {
+                    ireCount++
+                    inferredScore = 3f
+                }
+                trendPoints.add(
+                    TrendPoint(
+                        key = "conchy_log_${log.id}_$idx",
+                        label = "#${idx + 1}",
+                        value = inferredScore
+                    )
+                )
+            }
+        }
+
+        val totalCowries = openCount + closedCount
+        val openClosedBar = if (totalCowries > 0) {
+            StackedBarData(
+                listOf(
+                    StackedBarSegment(
+                        key = "COWRIE_OPEN",
+                        label = "COWRIE_OPEN",
+                        count = openCount,
+                        percentage = (openCount.toFloat() / totalCowries.toFloat()) * 100f
+                    ),
+                    StackedBarSegment(
+                        key = "COWRIE_CLOSED",
+                        label = "COWRIE_CLOSED",
+                        count = closedCount,
+                        percentage = (closedCount.toFloat() / totalCowries.toFloat()) * 100f
+                    )
+                )
+            )
+        } else {
+            null
+        }
+
+        val totalPolarity = (ireCount + balancedCount + osogboCount).coerceAtLeast(1)
+        val ireOsogboBar = StackedBarData(
+            buildList {
+                add(
+                    StackedBarSegment(
+                        key = "IRE",
+                        label = "IRE",
+                        count = ireCount,
+                        percentage = (ireCount.toFloat() / totalPolarity.toFloat()) * 100f
+                    )
+                )
+                if (balancedCount > 0) {
+                    add(
+                        StackedBarSegment(
+                            key = "BALANCED",
+                            label = "BALANCED",
+                            count = balancedCount,
+                            percentage = (balancedCount.toFloat() / totalPolarity.toFloat()) * 100f
+                        )
+                    )
+                }
+                add(
+                    StackedBarSegment(
+                        key = "OSOGBO",
+                        label = "OSOGBO",
+                        count = osogboCount,
+                        percentage = (osogboCount.toFloat() / totalPolarity.toFloat()) * 100f
+                    )
+                )
+            }
+        )
+
+        val obiHistogram = if (obiCounts.values.sum() > 0) {
+            HistogramData(
+                bins = ObiFigure.entries.map { fig ->
+                    HistogramBin(
+                        key = fig.id,
+                        label = fig.id,
+                        count = obiCounts[fig] ?: 0
+                    )
+                }
+            )
+        } else {
+            null
+        }
+
+        val oduHistogram = if (oduCounts.values.sum() > 0) {
+            HistogramData(
+                bins = OduSign.entries.map { odu ->
+                    HistogramBin(
+                        key = odu.id,
+                        label = odu.openCount.toString(),
+                        count = oduCounts[odu] ?: 0
+                    )
+                }
+            )
+        } else {
+            null
+        }
+
+        val totalSpreads = spreadCounts.values.sum().coerceAtLeast(1)
+        val spreadFormatBar = spreadCounts.entries
+            .sortedByDescending { it.value }
+            .map { (spreadId, count) ->
+                HorizontalBarItem(
+                    key = spreadId,
+                    label = spreadId,
+                    count = count,
+                    percentage = (count.toFloat() / totalSpreads.toFloat()) * 100f
+                )
+            }
+
+        return ConchyomancyAdvancedStats(
+            openClosedBar = openClosedBar,
+            ireOsogboBar = ireOsogboBar,
+            yesNoTrend = TrendSeriesData(
+                points = trendPoints.takeLast(16),
+                minValue = 1f,
+                maxValue = 3f,
+                referenceLineValue = 2f
+            ),
+            obiHistogram = obiHistogram,
+            oduHistogram = oduHistogram,
             spreadFormatBar = spreadFormatBar
         )
     }

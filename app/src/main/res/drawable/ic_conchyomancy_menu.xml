@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Outer Ate mat circle -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,8 A24,24 0 1,1 31.99,8 Z"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2" />
+    <!-- Stylized cowrie oval -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,14 C42,14 48,22 48,32 C48,42 42,50 32,50 C22,50 16,42 16,32 C16,22 22,14 32,14 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.8" />
+    <!-- Central cowrie slit & teeth -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,19 L32,45"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M27,25 L37,25 M26,32 L38,32 M27,39 L37,39"
+        android:strokeAlpha="0.85"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
+</vector>

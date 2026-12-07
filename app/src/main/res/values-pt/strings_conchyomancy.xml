@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu & Screen Header -->
+    <string name="conchy_screen_title">Conquiomancia</string>
+    <string name="menu_button_conchyomancy">Conquiomancia</string>
+    <string name="menu_subtitle_conchyomancy">Búzios • Obi, Odu &amp; Conchas</string>
+
+    <!-- Spread Selection & Options -->
+    <string name="conchy_choose_spread_title">Escolha sua Tiragem de Búzios</string>
+    <string name="conchy_choose_spread_subtitle">Lance búzios sobre a esteira trançada Ate para um oráculo Obi ou Merindinlogun, ou escolha conchas do mar.</string>
+
+    <string name="conchy_spread_obi_title">Oráculo Obi (4 Búzios)</string>
+    <string name="conchy_spread_obi_level">Rápido • 4 búzios</string>
+    <string name="conchy_spread_obi_desc">Resposta clara de Sim/Não através das 5 figuras Obi clássicas, com 2.º lançamento de confirmação quando necessário.</string>
+
+    <string name="conchy_spread_cross_title">Cruz de 8 Búzios</string>
+    <string name="conchy_spread_cross_level">Direcional • 8 búzios</string>
+    <string name="conchy_spread_cross_desc">Quatro eixos cardeais (Proteção, Âncora, Passado, Futuro) revelando apoios, bloqueios e equilíbrio aberto/fechado.</string>
+
+    <string name="conchy_spread_odu_title">Merindinlogun (16 Búzios)</string>
+    <string name="conchy_spread_odu_level">Espacial • 16 búzios</string>
+    <string name="conchy_spread_odu_desc">Lance 16 búzios sobre a esteira Ate para identificar seu Odu, equilíbrio dentro/fora e agrupamentos Iré/Osogbo.</string>
+
+    <string name="conchy_spread_shells_title">Conchas Intuitivas (3 Conchas)</string>
+    <string name="conchy_spread_shells_level">Intuitivo • 3 conchas</string>
+    <string name="conchy_spread_shells_desc">Escolha sequencial de 3 conchas simbólicas sobre Passado, Presente e Conselho.</string>
+
+    <string name="conchy_double_odu_title">Modo Duplo Odu (256 Caminhos)</string>
+    <string name="conchy_double_odu_subtitle">Lance 16 búzios duas vezes para combinar o Odu principal e o Odu de desfecho entre 256 caminhos.</string>
+    <string name="conchy_start_draw_button">Reunir as Conchas</string>
+    <string name="conchy_recent_readings_title">Tiragens Recentes de Conquiomancia</string>
+
+    <!-- Intention Guidance (UX-5) -->
+    <string name="conchy_intention_obi">Formule uma pergunta clara e direta de Sim ou Não antes de lançar os quatro búzios.</string>
+    <string name="conchy_intention_cross">Respire com calma e pergunte como raízes, âncoras e proteção moldam seus próximos passos.</string>
+    <string name="conchy_intention_odu">Mantenha sua intenção serena sobre a esteira Ate e deixe as bocas abertas e seus agrupamentos falarem.</string>
+    <string name="conchy_intention_shells">Silencie a mente e escolha três conchas intuitivamente como marés de passado, presente e conselho.</string>
+
+    <!-- Interactive Cast / Draw Tray -->
+    <string name="conchy_drawing_cast_tap_instruction">Toque no cesto para lançar os búzios</string>
+    <string name="conchy_drawing_cast_shake_instruction">Agite o aparelho ou toque no cesto para lançar</string>
+    <string name="conchy_drawing_obi_confirm_tap_instruction">Toque para o 2.º lançamento de confirmação Obi</string>
+    <string name="conchy_drawing_obi_confirm_shake_instruction">Agite ou toque para o 2.º lançamento de confirmação Obi</string>
+    <string name="conchy_drawing_odu_second_tap_instruction">Toque para lançar o 2.º Odu de 16 búzios</string>
+    <string name="conchy_drawing_odu_second_shake_instruction">Agite ou toque para lançar o 2.º Odu de 16 búzios</string>
+    <string name="conchy_drawing_shells_tap_instruction">Toque em uma concha para escolhê-la (%1$d / %2$d)</string>
+    <string name="conchy_drawing_shells_shake_instruction">Agite o aparelho ou toque em uma concha (%1$d / %2$d)</string>
+    <string name="conchy_drawing_cast_pouch_title">Lançar %1$d Búzios</string>
+    <string name="conchy_drawing_cast_pouch_subtitle">Bocas abertas revelam fluxo Iré; dorsos fechados pedem calma e prudência</string>
+    <string name="conchy_drawing_shells_progress_fmt">Concha %1$d / %2$d</string>
+    <string name="conchy_obi_confirm_cta">Lançamento de Confirmação (4 Búzios)</string>
+    <string name="conchy_obi_confirm_badge">Requer 2.º lançamento de confirmação</string>
+    <string name="conchy_obi_primary_throw_label">1.º Lançamento</string>
+    <string name="conchy_obi_confirm_throw_label">Confirmação</string>
+    <string name="conchy_odu_primary_throw_label">1.º Odu</string>
+    <string name="conchy_odu_secondary_throw_label">2.º Odu</string>
+    <string name="conchy_odu_double_path_fmt">Caminho n.º %1$d / 256</string>
+
+    <!-- Spread Slots & Board -->
+    <string name="conchy_slot_obi_title">Búzio Obi</string>
+    <string name="conchy_slot_obi_desc">Parte da resposta Obi de 4 búzios.</string>
+    <string name="conchy_slot_obi_confirm_title">Búzio de Confirmação</string>
+    <string name="conchy_slot_obi_confirm_desc">Valida ou matiza Alafia / Etawa.</string>
+    <string name="conchy_slot_cross_top_title">Norte • Proteção</string>
+    <string name="conchy_slot_cross_top_desc">Amparo espiritual e proteção favorável sobre a questão.</string>
+    <string name="conchy_slot_cross_bottom_title">Sul • Âncora / Bloqueio</string>
+    <string name="conchy_slot_cross_bottom_desc">Base firme ou atrito oculto sob seus passos.</string>
+    <string name="conchy_slot_cross_left_title">Oeste • Raízes Passadas</string>
+    <string name="conchy_slot_cross_left_desc">Influências e aprendizados trazidos do passado.</string>
+    <string name="conchy_slot_cross_right_title">Leste • Horizonte</string>
+    <string name="conchy_slot_cross_right_desc">Movimento emergente e desdobramento próximo.</string>
+    <string name="conchy_slot_odu_title">Esteira Ate Principal</string>
+    <string name="conchy_slot_odu_desc">Interpretado por Odu, círculo interno/externo e grupos.</string>
+    <string name="conchy_slot_odu_secondary_title">Esteira Ate Secundária</string>
+    <string name="conchy_slot_odu_secondary_desc">Detalha o desfecho final no modo Duplo Odu.</string>
+    <string name="conchy_slot_shell_1_title">1. Refluxo e Passado</string>
+    <string name="conchy_slot_shell_1_desc">O que a maré vazante deixa como experiência.</string>
+    <string name="conchy_slot_shell_2_title">2. Crista e Presente</string>
+    <string name="conchy_slot_shell_2_desc">A corrente viva que molda o momento atual.</string>
+    <string name="conchy_slot_shell_3_title">3. Praia e Conselho</string>
+    <string name="conchy_slot_shell_3_desc">A postura sábia ao se assentar a onda.</string>
+
+    <string name="conchy_cowrie_open_label">Aberto (Boca)</string>
+    <string name="conchy_cowrie_closed_label">Fechado (Dorso)</string>
+    <string name="conchy_cowrie_count_fmt">%1$d Abertos • %2$d Fechados</string>
+    <string name="conchy_polarity_ire">Iré (Fluxo favorável)</string>
+    <string name="conchy_polarity_balanced">Equilíbrio</string>
+    <string name="conchy_polarity_osogbo">Osogbo (Vigilância)</string>
+    <string name="conchy_mat_inner_label">Vida pessoal</string>
+    <string name="conchy_mat_outer_label">Influências externas</string>
+    <string name="conchy_mat_outside_label">Fora da esteira</string>
+    <string name="conchy_mat_tap_hint">Toque em um búzio na esteira Ate para ver sua zona e face</string>
+    <string name="conchy_mat_inside_stats_fmt">Círculo interno: %1$d Abertos / %2$d Fechados</string>
+    <string name="conchy_mat_outside_stats_fmt">Externo e borda: %1$d Abertos / %2$d Fechados</string>
+    <string name="conchy_cluster_ire_badge_fmt">%1$d grupo(s) Iré</string>
+    <string name="conchy_cluster_osogbo_badge_fmt">%1$d grupo(s) Osogbo</string>
+    <string name="conchy_inspect_symbol_desc">Inspecionar %1$s no Códice</string>
+    <string name="conchy_reading_complete_title">Leitura do Oráculo</string>
+    <string name="conchy_new_reading_button">Nova Tiragem</string>
+    <string name="conchy_synthesis_title">Síntese do Oráculo</string>
+    <string name="conchy_advice_label">Conselho Prático</string>
+    <string name="conchy_cross_axis_summary_fmt">%1$d abertos / %2$d fechados</string>
+    <string name="conchy_selected_cowrie_fmt">Búzio n.º %1$d</string>
+
+    <!-- 5 Obi Figures -->
+    <string name="conchy_obi_alafia_name">Alafia</string>
+    <string name="conchy_obi_alafia_answer">Sim luminoso (Confirmar)</string>
+    <string name="conchy_obi_alafia_keywords">Paz • Bênção • Abertura</string>
+    <string name="conchy_obi_alafia_meaning">Quatro bocas abertas irradiam paz, clareza e abundância. A tradição convida a um 2.º lançamento para confirmar estabilidade.</string>
+    <string name="conchy_obi_alafia_shadow">Excesso de confiança ou descuido de detalhes práticos diante de bom presságio.</string>
+
+    <string name="conchy_obi_etawa_name">Etawa (Itagua)</string>
+    <string name="conchy_obi_etawa_answer">Sim matizado / Instável</string>
+    <string name="conchy_obi_etawa_keywords">Quase pronto • Ajuste • Confirmação</string>
+    <string name="conchy_obi_etawa_meaning">Três abertos e um fechado mostram bom impulso faltando apenas um ajuste ; lance confirmação ou refine uma condição.</string>
+    <string name="conchy_obi_etawa_shadow">Impaciência diante de pequenos atrasos ou esquecer um requisito importante.</string>
+
+    <string name="conchy_obi_eyeife_name">Eyeife</string>
+    <string name="conchy_obi_eyeife_answer">SIM categórico e estável</string>
+    <string name="conchy_obi_eyeife_keywords">Estabilidade • Harmonia • Sim firme</string>
+    <string name="conchy_obi_eyeife_meaning">Dois abertos e dois fechados encarnam equilíbrio perfeito entre visível e oculto : resposta firme sem relançar.</string>
+    <string name="conchy_obi_eyeife_shadow">Acomodar-se após o acordo em vez de agir com constância serena.</string>
+
+    <string name="conchy_obi_okana_name">Okana</string>
+    <string name="conchy_obi_okana_answer">NÃO / Vigilância</string>
+    <string name="conchy_obi_okana_keywords">Aviso • Atrito • Reorientar</string>
+    <string name="conchy_obi_okana_meaning">Um aberto contra três fechados aponta resistência, mal-entendido ou momento impróprio : ajuste o rumo antes de seguir.</string>
+    <string name="conchy_obi_okana_shadow">Forçar porta fechada ou reagir na defensiva a um alerta sábio.</string>
+
+    <string name="conchy_obi_oyekun_name">Oyekun</string>
+    <string name="conchy_obi_oyekun_answer">Não absoluto / Silêncio</string>
+    <string name="conchy_obi_oyekun_keywords">Encerramento • Descanso • Escuta interior</string>
+    <string name="conchy_obi_oyekun_meaning">Quatro dorsos fechados trazem silêncio protetor ou fim de ciclo ; escolha descanso, proteção e recolhimento.</string>
+    <string name="conchy_obi_oyekun_shadow">Medo da quietude ou confundir uma pausa protetora com derrota final.</string>
+
+    <!-- 17 Odu Signs (00..16) -->
+    <string name="conchy_odu_00_name">Opira</string>
+    <string name="conchy_odu_00_archetype">Silêncio profundo</string>
+    <string name="conchy_odu_00_keywords">Recolhimento • Purificação • Pausa</string>
+    <string name="conchy_odu_00_message">Zero búzios abertos indicam pausa sagrada sem resposta imediata : solte a pressa, purifique intenções e volte sereno.</string>
+    <string name="conchy_odu_00_shadow">Ignorar sinais de descanso ou insistir por respostas na agitação.</string>
+
+    <string name="conchy_odu_01_name">Okanran</string>
+    <string name="conchy_odu_01_archetype">O Raio e o Aviso</string>
+    <string name="conchy_odu_01_keywords">Alerta • Notícia rápida • Autocontrole</string>
+    <string name="conchy_odu_01_message">Um búzio aberto traz notícia súbita ou tensão : mantenha calma, discernimento e fala medida.</string>
+    <string name="conchy_odu_01_shadow">Reações impulsivas, brigas desnecessárias ou falar sem checar fatos.</string>
+
+    <string name="conchy_odu_02_name">Ejioko</string>
+    <string name="conchy_odu_02_archetype">Os Gêmeos / Dualidade</string>
+    <string name="conchy_odu_02_keywords">Dualidade • Parceria • Escolha</string>
+    <string name="conchy_odu_02_message">Dois búzios abertos destacam parcerias e escolha entre dois caminhos exigindo firmeza e unidade.</string>
+    <string name="conchy_odu_02_shadow">Indecisão prolongada, rivalidade entre aliados ou lealdade dividida.</string>
+
+    <string name="conchy_odu_03_name">Ogunda</string>
+    <string name="conchy_odu_03_archetype">O Ferro / A Ação</string>
+    <string name="conchy_odu_03_keywords">Coragem • Abertura • Decisão</string>
+    <string name="conchy_odu_03_message">Três búzios abertos abrem caminho com coragem disciplinada : corte obstáculos sem ceder à raiva.</string>
+    <string name="conchy_odu_03_shadow">Confronto brusco ou confundir teimosia com clareza.</string>
+
+    <string name="conchy_odu_04_name">Irosun</string>
+    <string name="conchy_odu_04_archetype">Fogo do Lar</string>
+    <string name="conchy_odu_04_keywords">Lucidez • Paciência • Família</string>
+    <string name="conchy_odu_04_message">Quatro búzios abertos iluminam além das aparências e pedem paciência e cuidado com a família.</string>
+    <string name="conchy_odu_04_shadow">Ilusões, cansaço por carregar outros ou mágoas caladas.</string>
+
+    <string name="conchy_odu_05_name">Oshe</string>
+    <string name="conchy_odu_05_archetype">Águas Doces / Graça</string>
+    <string name="conchy_odu_05_keywords">Encanto • Criatividade • Reconciliação</string>
+    <string name="conchy_odu_05_message">Cinco búzios abertos trazem doçura, fluxo criativo e reconciliação pela gentileza.</string>
+    <string name="conchy_odu_05_shadow">Bajulação rasa, falta de limites claros ou dispersão afetiva.</string>
+
+    <string name="conchy_odu_06_name">Obara</string>
+    <string name="conchy_odu_06_archetype">Abundância e Palavra</string>
+    <string name="conchy_odu_06_keywords">Prosperidade • Convicção • Integridade</string>
+    <string name="conchy_odu_06_message">Seis búzios abertos anunciam prosperidade merecida e palavra firme ; honre cada promessa feita.</string>
+    <string name="conchy_odu_06_shadow">Exageros, gastos dispersos ou promessas difíceis de cumprir.</string>
+
+    <string name="conchy_odu_07_name">Odi</string>
+    <string name="conchy_odu_07_archetype">O Limiar / Proteção</string>
+    <string name="conchy_odu_07_keywords">Encerramento • Lar • Resguardo</string>
+    <string name="conchy_odu_07_message">Sete búzios abertos marcam o fechamento de um ciclo e proteção do lar : preserve sua paz.</string>
+    <string name="conchy_odu_07_shadow">Rancores antigos ou isolamento defensivo que afasta apoios.</string>
+
+    <string name="conchy_odu_08_name">Ejionle</string>
+    <string name="conchy_odu_08_archetype">A Coroa / Clareza</string>
+    <string name="conchy_odu_08_keywords">Alinhamento • Sucesso • Retidão</string>
+    <string name="conchy_odu_08_message">Oito búzios abertos coroam o jogo com paz de espírito, retidão moral, sucesso e apoio sólido.</string>
+    <string name="conchy_odu_08_shadow">Orgulho na certeza ou esquecer a humildade quando tudo flui.</string>
+
+    <string name="conchy_odu_09_name">Osa</string>
+    <string name="conchy_odu_09_archetype">O Vento / Movimento</string>
+    <string name="conchy_odu_09_keywords">Mudança • Viagem • Libertação</string>
+    <string name="conchy_odu_09_message">Nove búzios abertos trazem mudanças rápidas, viagens e libertação de antigas preocupações com flexibilidade.</string>
+    <string name="conchy_odu_09_shadow">Ansiedade agitada, fuga de compromissos ou dispersão.</string>
+
+    <string name="conchy_odu_10_name">Ofun</string>
+    <string name="conchy_odu_10_archetype">Luz Branca</string>
+    <string name="conchy_odu_10_keywords">Sabedoria • Bênção • Serenidade</string>
+    <string name="conchy_odu_10_message">Dez búzios abertos brilham com sabedoria serena, paciência recompensada e graça ética.</string>
+    <string name="conchy_odu_10_shadow">Rigidez excessiva ou adiar a prática em busca de perfeição.</string>
+
+    <string name="conchy_odu_11_name">Owonrin</string>
+    <string name="conchy_odu_11_archetype">O Redemoinho / Imprevisto</string>
+    <string name="conchy_odu_11_keywords">Virada • Adaptabilidade • Surpresa</string>
+    <string name="conchy_odu_11_message">Onze búzios abertos anunciam correntes mutáveis e reviravoltas que pedem agilidade e calma.</string>
+    <string name="conchy_odu_11_shadow">Bagunça na rotina ou escolhas impulsivas por nervosismo.</string>
+
+    <string name="conchy_odu_12_name">Ejila Sebora</string>
+    <string name="conchy_odu_12_archetype">Trovão e Vitória</string>
+    <string name="conchy_odu_12_keywords">Justiça • Triunfo • Liderança</string>
+    <string name="conchy_odu_12_message">Doze búzios abertos trazem justiça, triunfo merecido após esforço e liderança reta.</string>
+    <string name="conchy_odu_12_shadow">Autoritarismo ou comemorar antes de concluir a tarefa.</string>
+
+    <string name="conchy_odu_13_name">Metanla</string>
+    <string name="conchy_odu_13_archetype">Transformação e Cuidado</string>
+    <string name="conchy_odu_13_keywords">Cura • Cuidado • Ordem</string>
+    <string name="conchy_odu_13_message">Treze búzios abertos favorecem cura física e emocional e reorganização paciente da vida.</string>
+    <string name="conchy_odu_13_shadow">Ignorar sinais de cansaço ou apressar a recuperação.</string>
+
+    <string name="conchy_odu_14_name">Merinla</string>
+    <string name="conchy_odu_14_archetype">Calma Profunda</string>
+    <string name="conchy_odu_14_keywords">Sossegado • Abrigo • Proteção</string>
+    <string name="conchy_odu_14_message">Quatorze búzios abertos trazem calmaria após a tempestade, recolhimento e proteção discreta.</string>
+    <string name="conchy_odu_14_shadow">Passividade excessiva quando um gesto sereno ainda é necessário.</string>
+
+    <string name="conchy_odu_15_name">Marunla</string>
+    <string name="conchy_odu_15_archetype">Horizonte Aberto</string>
+    <string name="conchy_odu_15_keywords">Oportunidade • Horizonte • Preparação</string>
+    <string name="conchy_odu_15_message">Quinze búzios abertos anunciam novas oportunidades a caminho : prepare-se com paciência.</string>
+    <string name="conchy_odu_15_shadow">Esperar a sorte de braços cruzados sem fortalecer sua base.</string>
+
+    <string name="conchy_odu_16_name">Merindinlogun</string>
+    <string name="conchy_odu_16_archetype">Plenitude</string>
+    <string name="conchy_odu_16_keywords">Realização • Sabedoria • Alinhamento</string>
+    <string name="conchy_odu_16_message">Todos os dezesseis búzios caem abertos : sinal raríssimo de plenitude, sabedoria madura e harmonia.</string>
+    <string name="conchy_odu_16_shadow">Complacência no topo ou esquecer a gratidão pelo apoio recebido.</string>
+
+    <!-- 6 Intuitive Sea Shells -->
+    <string name="conchy_shell_cowrie_name">Búzio</string>
+    <string name="conchy_shell_cowrie_theme">Abundância • Troca</string>
+    <string name="conchy_shell_cowrie_keywords">Prosperidade • Valor • Confiança</string>
+    <string name="conchy_shell_cowrie_upright">Símbolo de antiga moeda e abundância compartilhada ; honra a troca justa e a prosperidade serena.</string>
+    <string name="conchy_shell_cowrie_shadow">Medo da escassez ou medir o próprio valor só pelo exterior.</string>
+
+    <string name="conchy_shell_scallop_name">Vieira</string>
+    <string name="conchy_shell_scallop_theme">Viagem • Rumo</string>
+    <string name="conchy_shell_scallop_keywords">Peregrinação • Irradiação • Direção</string>
+    <string name="conchy_shell_scallop_upright">Suas estrias apontam uma jornada significativa, rumo claro e orientação firme sobre as águas.</string>
+    <string name="conchy_shell_scallop_shadow">Vagar sem bússola ou adiar uma partida necessária.</string>
+
+    <string name="conchy_shell_conch_name">Búzio-Concha</string>
+    <string name="conchy_shell_conch_theme">Voz • Ressonância</string>
+    <string name="conchy_shell_conch_keywords">Clareza • Anúncio • Escuta</string>
+    <string name="conchy_shell_conch_upright">Ecoa o chamado do oceano : fale sua verdade com clareza e escute as correntes profundas.</string>
+    <string name="conchy_shell_conch_shadow">Fala dura ou ruído externo abafando a intuição tranquila.</string>
+
+    <string name="conchy_shell_abalone_name">Abalone</string>
+    <string name="conchy_shell_abalone_theme">Proteção • Cura</string>
+    <string name="conchy_shell_abalone_keywords">Purificação • Madrepérola • Refúgio</string>
+    <string name="conchy_shell_abalone_upright">Concha de madrepérola que abriga emoções sensíveis ; traz purificação suave, cura e proteção.</string>
+    <string name="conchy_shell_abalone_shadow">Absorver emoções alheias sem purificar o próprio espaço.</string>
+
+    <string name="conchy_shell_spiral_name">Espiral</string>
+    <string name="conchy_shell_spiral_theme">Evolução • Ciclos</string>
+    <string name="conchy_shell_spiral_keywords">Crescimento • Ascensão • Continuidade</string>
+    <string name="conchy_shell_spiral_upright">O crescimento avança em espirais férteis : temas conhecidos retornam sob um olhar mais elevado.</string>
+    <string name="conchy_shell_spiral_shadow">Sensação de andar em círculos sem notar o avanço gradual.</string>
+
+    <string name="conchy_shell_bivalve_name">Bivalve</string>
+    <string name="conchy_shell_bivalve_theme">União • Pérola Secreta</string>
+    <string name="conchy_shell_bivalve_keywords">Aliança • Fidelidade • Tesouro interior</string>
+    <string name="conchy_shell_bivalve_upright">Duas valvas unidas guardam uma pérola paciente ; celebra parceria equilibrada e lealdade.</string>
+    <string name="conchy_shell_bivalve_shadow">Fechar-se por medo ou reter confiança onde o diálogo ajudaria.</string>
+
+    <!-- Synthesis Archetypes, Narratives & Advice -->
+    <string name="conchy_archetype_obi_alafia">Abertura Radiante • Alafia</string>
+    <string name="conchy_archetype_obi_etawa">Impulso Crescente • Etawa</string>
+    <string name="conchy_archetype_obi_eyeife">Acordo Inabalável • Eyeife</string>
+    <string name="conchy_archetype_obi_okana">Chamado a Reorientar • Okana</string>
+    <string name="conchy_archetype_obi_oyekun">Silêncio Protetor • Oyekun</string>
+
+    <string name="conchy_archetype_cross_ire">Abertura Cardeal (Iré)</string>
+    <string name="conchy_archetype_cross_balanced">Equilíbrio dos Quatro Ventos</string>
+    <string name="conchy_archetype_cross_osogbo">Âncora e Vigilância (Osogbo)</string>
+
+    <string name="conchy_archetype_odu_opira">Limiar do Silêncio • Opira</string>
+    <string name="conchy_archetype_odu_okanran">Centelha de Alerta • Okanran</string>
+    <string name="conchy_archetype_odu_ejioko">Aliança em Espelho • Ejioko</string>
+    <string name="conchy_archetype_odu_ogunda">Abertura do Ferro • Ogunda</string>
+    <string name="conchy_archetype_odu_irosun">Lucidez do Lar • Irosun</string>
+    <string name="conchy_archetype_odu_oshe">Graça das Águas • Oshe</string>
+    <string name="conchy_archetype_odu_obara">Prosperidade Merecida • Obara</string>
+    <string name="conchy_archetype_odu_odi">Limiar Protegido • Odi</string>
+    <string name="conchy_archetype_odu_ejionle">Coroa de Clareza • Ejionle</string>
+    <string name="conchy_archetype_odu_osa">Ventos de Mudança • Osa</string>
+    <string name="conchy_archetype_odu_ofun">Luz de Sabedoria • Ofun</string>
+    <string name="conchy_archetype_odu_owonrin">Marés Mutáveis • Owonrin</string>
+    <string name="conchy_archetype_odu_ejila_sebora">Vitória do Trovão • Ejila Sebora</string>
+    <string name="conchy_archetype_odu_metanla">Tempo de Cura • Metanla</string>
+    <string name="conchy_archetype_odu_merinla">Calma Profunda • Merinla</string>
+    <string name="conchy_archetype_odu_marunla">Horizonte Aberto • Marunla</string>
+    <string name="conchy_archetype_odu_merindinlogun">Plenitude Sagrada • Merindinlogun</string>
+
+    <string name="conchy_archetype_shell_water">Maré de Intuição e Cura</string>
+    <string name="conchy_archetype_shell_earth">Praia de Firmeza e Valor</string>
+    <string name="conchy_archetype_shell_fire">Espiral de Transformação</string>
+    <string name="conchy_archetype_shell_air">Voz Clara e Horizonte</string>
+
+    <string name="conchy_narrative_obi_confirmed_yes_bright">O lançamento de confirmação sela sua abertura inicial em um Sim radiante. Siga com confiança serena.</string>
+    <string name="conchy_narrative_obi_confirmed_yes_nuanced">A confirmação apoia seu rumo lembrando de dosar cada passo com cuidado.</string>
+    <string name="conchy_narrative_obi_confirmed_yes_firm">Após testar o impulso inicial, o segundo lançamento firma um Sim seguro e estável.</string>
+    <string name="conchy_narrative_obi_confirmed_no_warning">Embora a primeira queda fosse aberta, a confirmação pede cautela : verifique detalhes ocultos antes de agir.</string>
+    <string name="conchy_narrative_obi_confirmed_no_silence">O segundo lançamento fecha o caminho por ora : respeite a pausa antes de avançar.</string>
+    <string name="conchy_narrative_obi_needs_confirm_alafia">Alafia (4 abertos) é luminoso mas sutil ; faça abaixo o 2.º lançamento de confirmação para validar sua firmeza.</string>
+    <string name="conchy_narrative_obi_needs_confirm_etawa">Etawa (3 abertos / 1 fechado) inclina ao Sim com ajuste ; faça o 2.º lançamento abaixo para confirmar.</string>
+    <string name="conchy_narrative_obi_eyeife">Eyeife (2 abertos / 2 fechados) traz equilíbrio perfeito e Sim definitivo sem relançar.</string>
+    <string name="conchy_narrative_obi_okana">Okana (1 aberto / 3 fechados) avisa atrito ou tempo impróprio : reajuste seu plano antes de insistir.</string>
+    <string name="conchy_narrative_obi_oyekun">Oyekun (0 abertos / 4 fechados) fecha a questão em silêncio protetor : escolha descanso e paciência hoje.</string>
+
+    <string name="conchy_narrative_cross_ire">As faces abertas dominam os quatro eixos, revelando proteção favorável e avanço fluido rumo ao horizonte.</string>
+    <string name="conchy_narrative_cross_balanced">Abertos e fechados se equilibram na cruz : observe qual eixo o sustenta e qual pede ancoragem.</string>
+    <string name="conchy_narrative_cross_osogbo">Os dorsos fechados predominam na cruz, convidando a firmar bases, aliviar cargas passadas e ter paciência.</string>
+
+    <string name="conchy_narrative_odu_double_ire">Ambos os Odu e a esteira Ate alinham-se em Iré : o primeiro abre caminho e o segundo confirma o desfecho.</string>
+    <string name="conchy_narrative_odu_double_balanced">O caminho composto entre os dois Odu equilibra sua iniciativa pessoal e o ritmo externo.</string>
+    <string name="conchy_narrative_odu_double_osogbo">O duplo caminho pede vigilância entre o círculo interno e influências externas antes de acelerar.</string>
+    <string name="conchy_narrative_odu_ire_cluster">Um denso grupo Iré de búzios abertos forma-se na esteira Ate, ampliando a sinergia favorável.</string>
+    <string name="conchy_narrative_odu_osogbo_cluster">Um grupo de búzios fechados (Osogbo) reúne-se na esteira, apontando uma área que pede cuidado e limites claros.</string>
+    <string name="conchy_narrative_odu_ire">A esteira Ate reflete correntes abertas que sustentam seu Odu entre intenção pessoal e contexto externo.</string>
+    <string name="conchy_narrative_odu_balanced">Seu Odu se desenrola em equilíbrio entre motivação interior e influências externas na esteira.</string>
+    <string name="conchy_narrative_odu_osogbo">Búzios fechados predominam hoje na esteira Ate, aconselhando proteção, calma e preparo cuidadoso.</string>
+    <string name="conchy_narrative_shells">As três conchas escolhidas traçam uma maré coerente do passado ao conselho prático na praia.</string>
+
+    <string name="conchy_advice_obi_yes_bright">Avance com fluidez, gratidão e intenção transparente.</string>
+    <string name="conchy_advice_obi_yes_nuanced">Avance passo a passo e confira detalhes práticos que ainda pedem ajuste.</string>
+    <string name="conchy_advice_obi_yes_firm">Comprometa-se com serenidade : o equilíbrio entre esforço e tempo o apoia.</string>
+    <string name="conchy_advice_obi_no_warning">Aguarde um pouco, esclareça mal-entendidos e fortaleça suas bases.</string>
+    <string name="conchy_advice_obi_no_silence">Evite forçar resultados hoje ; descanse e deixe surgir nova clareza.</string>
+    <string name="conchy_advice_ire">Acolha essas aberturas com humildade e dê um passo concreto e firme.</string>
+    <string name="conchy_advice_balanced">Pondere sua clareza interna diante da realidade externa antes de agir.</string>
+    <string name="conchy_advice_osogbo">Desacelere, proteja sua energia e cuide primeiro de um ponto essencial.</string>
+    <string name="conchy_advice_shell_cowrie">Honre o valor justo e deixe a confiança construir prosperidade duradoura.</string>
+    <string name="conchy_advice_shell_scallop">Escolha um horizonte nítido e dê o primeiro passo com calma.</string>
+    <string name="conchy_advice_shell_conch">Fale com verdade e gentileza deixando espaço para escutar o eco.</string>
+    <string name="conchy_advice_shell_abalone">Proteja seu espaço emocional e priorize o descanso restaurador.</string>
+    <string name="conchy_advice_shell_spiral">Confie no avanço gradual : cada volta eleva sua perspectiva.</string>
+    <string name="conchy_advice_shell_bivalve">Cultive confiança mútua e zele com paciência pelo que importa.</string>
+
+    <!-- Codex & Lore -->
+    <string name="codex_conchy_title">Códice de Conquiomancia</string>
+    <string name="codex_conchy_cat_obi">Obi (5 Figuras)</string>
+    <string name="codex_conchy_cat_odu">Odu (16 + Opira)</string>
+    <string name="codex_conchy_cat_shells">Conchas (6)</string>
+    <string name="codex_conchy_lore_history">A adivinhação por búzios (Monetaria moneta) e conchas marinhas floresce em culturas costeiras de todo o mundo e ganha profunda expressão nas tradições iorubás Obi (4 búzios) e Merindinlogun (16 búzios), bem como no Jogo de Búzios afro-brasileiro.</string>
+    <string name="codex_conchy_lore_usage">1. Escolha Obi (4 búzios), Cruz (8 búzios), Merindinlogun (16 búzios na esteira Ate, modo Simples ou Duplo 256 caminhos) ou Conchas Intuitivas (3 conchas).\n2. Mantenha sua pergunta e toque ou agite para lançar.\n3. No Obi, faça o 2.º lançamento de confirmação se sair Alafia ou Etawa.\n4. Toque em qualquer concha ou emblema Odu para ver seu significado e rastro SHA-256.</string>
+    <string name="codex_conchy_lore_rules" formatted="false">Cada búzio cai Aberto (50%) ou Fechado (50%) por entropia de sensores + SHA-256. O Merindinlogun projeta 16 búzios na esteira circular Ate (círculo interno Vida pessoal r ≤ 0,62 vs externo) e detecta grupos Iré (≥3 abertos) ou Osogbo (≥3 fechados).</string>
+    <string name="codex_conchy_lore_tips">Use Obi para perguntas diretas de Sim/Não e Merindinlogun quando desejar nuances entre sua postura interior e o contexto externo.</string>
+    <string name="codex_conchy_light_section">Mensagem e Aspecto Luminoso</string>
+    <string name="codex_conchy_shadow_section">Vigilância e Aspecto de Sombra</string>
+
+    <!-- Stats (UX-4) -->
+    <string name="stats_conchy_open_closed_title">Búzios Abertos vs Fechados</string>
+    <string name="stats_conchy_open_short">Abertos</string>
+    <string name="stats_conchy_closed_short">Fechados</string>
+    <string name="stats_conchy_ire_osogbo_title">Polaridade Iré vs Osogbo</string>
+    <string name="stats_conchy_ire_short">Iré</string>
+    <string name="stats_conchy_balanced_short">Equilibrado</string>
+    <string name="stats_conchy_osogbo_short">Osogbo</string>
+    <string name="stats_conchy_trend_title">Tendência de Polaridade (Sim / Matizado / Não)</string>
+    <string name="stats_conchy_trend_yes">Sim / Iré</string>
+    <string name="stats_conchy_trend_nuanced">Matizado</string>
+    <string name="stats_conchy_trend_no">Não / Osogbo</string>
+    <string name="stats_conchy_obi_hist_title">Histograma de Figuras Obi</string>
+    <string name="stats_conchy_odu_hist_title">Histograma dos 16+1 Odu (Abertos)</string>
+    <string name="stats_conchy_spreads_title">Formatos de Tiragem</string>
+</resources>

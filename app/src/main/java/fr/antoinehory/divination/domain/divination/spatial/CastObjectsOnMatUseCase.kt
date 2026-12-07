@@ -130,21 +130,22 @@ class CastObjectsOnMatUseCase @Inject constructor() {
 
         val n = normalizedItems.size
         val adjacency = Array(n) { mutableListOf<Int>() }
-        var globalClosestPair: MatPairDistance<T>? = null
-        val overlaps = mutableListOf<MatPairDistance<T>>()
+        var globalClosestPairIndices: Pair<Int, Int>? = null
+        var globalClosestDistance = Float.MAX_VALUE
+        val overlapPairs = mutableListOf<Triple<Int, Int, Float>>()
 
         for (i in 0 until n) {
             for (j in (i + 1) until n) {
                 val a = normalizedItems[i]
                 val b = normalizedItems[j]
                 val dist = hypot(a.x - b.x, a.y - b.y)
-                val pair = MatPairDistance(a, b, dist)
 
-                if (globalClosestPair == null || dist < globalClosestPair.distance) {
-                    globalClosestPair = pair
+                if (dist < globalClosestDistance) {
+                    globalClosestDistance = dist
+                    globalClosestPairIndices = i to j
                 }
                 if (dist < config.overlapDistance) {
-                    overlaps.add(pair)
+                    overlapPairs.add(Triple(i, j, dist))
                 }
                 if (dist < config.clusterDistance) {
                     adjacency[i].add(j)
@@ -216,15 +217,19 @@ class CastObjectsOnMatUseCase @Inject constructor() {
             )
         }
 
-        val updatedClosest = globalClosestPair?.let { pair ->
-            val firstUpdated = finalItems.firstOrNull { it.symbol.id == pair.first.symbol.id } ?: pair.first
-            val secondUpdated = finalItems.firstOrNull { it.symbol.id == pair.second.symbol.id } ?: pair.second
-            pair.copy(first = firstUpdated, second = secondUpdated)
+        val updatedClosest = globalClosestPairIndices?.let { (i, j) ->
+            MatPairDistance(
+                first = finalItems[i],
+                second = finalItems[j],
+                distance = globalClosestDistance
+            )
         }
-        val updatedOverlaps = overlaps.map { pair ->
-            val firstUpdated = finalItems.firstOrNull { it.symbol.id == pair.first.symbol.id } ?: pair.first
-            val secondUpdated = finalItems.firstOrNull { it.symbol.id == pair.second.symbol.id } ?: pair.second
-            pair.copy(first = firstUpdated, second = secondUpdated)
+        val updatedOverlaps = overlapPairs.map { (i, j, dist) ->
+            MatPairDistance(
+                first = finalItems[i],
+                second = finalItems[j],
+                distance = dist
+            )
         }
 
         return CastMatOutcome(

@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu & Screen Header -->
+    <string name="conchy_screen_title">Conchyomancy</string>
+    <string name="menu_button_conchyomancy">Conchyomancy</string>
+    <string name="menu_subtitle_conchyomancy">Cowries • Obi, Odu &amp; Shells</string>
+
+    <!-- Spread Selection & Options -->
+    <string name="conchy_choose_spread_title">Choose Your Shell Spread</string>
+    <string name="conchy_choose_spread_subtitle">Cast cowries on the woven Ate mat for an Obi yes/no or Merindinlogun Odu reading, or draw intuitive sea shells.</string>
+
+    <string name="conchy_spread_obi_title">Obi Oracle (4 Cowries)</string>
+    <string name="conchy_spread_obi_level">Quick • 4 cowries</string>
+    <string name="conchy_spread_obi_desc">Clear Yes/No guidance through the 5 classic Obi figures, with a 2nd confirmation throw when needed.</string>
+
+    <string name="conchy_spread_cross_title">Cross of 8 Cowries</string>
+    <string name="conchy_spread_cross_level">Directional • 8 cowries</string>
+    <string name="conchy_spread_cross_desc">Four cardinal axes (Protection, Anchor, Past, Future) revealing support, blocks, and open/closed flow.</string>
+
+    <string name="conchy_spread_odu_title">Merindinlogun (16 Cowries)</string>
+    <string name="conchy_spread_odu_level">Spatial • 16 cowries</string>
+    <string name="conchy_spread_odu_desc">Cast 16 cowries across the woven Ate mat to identify your Odu sign, inner vs outer balance, and Iré/Osogbo clusters.</string>
+
+    <string name="conchy_spread_shells_title">Intuitive Shells (3 Shells)</string>
+    <string name="conchy_spread_shells_level">Intuitive • 3 shells</string>
+    <string name="conchy_spread_shells_desc">Sequential draw of 3 symbolic sea shells across Past, Present, and Guiding Counsel.</string>
+
+    <string name="conchy_double_odu_title">Double Odu Mode (256 Paths)</string>
+    <string name="conchy_double_odu_subtitle">Cast 16 cowries twice to combine a primary Odu and an outcome Odu into one of 256 compound paths.</string>
+    <string name="conchy_start_draw_button">Gather the Shells</string>
+    <string name="conchy_recent_readings_title">Recent Conchyomancy Readings</string>
+
+    <!-- Intention Guidance (UX-5) -->
+    <string name="conchy_intention_obi">Frame one crisp, direct Yes/No question in your mind before releasing the four cowries.</string>
+    <string name="conchy_intention_cross">Center your breathing and ask how past roots, present anchors, and unseen protection shape what comes next.</string>
+    <string name="conchy_intention_odu">Hold your intention calmly over the woven Ate mat; let the ratio of open mouths and their clusters speak clearly.</string>
+    <string name="conchy_intention_shells">Quiet your thoughts and pick three sea shells intuitively as tides of past, present, and counsel.</string>
+
+    <!-- Interactive Cast / Draw Tray -->
+    <string name="conchy_drawing_cast_tap_instruction">Tap the basket to cast the cowries</string>
+    <string name="conchy_drawing_cast_shake_instruction">Shake your device or tap the basket to cast</string>
+    <string name="conchy_drawing_obi_confirm_tap_instruction">Tap to cast the 2nd Obi confirmation throw</string>
+    <string name="conchy_drawing_obi_confirm_shake_instruction">Shake or tap for the 2nd Obi confirmation throw</string>
+    <string name="conchy_drawing_odu_second_tap_instruction">Tap to cast the 2nd Odu of 16 cowries</string>
+    <string name="conchy_drawing_odu_second_shake_instruction">Shake or tap for the 2nd Odu of 16 cowries</string>
+    <string name="conchy_drawing_shells_tap_instruction">Tap a sea shell to draw it (%1$d / %2$d)</string>
+    <string name="conchy_drawing_shells_shake_instruction">Shake your device or tap a shell to draw (%1$d / %2$d)</string>
+    <string name="conchy_drawing_cast_pouch_title">Cast %1$d Cowries</string>
+    <string name="conchy_drawing_cast_pouch_subtitle">Open mouths reveal manifest Iré flow; domed backs invite calm vigilance</string>
+    <string name="conchy_drawing_shells_progress_fmt">Shell %1$d / %2$d</string>
+    <string name="conchy_obi_confirm_cta">Cast Confirmation Throw (4 Cowries)</string>
+    <string name="conchy_obi_confirm_badge">Needs 2nd confirmation throw</string>
+    <string name="conchy_obi_primary_throw_label">1st Throw</string>
+    <string name="conchy_obi_confirm_throw_label">Confirmation Throw</string>
+    <string name="conchy_odu_primary_throw_label">1st Odu</string>
+    <string name="conchy_odu_secondary_throw_label">2nd Odu</string>
+    <string name="conchy_odu_double_path_fmt">Path #%1$d / 256</string>
+
+    <!-- Spread Slots & Board -->
+    <string name="conchy_slot_obi_title">Obi Cowrie</string>
+    <string name="conchy_slot_obi_desc">Part of the 4-cowrie Obi response.</string>
+    <string name="conchy_slot_obi_confirm_title">Confirmation Cowrie</string>
+    <string name="conchy_slot_obi_confirm_desc">Validates or nuances Alafia / Etawa.</string>
+    <string name="conchy_slot_cross_top_title">North • Protection</string>
+    <string name="conchy_slot_cross_top_desc">Spiritual backing and favorable shelter over the matter.</string>
+    <string name="conchy_slot_cross_bottom_title">South • Anchor / Block</string>
+    <string name="conchy_slot_cross_bottom_desc">Foundational grounding or hidden friction beneath your feet.</string>
+    <string name="conchy_slot_cross_left_title">West • Past Roots</string>
+    <string name="conchy_slot_cross_left_desc">Influences and commitments carried from before.</string>
+    <string name="conchy_slot_cross_right_title">East • Horizon</string>
+    <string name="conchy_slot_cross_right_desc">Emerging movement and near-term unfolding.</string>
+    <string name="conchy_slot_odu_title">Primary Ate Mat</string>
+    <string name="conchy_slot_odu_desc">Interpreted by Odu count, inner vs outer ring, and cluster polarity.</string>
+    <string name="conchy_slot_odu_secondary_title">Secondary Ate Mat</string>
+    <string name="conchy_slot_odu_secondary_desc">Nuances the final unfolding in Double Odu mode.</string>
+    <string name="conchy_slot_shell_1_title">1. Ebb &amp; Past</string>
+    <string name="conchy_slot_shell_1_desc">What the retreating tide leaves behind as experience.</string>
+    <string name="conchy_slot_shell_2_title">2. Crest &amp; Present</string>
+    <string name="conchy_slot_shell_2_desc">The living current shaping your present moment.</string>
+    <string name="conchy_slot_shell_3_title">3. Shore &amp; Counsel</string>
+    <string name="conchy_slot_shell_3_desc">The wise posture to adopt as the wave lands.</string>
+
+    <string name="conchy_cowrie_open_label">Open (Mouth Up)</string>
+    <string name="conchy_cowrie_closed_label">Closed (Back Up)</string>
+    <string name="conchy_cowrie_count_fmt">%1$d Open • %2$d Closed</string>
+    <string name="conchy_polarity_ire">Iré (Favorable Flow)</string>
+    <string name="conchy_polarity_balanced">Balanced Equilibrium</string>
+    <string name="conchy_polarity_osogbo">Osogbo (Vigilance)</string>
+    <string name="conchy_mat_inner_label">Personal Life</string>
+    <string name="conchy_mat_outer_label">External Influences</string>
+    <string name="conchy_mat_outside_label">Off-Mat</string>
+    <string name="conchy_mat_tap_hint">Tap any cowrie on the Ate mat to inspect its zone and face</string>
+    <string name="conchy_mat_inside_stats_fmt">Inside ring: %1$d Open / %2$d Closed</string>
+    <string name="conchy_mat_outside_stats_fmt">Outer &amp; edge: %1$d Open / %2$d Closed</string>
+    <string name="conchy_cluster_ire_badge_fmt">%1$d Iré cluster(s)</string>
+    <string name="conchy_cluster_osogbo_badge_fmt">%1$d Osogbo cluster(s)</string>
+    <string name="conchy_inspect_symbol_desc">Inspect %1$s in Codex</string>
+    <string name="conchy_reading_complete_title">Oracle Reading</string>
+    <string name="conchy_new_reading_button">New Reading</string>
+    <string name="conchy_synthesis_title">Oracle Synthesis</string>
+    <string name="conchy_advice_label">Practical Counsel</string>
+    <string name="conchy_cross_axis_summary_fmt">%1$d open / %2$d closed</string>
+    <string name="conchy_selected_cowrie_fmt">Cowrie #%1$d</string>
+
+    <!-- 5 Obi Figures -->
+    <string name="conchy_obi_alafia_name">Alafia</string>
+    <string name="conchy_obi_alafia_answer">Bright Yes (Confirm)</string>
+    <string name="conchy_obi_alafia_keywords">Peace • Blessing • Openness</string>
+    <string name="conchy_obi_alafia_meaning">Four open mouths radiate clarity, peace, and blessing. Because total brightness can still shift, tradition invites a 2nd throw to confirm stability.</string>
+    <string name="conchy_obi_alafia_shadow">Overconfidence or taking fragile harmony for granted before checking details.</string>
+
+    <string name="conchy_obi_etawa_name">Etawa (Itagua)</string>
+    <string name="conchy_obi_etawa_answer">Nuanced Yes (Adjust)</string>
+    <string name="conchy_obi_etawa_keywords">Almost Ready • Effort • Confirmation</string>
+    <string name="conchy_obi_etawa_meaning">Three open cowries and one closed show favorable momentum with one missing piece. Cast a confirmation throw or refine one practical condition.</string>
+    <string name="conchy_obi_etawa_shadow">Impatience with small delays or overlooking the one missing prerequisite.</string>
+
+    <string name="conchy_obi_eyeife_name">Eyeife</string>
+    <string name="conchy_obi_eyeife_answer">Firm &amp; Balanced Yes</string>
+    <string name="conchy_obi_eyeife_keywords">Stability • Harmony • Definitive Yes</string>
+    <string name="conchy_obi_eyeife_meaning">Two open and two closed cowries embody perfect equilibrium between visible and unseen. This is the strongest, unshakeable Yes in Obi—no re-throw needed.</string>
+    <string name="conchy_obi_eyeife_shadow">Settling into comfort once agreement is reached instead of acting with steady grace.</string>
+
+    <string name="conchy_obi_okana_name">Okana</string>
+    <string name="conchy_obi_okana_answer">No / Vigilance</string>
+    <string name="conchy_obi_okana_keywords">Warning • Friction • Redirect</string>
+    <string name="conchy_obi_okana_meaning">One open against three closed signals resistance, a misunderstanding, or misdirected timing. Pause and adjust your approach before committing.</string>
+    <string name="conchy_obi_okana_shadow">Forcing a locked door or reacting defensively when caution was warranted.</string>
+
+    <string name="conchy_obi_oyekun_name">Oyekun</string>
+    <string name="conchy_obi_oyekun_answer">Absolute No / Silence</string>
+    <string name="conchy_obi_oyekun_keywords">Closure • Rest • Inner Listening</string>
+    <string name="conchy_obi_oyekun_meaning">Four closed backs turn inward toward silence and ancestors. The cycle is closed for now; choose rest, protection, and quiet reflection.</string>
+    <string name="conchy_obi_oyekun_shadow">Fear of stillness or mistaking a protective pause for permanent defeat.</string>
+
+    <!-- 17 Odu Signs (00..16) -->
+    <string name="conchy_odu_00_name">Opira</string>
+    <string name="conchy_odu_00_archetype">Deep Silence</string>
+    <string name="conchy_odu_00_keywords">Withdrawal • Purification • Pause</string>
+    <string name="conchy_odu_00_message">Zero open cowries mark a sacred pause where the oracle withholds an answer. Release urgency, clear external noise, and return when centered.</string>
+    <string name="conchy_odu_00_shadow">Ignoring clear signs to rest or insisting on answers from an agitated mind.</string>
+
+    <string name="conchy_odu_01_name">Okanran</string>
+    <string name="conchy_odu_01_archetype">The Spark &amp; Warning</string>
+    <string name="conchy_odu_01_keywords">Alert • Swift News • Self-Control</string>
+    <string name="conchy_odu_01_message">One open mouth brings sudden news, sharp truth, or tension that asks for calm speech and grounded restraint.</string>
+    <string name="conchy_odu_01_shadow">Impulsive reactions, needless quarrels, or speaking before verifying the facts.</string>
+
+    <string name="conchy_odu_02_name">Ejioko</string>
+    <string name="conchy_odu_02_archetype">The Twins</string>
+    <string name="conchy_odu_02_keywords">Duality • Partnership • Choice</string>
+    <string name="conchy_odu_02_message">Two open cowries highlight mirrored paths, alliances, and a choice between two possibilities requiring unity of purpose.</string>
+    <string name="conchy_odu_02_shadow">Wavering indecision, rivalry between allies, or divided loyalty.</string>
+
+    <string name="conchy_odu_03_name">Ogunda</string>
+    <string name="conchy_odu_03_archetype">Iron &amp; Clearing</string>
+    <string name="conchy_odu_03_keywords">Courage • Breakthrough • Action</string>
+    <string name="conchy_odu_03_message">Three open mouths forge a clean path forward. Cut through hesitation with disciplined courage while keeping anger in check.</string>
+    <string name="conchy_odu_03_shadow">Brusque confrontation or mistaking stubborn force for decisive clarity.</string>
+
+    <string name="conchy_odu_04_name">Irosun</string>
+    <string name="conchy_odu_04_archetype">Hearth Fire</string>
+    <string name="conchy_odu_04_keywords">Lucidity • Patience • Family Care</string>
+    <string name="conchy_odu_04_message">Four open cowries illuminate hidden realities. Look beyond appearances, safeguard family bonds, and move with patient foresight.</string>
+    <string name="conchy_odu_04_shadow">Illusions, exhaustion from carrying others, or unspoken resentment.</string>
+
+    <string name="conchy_odu_05_name">Oshe</string>
+    <string name="conchy_odu_05_archetype">Sweet Waters</string>
+    <string name="conchy_odu_05_keywords">Grace • Creativity • Reconciliation</string>
+    <string name="conchy_odu_05_message">Five open mouths bring sweetness, artistic flow, charm, and gentle healing that dissolves resistance.</string>
+    <string name="conchy_odu_05_shadow">Surface flattery, avoiding necessary boundaries, or scattered devotion.</string>
+
+    <string name="conchy_odu_06_name">Obara</string>
+    <string name="conchy_odu_06_archetype">Abundance &amp; Voice</string>
+    <string name="conchy_odu_06_keywords">Prosperity • Persuasion • Integrity</string>
+    <string name="conchy_odu_06_message">Six open cowries herald earned prosperity and persuasive speech. Honor every promise you make as your influence grows.</string>
+    <string name="conchy_odu_06_shadow">Exaggerated claims, scattered spending, or promising more than can be sustained.</string>
+
+    <string name="conchy_odu_07_name">Odi</string>
+    <string name="conchy_odu_07_archetype">The Threshold</string>
+    <string name="conchy_odu_07_keywords">Boundary • Shelter • Completion</string>
+    <string name="conchy_odu_07_message">Seven open mouths mark a protective threshold and the closing of an old chapter. Guard your peace and consolidate your home base.</string>
+    <string name="conchy_odu_07_shadow">Clinging to past grievances or building walls that isolate you from allies.</string>
+
+    <string name="conchy_odu_08_name">Ejionle</string>
+    <string name="conchy_odu_08_archetype">The Crown &amp; Clarity</string>
+    <string name="conchy_odu_08_keywords">Alignment • Success • Integrity</string>
+    <string name="conchy_odu_08_message">Eight open cowries crown the reading with luminous clarity, moral rectitude, sound counsel, and strong forward support.</string>
+    <string name="conchy_odu_08_shadow">Pride in certainty or forgetting humility when things flow smoothly.</string>
+
+    <string name="conchy_odu_09_name">Osa</string>
+    <string name="conchy_odu_09_archetype">The Swift Wind</string>
+    <string name="conchy_odu_09_keywords">Movement • Shift • Liberation</string>
+    <string name="conchy_odu_09_message">Nine open mouths stir rapid wind, travel, or sudden turnarounds that sweep stale worries aside when you stay adaptable.</string>
+    <string name="conchy_odu_09_shadow">Restless anxiety, fleeing commitments, or scattering focus across too many fronts.</string>
+
+    <string name="conchy_odu_10_name">Ofun</string>
+    <string name="conchy_odu_10_archetype">White Light</string>
+    <string name="conchy_odu_10_keywords">Wisdom • Blessing • Serenity</string>
+    <string name="conchy_odu_10_message">Ten open cowries shine with quiet wisdom, patience rewarded, spiritual poise, and ethical grace.</string>
+    <string name="conchy_odu_10_shadow">Excessive rigidity or postponing practical action in the name of perfection.</string>
+
+    <string name="conchy_odu_11_name">Owonrin</string>
+    <string name="conchy_odu_11_archetype">The Whirlwind</string>
+    <string name="conchy_odu_11_keywords">Reversal • Adaptability • Surprise</string>
+    <string name="conchy_odu_11_message">Eleven open mouths announce shifting currents and unexpected reversals. Stay nimble and meet surprises with humor and clarity.</string>
+    <string name="conchy_odu_11_shadow">Chaos, broken routines, or erratic choices driven by sudden restlessness.</string>
+
+    <string name="conchy_odu_12_name">Ejila Sebora</string>
+    <string name="conchy_odu_12_archetype">Thunder &amp; Victory</string>
+    <string name="conchy_odu_12_keywords">Justice • Triumph • Leadership</string>
+    <string name="conchy_odu_12_message">Twelve open cowries bring earned triumph, fair judgment, and bold leadership backed by honorable effort.</string>
+    <string name="conchy_odu_12_shadow">Domineering authority or rushing into victory laps before tasks finish.</string>
+
+    <string name="conchy_odu_13_name">Metanla</string>
+    <string name="conchy_odu_13_archetype">Renewal &amp; Healing</string>
+    <string name="conchy_odu_13_keywords">Recovery • Care • Order</string>
+    <string name="conchy_odu_13_message">Thirteen open mouths favor bodily and emotional restoration, patient care, and putting life gently back into order.</string>
+    <string name="conchy_odu_13_shadow">Neglecting rest signals or expecting instant recovery without gentle discipline.</string>
+
+    <string name="conchy_odu_14_name">Merinla</string>
+    <string name="conchy_odu_14_archetype">Deep Calm</string>
+    <string name="conchy_odu_14_keywords">Stillness • Shelter • Quiet Grace</string>
+    <string name="conchy_odu_14_message">Fourteen open cowries settle turbulent waters into deep serenity, discreet protection, and contemplative clarity.</string>
+    <string name="conchy_odu_14_shadow">Excessive passivity when a quiet but clear step is still needed.</string>
+
+    <string name="conchy_odu_15_name">Marunla</string>
+    <string name="conchy_odu_15_archetype">The Open Horizon</string>
+    <string name="conchy_odu_15_keywords">Opportunity • Horizon • Readiness</string>
+    <string name="conchy_odu_15_message">Fifteen open mouths signal wide opportunities taking shape; prepare thoughtfully so you welcome them ready.</string>
+    <string name="conchy_odu_15_shadow">Waiting passively for fortune instead of laying down solid groundwork.</string>
+
+    <string name="conchy_odu_16_name">Merindinlogun</string>
+    <string name="conchy_odu_16_archetype">Plenitude</string>
+    <string name="conchy_odu_16_keywords">Completion • Alignment • Mastery</string>
+    <string name="conchy_odu_16_message">All sixteen cowries fall open—an exceptionally rare sign of total alignment, ripened wisdom, and full harmony.</string>
+    <string name="conchy_odu_16_shadow">Complacency at the summit or forgetting gratitude for shared support.</string>
+
+    <!-- 6 Intuitive Sea Shells -->
+    <string name="conchy_shell_cowrie_name">Cowrie</string>
+    <string name="conchy_shell_cowrie_theme">Abundance • Exchange</string>
+    <string name="conchy_shell_cowrie_keywords">Prosperity • Trust • Sacred Value</string>
+    <string name="conchy_shell_cowrie_upright">Symbol of ancient currency and shared abundance; honors fair exchange, tangible worth, and serene prosperity.</string>
+    <string name="conchy_shell_cowrie_shadow">Focusing on scarcity or tying self-worth solely to external measures.</string>
+
+    <string name="conchy_shell_scallop_name">Scallop</string>
+    <string name="conchy_shell_scallop_theme">Journey • Horizon</string>
+    <string name="conchy_shell_scallop_keywords">Pilgrimage • Radiance • Direction</string>
+    <string name="conchy_shell_scallop_upright">Radiating ribs point toward a meaningful journey, a fresh course, and steady guidance across open waters.</string>
+    <string name="conchy_shell_scallop_shadow">Wandering without a compass or delaying a needed departure.</string>
+
+    <string name="conchy_shell_conch_name">Conch</string>
+    <string name="conchy_shell_conch_theme">Voice • Resonance</string>
+    <string name="conchy_shell_conch_keywords">Clarity • Announcement • Listening</string>
+    <string name="conchy_shell_conch_upright">Echoes the ocean\'s call: speak your truth clearly, listen to deeper currents, and let a decisive message be heard.</string>
+    <string name="conchy_shell_conch_shadow">Speaking harshly or drowning out quiet intuition with external noise.</string>
+
+    <string name="conchy_shell_abalone_name">Abalone</string>
+    <string name="conchy_shell_abalone_theme">Protection • Healing</string>
+    <string name="conchy_shell_abalone_keywords">Purification • Iridescence • Shelter</string>
+    <string name="conchy_shell_abalone_upright">Mother-of-pearl bowl sheltering sensitive emotions; brings gentle purification, emotional healing, and soothing protection.</string>
+    <string name="conchy_shell_abalone_shadow">Absorbing everyone else\'s moods without cleansing your own space.</string>
+
+    <string name="conchy_shell_spiral_name">Spiral</string>
+    <string name="conchy_shell_spiral_theme">Evolution • Cycles</string>
+    <string name="conchy_shell_spiral_keywords">Growth • Ascent • Continuity</string>
+    <string name="conchy_shell_spiral_upright">Growth moves in purposeful spirals rather than straight lines; revisit familiar lessons from a higher vantage point.</string>
+    <string name="conchy_shell_spiral_shadow">Feeling stuck in repetition instead of noticing subtle forward evolution.</string>
+
+    <string name="conchy_shell_bivalve_name">Bivalve</string>
+    <string name="conchy_shell_bivalve_theme">Union • Secret Pearl</string>
+    <string name="conchy_shell_bivalve_keywords">Alliance • Fidelity • Inner Treasure</string>
+    <string name="conchy_shell_bivalve_upright">Twin hinged valves guarding a quiet pearl; celebrates balanced partnership, mutual loyalty, and patience bearing fruit.</string>
+    <string name="conchy_shell_bivalve_shadow">Closing tightly out of fear or withholding trust when honest dialogue helps.</string>
+
+    <!-- Synthesis Archetypes, Narratives & Advice -->
+    <string name="conchy_archetype_obi_alafia">Radiant Opening • Alafia</string>
+    <string name="conchy_archetype_obi_etawa">Growing Momentum • Etawa</string>
+    <string name="conchy_archetype_obi_eyeife">Unshakeable Accord • Eyeife</string>
+    <string name="conchy_archetype_obi_okana">Redirection Call • Okana</string>
+    <string name="conchy_archetype_obi_oyekun">Sacred Stillness • Oyekun</string>
+
+    <string name="conchy_archetype_cross_ire">Cardinal Opening (Iré)</string>
+    <string name="conchy_archetype_cross_balanced">Equilibrium of the Four Winds</string>
+    <string name="conchy_archetype_cross_osogbo">Vigilant Anchor (Osogbo)</string>
+
+    <string name="conchy_archetype_odu_opira">Threshold of Silence • Opira</string>
+    <string name="conchy_archetype_odu_okanran">Awakening Spark • Okanran</string>
+    <string name="conchy_archetype_odu_ejioko">Mirrored Alliance • Ejioko</string>
+    <string name="conchy_archetype_odu_ogunda">Iron Breakthrough • Ogunda</string>
+    <string name="conchy_archetype_odu_irosun">Hearth Lucidity • Irosun</string>
+    <string name="conchy_archetype_odu_oshe">Graceful Flow • Oshe</string>
+    <string name="conchy_archetype_odu_obara">Earned Prosperity • Obara</string>
+    <string name="conchy_archetype_odu_odi">Protected Threshold • Odi</string>
+    <string name="conchy_archetype_odu_ejionle">Crowned Clarity • Ejionle</string>
+    <string name="conchy_archetype_odu_osa">Winds of Change • Osa</string>
+    <string name="conchy_archetype_odu_ofun">Luminous Wisdom • Ofun</string>
+    <string name="conchy_archetype_odu_owonrin">Turning Tides • Owonrin</string>
+    <string name="conchy_archetype_odu_ejila_sebora">Thunder Victory • Ejila Sebora</string>
+    <string name="conchy_archetype_odu_metanla">Quiet Restoration • Metanla</string>
+    <string name="conchy_archetype_odu_merinla">Deep Serenity • Merinla</string>
+    <string name="conchy_archetype_odu_marunla">Open Horizon • Marunla</string>
+    <string name="conchy_archetype_odu_merindinlogun">Sacred Plenitude • Merindinlogun</string>
+
+    <string name="conchy_archetype_shell_water">Tide of Intuition &amp; Healing</string>
+    <string name="conchy_archetype_shell_earth">Shore of Steadiness &amp; Value</string>
+    <string name="conchy_archetype_shell_fire">Spiral of Transformation</string>
+    <string name="conchy_archetype_shell_air">Resonant Voice &amp; Clarity</string>
+
+    <string name="conchy_narrative_obi_confirmed_yes_bright">The confirmation throw seals your initial opening into a clear, radiant Yes. Proceed with serene confidence.</string>
+    <string name="conchy_narrative_obi_confirmed_yes_nuanced">The confirmation throw supports your direction while reminding you to pace every step carefully.</string>
+    <string name="conchy_narrative_obi_confirmed_yes_firm">After testing the initial impulse, the second throw stabilizes into a solid, dependable Yes.</string>
+    <string name="conchy_narrative_obi_confirmed_no_warning">Although the first throw looked open, the confirmation throw urges caution: pause and verify hidden factors first.</string>
+    <string name="conchy_narrative_obi_confirmed_no_silence">The confirmation throw closes the path for now—respect the pause before taking further steps.</string>
+    <string name="conchy_narrative_obi_needs_confirm_alafia">Alafia (4 open) is luminous yet delicate; cast the 2nd confirmation throw below to verify whether this blessing holds firm.</string>
+    <string name="conchy_narrative_obi_needs_confirm_etawa">Etawa (3 open / 1 closed) leans toward Yes with an adjustment needed; cast the 2nd confirmation throw below to confirm.</string>
+    <string name="conchy_narrative_obi_eyeife">Eyeife (2 open / 2 closed) brings total balance and an indisputable Yes without needing a second cast.</string>
+    <string name="conchy_narrative_obi_okana">Okana (1 open / 3 closed) warns of friction or misplaced timing—rethink your angle before acting.</string>
+    <string name="conchy_narrative_obi_oyekun">Oyekun (0 open / 4 closed) closes the matter in protective silence; choose stillness and patience today.</string>
+
+    <string name="conchy_narrative_cross_ire">Open mouths dominate the four cardinal directions, revealing supportive protection and smooth momentum toward your horizon.</string>
+    <string name="conchy_narrative_cross_balanced">Open and closed cowries balance across the four axes: examine which cardinal pole offers leverage and which calls for grounding.</string>
+    <string name="conchy_narrative_cross_osogbo">Closed backs outweigh open mouths across the cross, inviting careful anchoring, clearing past weights, and steady patience.</string>
+
+    <string name="conchy_narrative_odu_double_ire">Both Odu and the Ate mat align in Iré: your primary sign opens the way while the second Odu confirms a constructive outcome.</string>
+    <string name="conchy_narrative_odu_double_balanced">The compound path between primary and secondary Odu weaves contrast and nuance—balance personal initiative with external timing.</string>
+    <string name="conchy_narrative_odu_double_osogbo">The compound path highlights vigilance across the inner and outer rings; steady your footing before accelerating.</string>
+    <string name="conchy_narrative_odu_ire_cluster">A dense Iré cluster of open cowries forms on the Ate mat, amplifying fortunate synergy around your central Odu.</string>
+    <string name="conchy_narrative_odu_osogbo_cluster">A cluster of closed cowries (Osogbo) gathers on the mat, signaling an area that rewards extra care and clear boundaries.</string>
+    <string name="conchy_narrative_odu_ire">The Ate mat reflects open, receptive currents supporting your Odu between personal intention and outer circumstance.</string>
+    <string name="conchy_narrative_odu_balanced">Your Odu unfolds in poised balance between inner motivation and surrounding influences on the Ate mat.</string>
+    <string name="conchy_narrative_odu_osogbo">Closed cowries predominate on the Ate mat today, guiding you toward protection, patience, and deliberate preparation.</string>
+    <string name="conchy_narrative_shells">The three chosen shells trace a coherent tide from past experience through present posture to practical counsel on the shore.</string>
+
+    <string name="conchy_advice_obi_yes_bright">Move ahead smoothly, express gratitude, and keep your intention transparent.</string>
+    <string name="conchy_advice_obi_yes_nuanced">Advance step by step and check the practical details that still need tuning.</string>
+    <string name="conchy_advice_obi_yes_firm">Commit calmly—the balance between effort and timing supports your choice.</string>
+    <string name="conchy_advice_obi_no_warning">Hold back for now, clear up misunderstandings, and strengthen your foundations.</string>
+    <string name="conchy_advice_obi_no_silence">Step away from forcing outcomes; rest and let fresh clarity emerge.</string>
+    <string name="conchy_advice_ire">Welcome supportive openings with humility and take concrete, grounded action.</string>
+    <string name="conchy_advice_balanced">Weigh inner clarity against external reality before committing your energy.</string>
+    <string name="conchy_advice_osogbo">Slow down, protect your energy, and tend to one essential detail first.</string>
+    <string name="conchy_advice_shell_cowrie">Honor fair value and let steady, honest exchange build lasting trust.</string>
+    <string name="conchy_advice_shell_scallop">Choose one clear horizon and take the first calm step along that path.</string>
+    <string name="conchy_advice_shell_conch">Speak truthfully yet gently, leaving space to hear what echoes back.</string>
+    <string name="conchy_advice_shell_abalone">Protect your emotional space and prioritize soothing restoration.</string>
+    <string name="conchy_advice_shell_spiral">Trust gradual progress—every turn lifts you higher even over familiar ground.</string>
+    <string name="conchy_advice_shell_bivalve">Nurture mutual trust and keep patient care around what truly matters.</string>
+
+    <!-- Codex & Lore -->
+    <string name="codex_conchy_title">Conchyomancy Codex</string>
+    <string name="codex_conchy_cat_obi">Obi (5 Figures)</string>
+    <string name="codex_conchy_cat_odu">Odu (16 + Opira)</string>
+    <string name="codex_conchy_cat_shells">Sea Shells (6)</string>
+    <string name="codex_conchy_lore_history">Cowrie shell divination (Monetaria moneta) flourishes across coastal cultures worldwide and reaches deep traditional expression in Yoruba Obi (4 cowries) and Merindinlogun (16 cowries) as well as Afro-Brazilian Jogo de Búzios, where the serrated mouth ("the mouth that speaks") contrasts with the domed back.</string>
+    <string name="codex_conchy_lore_usage">1. Select Obi (4 cowries), Cross (8 cowries), Merindinlogun (16 cowries on the woven Ate mat, Simple or Double 256-path mode), or Intuitive Shells (3 shells).\n2. Hold your question calmly and tap or shake to cast.\n3. In Obi, cast a 2nd confirmation throw if Alafia or Etawa appears.\n4. Tap any shell or Odu badge to inspect its full meaning and SHA-256 entropy trace.</string>
+    <string name="codex_conchy_lore_rules" formatted="false">Each cowrie lands Open (50%) or Closed (50%) using hardware sensor entropy + SHA-256. Merindinlogun casts project 16 cowries onto the circular Ate mat (inner Personal ring r ≤ 0.62 vs outer External ring) and detect Iré (≥3 open) or Osogbo (≥3 closed) clusters.</string>
+    <string name="codex_conchy_lore_tips">Use Obi for focused Yes/No questions and Merindinlogun when you want broader situational nuance across inner attitude and outer context.</string>
+    <string name="codex_conchy_light_section">Message &amp; Light Aspect</string>
+    <string name="codex_conchy_shadow_section">Vigilance &amp; Shadow Aspect</string>
+
+    <!-- Stats (UX-4) -->
+    <string name="stats_conchy_open_closed_title">Open vs Closed Cowries</string>
+    <string name="stats_conchy_open_short">Open</string>
+    <string name="stats_conchy_closed_short">Closed</string>
+    <string name="stats_conchy_ire_osogbo_title">Iré vs Osogbo Polarity</string>
+    <string name="stats_conchy_ire_short">Iré</string>
+    <string name="stats_conchy_balanced_short">Balanced</string>
+    <string name="stats_conchy_osogbo_short">Osogbo</string>
+    <string name="stats_conchy_trend_title">Polarity Trend (Yes / Nuanced / No)</string>
+    <string name="stats_conchy_trend_yes">Yes / Iré</string>
+    <string name="stats_conchy_trend_nuanced">Nuanced</string>
+    <string name="stats_conchy_trend_no">No / Osogbo</string>
+    <string name="stats_conchy_obi_hist_title">Obi Figures Distribution</string>
+    <string name="stats_conchy_odu_hist_title">Odu Signs Distribution (0–16 Open)</string>
+    <string name="stats_conchy_spreads_title">Spread Formats</string>
+</resources>

@@ -60,6 +60,7 @@ import fr.antoinehory.divination.data.model.displayNameResourceId
 import fr.antoinehory.divination.domain.stats.AdvancedStatsSummary
 import fr.antoinehory.divination.domain.stats.CharmCastingAdvancedStats
 import fr.antoinehory.divination.domain.stats.CoinFlipAdvancedStats
+import fr.antoinehory.divination.domain.stats.ConchyomancyAdvancedStats
 import fr.antoinehory.divination.domain.stats.DiceRollAdvancedStats
 import fr.antoinehory.divination.domain.stats.GlobalAdvancedStats
 import fr.antoinehory.divination.domain.stats.LithomancyAdvancedStats
@@ -617,6 +618,7 @@ private fun SpecificGameAdvancedChartsSection(
             GameType.YIJING -> summary.yijingStats?.let { YiJingChartsBlock(it) }
             GameType.LITHOMANCY -> summary.lithomancyStats?.let { LithomancyChartsBlock(it) }
             GameType.CHARM_CASTING -> summary.charmCastingStats?.let { CharmCastingChartsBlock(it) }
+            GameType.CONCHYOMANCY -> summary.conchyomancyStats?.let { ConchyomancyChartsBlock(it) }
             GameType.MAGIC_EIGHT_BALL -> summary.magicBallStats?.let { MagicBallChartsBlock(it) }
             GameType.COIN_FLIP -> summary.coinFlipStats?.let { CoinFlipChartsBlock(it) }
             GameType.ROCK_PAPER_SCISSORS -> summary.rpsStats?.let { RpsChartsBlock(it) }
@@ -765,6 +767,58 @@ private fun CharmCastingChartsBlock(stats: CharmCastingAdvancedStats) {
     if (stats.spreadFormatBar.isNotEmpty()) {
         ChartCard(title = stringResource(id = R.string.stats_charms_spreads_title)) {
             MysticHorizontalBarChart(items = stats.spreadFormatBar, accentColor = OrakniumCyan)
+        }
+    }
+}
+
+@Composable
+private fun ConchyomancyChartsBlock(stats: ConchyomancyAdvancedStats) {
+    val yesLabel = stringResource(id = R.string.stats_conchy_trend_yes)
+    val nuancedLabel = stringResource(id = R.string.stats_conchy_trend_nuanced)
+    val noLabel = stringResource(id = R.string.stats_conchy_trend_no)
+
+    stats.openClosedBar?.let { openClosed ->
+        ChartCard(title = stringResource(id = R.string.stats_conchy_open_closed_title)) {
+            MysticStackedBarChart(
+                data = openClosed,
+                segmentColors = listOf(OrakniumGold, OrakniumCyan)
+            )
+        }
+    }
+    ChartCard(title = stringResource(id = R.string.stats_conchy_ire_osogbo_title)) {
+        MysticStackedBarChart(
+            data = stats.ireOsogboBar,
+            segmentColors = listOf(OrakniumEmerald, OrakniumGold, OrakniumCyan)
+        )
+    }
+    if (stats.yesNoTrend.points.size >= 2) {
+        ChartCard(title = stringResource(id = R.string.stats_conchy_trend_title)) {
+            MysticTrendLineChart(
+                data = stats.yesNoTrend,
+                accentColor = OrakniumEmerald,
+                valueFormatter = { v ->
+                    when {
+                        v >= 2.5f -> yesLabel
+                        v >= 1.5f -> nuancedLabel
+                        else -> noLabel
+                    }
+                }
+            )
+        }
+    }
+    stats.obiHistogram?.let { obiHist ->
+        ChartCard(title = stringResource(id = R.string.stats_conchy_obi_hist_title)) {
+            MysticHistogramChart(data = obiHist, accentColor = OrakniumGold)
+        }
+    }
+    stats.oduHistogram?.let { oduHist ->
+        ChartCard(title = stringResource(id = R.string.stats_conchy_odu_hist_title)) {
+            MysticHistogramChart(data = oduHist, accentColor = OrakniumCyan)
+        }
+    }
+    if (stats.spreadFormatBar.isNotEmpty()) {
+        ChartCard(title = stringResource(id = R.string.stats_conchy_spreads_title)) {
+            MysticHorizontalBarChart(items = stats.spreadFormatBar, accentColor = OrakniumGold)
         }
     }
 }

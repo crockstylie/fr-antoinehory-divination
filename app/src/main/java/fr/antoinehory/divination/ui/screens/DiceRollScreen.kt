@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,6 +21,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -53,6 +56,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -123,8 +127,8 @@ fun DiceRollScreen(
 
     val interactionPrefs by interactionViewModel.interactionPreferences.collectAsStateWithLifecycle()
     val isShakeAvailable by interactionViewModel.isShakeAvailable.collectAsStateWithLifecycle()
-    var showEntropyDialog by remember { mutableStateOf(false) }
-    var showQuickPickerSheet by remember { mutableStateOf(false) }
+    var showEntropyDialog by rememberSaveable { mutableStateOf(false) }
+    var showQuickPickerSheet by rememberSaveable { mutableStateOf(false) }
 
     LifecycleResumeEffect(interactionViewModel) {
         interactionViewModel.setDetectionActive(true)
@@ -214,23 +218,7 @@ fun DiceRollScreen(
             }
         }
     ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .consumeWindowInsets(paddingValues)
-                .captureArenaTapEntropy(enabled = tapEnabled) { x, y, durationMs ->
-                    interactionViewModel.userTappedScreen(
-                        touchX = x,
-                        touchY = y,
-                        pressDurationMs = durationMs
-                    )
-                }
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 14.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
+        val topControlsAndDicePane: @Composable () -> Unit = {
             DiceSetSelectorPill(
                 activeDiceSet = activeDiceSet,
                 enabled = !isRolling,
@@ -283,7 +271,9 @@ fun DiceRollScreen(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = stringResource(id = R.string.unlock_all_dice_button),
-                        color = OrakniumEmerald
+                        color = OrakniumEmerald,
+                        maxLines = 2,
+                        textAlign = TextAlign.Center
                     )
                 }
             }
@@ -330,9 +320,9 @@ fun DiceRollScreen(
                     }
                 }
             }
+        }
 
-            Spacer(modifier = Modifier.height(14.dp))
-
+        val resultPane: @Composable () -> Unit = {
             MysticCard(
                 modifier = Modifier.fillMaxWidth(),
                 cornerRadius = 20.dp,
@@ -370,7 +360,67 @@ fun DiceRollScreen(
             }
 
             GameHistoryDisplay(recentLogs = recentLogs, gameType = GameType.DICE_ROLL)
-            Spacer(modifier = Modifier.height(12.dp))
+        }
+
+        BoxWithConstraints(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .consumeWindowInsets(paddingValues)
+                .captureArenaTapEntropy(enabled = tapEnabled) { x, y, durationMs ->
+                    interactionViewModel.userTappedScreen(
+                        touchX = x,
+                        touchY = y,
+                        pressDurationMs = durationMs
+                    )
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            if (maxWidth >= 600.dp) {
+                Row(
+                    modifier = Modifier
+                        .widthIn(max = 1040.dp)
+                        .fillMaxSize()
+                        .padding(horizontal = 20.dp, vertical = 14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(24.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .weight(0.45f)
+                            .fillMaxHeight()
+                            .verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        topControlsAndDicePane()
+                    }
+                    Column(
+                        modifier = Modifier
+                            .weight(0.55f)
+                            .fillMaxHeight()
+                            .verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        resultPane()
+                    }
+                }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 20.dp, vertical = 14.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    topControlsAndDicePane()
+                    Spacer(modifier = Modifier.height(14.dp))
+                    resultPane()
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
+            }
         }
     }
 }
@@ -413,7 +463,7 @@ private fun DiceSetSelectorPill(
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.SemiBold,
                 color = OrakniumTextPrimary,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false)
             )
@@ -567,7 +617,9 @@ private fun DiceSetQuickPickerSheet(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = stringResource(id = R.string.dice_quick_picker_manage_button),
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 2,
+                    textAlign = TextAlign.Center
                 )
             }
         }

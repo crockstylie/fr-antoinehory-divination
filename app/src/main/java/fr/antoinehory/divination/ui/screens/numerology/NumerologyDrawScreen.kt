@@ -2,9 +2,12 @@ package fr.antoinehory.divination.ui.screens.numerology
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -33,6 +36,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -112,10 +116,10 @@ fun NumerologyDrawScreen(
         grimoireViewModel.bindReading(uiState.activeReadingId)
     }
 
-    var showProfileSheet by remember { mutableStateOf(false) }
-    var showEntropyDialog by remember { mutableStateOf(false) }
-    var showLoreSheet by remember { mutableStateOf(false) }
-    var inspectedEntryId by remember { mutableStateOf<String?>(null) }
+    var showProfileSheet by rememberSaveable { mutableStateOf(false) }
+    var showEntropyDialog by rememberSaveable { mutableStateOf(false) }
+    var showLoreSheet by rememberSaveable { mutableStateOf(false) }
+    var inspectedEntryId by rememberSaveable { mutableStateOf<String?>(null) }
 
     val canDetectShake = !uiState.isAnimatingReveal &&
         uiState.phase is NumerologyDrawPhase.DrawingGuideNumber
@@ -257,138 +261,183 @@ fun NumerologyDrawScreen(
             }
         }
     ) { paddingValues ->
-        Box(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .consumeWindowInsets(paddingValues),
+            contentAlignment = Alignment.TopCenter
         ) {
+            val isWide = maxWidth >= 720.dp
             when (val phase = uiState.phase) {
                 NumerologyDrawPhase.ChoosingMode -> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 20.dp, vertical = 16.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Column(
+                    val modeSelectionBlock: @Composable () -> Unit = {
+                        Text(
+                            text = stringResource(id = R.string.num_choose_mode_title),
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = OrakniumGold
+                        )
+                        Text(
+                            text = stringResource(id = R.string.num_choose_mode_subtitle),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = OrakniumTextSecondary
+                        )
+
+                        NumerologyMode.entries.forEach { mode ->
+                            NumerologyModeOptionCard(
+                                mode = mode,
+                                selected = uiState.selectedMode == mode,
+                                onClick = { numerologyViewModel.selectMode(mode) }
+                            )
+                        }
+                    }
+
+                    val setupConfigBlock: @Composable () -> Unit = {
+                        if (uiState.selectedMode == NumerologyMode.WORD_VIBRATION) {
+                            NumerologyWordInputCard(
+                                wordInput = uiState.wordInput,
+                                useGuideNumber = uiState.useGuideNumber,
+                                onWordInputChange = numerologyViewModel::updateWordInput,
+                                onToggleGuideNumber = numerologyViewModel::toggleGuideNumber
+                            )
+                        } else {
+                            NumerologyIdentityInputCard(
+                                mode = uiState.selectedMode,
+                                profiles = uiState.profiles,
+                                firstNamesA = uiState.firstNamesA,
+                                usualNameA = uiState.usualNameA,
+                                birthLastNameA = uiState.birthLastNameA,
+                                birthDateIsoA = uiState.birthDateIsoA,
+                                onFirstNamesAChange = numerologyViewModel::updateFirstNamesA,
+                                onUsualNameAChange = numerologyViewModel::updateUsualNameA,
+                                onBirthLastNameAChange = numerologyViewModel::updateBirthLastNameA,
+                                onBirthDateIsoAChange = numerologyViewModel::updateBirthDateIsoA,
+                                onLoadProfileA = numerologyViewModel::loadProfileA,
+                                firstNamesB = uiState.firstNamesB,
+                                usualNameB = uiState.usualNameB,
+                                birthLastNameB = uiState.birthLastNameB,
+                                birthDateIsoB = uiState.birthDateIsoB,
+                                onFirstNamesBChange = numerologyViewModel::updateFirstNamesB,
+                                onUsualNameBChange = numerologyViewModel::updateUsualNameB,
+                                onBirthLastNameBChange = numerologyViewModel::updateBirthLastNameB,
+                                onBirthDateIsoBChange = numerologyViewModel::updateBirthDateIsoB,
+                                onLoadProfileB = numerologyViewModel::loadProfileB,
+                                onOpenProfileManager = { showProfileSheet = true }
+                            )
+                        }
+
+                        NumerologyOptionsCard(
+                            yAsVowel = uiState.yAsVowel,
+                            reduceMastersInCycles = uiState.reduceMastersInCycles,
+                            showCyclesMasterOption = uiState.selectedMode != NumerologyMode.WORD_VIBRATION,
+                            onToggleYAsVowel = numerologyViewModel::toggleYAsVowel,
+                            onToggleReduceMastersInCycles = numerologyViewModel::toggleReduceMastersInCycles
+                        )
+
+                        OracleIntentionGuidanceCard(
+                            guidanceText = stringResource(id = uiState.selectedMode.intentionRes),
+                            guidanceKey = "NUM_SETUP_${uiState.selectedMode.id}"
+                        )
+
+                        GrimoireQuestionInputCard(
+                            questionText = uiState.pendingQuestionText,
+                            onQuestionChange = numerologyViewModel::updatePendingQuestion
+                        )
+
+                        uiState.validationErrorRes?.let { errorRes ->
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.85f),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.6f)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = stringResource(id = errorRes),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontWeight = FontWeight.Medium,
+                                    color = MaterialTheme.colorScheme.onErrorContainer,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                                )
+                            }
+                        }
+
+                        Button(
+                            onClick = numerologyViewModel::startConsultation,
                             modifier = Modifier
-                                .widthIn(max = 600.dp)
-                                .fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                                .fillMaxWidth()
+                                .height(52.dp),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = OrakniumGold,
+                                contentColor = OrakniumBackground
+                            )
                         ) {
                             Text(
-                                text = stringResource(id = R.string.num_choose_mode_title),
-                                style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = OrakniumGold
+                                text = stringResource(id = R.string.num_calculate_button),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
                             )
-                            Text(
-                                text = stringResource(id = R.string.num_choose_mode_subtitle),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = OrakniumTextSecondary
-                            )
+                        }
+                    }
 
-                            NumerologyMode.entries.forEach { mode ->
-                                NumerologyModeOptionCard(
-                                    mode = mode,
-                                    selected = uiState.selectedMode == mode,
-                                    onClick = { numerologyViewModel.selectMode(mode) }
-                                )
-                            }
-
-                            if (uiState.selectedMode == NumerologyMode.WORD_VIBRATION) {
-                                NumerologyWordInputCard(
-                                    wordInput = uiState.wordInput,
-                                    useGuideNumber = uiState.useGuideNumber,
-                                    onWordInputChange = numerologyViewModel::updateWordInput,
-                                    onToggleGuideNumber = numerologyViewModel::toggleGuideNumber
-                                )
-                            } else {
-                                NumerologyIdentityInputCard(
-                                    mode = uiState.selectedMode,
-                                    profiles = uiState.profiles,
-                                    firstNamesA = uiState.firstNamesA,
-                                    usualNameA = uiState.usualNameA,
-                                    birthLastNameA = uiState.birthLastNameA,
-                                    birthDateIsoA = uiState.birthDateIsoA,
-                                    onFirstNamesAChange = numerologyViewModel::updateFirstNamesA,
-                                    onUsualNameAChange = numerologyViewModel::updateUsualNameA,
-                                    onBirthLastNameAChange = numerologyViewModel::updateBirthLastNameA,
-                                    onBirthDateIsoAChange = numerologyViewModel::updateBirthDateIsoA,
-                                    onLoadProfileA = numerologyViewModel::loadProfileA,
-                                    firstNamesB = uiState.firstNamesB,
-                                    usualNameB = uiState.usualNameB,
-                                    birthLastNameB = uiState.birthLastNameB,
-                                    birthDateIsoB = uiState.birthDateIsoB,
-                                    onFirstNamesBChange = numerologyViewModel::updateFirstNamesB,
-                                    onUsualNameBChange = numerologyViewModel::updateUsualNameB,
-                                    onBirthLastNameBChange = numerologyViewModel::updateBirthLastNameB,
-                                    onBirthDateIsoBChange = numerologyViewModel::updateBirthDateIsoB,
-                                    onLoadProfileB = numerologyViewModel::loadProfileB,
-                                    onOpenProfileManager = { showProfileSheet = true }
-                                )
-                            }
-
-                            NumerologyOptionsCard(
-                                yAsVowel = uiState.yAsVowel,
-                                reduceMastersInCycles = uiState.reduceMastersInCycles,
-                                showCyclesMasterOption = uiState.selectedMode != NumerologyMode.WORD_VIBRATION,
-                                onToggleYAsVowel = numerologyViewModel::toggleYAsVowel,
-                                onToggleReduceMastersInCycles = numerologyViewModel::toggleReduceMastersInCycles
-                            )
-
-                            OracleIntentionGuidanceCard(
-                                guidanceText = stringResource(id = uiState.selectedMode.intentionRes),
-                                guidanceKey = "NUM_SETUP_${uiState.selectedMode.id}"
-                            )
-
-                            GrimoireQuestionInputCard(
-                                questionText = uiState.pendingQuestionText,
-                                onQuestionChange = numerologyViewModel::updatePendingQuestion
-                            )
-
-                            uiState.validationErrorRes?.let { errorRes ->
-                                Surface(
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.85f),
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.6f)),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text(
-                                        text = stringResource(id = errorRes),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        fontWeight = FontWeight.Medium,
-                                        color = MaterialTheme.colorScheme.onErrorContainer,
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                    if (isWide) {
+                        Row(
+                            modifier = Modifier
+                                .widthIn(max = 1040.dp)
+                                .fillMaxSize()
+                                .padding(horizontal = 20.dp, vertical = 16.dp),
+                            horizontalArrangement = Arrangement.spacedBy(20.dp)
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .weight(0.45f)
+                                    .fillMaxHeight()
+                                    .verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(14.dp)
+                            ) {
+                                modeSelectionBlock()
+                                if (uiState.recentReadings.isNotEmpty()) {
+                                    RecentNumerologyReadingsSection(
+                                        readings = uiState.recentReadings,
+                                        onOpenReading = numerologyViewModel::openRecentReading,
+                                        onViewAllInJournal = onNavigateToJournal
                                     )
                                 }
                             }
-
-                            Button(
-                                onClick = numerologyViewModel::startConsultation,
+                            Column(
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(52.dp),
-                                shape = RoundedCornerShape(16.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = OrakniumGold,
-                                    contentColor = OrakniumBackground
-                                )
+                                    .weight(0.55f)
+                                    .fillMaxHeight()
+                                    .verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(14.dp)
                             ) {
-                                Text(
-                                    text = stringResource(id = R.string.num_calculate_button),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold
-                                )
+                                setupConfigBlock()
                             }
-
-                            if (uiState.recentReadings.isNotEmpty()) {
-                                RecentNumerologyReadingsSection(
-                                    readings = uiState.recentReadings,
-                                    onOpenReading = numerologyViewModel::openRecentReading,
-                                    onViewAllInJournal = onNavigateToJournal
-                                )
+                        }
+                    } else {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState())
+                                .padding(horizontal = 20.dp, vertical = 16.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .widthIn(max = 600.dp)
+                                    .fillMaxWidth(),
+                                verticalArrangement = Arrangement.spacedBy(14.dp)
+                            ) {
+                                modeSelectionBlock()
+                                setupConfigBlock()
+                                if (uiState.recentReadings.isNotEmpty()) {
+                                    RecentNumerologyReadingsSection(
+                                        readings = uiState.recentReadings,
+                                        onOpenReading = numerologyViewModel::openRecentReading,
+                                        onViewAllInJournal = onNavigateToJournal
+                                    )
+                                }
                             }
                         }
                     }
@@ -435,50 +484,108 @@ fun NumerologyDrawScreen(
                 }
 
                 is NumerologyDrawPhase.ResultComplete -> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
+                    if (isWide) {
+                        Row(
+                            modifier = Modifier
+                                .widthIn(max = 1040.dp)
+                                .fillMaxSize()
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            horizontalArrangement = Arrangement.spacedBy(18.dp)
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .weight(0.58f)
+                                    .fillMaxHeight()
+                                    .verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(16.dp)
+                            ) {
+                                NumerologyResultSection(
+                                    result = phase.result,
+                                    entropySnapshot = uiState.lastEntropySnapshot,
+                                    onEntropyBadgeClick = { showEntropyDialog = true },
+                                    onInspectCodexEntry = { entryId -> inspectedEntryId = entryId }
+                                )
+                            }
+                            Column(
+                                modifier = Modifier
+                                    .weight(0.42f)
+                                    .fillMaxHeight()
+                                    .verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(16.dp)
+                            ) {
+                                ReadingGrimoireCard(
+                                    entryState = grimoireState,
+                                    onToggleFavorite = grimoireViewModel::toggleFavorite,
+                                    onQuestionChange = grimoireViewModel::updateQuestion,
+                                    onNoteChange = grimoireViewModel::updateNote,
+                                    onSaveEdits = grimoireViewModel::saveNoteAndQuestion
+                                )
+
+                                Button(
+                                    onClick = numerologyViewModel::resetToModeSelection,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(50.dp),
+                                    shape = RoundedCornerShape(14.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = OrakniumGold,
+                                        contentColor = OrakniumBackground
+                                    )
+                                ) {
+                                    Text(
+                                        text = stringResource(id = R.string.num_new_reading_button),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+                        }
+                    } else {
                         Column(
                             modifier = Modifier
-                                .widthIn(max = 720.dp)
-                                .fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState())
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            NumerologyResultSection(
-                                result = phase.result,
-                                entropySnapshot = uiState.lastEntropySnapshot,
-                                onEntropyBadgeClick = { showEntropyDialog = true },
-                                onInspectCodexEntry = { entryId -> inspectedEntryId = entryId }
-                            )
-
-                            ReadingGrimoireCard(
-                                entryState = grimoireState,
-                                onToggleFavorite = grimoireViewModel::toggleFavorite,
-                                onQuestionChange = grimoireViewModel::updateQuestion,
-                                onNoteChange = grimoireViewModel::updateNote,
-                                onSaveEdits = grimoireViewModel::saveNoteAndQuestion
-                            )
-
-                            Button(
-                                onClick = numerologyViewModel::resetToModeSelection,
+                            Column(
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(50.dp),
-                                shape = RoundedCornerShape(14.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = OrakniumGold,
-                                    contentColor = OrakniumBackground
-                                )
+                                    .widthIn(max = 720.dp)
+                                    .fillMaxWidth(),
+                                verticalArrangement = Arrangement.spacedBy(16.dp)
                             ) {
-                                Text(
-                                    text = stringResource(id = R.string.num_new_reading_button),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold
+                                NumerologyResultSection(
+                                    result = phase.result,
+                                    entropySnapshot = uiState.lastEntropySnapshot,
+                                    onEntropyBadgeClick = { showEntropyDialog = true },
+                                    onInspectCodexEntry = { entryId -> inspectedEntryId = entryId }
                                 )
+
+                                ReadingGrimoireCard(
+                                    entryState = grimoireState,
+                                    onToggleFavorite = grimoireViewModel::toggleFavorite,
+                                    onQuestionChange = grimoireViewModel::updateQuestion,
+                                    onNoteChange = grimoireViewModel::updateNote,
+                                    onSaveEdits = grimoireViewModel::saveNoteAndQuestion
+                                )
+
+                                Button(
+                                    onClick = numerologyViewModel::resetToModeSelection,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(50.dp),
+                                    shape = RoundedCornerShape(14.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = OrakniumGold,
+                                        contentColor = OrakniumBackground
+                                    )
+                                ) {
+                                    Text(
+                                        text = stringResource(id = R.string.num_new_reading_button),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
                             }
                         }
                     }

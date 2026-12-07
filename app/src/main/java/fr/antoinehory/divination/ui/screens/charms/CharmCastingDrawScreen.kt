@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -129,9 +131,10 @@ fun CharmCastingDrawScreen(
         grimoireViewModel.bindReading(uiState.activeReadingId)
     }
 
-    var showEntropyDialog by remember { mutableStateOf(false) }
-    var showLoreSheet by remember { mutableStateOf(false) }
-    var inspectedCharm by remember { mutableStateOf<Pair<CharmSymbol, Boolean>?>(null) }
+    var showEntropyDialog by rememberSaveable { mutableStateOf(false) }
+    var showLoreSheet by rememberSaveable { mutableStateOf(false) }
+    var inspectedCharmId by rememberSaveable { mutableStateOf<String?>(null) }
+    var inspectedCharmFaceDown by rememberSaveable { mutableStateOf(false) }
 
     val canDetectShake = uiState.phase is CharmCastingDrawPhase.CastingOrDrawing && !uiState.isAnimatingReveal
     val isShakeModeActive =
@@ -190,13 +193,13 @@ fun CharmCastingDrawScreen(
         )
     }
 
-    inspectedCharm?.let { (charm, isFaceDown) ->
-        val entry = remember(charm) { resolveCodexEntry(DivinationSystem.CHARM_CASTING, charm.id) }
+    inspectedCharmId?.let { charmId ->
+        val entry = remember(charmId) { resolveCodexEntry(DivinationSystem.CHARM_CASTING, charmId) }
         if (entry != null) {
             OracleSymbolDetailDialog(
                 entry = entry,
-                initialReversed = isFaceDown,
-                onDismiss = { inspectedCharm = null }
+                initialReversed = inspectedCharmFaceDown,
+                onDismiss = { inspectedCharmId = null }
             )
         }
     }
@@ -249,6 +252,7 @@ fun CharmCastingDrawScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .consumeWindowInsets(paddingValues)
         ) {
             val isWideScreen = maxWidth >= 600.dp
 
@@ -405,7 +409,8 @@ fun CharmCastingDrawScreen(
                                     selectedCharmId = phase.selectedCharmId,
                                     onSelectCharm = charmViewModel::selectCharm,
                                     onInspectCharm = { charm, faceDown ->
-                                        inspectedCharm = charm to faceDown
+                                        inspectedCharmId = charm.id
+                                        inspectedCharmFaceDown = faceDown
                                     }
                                 )
                                 Button(
@@ -436,7 +441,8 @@ fun CharmCastingDrawScreen(
                                     selectedCharmId = phase.selectedCharmId,
                                     onSelectCharm = charmViewModel::selectCharm,
                                     onInspectCharm = { charm, faceDown ->
-                                        inspectedCharm = charm to faceDown
+                                        inspectedCharmId = charm.id
+                                        inspectedCharmFaceDown = faceDown
                                     },
                                     entropySnapshot = uiState.lastEntropySnapshot,
                                     onEntropyBadgeClick = { showEntropyDialog = true }
@@ -470,7 +476,8 @@ fun CharmCastingDrawScreen(
                                 selectedCharmId = phase.selectedCharmId,
                                 onSelectCharm = charmViewModel::selectCharm,
                                 onInspectCharm = { charm, faceDown ->
-                                    inspectedCharm = charm to faceDown
+                                    inspectedCharmId = charm.id
+                                    inspectedCharmFaceDown = faceDown
                                 }
                             )
                             CharmCastingSynthesisAndDetailSection(
@@ -478,7 +485,8 @@ fun CharmCastingDrawScreen(
                                 selectedCharmId = phase.selectedCharmId,
                                 onSelectCharm = charmViewModel::selectCharm,
                                 onInspectCharm = { charm, faceDown ->
-                                    inspectedCharm = charm to faceDown
+                                    inspectedCharmId = charm.id
+                                    inspectedCharmFaceDown = faceDown
                                 },
                                 entropySnapshot = uiState.lastEntropySnapshot,
                                 onEntropyBadgeClick = { showEntropyDialog = true }

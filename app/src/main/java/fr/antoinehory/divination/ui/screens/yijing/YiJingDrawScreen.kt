@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -130,9 +132,9 @@ fun YiJingDrawScreen(
         grimoireViewModel.bindReading(uiState.activeReadingId)
     }
 
-    var showEntropyDialog by remember { mutableStateOf(false) }
-    var showLoreSheet by remember { mutableStateOf(false) }
-    var inspectedHexagram by remember { mutableStateOf<YiJingHexagram?>(null) }
+    var showEntropyDialog by rememberSaveable { mutableStateOf(false) }
+    var showLoreSheet by rememberSaveable { mutableStateOf(false) }
+    var inspectedHexagramId by rememberSaveable { mutableStateOf<String?>(null) }
 
     val isManualCasting = uiState.phase is YiJingDrawPhase.CastingLines &&
         !uiState.isAutoCasting &&
@@ -193,12 +195,12 @@ fun YiJingDrawScreen(
         )
     }
 
-    inspectedHexagram?.let { hex ->
-        val entry = remember(hex) { resolveCodexEntry(DivinationSystem.YIJING, hex.id) }
+    inspectedHexagramId?.let { hexId ->
+        val entry = remember(hexId) { resolveCodexEntry(DivinationSystem.YIJING, hexId) }
         if (entry != null) {
             OracleSymbolDetailDialog(
                 entry = entry,
-                onDismiss = { inspectedHexagram = null }
+                onDismiss = { inspectedHexagramId = null }
             )
         }
     }
@@ -251,6 +253,7 @@ fun YiJingDrawScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .consumeWindowInsets(paddingValues)
         ) {
             val isWideScreen = maxWidth >= 600.dp
 
@@ -398,7 +401,7 @@ fun YiJingDrawScreen(
                                 )
                                 YiJingHexagramsComparisonBoard(
                                     evaluation = evaluation,
-                                    onInspectHexagram = { inspectedHexagram = it }
+                                    onInspectHexagram = { inspectedHexagramId = it.id }
                                 )
                                 Button(
                                     onClick = yiJingDrawViewModel::resetToMethodSelection,
@@ -429,7 +432,7 @@ fun YiJingDrawScreen(
                                     onSelectLine = yiJingDrawViewModel::selectLine,
                                     entropySnapshot = uiState.lastEntropySnapshot,
                                     onEntropyBadgeClick = { showEntropyDialog = true },
-                                    onInspectHexagram = { inspectedHexagram = it }
+                                    onInspectHexagram = { inspectedHexagramId = it.id }
                                 )
                                 ReadingGrimoireCard(
                                     entryState = grimoireState,
@@ -457,7 +460,7 @@ fun YiJingDrawScreen(
                             )
                             YiJingHexagramsComparisonBoard(
                                 evaluation = evaluation,
-                                onInspectHexagram = { inspectedHexagram = it }
+                                onInspectHexagram = { inspectedHexagramId = it.id }
                             )
                             YiJingSynthesisAndDetailSection(
                                 evaluation = evaluation,
@@ -465,7 +468,7 @@ fun YiJingDrawScreen(
                                 onSelectLine = yiJingDrawViewModel::selectLine,
                                 entropySnapshot = uiState.lastEntropySnapshot,
                                 onEntropyBadgeClick = { showEntropyDialog = true },
-                                onInspectHexagram = { inspectedHexagram = it }
+                                onInspectHexagram = { inspectedHexagramId = it.id }
                             )
                             ReadingGrimoireCard(
                                 entryState = grimoireState,
@@ -602,13 +605,13 @@ private fun YiJingSpeedSelectorCard(
                                 text = stringResource(id = speed.titleRes),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
                                 text = stringResource(id = speed.descRes),
                                 style = MaterialTheme.typography.labelSmall,
-                                maxLines = 2,
+                                maxLines = 3,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }

@@ -285,5 +285,30 @@
     <string name="settings_sensory_preview_desc">Sensorisches Feedback testen</string>
     <string name="settings_section_profiles">2. Persönliche Profile</string>
     <string name="settings_section_data">3. Daten &amp; Verlauf</string>
+
+    <!-- Barrierefreiheit & Adaptives UI (Lot R2.3) -->
+    <string name="dice_tile_a11y_fmt">%1$s zeigt %2$d</string>
+    <string name="dice_tile_locked_a11y_fmt">%1$s zeigt %2$d, gesperrt</string>
+    <string name="dice_tile_rolling_a11y_fmt">%1$s würfelt</string>
+    <string name="a11y_chart_empty">Keine Diagrammdaten verfügbar</string>
+    <string name="a11y_chart_pie_prefix">Verteilungsdiagramm: </string>
+    <string name="a11y_chart_radar_prefix">Netzdiagramm: </string>
+    <string name="a11y_chart_trend_prefix">Verlaufsdiagramm: </string>
+    <string name="a11y_chart_histogram_prefix">Histogramm: </string>
+    <string name="a11y_chart_stacked_prefix">Aufteilungsbalken: </string>
+    <string name="a11y_chart_global_dist_prefix">Sitzungen nach Modul: </string>
+    <string name="a11y_astro_wheel_desc">Astrologisches Radix-Rad. Wähle unten einen Planeten, um seine Aspekte zu filtern.</string>
+    <string name="a11y_astro_filter_all_aspects">Alle Aspekte</string>
+    <string name="a11y_num_mandala_fmt">Pythagoreisches Mandala zentriert auf Zahl %1$s</string>
+    <string name="a11y_num_badge_fmt">Heilige Zahl %1$s</string>
+    <string name="a11y_yijing_hexagram_lines_fmt">Hexagramm-Linien: %1$s</string>
+    <string name="a11y_mat_casting_surface_fmt">%1$s-Wurftuch mit %2$d Elementen</string>
+    <string name="a11y_mat_item_face_down">verdeckt</string>
+    <string name="a11y_mat_item_signifier">Signifikator</string>
+    <string name="a11y_conchy_obi_fmt">Obi-Figur: %1$d offene Kauris von 4</string>
+    <string name="a11y_conchy_odu_fmt">Odu-Figur: %1$d offene Kauris von 16</string>
+    <string name="a11y_qiantong_tube">Taoistischer Qiantong-Zylinder mit Glücksstäbchen</string>
+    <string name="a11y_jiaobei_blocks_fmt">Jiaobei-Mondblöcke: %1$s</string>
+    <string name="a11y_stone_visual_fmt">Edelstein %1$s</string>
 </resources>
 

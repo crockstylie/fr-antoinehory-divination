@@ -18,6 +18,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -65,19 +66,20 @@ fun TarotCardBack(
 ) {
     val shape = RoundedCornerShape(12.dp)
     val borderColor = if (isHighlighted) OrakniumGold else OrakniumGold.copy(alpha = 0.45f)
+    val bgBrush = remember {
+        Brush.verticalGradient(
+            colors = listOf(
+                OrakniumSurfaceElevated,
+                OrakniumBackground
+            )
+        )
+    }
 
     Box(
         modifier = modifier
             .aspectRatio(TAROT_CARD_ASPECT_RATIO)
             .clip(shape)
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        OrakniumSurfaceElevated,
-                        OrakniumBackground
-                    )
-                )
-            )
+            .background(bgBrush)
             .border(BorderStroke(1.25.dp, borderColor), shape)
             .padding(3.dp),
         contentAlignment = Alignment.Center
@@ -114,19 +116,20 @@ fun TarotCardFace(
     val borderColor = if (isSelected) accent else accent.copy(alpha = 0.48f)
     val borderWidth = if (isSelected) 2.dp else 1.dp
     val cardName = card.localizedName()
+    val faceBgBrush = remember {
+        Brush.verticalGradient(
+            colors = listOf(
+                OrakniumSurfaceElevated.copy(alpha = 0.96f),
+                OrakniumSurface.copy(alpha = 0.98f)
+            )
+        )
+    }
 
     Column(
         modifier = modifier
             .aspectRatio(TAROT_CARD_ASPECT_RATIO)
             .clip(shape)
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        OrakniumSurfaceElevated.copy(alpha = 0.96f),
-                        OrakniumSurface.copy(alpha = 0.98f)
-                    )
-                )
-            )
+            .background(faceBgBrush)
             .border(BorderStroke(borderWidth, borderColor), shape)
             .padding(if (compact) 4.dp else 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -214,7 +217,7 @@ fun TarotCardFace(
                 ),
                 fontWeight = FontWeight.SemiBold,
                 color = OrakniumTextPrimary,
-                maxLines = if (compact) 1 else 2,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center
             )
@@ -247,7 +250,65 @@ fun TarotMinorCardCanvas(
             val w = size.width
             val h = size.height
             val borderStroke = Stroke(width = (w * 0.018f).coerceAtLeast(1f))
+            val courtStroke = Stroke(width = (w * 0.022f).coerceAtLeast(1.2f))
+            val chevronStroke = Stroke(width = (w * 0.035f).coerceAtLeast(1.5f))
+            val aceStroke = Stroke(width = (w * 0.025f).coerceAtLeast(1.2f))
             val pipPositions = pipCoordinatesFor(rank)
+
+            val cx = w / 2f
+            val cy = h * 0.56f
+            val crestSize = minOf(w, h) * 0.56f
+            val crownY = h * 0.16f
+            val crownSpan = w * 0.36f
+
+            val courtDiamondPath: Path? = if (rank.isCourt) {
+                Path().apply {
+                    moveTo(cx, cy - crestSize * 0.68f)
+                    lineTo(cx + crestSize * 0.60f, cy)
+                    lineTo(cx, cy + crestSize * 0.68f)
+                    lineTo(cx - crestSize * 0.60f, cy)
+                    close()
+                }
+            } else {
+                null
+            }
+
+            val courtCrownPath: Path? = when (rank) {
+                TarotRank.CAVALIER -> Path().apply {
+                    moveTo(cx - crownSpan * 0.45f, crownY + h * 0.03f)
+                    lineTo(cx, crownY - h * 0.04f)
+                    lineTo(cx + crownSpan * 0.45f, crownY + h * 0.03f)
+                }
+                TarotRank.REINE -> Path().apply {
+                    moveTo(cx - crownSpan * 0.5f, crownY + h * 0.04f)
+                    lineTo(cx - crownSpan * 0.42f, crownY - h * 0.04f)
+                    lineTo(cx - crownSpan * 0.18f, crownY + h * 0.01f)
+                    lineTo(cx, crownY - h * 0.06f)
+                    lineTo(cx + crownSpan * 0.18f, crownY + h * 0.01f)
+                    lineTo(cx + crownSpan * 0.42f, crownY - h * 0.04f)
+                    lineTo(cx + crownSpan * 0.5f, crownY + h * 0.04f)
+                    close()
+                }
+                TarotRank.ROI -> Path().apply {
+                    moveTo(cx - crownSpan * 0.56f, crownY + h * 0.045f)
+                    lineTo(cx - crownSpan * 0.52f, crownY - h * 0.055f)
+                    lineTo(cx - crownSpan * 0.25f, crownY)
+                    lineTo(cx, crownY - h * 0.08f)
+                    lineTo(cx + crownSpan * 0.25f, crownY)
+                    lineTo(cx + crownSpan * 0.52f, crownY - h * 0.055f)
+                    lineTo(cx + crownSpan * 0.56f, crownY + h * 0.045f)
+                    close()
+                }
+                else -> null
+            }
+
+            val pipSize = when (rank.value) {
+                1 -> minOf(w, h) * 0.56f
+                2, 3 -> minOf(w, h) * 0.33f
+                4, 5 -> minOf(w, h) * 0.285f
+                6, 7, 8 -> minOf(w, h) * 0.24f
+                else -> minOf(w, h) * 0.205f
+            }
 
             onDrawBehind {
                 // Inner Marseille double hairline frame
@@ -260,31 +321,19 @@ fun TarotMinorCardCanvas(
                 )
 
                 if (rank.isCourt) {
-                    val cx = w / 2f
-                    val cy = h * 0.56f
-                    val crestSize = minOf(w, h) * 0.56f
-
-                    // Court ornamental diamond frame
-                    val diamond = Path().apply {
-                        moveTo(cx, cy - crestSize * 0.68f)
-                        lineTo(cx + crestSize * 0.60f, cy)
-                        lineTo(cx, cy + crestSize * 0.68f)
-                        lineTo(cx - crestSize * 0.60f, cy)
-                        close()
+                    courtDiamondPath?.let { diamond ->
+                        drawPath(
+                            path = diamond,
+                            color = accentColor.copy(alpha = 0.14f)
+                        )
+                        drawPath(
+                            path = diamond,
+                            color = accentColor.copy(alpha = 0.65f),
+                            style = courtStroke
+                        )
                     }
-                    drawPath(
-                        path = diamond,
-                        color = accentColor.copy(alpha = 0.14f)
-                    )
-                    drawPath(
-                        path = diamond,
-                        color = accentColor.copy(alpha = 0.65f),
-                        style = Stroke(width = (w * 0.022f).coerceAtLeast(1.2f))
-                    )
 
                     // Crown motif above the suit emblem differentiating Valet / Cavalier / Reine / Roi
-                    val crownY = h * 0.16f
-                    val crownSpan = w * 0.36f
                     when (rank) {
                         TarotRank.VALET -> {
                             drawCircle(
@@ -294,42 +343,23 @@ fun TarotMinorCardCanvas(
                             )
                         }
                         TarotRank.CAVALIER -> {
-                            val chevron = Path().apply {
-                                moveTo(cx - crownSpan * 0.45f, crownY + h * 0.03f)
-                                lineTo(cx, crownY - h * 0.04f)
-                                lineTo(cx + crownSpan * 0.45f, crownY + h * 0.03f)
+                            courtCrownPath?.let { chevron ->
+                                drawPath(
+                                    path = chevron,
+                                    color = secondaryColor,
+                                    style = chevronStroke
+                                )
                             }
-                            drawPath(
-                                path = chevron,
-                                color = secondaryColor,
-                                style = Stroke(width = (w * 0.035f).coerceAtLeast(1.5f))
-                            )
                         }
                         TarotRank.REINE -> {
-                            val crown = Path().apply {
-                                moveTo(cx - crownSpan * 0.5f, crownY + h * 0.04f)
-                                lineTo(cx - crownSpan * 0.42f, crownY - h * 0.04f)
-                                lineTo(cx - crownSpan * 0.18f, crownY + h * 0.01f)
-                                lineTo(cx, crownY - h * 0.06f)
-                                lineTo(cx + crownSpan * 0.18f, crownY + h * 0.01f)
-                                lineTo(cx + crownSpan * 0.42f, crownY - h * 0.04f)
-                                lineTo(cx + crownSpan * 0.5f, crownY + h * 0.04f)
-                                close()
+                            courtCrownPath?.let { crown ->
+                                drawPath(path = crown, color = accentColor)
                             }
-                            drawPath(path = crown, color = accentColor)
                         }
                         TarotRank.ROI -> {
-                            val crown = Path().apply {
-                                moveTo(cx - crownSpan * 0.56f, crownY + h * 0.045f)
-                                lineTo(cx - crownSpan * 0.52f, crownY - h * 0.055f)
-                                lineTo(cx - crownSpan * 0.25f, crownY)
-                                lineTo(cx, crownY - h * 0.08f)
-                                lineTo(cx + crownSpan * 0.25f, crownY)
-                                lineTo(cx + crownSpan * 0.52f, crownY - h * 0.055f)
-                                lineTo(cx + crownSpan * 0.56f, crownY + h * 0.045f)
-                                close()
+                            courtCrownPath?.let { crown ->
+                                drawPath(path = crown, color = accentColor)
                             }
-                            drawPath(path = crown, color = accentColor)
                             drawCircle(
                                 color = secondaryColor,
                                 radius = w * 0.032f,
@@ -353,19 +383,12 @@ fun TarotMinorCardCanvas(
                             color = accentColor.copy(alpha = 0.22f),
                             radius = minOf(w, h) * 0.34f,
                             center = Offset(w / 2f, h / 2f),
-                            style = Stroke(width = (w * 0.025f).coerceAtLeast(1.2f))
+                            style = aceStroke
                         )
                     }
 
-                    val pipSize = when (rank.value) {
-                        1 -> minOf(w, h) * 0.56f
-                        2, 3 -> minOf(w, h) * 0.33f
-                        4, 5 -> minOf(w, h) * 0.285f
-                        6, 7, 8 -> minOf(w, h) * 0.24f
-                        else -> minOf(w, h) * 0.205f
-                    }
-
-                    pipPositions.forEach { (nx, ny) ->
+                    for (i in 0 until pipPositions.size) {
+                        val (nx, ny) = pipPositions[i]
                         val px = w * nx
                         val py = h * ny
                         val flipped = ny > 0.55f

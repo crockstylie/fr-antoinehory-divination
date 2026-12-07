@@ -4,13 +4,18 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -27,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,7 +83,7 @@ fun MagicBallScreen(
     val uiState by magicBallViewModel.uiState.collectAsStateWithLifecycle()
     val interactionPrefs by interactionViewModel.interactionPreferences.collectAsStateWithLifecycle()
     val isShakeAvailable by interactionViewModel.isShakeAvailable.collectAsStateWithLifecycle()
-    var showEntropyDialog by remember { mutableStateOf(false) }
+    var showEntropyDialog by rememberSaveable { mutableStateOf(false) }
 
     LifecycleResumeEffect(interactionViewModel) {
         interactionViewModel.setDetectionActive(true)
@@ -153,22 +159,7 @@ fun MagicBallScreen(
             }
         }
     ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .captureArenaTapEntropy(enabled = tapEnabled) { x, y, durationMs ->
-                    interactionViewModel.userTappedScreen(
-                        touchX = x,
-                        touchY = y,
-                        pressDurationMs = durationMs
-                    )
-                }
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        val statusPill: @Composable () -> Unit = {
             MysticStatusPill(
                 text = if (interactionPrefs.activeInteractionMode == InteractionMode.SHAKE && isShakeAvailable) {
                     stringResource(id = R.string.settings_interaction_mode_shake)
@@ -186,18 +177,18 @@ fun MagicBallScreen(
                     OrakniumGold
                 }
             )
+        }
 
-            Spacer(modifier = Modifier.height(18.dp))
-
+        val ballVisual: @Composable () -> Unit = {
             MysticEightBallCanvas(
                 isPredicting = uiState.isPredicting,
                 hasPrediction = uiState.lastEntropySnapshot != null,
                 predictionTrigger = uiState.predictionTrigger,
                 size = 224.dp
             )
+        }
 
-            Spacer(modifier = Modifier.height(18.dp))
-
+        val resultPane: @Composable () -> Unit = {
             MysticCard(
                 modifier = Modifier.fillMaxWidth(),
                 cornerRadius = 22.dp,
@@ -238,8 +229,71 @@ fun MagicBallScreen(
                 recentLogs = uiState.recentLogs,
                 gameType = GameType.MAGIC_EIGHT_BALL
             )
+        }
 
-            Spacer(modifier = Modifier.height(12.dp))
+        BoxWithConstraints(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .consumeWindowInsets(paddingValues)
+                .captureArenaTapEntropy(enabled = tapEnabled) { x, y, durationMs ->
+                    interactionViewModel.userTappedScreen(
+                        touchX = x,
+                        touchY = y,
+                        pressDurationMs = durationMs
+                    )
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            if (maxWidth >= 600.dp) {
+                Row(
+                    modifier = Modifier
+                        .widthIn(max = 1040.dp)
+                        .fillMaxSize()
+                        .padding(horizontal = 24.dp, vertical = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(24.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .weight(0.45f)
+                            .fillMaxHeight()
+                            .verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        statusPill()
+                        Spacer(modifier = Modifier.height(18.dp))
+                        ballVisual()
+                    }
+                    Column(
+                        modifier = Modifier
+                            .weight(0.55f)
+                            .fillMaxHeight()
+                            .verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        resultPane()
+                    }
+                }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 24.dp, vertical = 16.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    statusPill()
+                    Spacer(modifier = Modifier.height(18.dp))
+                    ballVisual()
+                    Spacer(modifier = Modifier.height(18.dp))
+                    resultPane()
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
+            }
         }
     }
 }

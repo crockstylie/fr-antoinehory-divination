@@ -177,7 +177,8 @@ fun TarotDrawTray(
         ) {
             items(
                 count = totalCards,
-                key = { it }
+                key = { it },
+                contentType = { "tarot_fan_card" }
             ) { cardIndex ->
                 val isAlreadyDrawn = cardIndex in drawnDeckIndices
                 val waveOffset = ((cardIndex % 7) - 3)

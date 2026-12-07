@@ -2,7 +2,6 @@ package fr.antoinehory.divination.ui.common.charts
 
 import android.graphics.Paint as AndroidPaint
 import android.graphics.Typeface as AndroidTypeface
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -31,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -45,10 +45,14 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import fr.antoinehory.divination.R
 import fr.antoinehory.divination.domain.stats.HistogramData
 import fr.antoinehory.divination.domain.stats.HorizontalBarItem
 import fr.antoinehory.divination.domain.stats.RadarChartData
@@ -70,7 +74,7 @@ import kotlin.math.sin
 
 /**
  * 60 fps Polygonal Radar Chart supporting 3..12 axes, concentric web rings,
- * optional secondary comparison series, and tap-to-inspect vertex tooltip.
+ * optional secondary comparison series, tap-to-inspect vertex tooltip, and TalkBack summary.
  */
 @Composable
 fun MysticRadarChart(
@@ -83,6 +87,19 @@ fun MysticRadarChart(
 
     var selectedAxisIndex by remember(data) { mutableIntStateOf(-1) }
     val density = LocalDensity.current
+    val locales = LocalConfiguration.current.locales
+    val platformLocale = if (locales.isEmpty) Locale.ROOT else locales[0]
+    val a11yPrefix = stringResource(id = R.string.a11y_chart_radar_prefix)
+    val a11yEmpty = stringResource(id = R.string.a11y_chart_empty)
+    val a11yDesc = remember(data, a11yPrefix, a11yEmpty, platformLocale) {
+        ChartAccessibilityFormatter.formatRadarChartDescription(
+            prefix = a11yPrefix,
+            emptyLabel = a11yEmpty,
+            data = data,
+            locale = platformLocale
+        )
+    }
+
     val labelTextPaint = remember(density) {
         AndroidPaint().apply {
             color = OrakniumTextSecondary.toArgb()
@@ -101,15 +118,17 @@ fun MysticRadarChart(
 
     val primaryPath = remember { Path() }
     val secondaryPath = remember { Path() }
-    val webPath = remember { Path() }
+    val webPaths = remember { List(4) { Path() } }
     val maxVal = data.maxValue.coerceAtLeast(1f)
     val hasSecondary = remember(data) { data.axes.any { it.secondaryValue != null } }
 
     Column(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics { contentDescription = a11yDesc },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Canvas(
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(232.dp)
@@ -135,115 +154,127 @@ fun MysticRadarChart(
                         selectedAxisIndex = if (bestIdx >= 0 && bestDist <= 72f) bestIdx else -1
                     }
                 }
-        ) {
-            val count = data.axes.size
-            val cx = size.width / 2f
-            val cy = size.height / 2f
-            val radius = (minOf(size.width, size.height) * 0.34f).coerceAtLeast(1f)
+                .drawWithCache {
+                    val count = data.axes.size
+                    val cx = size.width / 2f
+                    val cy = size.height / 2f
+                    val centerOffset = Offset(cx, cy)
+                    val radius = (minOf(size.width, size.height) * 0.34f).coerceAtLeast(1f)
+                    val labelRadius = radius + 22.dp.toPx()
+                    val labelBaselineAdjust = 4.dp.toPx()
+                    val spokeColor = OrakniumGold.copy(alpha = 0.16f)
+                    val outerRingColor = OrakniumGold.copy(alpha = 0.28f)
+                    val innerRingColor = OrakniumGold.copy(alpha = 0.13f)
 
-            // Concentric polygonal web levels (25%, 50%, 75%, 100%)
-            for (level in 1..4) {
-                val levelRadius = radius * (level / 4f)
-                webPath.reset()
-                for (i in 0 until count) {
-                    val angle = (-PI / 2.0) + (2.0 * PI * i / count)
-                    val x = cx + (levelRadius * cos(angle)).toFloat()
-                    val y = cy + (levelRadius * sin(angle)).toFloat()
-                    if (i == 0) webPath.moveTo(x, y) else webPath.lineTo(x, y)
+                    for (level in 1..4) {
+                        val levelRadius = radius * (level / 4f)
+                        val wp = webPaths[level - 1]
+                        wp.rewind()
+                        for (i in 0 until count) {
+                            val angle = (-PI / 2.0) + (2.0 * PI * i / count)
+                            val x = cx + (levelRadius * cos(angle)).toFloat()
+                            val y = cy + (levelRadius * sin(angle)).toFloat()
+                            if (i == 0) wp.moveTo(x, y) else wp.lineTo(x, y)
+                        }
+                        wp.close()
+                    }
+
+                    val spokeEnds = Array(count) { i ->
+                        val angle = (-PI / 2.0) + (2.0 * PI * i / count)
+                        val cosA = cos(angle).toFloat()
+                        val sinA = sin(angle).toFloat()
+                        Offset(cx + radius * cosA, cy + radius * sinA)
+                    }
+                    val labelOffsets = Array(count) { i ->
+                        val angle = (-PI / 2.0) + (2.0 * PI * i / count)
+                        val cosA = cos(angle).toFloat()
+                        val sinA = sin(angle).toFloat()
+                        Offset(cx + labelRadius * cosA, cy + labelRadius * sinA + labelBaselineAdjust)
+                    }
+
+                    if (hasSecondary) {
+                        secondaryPath.rewind()
+                        for (i in 0 until count) {
+                            val angle = (-PI / 2.0) + (2.0 * PI * i / count)
+                            val ratio = ((data.axes[i].secondaryValue ?: 0f) / maxVal).coerceIn(0f, 1f)
+                            val x = cx + (radius * ratio * cos(angle)).toFloat()
+                            val y = cy + (radius * ratio * sin(angle)).toFloat()
+                            if (i == 0) secondaryPath.moveTo(x, y) else secondaryPath.lineTo(x, y)
+                        }
+                        secondaryPath.close()
+                    }
+
+                    primaryPath.rewind()
+                    val vertexOffsets = Array(count) { i ->
+                        val angle = (-PI / 2.0) + (2.0 * PI * i / count)
+                        val ratio = (data.axes[i].value / maxVal).coerceIn(0f, 1f)
+                        val x = cx + (radius * ratio * cos(angle)).toFloat()
+                        val y = cy + (radius * ratio * sin(angle)).toFloat()
+                        if (i == 0) primaryPath.moveTo(x, y) else primaryPath.lineTo(x, y)
+                        Offset(x, y)
+                    }
+                    primaryPath.close()
+
+                    val primaryFillBrush = Brush.radialGradient(
+                        colors = listOf(
+                            accentColor.copy(alpha = 0.38f),
+                            accentColor.copy(alpha = 0.14f)
+                        ),
+                        center = centerOffset,
+                        radius = radius
+                    )
+                    val secondaryFillColor = secondaryColor.copy(alpha = 0.14f)
+                    val secondaryStrokeColor = secondaryColor.copy(alpha = 0.85f)
+                    val selectedVertexRadius = 5.5.dp.toPx()
+                    val defaultVertexRadius = 3.8.dp.toPx()
+
+                    onDrawBehind {
+                        for (level in 1..4) {
+                            drawPath(
+                                path = webPaths[level - 1],
+                                color = if (level == 4) outerRingColor else innerRingColor,
+                                style = webRingStroke
+                            )
+                        }
+
+                        for (i in 0 until count) {
+                            drawLine(
+                                color = spokeColor,
+                                start = centerOffset,
+                                end = spokeEnds[i],
+                                strokeWidth = webRingStroke.width
+                            )
+                            drawContext.canvas.nativeCanvas.drawText(
+                                data.axes[i].label,
+                                labelOffsets[i].x,
+                                labelOffsets[i].y,
+                                labelTextPaint
+                            )
+                        }
+
+                        if (hasSecondary) {
+                            drawPath(path = secondaryPath, color = secondaryFillColor)
+                            drawPath(
+                                path = secondaryPath,
+                                color = secondaryStrokeColor,
+                                style = secondaryStroke
+                            )
+                        }
+
+                        drawPath(path = primaryPath, brush = primaryFillBrush)
+                        drawPath(path = primaryPath, color = accentColor, style = polygonStroke)
+
+                        for (i in 0 until count) {
+                            val isSelected = i == selectedAxisIndex
+                            drawCircle(
+                                color = if (isSelected) OrakniumTextPrimary else accentColor,
+                                radius = if (isSelected) selectedVertexRadius else defaultVertexRadius,
+                                center = vertexOffsets[i]
+                            )
+                        }
+                    }
                 }
-                webPath.close()
-                drawPath(
-                    path = webPath,
-                    color = OrakniumGold.copy(alpha = if (level == 4) 0.28f else 0.13f),
-                    style = webRingStroke
-                )
-            }
-
-            // Spokes & perimeter labels
-            for (i in 0 until count) {
-                val angle = (-PI / 2.0) + (2.0 * PI * i / count)
-                val cosA = cos(angle).toFloat()
-                val sinA = sin(angle).toFloat()
-                drawLine(
-                    color = OrakniumGold.copy(alpha = 0.16f),
-                    start = Offset(cx, cy),
-                    end = Offset(cx + radius * cosA, cy + radius * sinA),
-                    strokeWidth = webRingStroke.width
-                )
-                val labelRadius = radius + 22.dp.toPx()
-                val lx = cx + labelRadius * cosA
-                val ly = cy + labelRadius * sinA + 4.dp.toPx()
-                drawContext.canvas.nativeCanvas.drawText(
-                    data.axes[i].label,
-                    lx,
-                    ly,
-                    labelTextPaint
-                )
-            }
-
-            // Optional secondary comparison polygon
-            if (hasSecondary) {
-                secondaryPath.reset()
-                for (i in 0 until count) {
-                    val angle = (-PI / 2.0) + (2.0 * PI * i / count)
-                    val ratio = ((data.axes[i].secondaryValue ?: 0f) / maxVal).coerceIn(0f, 1f)
-                    val x = cx + (radius * ratio * cos(angle)).toFloat()
-                    val y = cy + (radius * ratio * sin(angle)).toFloat()
-                    if (i == 0) secondaryPath.moveTo(x, y) else secondaryPath.lineTo(x, y)
-                }
-                secondaryPath.close()
-                drawPath(
-                    path = secondaryPath,
-                    color = secondaryColor.copy(alpha = 0.14f)
-                )
-                drawPath(
-                    path = secondaryPath,
-                    color = secondaryColor.copy(alpha = 0.85f),
-                    style = secondaryStroke
-                )
-            }
-
-            // Primary polygon fill & stroke
-            primaryPath.reset()
-            for (i in 0 until count) {
-                val angle = (-PI / 2.0) + (2.0 * PI * i / count)
-                val ratio = (data.axes[i].value / maxVal).coerceIn(0f, 1f)
-                val x = cx + (radius * ratio * cos(angle)).toFloat()
-                val y = cy + (radius * ratio * sin(angle)).toFloat()
-                if (i == 0) primaryPath.moveTo(x, y) else primaryPath.lineTo(x, y)
-            }
-            primaryPath.close()
-            drawPath(
-                path = primaryPath,
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        accentColor.copy(alpha = 0.38f),
-                        accentColor.copy(alpha = 0.14f)
-                    ),
-                    center = Offset(cx, cy),
-                    radius = radius
-                )
-            )
-            drawPath(
-                path = primaryPath,
-                color = accentColor,
-                style = polygonStroke
-            )
-
-            // Vertices
-            for (i in 0 until count) {
-                val angle = (-PI / 2.0) + (2.0 * PI * i / count)
-                val ratio = (data.axes[i].value / maxVal).coerceIn(0f, 1f)
-                val x = cx + (radius * ratio * cos(angle)).toFloat()
-                val y = cy + (radius * ratio * sin(angle)).toFloat()
-                val isSelected = i == selectedAxisIndex
-                drawCircle(
-                    color = if (isSelected) OrakniumTextPrimary else accentColor,
-                    radius = if (isSelected) 5.5.dp.toPx() else 3.8.dp.toPx(),
-                    center = Offset(x, y)
-                )
-            }
-        }
+        )
 
         if (selectedAxisIndex in data.axes.indices) {
             val selected = data.axes[selectedAxisIndex]
@@ -255,7 +286,7 @@ fun MysticRadarChart(
                     .border(1.dp, accentColor.copy(alpha = 0.45f), RoundedCornerShape(50))
             ) {
                 Text(
-                    text = "${selected.label}: ${formatNumericValue(selected.value)}",
+                    text = "${selected.label}: ${formatNumericValue(selected.value, platformLocale)}",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = accentColor,
@@ -268,7 +299,7 @@ fun MysticRadarChart(
 
 /**
  * 60 fps Smooth Trend Line Chart with cubic Bézier interpolation, area gradient,
- * optional reference dashed line, and tap-to-inspect point marker.
+ * optional reference dashed line, tap-to-inspect point marker, and TalkBack summary.
  */
 @Composable
 fun MysticTrendLineChart(
@@ -281,6 +312,20 @@ fun MysticTrendLineChart(
 
     var selectedIndex by remember(data) { mutableIntStateOf(-1) }
     val density = LocalDensity.current
+    val locales = LocalConfiguration.current.locales
+    val platformLocale = if (locales.isEmpty) Locale.ROOT else locales[0]
+    val a11yPrefix = stringResource(id = R.string.a11y_chart_trend_prefix)
+    val a11yEmpty = stringResource(id = R.string.a11y_chart_empty)
+    val a11yDesc = remember(data, a11yPrefix, a11yEmpty, platformLocale) {
+        ChartAccessibilityFormatter.formatTrendChartDescription(
+            prefix = a11yPrefix,
+            emptyLabel = a11yEmpty,
+            data = data,
+            locale = platformLocale,
+            valueFormatter = valueFormatter
+        )
+    }
+
     val labelPaint = remember(density) {
         AndroidPaint().apply {
             color = OrakniumTextSecondary.toArgb()
@@ -300,10 +345,12 @@ fun MysticTrendLineChart(
     val maxVal = data.maxValue.coerceAtLeast(minVal + 0.001f)
 
     Column(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics { contentDescription = a11yDesc },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Canvas(
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(172.dp)
@@ -323,66 +370,56 @@ fun MysticTrendLineChart(
                         selectedIndex = idx
                     }
                 }
-        ) {
-            val leftPad = 14.dp.toPx()
-            val rightPad = 14.dp.toPx()
-            val topPad = 12.dp.toPx()
-            val bottomPad = 24.dp.toPx()
-            val chartW = (size.width - leftPad - rightPad).coerceAtLeast(1f)
-            val chartH = (size.height - topPad - bottomPad).coerceAtLeast(1f)
+                .drawWithCache {
+                    val leftPad = 14.dp.toPx()
+                    val rightPad = 14.dp.toPx()
+                    val topPad = 12.dp.toPx()
+                    val bottomPad = 24.dp.toPx()
+                    val chartW = (size.width - leftPad - rightPad).coerceAtLeast(1f)
+                    val chartH = (size.height - topPad - bottomPad).coerceAtLeast(1f)
+                    val guideColor = OrakniumGold.copy(alpha = 0.12f)
+                    val guideStrokeW = 1.dp.toPx()
+                    val refColor = OrakniumGold.copy(alpha = 0.55f)
+                    val refStrokeW = 1.2.dp.toPx()
 
-            // Horizontal guide lines
-            for (step in 0..2) {
-                val y = topPad + chartH * (step / 2f)
-                drawLine(
-                    color = OrakniumGold.copy(alpha = 0.12f),
-                    start = Offset(leftPad, y),
-                    end = Offset(size.width - rightPad, y),
-                    strokeWidth = 1.dp.toPx()
-                )
-            }
+                    val refY = data.referenceLineValue?.let { refVal ->
+                        val norm = ((refVal - minVal) / (maxVal - minVal)).coerceIn(0f, 1f)
+                        topPad + chartH * (1f - norm)
+                    }
 
-            // Optional reference line (e.g., 50% Coin Flip or Mean)
-            data.referenceLineValue?.let { refVal ->
-                val norm = ((refVal - minVal) / (maxVal - minVal)).coerceIn(0f, 1f)
-                val refY = topPad + chartH * (1f - norm)
-                drawLine(
-                    color = OrakniumGold.copy(alpha = 0.55f),
-                    start = Offset(leftPad, refY),
-                    end = Offset(size.width - rightPad, refY),
-                    strokeWidth = 1.2.dp.toPx(),
-                    pathEffect = refDashEffect
-                )
-            }
+                    val pts = data.points
+                    val coords = Array(pts.size) { idx ->
+                        val pt = pts[idx]
+                        val x = if (pts.size == 1) {
+                            leftPad + chartW / 2f
+                        } else {
+                            leftPad + (chartW * idx / (pts.size - 1))
+                        }
+                        val norm = ((pt.value - minVal) / (maxVal - minVal)).coerceIn(0f, 1f)
+                        val y = topPad + chartH * (1f - norm)
+                        Offset(x, y)
+                    }
 
-            val pts = data.points
-            val coords = pts.mapIndexed { idx, pt ->
-                val x = if (pts.size == 1) leftPad + chartW / 2f else leftPad + (chartW * idx / (pts.size - 1))
-                val norm = ((pt.value - minVal) / (maxVal - minVal)).coerceIn(0f, 1f)
-                val y = topPad + chartH * (1f - norm)
-                Offset(x, y)
-            }
+                    val hasCurve = coords.size >= 2
+                    if (hasCurve) {
+                        curvePath.rewind()
+                        fillPath.rewind()
+                        curvePath.moveTo(coords[0].x, coords[0].y)
+                        fillPath.moveTo(coords[0].x, topPad + chartH)
+                        fillPath.lineTo(coords[0].x, coords[0].y)
 
-            if (coords.size >= 2) {
-                curvePath.reset()
-                fillPath.reset()
-                curvePath.moveTo(coords.first().x, coords.first().y)
-                fillPath.moveTo(coords.first().x, topPad + chartH)
-                fillPath.lineTo(coords.first().x, coords.first().y)
+                        for (i in 0 until coords.lastIndex) {
+                            val p0 = coords[i]
+                            val p1 = coords[i + 1]
+                            val midX = (p0.x + p1.x) / 2f
+                            curvePath.cubicTo(midX, p0.y, midX, p1.y, p1.x, p1.y)
+                            fillPath.cubicTo(midX, p0.y, midX, p1.y, p1.x, p1.y)
+                        }
+                        fillPath.lineTo(coords[coords.lastIndex].x, topPad + chartH)
+                        fillPath.close()
+                    }
 
-                for (i in 0 until coords.lastIndex) {
-                    val p0 = coords[i]
-                    val p1 = coords[i + 1]
-                    val midX = (p0.x + p1.x) / 2f
-                    curvePath.cubicTo(midX, p0.y, midX, p1.y, p1.x, p1.y)
-                    fillPath.cubicTo(midX, p0.y, midX, p1.y, p1.x, p1.y)
-                }
-                fillPath.lineTo(coords.last().x, topPad + chartH)
-                fillPath.close()
-
-                drawPath(
-                    path = fillPath,
-                    brush = Brush.verticalGradient(
+                    val fillBrush = Brush.verticalGradient(
                         colors = listOf(
                             accentColor.copy(alpha = 0.34f),
                             accentColor.copy(alpha = 0.02f)
@@ -390,37 +427,63 @@ fun MysticTrendLineChart(
                         startY = topPad,
                         endY = topPad + chartH
                     )
-                )
-                drawPath(
-                    path = curvePath,
-                    color = accentColor,
-                    style = lineStroke
-                )
-            }
 
-            coords.forEachIndexed { idx, pt ->
-                val isSelected = idx == selectedIndex
-                drawCircle(
-                    color = if (isSelected) OrakniumGold else accentColor,
-                    radius = if (isSelected) 5.5.dp.toPx() else 3.dp.toPx(),
-                    center = pt
-                )
-            }
+                    val labelIndices = when {
+                        pts.size <= 4 -> pts.indices.toList()
+                        else -> listOf(0, pts.lastIndex / 2, pts.lastIndex).distinct()
+                    }
+                    val labelY = size.height - 4.dp.toPx()
+                    val selectedPtRadius = 5.5.dp.toPx()
+                    val defaultPtRadius = 3.dp.toPx()
+                    val rightEdge = size.width - rightPad
 
-            // Sparse X-axis labels (first, middle, last) to prevent crowding
-            val labelIndices = when {
-                pts.size <= 4 -> pts.indices.toList()
-                else -> listOf(0, pts.lastIndex / 2, pts.lastIndex).distinct()
-            }
-            labelIndices.forEach { idx ->
-                drawContext.canvas.nativeCanvas.drawText(
-                    pts[idx].label,
-                    coords[idx].x,
-                    size.height - 4.dp.toPx(),
-                    labelPaint
-                )
-            }
-        }
+                    onDrawBehind {
+                        for (step in 0..2) {
+                            val y = topPad + chartH * (step / 2f)
+                            drawLine(
+                                color = guideColor,
+                                start = Offset(leftPad, y),
+                                end = Offset(rightEdge, y),
+                                strokeWidth = guideStrokeW
+                            )
+                        }
+
+                        if (refY != null) {
+                            drawLine(
+                                color = refColor,
+                                start = Offset(leftPad, refY),
+                                end = Offset(rightEdge, refY),
+                                strokeWidth = refStrokeW,
+                                pathEffect = refDashEffect
+                            )
+                        }
+
+                        if (hasCurve) {
+                            drawPath(path = fillPath, brush = fillBrush)
+                            drawPath(path = curvePath, color = accentColor, style = lineStroke)
+                        }
+
+                        for (idx in coords.indices) {
+                            val isSelected = idx == selectedIndex
+                            drawCircle(
+                                color = if (isSelected) OrakniumGold else accentColor,
+                                radius = if (isSelected) selectedPtRadius else defaultPtRadius,
+                                center = coords[idx]
+                            )
+                        }
+
+                        for (i in 0 until labelIndices.size) {
+                            val idx = labelIndices[i]
+                            drawContext.canvas.nativeCanvas.drawText(
+                                pts[idx].label,
+                                coords[idx].x,
+                                labelY,
+                                labelPaint
+                            )
+                        }
+                    }
+                }
+        )
 
         if (selectedIndex in data.points.indices) {
             val pt = data.points[selectedIndex]
@@ -444,7 +507,8 @@ fun MysticTrendLineChart(
 }
 
 /**
- * 60 fps Histogram Chart with adjacent rounded bars, count labels, and optional theoretical overlay.
+ * 60 fps Histogram Chart with adjacent rounded bars, cached geometry & brushes,
+ * optional theoretical overlay, and TalkBack accessibility summary.
  */
 @Composable
 fun MysticHistogramChart(
@@ -455,6 +519,16 @@ fun MysticHistogramChart(
     if (data.bins.isEmpty()) return
 
     val density = LocalDensity.current
+    val a11yPrefix = stringResource(id = R.string.a11y_chart_histogram_prefix)
+    val a11yEmpty = stringResource(id = R.string.a11y_chart_empty)
+    val a11yDesc = remember(data, a11yPrefix, a11yEmpty) {
+        ChartAccessibilityFormatter.formatHistogramDescription(
+            prefix = a11yPrefix,
+            emptyLabel = a11yEmpty,
+            data = data
+        )
+    }
+
     val countPaint = remember(density) {
         AndroidPaint().apply {
             color = OrakniumTextPrimary.toArgb()
@@ -478,67 +552,103 @@ fun MysticHistogramChart(
         maxOf(maxActual, maxTheo, 1f)
     }
 
-    Canvas(
+    Box(
         modifier = modifier
             .fillMaxWidth()
             .height(176.dp)
-    ) {
-        val bins = data.bins
-        val count = bins.size
-        val spacing = 6.dp.toPx()
-        val topPad = 20.dp.toPx()
-        val bottomPad = 24.dp.toPx()
-        val chartH = (size.height - topPad - bottomPad).coerceAtLeast(1f)
-        val totalSpacing = spacing * (count - 1).coerceAtLeast(0)
-        val barWidth = ((size.width - totalSpacing) / count).coerceAtLeast(2f)
-        val corner = CornerRadius(6.dp.toPx(), 6.dp.toPx())
+            .semantics { contentDescription = a11yDesc }
+            .drawWithCache {
+                val bins = data.bins
+                val count = bins.size
+                val spacing = 6.dp.toPx()
+                val topPad = 20.dp.toPx()
+                val bottomPad = 24.dp.toPx()
+                val chartH = (size.height - topPad - bottomPad).coerceAtLeast(1f)
+                val totalSpacing = spacing * (count - 1).coerceAtLeast(0)
+                val barWidth = ((size.width - totalSpacing) / count).coerceAtLeast(2f)
+                val corner = CornerRadius(6.dp.toPx(), 6.dp.toPx())
+                val minBarHeightPx = 2.dp.toPx()
+                val countOffsetPx = 5.dp.toPx()
+                val minCountYPx = 12.dp.toPx()
+                val theoRadiusPx = 3.5.dp.toPx()
+                val binLabelY = size.height - 4.dp.toPx()
 
-        bins.forEachIndexed { idx, bin ->
-            val left = idx * (barWidth + spacing)
-            val barH = (bin.count.toFloat() / maxCount) * chartH
-            val topY = topPad + (chartH - barH)
+                val gradientColors = listOf(OrakniumGoldBright, accentColor, OrakniumDarkGold)
+                val cachedBars = Array(count) { idx ->
+                    val bin = bins[idx]
+                    val left = idx * (barWidth + spacing)
+                    val barH = (bin.count.toFloat() / maxCount) * chartH
+                    val topY = topPad + (chartH - barH)
+                    val centerX = left + barWidth / 2f
+                    val barBrush = Brush.verticalGradient(
+                        colors = gradientColors,
+                        startY = topY,
+                        endY = topPad + chartH
+                    )
+                    val theoCenter = bin.theoreticalCount?.let { theo ->
+                        Offset(centerX, topPad + chartH - (theo / maxCount) * chartH)
+                    }
+                    CachedHistogramBar(
+                        topLeft = Offset(left, topY),
+                        size = Size(barWidth, barH.coerceAtLeast(minBarHeightPx)),
+                        brush = barBrush,
+                        centerX = centerX,
+                        countLabel = if (bin.count > 0) bin.count.toString() else null,
+                        countLabelY = (topY - countOffsetPx).coerceAtLeast(minCountYPx),
+                        theoCenter = theoCenter,
+                        binLabel = bin.label
+                    )
+                }
 
-            drawRoundRect(
-                brush = Brush.verticalGradient(
-                    colors = listOf(OrakniumGoldBright, accentColor, OrakniumDarkGold),
-                    startY = topY,
-                    endY = topPad + chartH
-                ),
-                topLeft = Offset(left, topY),
-                size = Size(barWidth, barH.coerceAtLeast(2.dp.toPx())),
-                cornerRadius = corner
-            )
-
-            if (bin.count > 0) {
-                drawContext.canvas.nativeCanvas.drawText(
-                    bin.count.toString(),
-                    left + barWidth / 2f,
-                    (topY - 5.dp.toPx()).coerceAtLeast(12.dp.toPx()),
-                    countPaint
-                )
+                onDrawBehind {
+                    for (i in cachedBars.indices) {
+                        val bar = cachedBars[i]
+                        drawRoundRect(
+                            brush = bar.brush,
+                            topLeft = bar.topLeft,
+                            size = bar.size,
+                            cornerRadius = corner
+                        )
+                        bar.countLabel?.let { label ->
+                            drawContext.canvas.nativeCanvas.drawText(
+                                label,
+                                bar.centerX,
+                                bar.countLabelY,
+                                countPaint
+                            )
+                        }
+                        bar.theoCenter?.let { center ->
+                            drawCircle(
+                                color = OrakniumCyan,
+                                radius = theoRadiusPx,
+                                center = center
+                            )
+                        }
+                        drawContext.canvas.nativeCanvas.drawText(
+                            bar.binLabel,
+                            bar.centerX,
+                            binLabelY,
+                            binLabelPaint
+                        )
+                    }
+                }
             }
-
-            bin.theoreticalCount?.let { theo ->
-                val theoY = topPad + chartH - (theo / maxCount) * chartH
-                drawCircle(
-                    color = OrakniumCyan,
-                    radius = 3.5.dp.toPx(),
-                    center = Offset(left + barWidth / 2f, theoY)
-                )
-            }
-
-            drawContext.canvas.nativeCanvas.drawText(
-                bin.label,
-                left + barWidth / 2f,
-                size.height - 4.dp.toPx(),
-                binLabelPaint
-            )
-        }
-    }
+    )
 }
 
+private class CachedHistogramBar(
+    val topLeft: Offset,
+    val size: Size,
+    val brush: Brush,
+    val centerX: Float,
+    val countLabel: String?,
+    val countLabelY: Float,
+    val theoCenter: Offset?,
+    val binLabel: String
+)
+
 /**
- * Horizontal proportional ratio bar with wrapped color legend pills.
+ * Horizontal proportional ratio bar with wrapped color legend pills and TalkBack summary.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -547,13 +657,27 @@ fun MysticStackedBarChart(
     modifier: Modifier = Modifier,
     segmentColors: List<Color> = OrakniumChartPalette
 ) {
-    val nonZero = remember(data) { data.segments.filter { it.count > 0 } }
+    val indexedNonZero = remember(data) {
+        data.segments.withIndex().filter { it.value.count > 0 }
+    }
     if (data.segments.isEmpty()) return
     val locales = LocalConfiguration.current.locales
     val platformLocale = if (locales.isEmpty) Locale.ROOT else locales[0]
+    val a11yPrefix = stringResource(id = R.string.a11y_chart_stacked_prefix)
+    val a11yEmpty = stringResource(id = R.string.a11y_chart_empty)
+    val a11yDesc = remember(data, a11yPrefix, a11yEmpty, platformLocale) {
+        ChartAccessibilityFormatter.formatStackedBarDescription(
+            prefix = a11yPrefix,
+            emptyLabel = a11yEmpty,
+            data = data,
+            locale = platformLocale
+        )
+    }
 
     Column(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) { contentDescription = a11yDesc },
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         val barShape = RoundedCornerShape(50)
@@ -565,7 +689,7 @@ fun MysticStackedBarChart(
                 .background(OrakniumSurfaceElevated)
                 .border(1.dp, OrakniumGold.copy(alpha = 0.3f), barShape)
         ) {
-            if (nonZero.isEmpty()) {
+            if (indexedNonZero.isEmpty()) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -573,8 +697,7 @@ fun MysticStackedBarChart(
                         .background(OrakniumSurfaceElevated)
                 )
             } else {
-                nonZero.forEachIndexed { idx, segment ->
-                    val origIndex = data.segments.indexOf(segment).coerceAtLeast(idx)
+                indexedNonZero.forEach { (origIndex, segment) ->
                     val color = segmentColors[origIndex % segmentColors.size]
                     Box(
                         modifier = Modifier
@@ -630,6 +753,11 @@ fun MysticHorizontalBarChart(
     val maxCount = remember(items) { items.maxOfOrNull { it.count }?.coerceAtLeast(1) ?: 1 }
     val locales = LocalConfiguration.current.locales
     val platformLocale = if (locales.isEmpty) Locale.ROOT else locales[0]
+    val barBrush = remember(accentColor) {
+        Brush.horizontalGradient(
+            colors = listOf(accentColor.copy(alpha = 0.72f), accentColor)
+        )
+    }
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -637,7 +765,10 @@ fun MysticHorizontalBarChart(
     ) {
         items.forEach { item ->
             val fraction = (item.count.toFloat() / maxCount.toFloat()).coerceIn(0f, 1f)
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(
+                modifier = Modifier.semantics(mergeDescendants = true) {},
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -677,11 +808,7 @@ fun MysticHorizontalBarChart(
                             .fillMaxWidth(fraction)
                             .height(8.dp)
                             .clip(RoundedCornerShape(50))
-                            .background(
-                                Brush.horizontalGradient(
-                                    colors = listOf(accentColor.copy(alpha = 0.72f), accentColor)
-                                )
-                            )
+                            .background(barBrush)
                     )
                 }
             }
@@ -689,11 +816,14 @@ fun MysticHorizontalBarChart(
     }
 }
 
-private fun formatNumericValue(value: Float): String {
+private fun formatNumericValue(
+    value: Float,
+    locale: Locale = Locale.getDefault()
+): String {
     val intVal = value.toInt()
     return if (value == intVal.toFloat()) {
         intVal.toString()
     } else {
-        String.format(Locale.getDefault(), "%.1f", value)
+        String.format(locale, "%.1f", value)
     }
 }

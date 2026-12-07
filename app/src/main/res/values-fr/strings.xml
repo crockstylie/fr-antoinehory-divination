@@ -265,4 +265,29 @@
     <string name="settings_sensory_preview_desc">Tester le retour sensoriel</string>
     <string name="settings_section_profiles">2. Profils Personnels</string>
     <string name="settings_section_data">3. Données &amp; Historique</string>
+
+    <!-- Accessibilité & UI Adaptative (Lot R2.3) -->
+    <string name="dice_tile_a11y_fmt">%1$s affichant %2$d</string>
+    <string name="dice_tile_locked_a11y_fmt">%1$s affichant %2$d, verrouillé</string>
+    <string name="dice_tile_rolling_a11y_fmt">%1$s en cours de lancer</string>
+    <string name="a11y_chart_empty">Aucune donnée graphique disponible</string>
+    <string name="a11y_chart_pie_prefix">Diagramme de répartition : </string>
+    <string name="a11y_chart_radar_prefix">Graphique radar : </string>
+    <string name="a11y_chart_trend_prefix">Courbe de tendance : </string>
+    <string name="a11y_chart_histogram_prefix">Histogramme : </string>
+    <string name="a11y_chart_stacked_prefix">Barre de répartition : </string>
+    <string name="a11y_chart_global_dist_prefix">Sessions par module : </string>
+    <string name="a11y_astro_wheel_desc">Roue astrologique du thème. Sélectionnez une planète ci-dessous pour filtrer ses aspects.</string>
+    <string name="a11y_astro_filter_all_aspects">Tous les aspects</string>
+    <string name="a11y_num_mandala_fmt">Mandala pythagoricien centré sur le nombre %1$s</string>
+    <string name="a11y_num_badge_fmt">Nombre sacré %1$s</string>
+    <string name="a11y_yijing_hexagram_lines_fmt">Traits de l\'hexagramme : %1$s</string>
+    <string name="a11y_mat_casting_surface_fmt">Tapis divinatoire %1$s affichant %2$d éléments</string>
+    <string name="a11y_mat_item_face_down">face cachée</string>
+    <string name="a11y_mat_item_signifier">Significateur</string>
+    <string name="a11y_conchy_obi_fmt">Figure Obi : %1$d cauris ouverts sur 4</string>
+    <string name="a11y_conchy_odu_fmt">Figure Odu : %1$d cauris ouverts sur 16</string>
+    <string name="a11y_qiantong_tube">Cylindre taoïste Qiantong avec bâtonnets de fortune</string>
+    <string name="a11y_jiaobei_blocks_fmt">Blocs lunaires Jiaobei : %1$s</string>
+    <string name="a11y_stone_visual_fmt">Pierre %1$s</string>
 </resources>

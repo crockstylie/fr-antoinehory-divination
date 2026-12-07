@@ -42,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -89,7 +90,7 @@ fun ZoomableOracleAssetDialog(
     onToggleReversed: (() -> Unit)?,
     onDismiss: () -> Unit
 ) {
-    var scale by remember(entry.id) { mutableFloatStateOf(1f) }
+    var scale by rememberSaveable(entry.id) { mutableFloatStateOf(1f) }
     var offset by remember(entry.id) { mutableStateOf(Offset.Zero) }
 
     val rotationAngle by animateFloatAsState(

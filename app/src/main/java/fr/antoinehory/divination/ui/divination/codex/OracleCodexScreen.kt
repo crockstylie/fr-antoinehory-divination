@@ -41,12 +41,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -84,17 +86,28 @@ fun OracleCodexScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val resolvedCatalog = remember(uiState.catalog) { uiState.catalog.resolveUiResources() }
     val gridState = rememberLazyGridState()
-    var showLoreSheet by remember { mutableStateOf(false) }
+    var showLoreSheet by rememberSaveable { mutableStateOf(false) }
 
+    val resources = LocalResources.current
     val normalizedQuery = uiState.searchQuery.trim()
-    val searchableEntries = resolvedCatalog.entries.map { entry ->
-        SearchableCodexEntry(
-            entry = entry,
-            name = entry.resolveDisplayName(),
-            literal = stringResource(id = entry.literalRes),
-            keywords = stringResource(id = entry.keywordsRes),
-            upright = stringResource(id = entry.uprightRes)
-        )
+    val searchableEntries = remember(resolvedCatalog, resources) {
+        resolvedCatalog.entries.map { entry ->
+            val name = if (entry.nameFormatArgs.isEmpty()) {
+                resources.getString(entry.nameRes)
+            } else {
+                val args = Array<Any>(entry.nameFormatArgs.size) { idx ->
+                    resources.getString(entry.nameFormatArgs[idx])
+                }
+                resources.getString(entry.nameRes, *args)
+            }
+            SearchableCodexEntry(
+                entry = entry,
+                name = name,
+                literal = resources.getString(entry.literalRes),
+                keywords = resources.getString(entry.keywordsRes),
+                upright = resources.getString(entry.uprightRes)
+            )
+        }
     }
     val filteredEntries = remember(
         searchableEntries,
@@ -431,7 +444,8 @@ private fun CodexSymbolTile(
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             color = OrakniumTextPrimary,
-            maxLines = 1,
+            maxLines = 2,
+            minLines = 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center
         )

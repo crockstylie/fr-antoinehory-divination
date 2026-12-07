@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -75,7 +77,6 @@ import fr.antoinehory.divination.domain.stats.StatsTimeFilter
 import fr.antoinehory.divination.domain.stats.TarotAdvancedStats
 import fr.antoinehory.divination.domain.stats.YiJingAdvancedStats
 import fr.antoinehory.divination.ui.common.AppScaffold
-import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
 import fr.antoinehory.divination.ui.common.FullGameHistoryList
 import fr.antoinehory.divination.ui.common.HubDestination
 import fr.antoinehory.divination.ui.common.MysticCard
@@ -128,14 +129,8 @@ fun GameStatsScreen(
         title = statsData?.title ?: stringResource(id = R.string.stats_screen_title_global_loading),
         canNavigateBack = !isHubRoot,
         onNavigateBack = onNavigateBack,
-        bottomBar = {
-            if (isHubRoot) {
-                BottomAppNavigationBar(
-                    currentDestination = HubDestination.STATS,
-                    onNavigateToHub = onNavigateToHub
-                )
-            }
-        }
+        hubDestination = if (isHubRoot) HubDestination.STATS else null,
+        onNavigateToHub = onNavigateToHub
     ) { paddingValues ->
         GameStatsContent(
             statsData = statsData,
@@ -194,12 +189,18 @@ fun GameStatsContent(
     var expandedGameGroups by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var isSpecificLegendExpanded by rememberSaveable { mutableStateOf(false) }
 
-    LazyColumn(
+    Box(
         modifier = modifier
             .fillMaxSize()
             .consumeWindowInsets(scaffoldPadding),
-        contentPadding = contentPadding
+        contentAlignment = Alignment.TopCenter
     ) {
+        LazyColumn(
+            modifier = Modifier
+                .widthIn(max = 1040.dp)
+                .fillMaxSize(),
+            contentPadding = contentPadding
+        ) {
         item(key = "time_filter_row", contentType = "filter") {
             StatsTimeFilterRow(
                 selectedFilter = timeFilter,
@@ -441,6 +442,7 @@ fun GameStatsContent(
             }
         }
     }
+    }
 }
 
 @Composable
@@ -496,43 +498,77 @@ private fun GlobalKpiBanner(
     val peakHourText = stats.peakHourBucket?.let { stringResource(id = R.string.stats_kpi_peak_hour_fmt, it) } ?: "—"
     val streakText = stringResource(id = R.string.stats_kpi_streak_days_fmt, stats.currentDayStreak)
 
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            KpiStatBox(
-                label = stringResource(id = R.string.stats_kpi_sessions),
-                value = stats.totalSessions.toString(),
-                accent = OrakniumGold,
-                modifier = Modifier.weight(1f)
-            )
-            KpiStatBox(
-                label = stringResource(id = R.string.stats_kpi_streak),
-                value = streakText,
-                accent = OrakniumEmerald,
-                modifier = Modifier.weight(1f)
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            KpiStatBox(
-                label = stringResource(id = R.string.stats_kpi_favorite),
-                value = favoriteText,
-                accent = OrakniumCyan,
-                modifier = Modifier.weight(1f)
-            )
-            KpiStatBox(
-                label = stringResource(id = R.string.stats_kpi_peak_hour),
-                value = peakHourText,
-                accent = OrakniumGold,
-                modifier = Modifier.weight(1f)
-            )
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        if (maxWidth >= 600.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_kpi_sessions),
+                    value = stats.totalSessions.toString(),
+                    accent = OrakniumGold,
+                    modifier = Modifier.weight(1f)
+                )
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_kpi_streak),
+                    value = streakText,
+                    accent = OrakniumEmerald,
+                    modifier = Modifier.weight(1f)
+                )
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_kpi_favorite),
+                    value = favoriteText,
+                    accent = OrakniumCyan,
+                    modifier = Modifier.weight(1f)
+                )
+                KpiStatBox(
+                    label = stringResource(id = R.string.stats_kpi_peak_hour),
+                    value = peakHourText,
+                    accent = OrakniumGold,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        } else {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    KpiStatBox(
+                        label = stringResource(id = R.string.stats_kpi_sessions),
+                        value = stats.totalSessions.toString(),
+                        accent = OrakniumGold,
+                        modifier = Modifier.weight(1f)
+                    )
+                    KpiStatBox(
+                        label = stringResource(id = R.string.stats_kpi_streak),
+                        value = streakText,
+                        accent = OrakniumEmerald,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    KpiStatBox(
+                        label = stringResource(id = R.string.stats_kpi_favorite),
+                        value = favoriteText,
+                        accent = OrakniumCyan,
+                        modifier = Modifier.weight(1f)
+                    )
+                    KpiStatBox(
+                        label = stringResource(id = R.string.stats_kpi_peak_hour),
+                        value = peakHourText,
+                        accent = OrakniumGold,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
         }
     }
 }
@@ -554,7 +590,7 @@ private fun KpiStatBox(
             text = label,
             style = MaterialTheme.typography.labelSmall,
             color = OrakniumTextSecondary,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
         Spacer(modifier = Modifier.height(2.dp))
@@ -563,9 +599,48 @@ private fun KpiStatBox(
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = accent,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
+    }
+}
+
+@Composable
+private fun AdaptiveChartGrid(
+    chartBlocks: List<@Composable () -> Unit>,
+    modifier: Modifier = Modifier
+) {
+    if (chartBlocks.isEmpty()) return
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        if (maxWidth >= 760.dp && chartBlocks.size > 1) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                chartBlocks.chunked(2).forEach { rowBlocks ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        rowBlocks.forEach { block ->
+                            Box(modifier = Modifier.weight(1f)) {
+                                block()
+                            }
+                        }
+                        if (rowBlocks.size == 1) {
+                            Spacer(modifier = Modifier.weight(1f))
+                        }
+                    }
+                }
+            }
+        } else {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                chartBlocks.forEach { block -> block() }
+            }
+        }
     }
 }
 
@@ -574,55 +649,59 @@ private fun GlobalAdvancedChartsSection(
     stats: GlobalAdvancedStats,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
+    val charts = buildList<@Composable () -> Unit> {
         if (stats.categoryMixBar.segments.isNotEmpty()) {
-            ChartCard(title = stringResource(id = R.string.stats_global_category_mix_title)) {
-                MysticStackedBarChart(
-                    data = stats.categoryMixBar,
-                    segmentColors = listOf(OrakniumGold, OrakniumCyan)
-                )
+            add {
+                ChartCard(title = stringResource(id = R.string.stats_global_category_mix_title)) {
+                    MysticStackedBarChart(
+                        data = stats.categoryMixBar,
+                        segmentColors = listOf(OrakniumGold, OrakniumCyan)
+                    )
+                }
             }
         }
-
         if (stats.dailyActivityTrend.points.isNotEmpty()) {
-            ChartCard(title = stringResource(id = R.string.stats_global_activity_title)) {
-                MysticTrendLineChart(
-                    data = stats.dailyActivityTrend,
-                    accentColor = OrakniumCyan
-                )
+            add {
+                ChartCard(title = stringResource(id = R.string.stats_global_activity_title)) {
+                    MysticTrendLineChart(
+                        data = stats.dailyActivityTrend,
+                        accentColor = OrakniumCyan
+                    )
+                }
             }
         }
-
         stats.dayPeriodRadar?.let { periodRadar ->
-            ChartCard(title = stringResource(id = R.string.stats_global_day_period_radar_title)) {
-                MysticRadarChart(
-                    data = periodRadar,
-                    accentColor = OrakniumCyan
-                )
+            add {
+                ChartCard(title = stringResource(id = R.string.stats_global_day_period_radar_title)) {
+                    MysticRadarChart(
+                        data = periodRadar,
+                        accentColor = OrakniumCyan
+                    )
+                }
             }
         }
-
         if (stats.hubPoleRadar.axes.count { it.value > 0f } >= 3) {
-            ChartCard(title = stringResource(id = R.string.stats_global_poles_radar_title)) {
-                MysticRadarChart(
-                    data = stats.hubPoleRadar,
-                    accentColor = OrakniumGold
-                )
+            add {
+                ChartCard(title = stringResource(id = R.string.stats_global_poles_radar_title)) {
+                    MysticRadarChart(
+                        data = stats.hubPoleRadar,
+                        accentColor = OrakniumGold
+                    )
+                }
             }
         }
-
         stats.elementRadar?.let { elements ->
-            ChartCard(title = stringResource(id = R.string.stats_global_elements_radar_title)) {
-                MysticRadarChart(
-                    data = elements,
-                    accentColor = OrakniumEmerald
-                )
+            add {
+                ChartCard(title = stringResource(id = R.string.stats_global_elements_radar_title)) {
+                    MysticRadarChart(
+                        data = elements,
+                        accentColor = OrakniumEmerald
+                    )
+                }
             }
         }
     }
+    AdaptiveChartGrid(chartBlocks = charts, modifier = modifier)
 }
 
 @Composable

@@ -12,6 +12,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import fr.antoinehory.divination.R
 import fr.antoinehory.divination.domain.divination.yijing.YiJingLineValue
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumGold
@@ -38,9 +42,23 @@ fun YiJingHexagramCanvas(
     ghostColor: Color = OrakniumTextSecondary.copy(alpha = 0.25f)
 ) {
     val normalizedLines = if (lines.isEmpty()) List(6) { null } else lines
+    val yangLabel = stringResource(id = R.string.stats_yijing_yang_short)
+    val yinLabel = stringResource(id = R.string.stats_yijing_yin_short)
+    val lineSummary = normalizedLines.mapIndexed { idx, line ->
+        val polarity = when {
+            line == null -> "—"
+            line.isYang -> yangLabel
+            else -> yinLabel
+        }
+        val mutantSuffix = if (line?.isMutant == true) " (${line.numericValue})" else ""
+        "${idx + 1}:$polarity$mutantSuffix"
+    }.joinToString(", ")
+    val a11yDescription = stringResource(id = R.string.a11y_yijing_hexagram_lines_fmt, lineSummary)
 
     Box(
-        modifier = modifier.drawWithCache {
+        modifier = modifier
+            .semantics { contentDescription = a11yDescription }
+            .drawWithCache {
             val count = normalizedLines.size
             val hasMarkers = showMutantMarkers && normalizedLines.any { it?.isMutant == true }
             val hasFocusDots = focusLineNumbers.isNotEmpty()

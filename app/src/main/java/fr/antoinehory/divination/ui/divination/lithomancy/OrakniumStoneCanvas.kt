@@ -12,8 +12,12 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import fr.antoinehory.divination.R
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
 import fr.antoinehory.divination.ui.theme.DivinationAppTheme
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
@@ -45,9 +49,12 @@ fun OrakniumStoneCanvas(
         stone == LithomancyStone.LOVE_ROSE_QUARTZ ||
         stone == LithomancyStone.SELENITE ||
         stone == LithomancyStone.FLUORITE
+    val stoneName = stringResource(id = stone.nameRes)
+    val stoneDesc = stringResource(id = R.string.a11y_stone_visual_fmt, stoneName)
 
     Spacer(
         modifier = modifier
+            .semantics { contentDescription = stoneDesc }
             .drawWithCache {
                 val radius = min(size.width, size.height) * 0.42f
                 val center = Offset(size.width / 2f, size.height / 2f)

@@ -20,6 +20,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.domain.divination.kaucim.JiaobeiThrowOutcome
@@ -67,7 +70,7 @@ fun QiantongTubeVisual(
     ) {
         Image(
             painter = painterResource(id = R.drawable.ic_kau_cim_tube),
-            contentDescription = null,
+            contentDescription = stringResource(id = R.string.a11y_qiantong_tube),
             modifier = Modifier
                 .size(124.dp)
                 .graphicsLayer {
@@ -100,8 +103,13 @@ fun JiaobeiBlocksVisual(
         label = "JiaobeiTossSpin"
     )
 
+    val outcomeLabel = outcome?.let { stringResource(id = it.result.nameRes) } ?: "—"
+    val blocksDesc = stringResource(id = R.string.a11y_jiaobei_blocks_fmt, outcomeLabel)
+
     Row(
-        modifier = modifier,
+        modifier = modifier.semantics(mergeDescendants = true) {
+            contentDescription = blocksDesc
+        },
         horizontalArrangement = Arrangement.spacedBy(18.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

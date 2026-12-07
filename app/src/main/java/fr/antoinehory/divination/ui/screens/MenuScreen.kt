@@ -16,12 +16,15 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -81,6 +84,7 @@ import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
 import fr.antoinehory.divination.ui.common.HubDestination
+import fr.antoinehory.divination.ui.common.HubNavigationRail
 import fr.antoinehory.divination.ui.common.MysticBackdrop
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.MysticIconBadge
@@ -366,200 +370,216 @@ private fun MenuScreenContent(
     val layoutDirection = LocalLayoutDirection.current
 
     MysticBackdrop(modifier = Modifier.fillMaxSize()) {
-        Scaffold(
-            modifier = Modifier.fillMaxSize(),
-            contentWindowInsets = WindowInsets.safeDrawing,
-            containerColor = Color.Transparent,
-            bottomBar = {
-                BottomAppNavigationBar(
-                    currentDestination = HubDestination.ORACLE,
-                    onNavigateToHub = onNavigateToHub
-                )
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val useRail = maxWidth >= 600.dp
+            val columnCount = when {
+                maxWidth >= 960.dp -> 4
+                maxWidth >= 600.dp -> 3
+                else -> 2
             }
-        ) { paddingValues ->
-            BoxWithConstraints(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .consumeWindowInsets(paddingValues)
-            ) {
-                val columnCount = when {
-                    maxWidth >= 840.dp -> 4
-                    maxWidth >= 600.dp -> 3
-                    else -> 2
+
+            Row(modifier = Modifier.fillMaxSize()) {
+                if (useRail) {
+                    HubNavigationRail(
+                        currentDestination = HubDestination.ORACLE,
+                        onNavigateToHub = onNavigateToHub
+                    )
                 }
 
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(columnCount),
-                    state = gridState,
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(
-                        start = 16.dp + paddingValues.calculateStartPadding(layoutDirection),
-                        top = 14.dp + paddingValues.calculateTopPadding(),
-                        end = 16.dp + paddingValues.calculateEndPadding(layoutDirection),
-                        bottom = 20.dp + paddingValues.calculateBottomPadding()
-                    ),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    item(
-                        key = "hub_header",
-                        span = { GridItemSpan(maxLineSpan) },
-                        contentType = "hub_header"
-                    ) {
-                        HubHeaderBar(
-                            isSearchVisible = isSearchVisible,
-                            onNavigateToJournal = onNavigateToJournal,
-                            onToggleSearch = {
-                                isSearchVisible = !isSearchVisible
-                                if (!isSearchVisible) {
-                                    searchQuery = ""
-                                }
-                            }
-                        )
-                    }
-
-                    item(
-                        key = "hub_search",
-                        span = { GridItemSpan(maxLineSpan) },
-                        contentType = "hub_search"
-                    ) {
-                        AnimatedVisibility(visible = isSearchVisible) {
-                            OutlinedTextField(
-                                value = searchQuery,
-                                onValueChange = { searchQuery = it },
-                                placeholder = {
-                                    Text(
-                                        text = stringResource(id = R.string.menu_search_placeholder),
-                                        color = OrakniumTextSecondary,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Search,
-                                        contentDescription = null,
-                                        tint = OrakniumGold
-                                    )
-                                },
-                                trailingIcon = {
-                                    if (searchQuery.isNotEmpty()) {
-                                        IconButton(onClick = { searchQuery = "" }) {
-                                            Icon(
-                                                imageVector = Icons.Filled.Close,
-                                                contentDescription = stringResource(id = R.string.menu_search_clear_desc),
-                                                tint = OrakniumTextSecondary
-                                            )
-                                        }
-                                    }
-                                },
-                                singleLine = true,
-                                shape = RoundedCornerShape(16.dp),
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = OrakniumGold,
-                                    unfocusedBorderColor = OrakniumGold.copy(alpha = 0.35f),
-                                    focusedContainerColor = OrakniumSurfaceElevated.copy(alpha = 0.72f),
-                                    unfocusedContainerColor = OrakniumSurface.copy(alpha = 0.72f),
-                                    focusedTextColor = OrakniumTextPrimary,
-                                    unfocusedTextColor = OrakniumTextPrimary,
-                                    cursorColor = OrakniumGold
-                                ),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(bottom = 4.dp)
+                Scaffold(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    contentWindowInsets = if (useRail) {
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.End + WindowInsetsSides.Vertical)
+                    } else {
+                        WindowInsets.safeDrawing
+                    },
+                    containerColor = Color.Transparent,
+                    bottomBar = {
+                        if (!useRail) {
+                            BottomAppNavigationBar(
+                                currentDestination = HubDestination.ORACLE,
+                                onNavigateToHub = onNavigateToHub
                             )
                         }
                     }
-
-                    item(
-                        key = "quick_access_banner",
-                        span = { GridItemSpan(maxLineSpan) },
-                        contentType = "quick_access_banner"
+                ) { paddingValues ->
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(columnCount),
+                        state = gridState,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .consumeWindowInsets(paddingValues),
+                        contentPadding = PaddingValues(
+                            start = 16.dp + paddingValues.calculateStartPadding(layoutDirection),
+                            top = 14.dp + paddingValues.calculateTopPadding(),
+                            end = 16.dp + paddingValues.calculateEndPadding(layoutDirection),
+                            bottom = 20.dp + paddingValues.calculateBottomPadding()
+                        ),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        QuickAccessBannerCard(
-                            module = quickAccessModule,
-                            isResume = isResumeBanner,
-                            onClick = {
-                                onOpenModule(quickAccessModule.gameType, quickAccessModule.onOpen)
-                            }
-                        )
-                    }
-
-                    item(
-                        key = "category_chips",
-                        span = { GridItemSpan(maxLineSpan) },
-                        contentType = "category_chips"
-                    ) {
-                        LazyRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.fillMaxWidth()
+                        item(
+                            key = "hub_header",
+                            span = { GridItemSpan(maxLineSpan) },
+                            contentType = "hub_header"
                         ) {
-                            items(
-                                items = availableCategories,
-                                key = { it.name },
-                                contentType = { "category_chip" }
-                            ) { category ->
-                                val selected = category == selectedCategory
-                                FilterChip(
-                                    selected = selected,
-                                    onClick = { selectedCategory = category },
-                                    label = {
+                            HubHeaderBar(
+                                isSearchVisible = isSearchVisible,
+                                onNavigateToJournal = onNavigateToJournal,
+                                onToggleSearch = {
+                                    isSearchVisible = !isSearchVisible
+                                    if (!isSearchVisible) {
+                                        searchQuery = ""
+                                    }
+                                }
+                            )
+                        }
+
+                        item(
+                            key = "hub_search",
+                            span = { GridItemSpan(maxLineSpan) },
+                            contentType = "hub_search"
+                        ) {
+                            AnimatedVisibility(visible = isSearchVisible) {
+                                OutlinedTextField(
+                                    value = searchQuery,
+                                    onValueChange = { searchQuery = it },
+                                    placeholder = {
                                         Text(
-                                            text = stringResource(id = category.labelRes),
-                                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                                            text = stringResource(id = R.string.menu_search_placeholder),
+                                            color = OrakniumTextSecondary,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
                                         )
                                     },
-                                    shape = RoundedCornerShape(50),
-                                    colors = FilterChipDefaults.filterChipColors(
-                                        containerColor = OrakniumSurface.copy(alpha = 0.78f),
-                                        labelColor = OrakniumTextSecondary,
-                                        selectedContainerColor = OrakniumGold.copy(alpha = 0.22f),
-                                        selectedLabelColor = OrakniumGold
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = Icons.Outlined.Search,
+                                            contentDescription = null,
+                                            tint = OrakniumGold
+                                        )
+                                    },
+                                    trailingIcon = {
+                                        if (searchQuery.isNotEmpty()) {
+                                            IconButton(onClick = { searchQuery = "" }) {
+                                                Icon(
+                                                    imageVector = Icons.Filled.Close,
+                                                    contentDescription = stringResource(id = R.string.menu_search_clear_desc),
+                                                    tint = OrakniumTextSecondary
+                                                )
+                                            }
+                                        }
+                                    },
+                                    singleLine = true,
+                                    shape = RoundedCornerShape(16.dp),
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = OrakniumGold,
+                                        unfocusedBorderColor = OrakniumGold.copy(alpha = 0.35f),
+                                        focusedContainerColor = OrakniumSurfaceElevated.copy(alpha = 0.72f),
+                                        unfocusedContainerColor = OrakniumSurface.copy(alpha = 0.72f),
+                                        focusedTextColor = OrakniumTextPrimary,
+                                        unfocusedTextColor = OrakniumTextPrimary,
+                                        cursorColor = OrakniumGold
                                     ),
-                                    border = FilterChipDefaults.filterChipBorder(
-                                        enabled = true,
-                                        selected = selected,
-                                        borderColor = OrakniumGold.copy(alpha = 0.25f),
-                                        selectedBorderColor = OrakniumGold.copy(alpha = 0.75f)
-                                    )
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(bottom = 4.dp)
                                 )
                             }
                         }
-                    }
 
-                    if (displayedModules.isEmpty()) {
                         item(
-                            key = "empty_search",
+                            key = "quick_access_banner",
                             span = { GridItemSpan(maxLineSpan) },
-                            contentType = "empty_search"
+                            contentType = "quick_access_banner"
                         ) {
-                            MysticCard(
-                                modifier = Modifier.fillMaxWidth(),
-                                cornerRadius = 18.dp,
-                                borderColor = OrakniumGold.copy(alpha = 0.28f),
-                                contentPadding = PaddingValues(20.dp)
+                            QuickAccessBannerCard(
+                                module = quickAccessModule,
+                                isResume = isResumeBanner,
+                                onClick = {
+                                    onOpenModule(quickAccessModule.gameType, quickAccessModule.onOpen)
+                                }
+                            )
+                        }
+
+                        item(
+                            key = "category_chips",
+                            span = { GridItemSpan(maxLineSpan) },
+                            contentType = "category_chips"
+                        ) {
+                            LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier.fillMaxWidth()
                             ) {
-                                Text(
-                                    text = stringResource(id = R.string.menu_search_no_results),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = OrakniumTextSecondary,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
+                                items(
+                                    items = availableCategories,
+                                    key = { it.name },
+                                    contentType = { "category_chip" }
+                                ) { category ->
+                                    val selected = category == selectedCategory
+                                    FilterChip(
+                                        selected = selected,
+                                        onClick = { selectedCategory = category },
+                                        label = {
+                                            Text(
+                                                text = stringResource(id = category.labelRes),
+                                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                                            )
+                                        },
+                                        shape = RoundedCornerShape(50),
+                                        colors = FilterChipDefaults.filterChipColors(
+                                            containerColor = OrakniumSurface.copy(alpha = 0.78f),
+                                            labelColor = OrakniumTextSecondary,
+                                            selectedContainerColor = OrakniumGold.copy(alpha = 0.22f),
+                                            selectedLabelColor = OrakniumGold
+                                        ),
+                                        border = FilterChipDefaults.filterChipBorder(
+                                            enabled = true,
+                                            selected = selected,
+                                            borderColor = OrakniumGold.copy(alpha = 0.25f),
+                                            selectedBorderColor = OrakniumGold.copy(alpha = 0.75f)
+                                        )
+                                    )
+                                }
                             }
                         }
-                    } else {
-                        items(
-                            items = displayedModules,
-                            key = { it.gameType.name },
-                            contentType = { "module_tile" }
-                        ) { module ->
-                            MysticGridTile(
-                                module = module,
-                                isPinned = module.gameType in pinnedGameTypes,
-                                onClick = { onOpenModule(module.gameType, module.onOpen) },
-                                onTogglePin = { onTogglePin(module.gameType) }
-                            )
+
+                        if (displayedModules.isEmpty()) {
+                            item(
+                                key = "empty_search",
+                                span = { GridItemSpan(maxLineSpan) },
+                                contentType = "empty_search"
+                            ) {
+                                MysticCard(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    cornerRadius = 18.dp,
+                                    borderColor = OrakniumGold.copy(alpha = 0.28f),
+                                    contentPadding = PaddingValues(20.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(id = R.string.menu_search_no_results),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = OrakniumTextSecondary,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                }
+                            }
+                        } else {
+                            items(
+                                items = displayedModules,
+                                key = { it.gameType.name },
+                                contentType = { "module_tile" }
+                            ) { module ->
+                                MysticGridTile(
+                                    module = module,
+                                    isPinned = module.gameType in pinnedGameTypes,
+                                    onClick = { onOpenModule(module.gameType, module.onOpen) },
+                                    onTogglePin = { onTogglePin(module.gameType) }
+                                )
+                            }
                         }
                     }
                 }
@@ -606,14 +626,14 @@ private fun HubHeaderBar(
             shape = CircleShape,
             color = OrakniumSurfaceElevated.copy(alpha = 0.85f),
             border = BorderStroke(1.dp, OrakniumGold.copy(alpha = 0.35f)),
-            modifier = Modifier.size(42.dp)
+            modifier = Modifier.size(48.dp)
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = Icons.Outlined.AutoStories,
                     contentDescription = stringResource(id = R.string.journal_open_desc),
                     tint = OrakniumGold,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(22.dp)
                 )
             }
         }
@@ -623,14 +643,14 @@ private fun HubHeaderBar(
             shape = CircleShape,
             color = if (isSearchVisible) OrakniumGold.copy(alpha = 0.22f) else OrakniumSurfaceElevated.copy(alpha = 0.85f),
             border = BorderStroke(1.dp, OrakniumGold.copy(alpha = if (isSearchVisible) 0.7f else 0.35f)),
-            modifier = Modifier.size(42.dp)
+            modifier = Modifier.size(48.dp)
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = if (isSearchVisible) Icons.Filled.Close else Icons.Outlined.Search,
                     contentDescription = stringResource(id = R.string.menu_search_toggle_desc),
                     tint = OrakniumGold,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(22.dp)
                 )
             }
         }
@@ -697,7 +717,7 @@ private fun QuickAccessBannerCard(
                     text = if (isResume) module.subtitle else stringResource(id = R.string.menu_quick_access_daily_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = OrakniumTextSecondary,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -747,13 +767,13 @@ private fun MysticGridTile(
             ModuleBadgeIcon(module = module, badgeSize = 46.dp)
             IconButton(
                 onClick = onTogglePin,
-                modifier = Modifier.size(28.dp)
+                modifier = Modifier.size(36.dp)
             ) {
                 Icon(
                     imageVector = if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
                     contentDescription = stringResource(id = R.string.menu_pinned_badge_desc),
                     tint = if (isPinned) OrakniumGold else OrakniumTextSecondary.copy(alpha = 0.38f),
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(18.dp)
                 )
             }
         }
@@ -774,7 +794,8 @@ private fun MysticGridTile(
             text = module.subtitle,
             style = MaterialTheme.typography.bodySmall,
             color = OrakniumTextSecondary,
-            maxLines = 1,
+            maxLines = 2,
+            minLines = 2,
             overflow = TextOverflow.Ellipsis
         )
     }

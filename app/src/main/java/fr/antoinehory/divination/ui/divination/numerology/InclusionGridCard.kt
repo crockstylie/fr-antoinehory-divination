@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,7 +65,7 @@ fun InclusionGridCard(
     modifier: Modifier = Modifier
 ) {
     val byDigit = remember(inclusionGrid) { inclusionGrid.associateBy { it.digit } }
-    var selectedDigit by remember(inclusionGrid) {
+    var selectedDigit by rememberSaveable {
         mutableIntStateOf(
             inclusionGrid.firstOrNull { it.level == InclusionHouseLevel.EMPTY }?.digit
                 ?: inclusionGrid.maxByOrNull { it.count }?.digit

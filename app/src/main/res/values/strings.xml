@@ -264,4 +264,29 @@
     <string name="settings_sensory_preview_desc">Preview sensory feedback</string>
     <string name="settings_section_profiles">2. Personal Profiles</string>
     <string name="settings_section_data">3. Data &amp; History</string>
+
+    <!-- Accessibility & Adaptive UI (Lot R2.3) -->
+    <string name="dice_tile_a11y_fmt">%1$s showing %2$d</string>
+    <string name="dice_tile_locked_a11y_fmt">%1$s showing %2$d, locked</string>
+    <string name="dice_tile_rolling_a11y_fmt">%1$s rolling</string>
+    <string name="a11y_chart_empty">No chart data available</string>
+    <string name="a11y_chart_pie_prefix">Distribution chart: </string>
+    <string name="a11y_chart_radar_prefix">Radar chart: </string>
+    <string name="a11y_chart_trend_prefix">Trend chart: </string>
+    <string name="a11y_chart_histogram_prefix">Histogram: </string>
+    <string name="a11y_chart_stacked_prefix">Breakdown bar: </string>
+    <string name="a11y_chart_global_dist_prefix">Sessions by module: </string>
+    <string name="a11y_astro_wheel_desc">Natal astrological wheel chart. Select a planet below to filter its aspects.</string>
+    <string name="a11y_astro_filter_all_aspects">All aspects</string>
+    <string name="a11y_num_mandala_fmt">Pythagorean mandala centered on number %1$s</string>
+    <string name="a11y_num_badge_fmt">Sacred number %1$s</string>
+    <string name="a11y_yijing_hexagram_lines_fmt">Hexagram binary lines: %1$s</string>
+    <string name="a11y_mat_casting_surface_fmt">%1$s casting mat displaying %2$d items</string>
+    <string name="a11y_mat_item_face_down">face down</string>
+    <string name="a11y_mat_item_signifier">Signifier</string>
+    <string name="a11y_conchy_obi_fmt">Obi pattern: %1$d open cowries out of 4</string>
+    <string name="a11y_conchy_odu_fmt">Odu pattern: %1$d open cowries out of 16</string>
+    <string name="a11y_qiantong_tube">Taoist Qiantong bamboo cylinder with fortune sticks</string>
+    <string name="a11y_jiaobei_blocks_fmt">Jiaobei moon blocks showing %1$s</string>
+    <string name="a11y_stone_visual_fmt">%1$s crystal stone</string>
 </resources>

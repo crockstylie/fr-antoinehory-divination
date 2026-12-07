@@ -272,4 +272,29 @@
     <string name="settings_sensory_preview_desc">Testar retorno sensorial</string>
     <string name="settings_section_profiles">2. Perfis Pessoais</string>
     <string name="settings_section_data">3. Dados e Histórico</string>
+
+    <!-- Acessibilidade e UI Adaptativa (Lote R2.3) -->
+    <string name="dice_tile_a11y_fmt">%1$s mostrando %2$d</string>
+    <string name="dice_tile_locked_a11y_fmt">%1$s mostrando %2$d, bloqueado</string>
+    <string name="dice_tile_rolling_a11y_fmt">%1$s rolando</string>
+    <string name="a11y_chart_empty">Nenhum dado gráfico disponível</string>
+    <string name="a11y_chart_pie_prefix">Gráfico de distribuição: </string>
+    <string name="a11y_chart_radar_prefix">Gráfico de radar: </string>
+    <string name="a11y_chart_trend_prefix">Gráfico de tendência: </string>
+    <string name="a11y_chart_histogram_prefix">Histograma: </string>
+    <string name="a11y_chart_stacked_prefix">Barra de distribuição: </string>
+    <string name="a11y_chart_global_dist_prefix">Sessões por módulo: </string>
+    <string name="a11y_astro_wheel_desc">Roda astrológica do mapa. Selecione um planeta abaixo para filtrar seus aspectos.</string>
+    <string name="a11y_astro_filter_all_aspects">Todos os aspectos</string>
+    <string name="a11y_num_mandala_fmt">Mandala pitagórica centrada no número %1$s</string>
+    <string name="a11y_num_badge_fmt">Número sagrado %1$s</string>
+    <string name="a11y_yijing_hexagram_lines_fmt">Linhas do hexagrama: %1$s</string>
+    <string name="a11y_mat_casting_surface_fmt">Tapete divinatório %1$s com %2$d elementos</string>
+    <string name="a11y_mat_item_face_down">virado para baixo</string>
+    <string name="a11y_mat_item_signifier">Significador</string>
+    <string name="a11y_conchy_obi_fmt">Figura Obi: %1$d búzios abertos de 4</string>
+    <string name="a11y_conchy_odu_fmt">Figura Odu: %1$d búzios abertos de 16</string>
+    <string name="a11y_qiantong_tube">Cilindro taoísta Qiantong com varetas da sorte</string>
+    <string name="a11y_jiaobei_blocks_fmt">Blocos lunares Jiaobei: %1$s</string>
+    <string name="a11y_stone_visual_fmt">Pedra %1$s</string>
 </resources>

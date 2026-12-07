@@ -292,7 +292,7 @@ private fun RuneBoardStoneTile(
                 text = stringResource(id = spreadSlotTitleRes(drawn.slot.titleResKey)),
                 style = MaterialTheme.typography.labelSmall,
                 color = OrakniumTextSecondary,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center
             )

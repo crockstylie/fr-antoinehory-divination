@@ -15,7 +15,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -30,15 +34,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.domain.divination.astrology.AstroAspect
@@ -64,7 +70,9 @@ import kotlin.math.roundToInt
 /**
  * Full Astrology result presenter:
  * - Big Three summary + Polar fallback / Unknown time notices + optional Astro-Dice card
- * - 4 interactive tabs: Wheel (360° Canvas), Positions, Aspects, Synthesis.
+ * - 4 interactive tabs on compact widths (`Wheel`, `Positions`, `Aspects`, `Synthesis`),
+ *   or 3 detail tabs (`Positions`, `Aspects`, `Synthesis`) when [includeWheelTab] is false
+ *   (e.g. wide 2-pane mode where [AstrologyWheelCard] is shown alongside in the left pane).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -73,16 +81,124 @@ fun AstrologyResultSection(
     entropySnapshot: EntropySnapshot?,
     onEntropyBadgeClick: () -> Unit,
     onInspectCodexEntry: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    includeWheelTab: Boolean = true,
+    includeHeaderCards: Boolean = true,
+    externalSelectedBodyFilter: CelestialBody? = null,
+    onExternalSelectBody: ((CelestialBody?) -> Unit)? = null
 ) {
-    var selectedTab by remember(result) { mutableIntStateOf(0) }
-    var selectedBodyFilter by remember(result) { mutableStateOf<CelestialBody?>(null) }
+    var selectedTab by rememberSaveable(result.mode.id, includeWheelTab) { mutableIntStateOf(0) }
+    var internalSelectedBodyName by rememberSaveable(result.mode.id) { mutableStateOf<String?>(null) }
+    val selectedBodyFilter = if (onExternalSelectBody != null) {
+        externalSelectedBodyFilter
+    } else {
+        internalSelectedBodyName?.let { name -> CelestialBody.entries.firstOrNull { it.name == name } }
+    }
+    val onSelectBody: (CelestialBody?) -> Unit = onExternalSelectBody ?: { body ->
+        internalSelectedBodyName = body?.name
+    }
 
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Astro-Dice 3-dice showcase when in ASTRO_DICE mode
+        if (includeHeaderCards) {
+            AstrologyHeaderCards(
+                result = result,
+                entropySnapshot = entropySnapshot,
+                onEntropyBadgeClick = onEntropyBadgeClick,
+                onInspectCodexEntry = onInspectCodexEntry
+            )
+        }
+
+        val tabs = if (includeWheelTab) {
+            listOf(
+                R.string.astro_tab_wheel,
+                R.string.astro_tab_positions,
+                R.string.astro_tab_aspects,
+                R.string.astro_tab_synthesis
+            )
+        } else {
+            listOf(
+                R.string.astro_tab_positions,
+                R.string.astro_tab_aspects,
+                R.string.astro_tab_synthesis
+            )
+        }
+        val safeTabIndex = selectedTab.coerceIn(0, tabs.lastIndex)
+        PrimaryTabRow(
+            selectedTabIndex = safeTabIndex,
+            containerColor = OrakniumSurfaceElevated.copy(alpha = 0.7f),
+            contentColor = OrakniumGold,
+            indicator = {
+                TabRowDefaults.SecondaryIndicator(
+                    modifier = Modifier.tabIndicatorOffset(safeTabIndex),
+                    color = OrakniumGold
+                )
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(14.dp))
+        ) {
+            tabs.forEachIndexed { idx, labelRes ->
+                Tab(
+                    selected = safeTabIndex == idx,
+                    onClick = { selectedTab = idx },
+                    text = {
+                        Text(
+                            text = stringResource(id = labelRes),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (safeTabIndex == idx) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    selectedContentColor = OrakniumGold,
+                    unselectedContentColor = OrakniumTextSecondary
+                )
+            }
+        }
+
+        val logicalTab = if (includeWheelTab) safeTabIndex else safeTabIndex + 1
+        when (logicalTab) {
+            0 -> AstrologyWheelCard(
+                result = result,
+                selectedBodyFilter = selectedBodyFilter,
+                onSelectBody = onSelectBody
+            )
+            1 -> PositionsTabContent(
+                result = result,
+                onInspectCodexEntry = onInspectCodexEntry
+            )
+            2 -> AspectsTabContent(
+                aspects = result.aspects,
+                selectedBodyFilter = selectedBodyFilter,
+                onClearFilter = { onSelectBody(null) },
+                onInspectAspect = { aspect -> onInspectCodexEntry("ASPECT_${aspect.aspectType.id}") }
+            )
+            else -> SynthesisTabContent(
+                result = result,
+                entropySnapshot = entropySnapshot,
+                onEntropyBadgeClick = onEntropyBadgeClick,
+                onInspectCodexEntry = onInspectCodexEntry
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun AstrologyHeaderCards(
+    result: AstrologyChartResult,
+    entropySnapshot: EntropySnapshot?,
+    onEntropyBadgeClick: () -> Unit,
+    onInspectCodexEntry: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
         result.astroDiceOutcome?.let { dice ->
             AstroDiceOutcomeCard(
                 dice = dice,
@@ -92,7 +208,6 @@ fun AstrologyResultSection(
             )
         }
 
-        // Big Three + Notices Card
         MysticCard(
             modifier = Modifier.fillMaxWidth(),
             cornerRadius = 18.dp,
@@ -176,69 +291,6 @@ fun AstrologyResultSection(
                 Spacer(modifier = Modifier.height(8.dp))
                 NoticeBanner(text = stringResource(id = R.string.astro_unknown_time_notice))
             }
-        }
-
-        // 4 Result Tabs
-        val tabs = listOf(
-            R.string.astro_tab_wheel,
-            R.string.astro_tab_positions,
-            R.string.astro_tab_aspects,
-            R.string.astro_tab_synthesis
-        )
-        PrimaryTabRow(
-            selectedTabIndex = selectedTab,
-            containerColor = OrakniumSurfaceElevated.copy(alpha = 0.7f),
-            contentColor = OrakniumGold,
-            indicator = {
-                TabRowDefaults.SecondaryIndicator(
-                    modifier = Modifier.tabIndicatorOffset(selectedTab),
-                    color = OrakniumGold
-                )
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
-        ) {
-            tabs.forEachIndexed { idx, labelRes ->
-                Tab(
-                    selected = selectedTab == idx,
-                    onClick = { selectedTab = idx },
-                    text = {
-                        Text(
-                            text = stringResource(id = labelRes),
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = if (selectedTab == idx) FontWeight.Bold else FontWeight.Medium,
-                            maxLines = 1
-                        )
-                    },
-                    selectedContentColor = OrakniumGold,
-                    unselectedContentColor = OrakniumTextSecondary
-                )
-            }
-        }
-
-        when (selectedTab) {
-            0 -> WheelTabContent(
-                result = result,
-                selectedBodyFilter = selectedBodyFilter,
-                onSelectBody = { selectedBodyFilter = it }
-            )
-            1 -> PositionsTabContent(
-                result = result,
-                onInspectCodexEntry = onInspectCodexEntry
-            )
-            2 -> AspectsTabContent(
-                aspects = result.aspects,
-                selectedBodyFilter = selectedBodyFilter,
-                onClearFilter = { selectedBodyFilter = null },
-                onInspectAspect = { aspect -> onInspectCodexEntry("ASPECT_${aspect.aspectType.id}") }
-            )
-            else -> SynthesisTabContent(
-                result = result,
-                entropySnapshot = entropySnapshot,
-                onEntropyBadgeClick = onEntropyBadgeClick,
-                onInspectCodexEntry = onInspectCodexEntry
-            )
         }
     }
 }
@@ -364,13 +416,24 @@ private fun DiceFaceTile(
 }
 
 @Composable
-private fun WheelTabContent(
+fun AstrologyWheelCard(
     result: AstrologyChartResult,
     selectedBodyFilter: CelestialBody?,
-    onSelectBody: (CelestialBody?) -> Unit
+    onSelectBody: (CelestialBody?) -> Unit,
+    modifier: Modifier = Modifier
 ) {
+    val chipColors = FilterChipDefaults.filterChipColors(
+        selectedContainerColor = OrakniumCyan.copy(alpha = 0.2f),
+        selectedLabelColor = OrakniumCyan,
+        containerColor = OrakniumSurfaceElevated,
+        labelColor = OrakniumTextPrimary
+    )
+    val filterBodies = remember(result.natalPositions) {
+        result.natalPositions.map { it.body }
+    }
+
     MysticCard(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         cornerRadius = 20.dp,
         borderColor = OrakniumGold.copy(alpha = 0.35f),
         contentPadding = PaddingValues(12.dp)
@@ -380,7 +443,59 @@ private fun WheelTabContent(
             selectedBodyFilter = selectedBodyFilter,
             onSelectBody = onSelectBody
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(10.dp))
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            item(key = "filter_all_bodies", contentType = "astro_body_filter") {
+                val allSelected = selectedBodyFilter == null
+                FilterChip(
+                    selected = allSelected,
+                    onClick = { onSelectBody(null) },
+                    label = {
+                        Text(
+                            text = stringResource(id = R.string.a11y_astro_filter_all_aspects),
+                            style = MaterialTheme.typography.labelMedium,
+                            maxLines = 1
+                        )
+                    },
+                    colors = chipColors,
+                    border = FilterChipDefaults.filterChipBorder(
+                        enabled = true,
+                        selected = allSelected,
+                        borderColor = OrakniumGold.copy(alpha = 0.3f),
+                        selectedBorderColor = OrakniumCyan
+                    )
+                )
+            }
+            items(
+                items = filterBodies,
+                key = { it.name },
+                contentType = { "astro_body_filter" }
+            ) { body ->
+                val isSelected = selectedBodyFilter == body
+                FilterChip(
+                    selected = isSelected,
+                    onClick = { onSelectBody(if (isSelected) null else body) },
+                    label = {
+                        Text(
+                            text = "${body.glyph} ${stringResource(id = body.titleRes)}",
+                            style = MaterialTheme.typography.labelMedium,
+                            maxLines = 1
+                        )
+                    },
+                    colors = chipColors,
+                    border = FilterChipDefaults.filterChipBorder(
+                        enabled = true,
+                        selected = isSelected,
+                        borderColor = OrakniumGold.copy(alpha = 0.3f),
+                        selectedBorderColor = OrakniumCyan
+                    )
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(6.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,

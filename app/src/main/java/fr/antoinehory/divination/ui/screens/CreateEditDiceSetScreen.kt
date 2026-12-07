@@ -63,6 +63,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -180,8 +181,11 @@ fun CreateEditDiceSetScreen(
     var setNameFieldValue by remember(currentSetName, defaultNewSetName) {
         mutableStateOf(TextFieldValue(currentSetName, TextRange(currentSetName.length)))
     }
-    var selectAllOnNextFocus by remember { mutableStateOf(diceSetId == null && currentSetName == defaultNewSetName) }
-    var dialogDiceType by remember { mutableStateOf<DiceType?>(null) }
+    var selectAllOnNextFocus by rememberSaveable(diceSetId) {
+        mutableStateOf(diceSetId == null && currentSetName == defaultNewSetName)
+    }
+    var dialogDiceTypeName by rememberSaveable { mutableStateOf<String?>(null) }
+    val dialogDiceType = dialogDiceTypeName?.let { runCatching { DiceType.valueOf(it) }.getOrNull() }
 
     LaunchedEffect(viewModel) {
         viewModel.uiEvents.collectLatest { event ->
@@ -228,10 +232,10 @@ fun CreateEditDiceSetScreen(
             initialCount = countsByType[targetType] ?: 0,
             onConfirm = { newCount ->
                 if (viewModel.setDiceCountForType(targetType, newCount)) {
-                    dialogDiceType = null
+                    dialogDiceTypeName = null
                 }
             },
-            onDismiss = { dialogDiceType = null }
+            onDismiss = { dialogDiceTypeName = null }
         )
     }
 
@@ -312,7 +316,9 @@ fun CreateEditDiceSetScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = stringResource(id = R.string.dice_editor_save_button),
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 2,
+                                textAlign = TextAlign.Center
                             )
                         }
                     }
@@ -529,7 +535,7 @@ fun CreateEditDiceSetScreen(
                             canIncrement = count < MAX_DICE_COUNT && totalDiceCount < MAX_TOTAL_DICE_IN_SET,
                             onIncrement = { viewModel.incrementDiceType(diceType) },
                             onDecrement = { viewModel.decrementDiceType(diceType) },
-                            onCountClick = { dialogDiceType = diceType }
+                            onCountClick = { dialogDiceTypeName = diceType.name }
                         )
                     }
                 }

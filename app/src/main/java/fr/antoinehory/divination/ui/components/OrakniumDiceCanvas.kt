@@ -32,6 +32,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -84,10 +86,29 @@ fun OrakniumDiceCanvas(
         else -> OrakniumGold
     }
     val showD6Pips = result.diceType == DiceType.D6 && result.value in 1..6
+    val tileA11yDesc = when {
+        isRollingValue -> stringResource(
+            R.string.dice_tile_rolling_a11y_fmt,
+            result.diceType.displayName
+        )
+        result.isLocked -> stringResource(
+            R.string.dice_tile_locked_a11y_fmt,
+            result.diceType.displayName,
+            result.value
+        )
+        else -> stringResource(
+            R.string.dice_tile_a11y_fmt,
+            result.diceType.displayName,
+            result.value
+        )
+    }
 
     Box(
         modifier = modifier
             .size(tileSize)
+            .semantics(mergeDescendants = true) {
+                contentDescription = tileA11yDesc
+            }
             .graphicsLayer {
                 rotationZ = rotationZAnim.value
                 scaleX = scaleAnim.value
@@ -240,7 +261,7 @@ fun OrakniumDiceCanvas(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Lock,
-                    contentDescription = stringResource(R.string.locked_dice_icon_description),
+                    contentDescription = null,
                     tint = Color(0xFF002112),
                     modifier = Modifier.size(13.dp)
                 )

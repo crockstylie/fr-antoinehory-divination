@@ -26,9 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -42,6 +40,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -95,6 +95,9 @@ fun CharmCastingMatCanvas(
         outcome.items.associateBy { it.symbol }
     }
 
+    val matTitle = stringResource(id = R.string.charm_casting_screen_title)
+    val matDesc = stringResource(id = R.string.a11y_mat_casting_surface_fmt, matTitle, outcome.items.size)
+
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -106,6 +109,7 @@ fun CharmCastingMatCanvas(
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .clip(RoundedCornerShape(24.dp))
+                .semantics { contentDescription = matDesc }
                 .drawWithCache {
                     val center = Offset(size.width / 2f, size.height / 2f)
                     val unitRadius = (minOf(size.width, size.height) * 0.5f) / CHARM_MAT_BOUND
@@ -317,7 +321,10 @@ fun CharmCastingMatCanvas(
             val heightPx = with(density) { maxHeight.toPx() }
             val unitPx = (minOf(widthPx, heightPx) * 0.5f) / CHARM_MAT_BOUND
             val tokenDp = if (outcome.items.size >= 11) 36.dp else 40.dp
-            val tokenPx = with(density) { tokenDp.toPx() }
+            val hitDp = 48.dp
+            val hitPx = with(density) { hitDp.toPx() }
+            val faceDownText = stringResource(id = R.string.a11y_mat_item_face_down)
+            val signifierText = stringResource(id = R.string.a11y_mat_item_signifier)
 
             // Zone Labels per mat geometry
             when (matType) {
@@ -392,20 +399,41 @@ fun CharmCastingMatCanvas(
                 val centerX = widthPx * 0.5f + item.x * unitPx
                 val centerY = heightPx * 0.5f + item.y * unitPx
                 val isSelected = item.symbol.id == selectedCharmId
+                val charmName = stringResource(id = item.symbol.nameRes)
+                val charmDesc = buildString {
+                    append(charmName)
+                    if (item.symbol.isSignifier) {
+                        append(", ")
+                        append(signifierText)
+                    }
+                    if (item.isFaceDown) {
+                        append(", ")
+                        append(faceDownText)
+                    }
+                }
 
-                CharmMatToken(
-                    item = item,
-                    isSelected = isSelected,
+                Box(
                     modifier = Modifier
                         .offset {
                             IntOffset(
-                                x = (centerX - tokenPx * 0.5f).roundToInt(),
-                                y = (centerY - tokenPx * 0.5f).roundToInt()
+                                x = (centerX - hitPx * 0.5f).roundToInt(),
+                                y = (centerY - hitPx * 0.5f).roundToInt()
                             )
                         }
-                        .size(tokenDp)
-                        .clickable { onSelectCharm(item.symbol) }
-                )
+                        .size(hitDp)
+                        .clip(CircleShape)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = charmDesc
+                        }
+                        .clickable { onSelectCharm(item.symbol) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    CharmMatToken(
+                        item = item,
+                        isSelected = isSelected,
+                        modifier = Modifier.size(tokenDp)
+                    )
+                }
             }
         }
 
@@ -440,7 +468,6 @@ private fun CharmMatToken(
     } else {
         OrakniumSurfaceElevated.copy(alpha = 0.96f)
     }
-    val dashStroke = PathEffect.dashPathEffect(floatArrayOf(6f, 5f), 0f)
 
     Box(
         modifier = modifier
@@ -448,11 +475,17 @@ private fun CharmMatToken(
             .background(bgColor)
             .then(
                 if (item.isFaceDown) {
-                    Modifier.drawBehind {
-                        drawCircle(
-                            color = borderColor,
-                            style = Stroke(width = 3.2f, pathEffect = dashStroke)
+                    Modifier.drawWithCache {
+                        val dashStroke = Stroke(
+                            width = 3.2f,
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 5f), 0f)
                         )
+                        onDrawBehind {
+                            drawCircle(
+                                color = borderColor,
+                                style = dashStroke
+                            )
+                        }
                     }
                 } else {
                     Modifier.border(
@@ -465,12 +498,12 @@ private fun CharmMatToken(
     ) {
         Image(
             painter = painterResource(id = charm.drawableRes),
-            contentDescription = stringResource(id = charm.nameRes),
+            contentDescription = null,
             modifier = Modifier
                 .fillMaxSize(0.76f)
-                .alpha(if (item.isFaceDown) 0.58f else 1f)
                 .graphicsLayer {
                     rotationZ = item.angleDeg
+                    alpha = if (item.isFaceDown) 0.58f else 1f
                 }
         )
     }

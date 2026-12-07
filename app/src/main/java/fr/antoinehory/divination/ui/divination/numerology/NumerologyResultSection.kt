@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.domain.divination.model.FluidityLevel
@@ -99,15 +101,16 @@ fun NumerologyResultSection(
         }
     }
 
-    val initialTabIndex = remember(result) {
+    val initialTabIndex = remember(result.mode) {
         if (result.mode == NumerologyMode.PERSONAL_WEATHER) {
             availableTabs.indexOf(NumerologyResultTab.CYCLES).coerceAtLeast(0)
         } else {
             0
         }
     }
-    var selectedTabIndex by remember(result) { mutableIntStateOf(initialTabIndex) }
-    val activeTab = availableTabs.getOrElse(selectedTabIndex) { availableTabs.first() }
+    var selectedTabIndex by rememberSaveable(result.mode.id) { mutableIntStateOf(initialTabIndex) }
+    val safeTabIndex = selectedTabIndex.coerceIn(0, availableTabs.lastIndex)
+    val activeTab = availableTabs[safeTabIndex]
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -153,12 +156,12 @@ fun NumerologyResultSection(
 
         // Tabs
         PrimaryTabRow(
-            selectedTabIndex = selectedTabIndex,
+            selectedTabIndex = safeTabIndex,
             containerColor = OrakniumSurfaceElevated.copy(alpha = 0.7f),
             contentColor = OrakniumGold,
             indicator = {
                 TabRowDefaults.SecondaryIndicator(
-                    modifier = Modifier.tabIndicatorOffset(selectedTabIndex),
+                    modifier = Modifier.tabIndicatorOffset(safeTabIndex),
                     color = OrakniumGold
                 )
             },
@@ -168,14 +171,15 @@ fun NumerologyResultSection(
         ) {
             availableTabs.forEachIndexed { idx, tab ->
                 Tab(
-                    selected = selectedTabIndex == idx,
+                    selected = safeTabIndex == idx,
                     onClick = { selectedTabIndex = idx },
                     text = {
                         Text(
                             text = stringResource(id = tab.labelRes),
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = if (selectedTabIndex == idx) FontWeight.Bold else FontWeight.Medium,
-                            maxLines = 1
+                            fontWeight = if (safeTabIndex == idx) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     },
                     selectedContentColor = OrakniumGold,
@@ -213,7 +217,7 @@ fun NumerologyResultSection(
             NumerologyResultTab.INCLUSION -> {
                 result.primaryProfile?.let { calc ->
                     if (result.secondaryProfile != null) {
-                        var showSecond by remember(result) { mutableIntStateOf(0) }
+                        var showSecond by rememberSaveable(result.mode.id) { mutableIntStateOf(0) }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -1074,6 +1078,8 @@ private fun ProfileSwitchChip(
             style = MaterialTheme.typography.labelLarge,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             color = if (selected) OrakniumGold else OrakniumTextSecondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
         )
     }

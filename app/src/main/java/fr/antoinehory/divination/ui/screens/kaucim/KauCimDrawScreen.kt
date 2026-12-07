@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,6 +46,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -135,9 +137,9 @@ fun KauCimDrawScreen(
         grimoireViewModel.bindReading(uiState.activeReadingId)
     }
 
-    var showEntropyDialog by remember { mutableStateOf(false) }
-    var showLoreSheet by remember { mutableStateOf(false) }
-    var inspectedEntryId by remember { mutableStateOf<String?>(null) }
+    var showEntropyDialog by rememberSaveable { mutableStateOf(false) }
+    var showLoreSheet by rememberSaveable { mutableStateOf(false) }
+    var inspectedEntryId by rememberSaveable { mutableStateOf<String?>(null) }
 
     val canDetectShake = !uiState.isAnimatingReveal &&
         (uiState.phase is KauCimDrawPhase.ShakingTube || uiState.phase is KauCimDrawPhase.JiaobeiConfirmation)
@@ -271,6 +273,7 @@ fun KauCimDrawScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .consumeWindowInsets(paddingValues)
         ) {
             val isWideScreen = maxWidth >= 600.dp
 

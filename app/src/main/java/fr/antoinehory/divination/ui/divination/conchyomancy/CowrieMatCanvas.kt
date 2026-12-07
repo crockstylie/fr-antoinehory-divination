@@ -37,6 +37,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -78,6 +80,9 @@ fun CowrieMatCanvas(
         outcome.items.sortedBy { it.layerIndex }
     }
 
+    val matTitle = stringResource(id = R.string.conchy_screen_title)
+    val matDesc = stringResource(id = R.string.a11y_mat_casting_surface_fmt, matTitle, outcome.items.size)
+
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -89,6 +94,7 @@ fun CowrieMatCanvas(
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .clip(RoundedCornerShape(24.dp))
+                .semantics { contentDescription = matDesc }
                 .drawWithCache {
                     val center = Offset(size.width / 2f, size.height / 2f)
                     val unitRadius = (minOf(size.width, size.height) * 0.5f) / ATE_MAT_BOUND
@@ -208,7 +214,10 @@ fun CowrieMatCanvas(
             val heightPx = with(density) { maxHeight.toPx() }
             val unitPx = (minOf(widthPx, heightPx) * 0.5f) / ATE_MAT_BOUND
             val tokenDp = 34.dp
-            val tokenPx = with(density) { tokenDp.toPx() }
+            val hitDp = 48.dp
+            val hitPx = with(density) { hitDp.toPx() }
+            val openLabel = stringResource(id = R.string.conchy_cowrie_open_label)
+            val closedLabel = stringResource(id = R.string.conchy_cowrie_closed_label)
 
             AteRingTag(
                 label = stringResource(id = R.string.conchy_mat_inner_label),
@@ -228,20 +237,30 @@ fun CowrieMatCanvas(
                 val centerX = widthPx * 0.5f + item.x * unitPx
                 val centerY = heightPx * 0.5f + item.y * unitPx
                 val isSelected = selectedSlotIndex == slotIndex
+                val cowrieDesc = "#${item.symbol.order} — ${if (item.isFaceDown) closedLabel else openLabel}"
 
-                CowrieMatToken(
-                    item = item,
-                    isSelected = isSelected,
+                Box(
                     modifier = Modifier
                         .offset {
                             IntOffset(
-                                x = (centerX - tokenPx * 0.5f).roundToInt(),
-                                y = (centerY - tokenPx * 0.5f).roundToInt()
+                                x = (centerX - hitPx * 0.5f).roundToInt(),
+                                y = (centerY - hitPx * 0.5f).roundToInt()
                             )
                         }
-                        .size(tokenDp)
-                        .clickable { onSelectCowrieIndex(slotIndex) }
-                )
+                        .size(hitDp)
+                        .clip(CircleShape)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = cowrieDesc
+                        }
+                        .clickable { onSelectCowrieIndex(slotIndex) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    CowrieMatToken(
+                        item = item,
+                        isSelected = isSelected,
+                        modifier = Modifier.size(tokenDp)
+                    )
+                }
             }
         }
 

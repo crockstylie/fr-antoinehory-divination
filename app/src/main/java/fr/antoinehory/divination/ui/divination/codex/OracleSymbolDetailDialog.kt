@@ -48,6 +48,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -125,7 +126,7 @@ fun OracleSymbolDetailDialog(
         }
     }
 
-    var showReversed by remember(currentEntry.id, initialReversed) {
+    var showReversed by rememberSaveable(currentEntry.id, initialReversed) {
         mutableStateOf(
             if (currentEntry.id == entry.id) {
                 initialReversed && currentEntry.canBeReversed
@@ -134,7 +135,7 @@ fun OracleSymbolDetailDialog(
             }
         )
     }
-    var isZoomOpen by remember(entry.id, initialZoomOpen) {
+    var isZoomOpen by rememberSaveable(entry.id, initialZoomOpen) {
         mutableStateOf(initialZoomOpen)
     }
 

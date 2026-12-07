@@ -364,7 +364,7 @@ flowchart TB
   - Ajouter dans `SettingsScreen` un export / import complet en JSON versionné (`launch_logs`, `divination_readings`, `dice_sets`, `user_profiles`, préférences utiles) via le Storage Access Framework Android (`ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`, **zéro permission stockage requise**).
   - Validation stricte du schéma à l'import, gestion fusion ou remplacement avec confirmation explicite, et tests unitaires de sérialisation/désérialisation R8-safe (sans réflexion).
 
-### Lot R2 — Moteur Audio Natif *Chill*, Haptique & Passe Qualité Transverse
+### Lot R2 — Moteur Audio Natif *Chill*, Haptique & Passe Qualité Transverse — **[Livré]**
 - [x] **R2.1 — Moteur Audio Natif Procédural *Chill* (`AudioTrack` PCM pur Kotlin, zéro asset lourd)** :
   - Créer un synthétiseur audio natif 100 % Kotlin basé sur `android.media.AudioTrack` (synthèse PCM temps réel / pré-calculée en mémoire en coroutines `Dispatchers.Default`, **0 fichier `.mp3`/`.wav`** pour préserver le poids minimal de l'APK et zéro dépendance externe).
   - Concevoir une palette sonore douce, apaisante et *chill* (enveloppes ADSR sans clic, harmoniques chaudes de bol chantant / carillon cristallin / bois taoïste / parchemin / pierre minérale / dés) adaptée aux gestes clés :
@@ -375,7 +375,7 @@ flowchart TB
 - [x] **R2.2 — Retour Haptique & Préférences Sensorielles (`SettingsScreen` + `DataStore`)** :
   - Ajouter dans `UserPreferencesRepository` et la section *Gestes & Retours* de `SettingsScreen` deux interrupteurs dédiés (**Vibrations haptiques** et **Sons chill** + contrôle/aperçu rapide), persistés dans `user_settings`.
   - Câbler les micro-retours haptiques natifs (`HapticFeedbackConstants`) sur les moments clés (secousse détectée, sélection de symbole, révélation finale) sans gêner l'interaction `Tap` / `Shake`.
-- [ ] **R2.3 — Passe Transverse Qualité : Adaptatif, Accessibilité TalkBack, Compose 60 fps & 5 Locales** :
+- [x] **R2.3 — Passe Transverse Qualité : Adaptatif, Accessibilité TalkBack, Compose 60 fps & 5 Locales** :
   - Audit complet *Edge-to-Edge* et dispositions adaptatives paysage / tablette / pliable (`WindowSizeClass`) sur les 14 modules, le Codex et les Stats.
   - Passe accessibilité TalkBack : `contentDescription` et sémantique claire sur les `Canvas` interactifs (`NatalChartWheelCanvas`, tapis 2D, `YiJingHexagramCanvas`, graphiques `Charts.kt`) et vérification des contrastes.
   - Audit `jetpack-compose-performance` (stabilité des états, `drawWithCache`, zéro allocation en phase draw pendant les animations de lancer) et revue anti-troncature UI dans les **5 locales (`EN, FR, ES, DE, PT`)**.

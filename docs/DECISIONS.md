@@ -250,6 +250,17 @@
   3. **Haptique native & préférences DataStore (`R2.2`)** : extension d'`InteractionPreferences` et `UserPreferencesSnapshot` (`hapticEnabled`, `soundEnabled`, rétrocompatible dans `OrakniumBackupCodec`), deux interrupteurs avec aperçu rapide dans `SettingsScreen` (*1. Gestes & Retours*), et contrôleur Compose `LocalOrakniumFeedback` mappant les micro-impulsions sur `HapticFeedbackConstants` (`CLOCK_TICK`, `CONTEXT_CLICK`, `VIRTUAL_KEY`, `CONFIRM`) sur l'ensemble des 14 écrans de jeu et de divination.
 - **Conséquences** : Zéro asset audio binaire dans l'APK, aucune permission `VIBRATE` requise, aucune opération bloquante sur le Main Thread, validation par `ChillPcmSynthesizerTest`, `OrakniumBackupCodecTest`, `lintDebug` et `assembleRelease` R8.
 
+---
+
+## ADR-030 : Passe Transverse Qualité — Adaptatif (`NavigationRail` / 2-Panes), TalkBack Canvas, Compose 60 fps & Anti-Troncature 5 Locales (`Lot R2.3`)
+- **Date** : 2026-12-07
+- **Contexte** : Avant publication majeure, garantir que les 14 modules (4 mini-jeux + 10 arts divinatoires), le Codex, le Journal et les Stats offrent une ergonomie responsive en paysage/tablette/pliable, une lecture TalkBack complète des rendus `Canvas`, 0 allocation/recomposition superflue à 60 fps et aucune troncature disgracieuse dans les 5 locales maintenues (`EN, FR, ES, DE, PT`).
+- **Décision** :
+  1. **Dispositions adaptatives & Edge-to-Edge complet** : passage de `AppScaffold` à `HubNavigationRail` latéral dès `width >= 600.dp`, grilles et doubles panneaux côte à côte sur les écrans Hub (`MenuScreen`, `GameStatsScreen`, `SettingsScreen`, `InfoScreen`, `OracleJournalScreen`, `DiceSetManagementScreen`, `CreateEditDiceSetScreen`), les 4 mini-jeux et les 10 écrans divinatoires (`maxWidth >= 720.dp`), généralisation de `.consumeWindowInsets(paddingValues)` et préservation des états UI éphémères (dialogues, feuilles, zoom, retournement, inspection) via `rememberSaveable`.
+  2. **Accessibilité TalkBack & cibles tactiles `>= 48.dp`** : création de `ChartAccessibilityFormatter` (pur Kotlin testable sur JVM) pour générer des descriptions synthétiques de tous les graphiques (`Charts.kt` & `MysticAdvancedCharts.kt`) ; ajout de `semantics` / `contentDescription` sur `OrakniumDiceCanvas`, `NatalChartWheelCanvas` (+ rangée `FilterChip` d'aspect accessible), `NumerologyMandalaCanvas`, `OrakniumStoneCanvas`, `YiJingHexagramCanvas`, `ConchyPatternCanvas`, `QiantongCanvas`, les 4 tapis spatiaux (`LithomancyMatCanvas`, `CharmCastingMatCanvas`, `CowrieMatCanvas`, `AstragalTableCanvas`) ; enveloppement des jetons `34.dp`/`36.dp` des tapis spatiaux dans des zones cliquables `48.dp` et suppression des réductions `34.dp` sur les boutons d'action du Journal.
+  3. **Optimisations `jetpack-compose-performance` & anti-troncature 5 locales** : refactorisation vers `Modifier.drawWithCache` + `Path.rewind()` + `rememberUpdatedState` + `TextLayoutResult` pré-mesurés (`NatalChartWheelCanvas`, `NumerologyMandalaCanvas`, `TarotCardComponents`, `Charts`, `MysticAdvancedCharts`, `OduPatternCanvas`, `CharmCastingMatCanvas`), `graphicsLayer { alpha = ... }`, clés `contentType` sur les `LazyList`/`LazyGrid`, mémorisation de `searchableEntries` dans `OracleCodexScreen` et élargissement des `maxLines` (`2–3`) sur les libellés localisés des tuiles, sélecteurs et cartes.
+- **Conséquences** : Validation complète par `./gradlew :app:testDebugUnitTest` (dont `ChartAccessibilityFormatterTest`), `:app:lintDebug` (0 erreur, 0 `MissingTranslation`, 0 `ExtraTranslation`) et `./gradlew :app:assembleRelease` R8.
+
 
 
 

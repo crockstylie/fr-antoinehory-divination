@@ -33,6 +33,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -69,6 +71,9 @@ fun LithomancyMatCanvas(
         outcome.items.sortedBy { it.layerIndex }
     }
 
+    val matTitle = stringResource(id = R.string.lithomancy_screen_title)
+    val matDesc = stringResource(id = R.string.a11y_mat_casting_surface_fmt, matTitle, outcome.items.size)
+
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -80,6 +85,7 @@ fun LithomancyMatCanvas(
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .clip(RoundedCornerShape(24.dp))
+                .semantics { contentDescription = matDesc }
                 .drawWithCache {
                     val center = Offset(size.width / 2f, size.height / 2f)
                     val unitRadius = (minOf(size.width, size.height) * 0.5f) / MAT_COORD_BOUND
@@ -187,7 +193,8 @@ fun LithomancyMatCanvas(
             val heightPx = with(density) { maxHeight.toPx() }
             val unitPx = (minOf(widthPx, heightPx) * 0.5f) / MAT_COORD_BOUND
             val stoneDp = if (outcome.items.size <= 4) 44.dp else 34.dp
-            val stonePx = with(density) { stoneDp.toPx() }
+            val hitDp = 48.dp
+            val hitPx = with(density) { hitDp.toPx() }
 
             // Compass labels (N/E/S/W)
             CompassElementTag(
@@ -215,7 +222,7 @@ fun LithomancyMatCanvas(
                     .padding(end = 6.dp)
             )
 
-            // Interactive Stones on Mat
+            // Interactive Stones on Mat (48.dp minimum touch target wrapping visual pebble)
             orderedForRender.forEach { item ->
                 val centerX = widthPx * 0.5f + item.x * unitPx
                 val centerY = heightPx * 0.5f + item.y * unitPx
@@ -227,17 +234,24 @@ fun LithomancyMatCanvas(
                     item.zone == MatZone.HEART -> OrakniumEmerald
                     else -> null
                 }
+                val stoneDesc = stringResource(
+                    id = R.string.a11y_stone_visual_fmt,
+                    stringResource(id = item.symbol.nameRes)
+                )
 
                 Box(
                     modifier = Modifier
                         .offset {
                             IntOffset(
-                                x = (centerX - stonePx * 0.5f).roundToInt(),
-                                y = (centerY - stonePx * 0.5f).roundToInt()
+                                x = (centerX - hitPx * 0.5f).roundToInt(),
+                                y = (centerY - hitPx * 0.5f).roundToInt()
                             )
                         }
-                        .size(stoneDp)
+                        .size(hitDp)
                         .clip(CircleShape)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = stoneDesc
+                        }
                         .clickable { onSelectStone(item.symbol) },
                     contentAlignment = Alignment.Center
                 ) {
@@ -247,7 +261,7 @@ fun LithomancyMatCanvas(
                         isSelected = isSelected,
                         haloColor = zoneHalo,
                         seedAngleDeg = item.angleDeg,
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.size(stoneDp)
                     )
                 }
             }

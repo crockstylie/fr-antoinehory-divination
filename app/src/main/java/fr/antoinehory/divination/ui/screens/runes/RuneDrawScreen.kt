@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,6 +37,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -117,9 +119,11 @@ fun RuneDrawScreen(
     LaunchedEffect(uiState.activeReadingId) {
         grimoireViewModel.bindReading(uiState.activeReadingId)
     }
-    var showEntropyDialog by remember { mutableStateOf(false) }
-    var showLoreSheet by remember { mutableStateOf(false) }
-    var inspectedRuneState by remember { mutableStateOf<Triple<Rune, Boolean, Boolean>?>(null) }
+    var showEntropyDialog by rememberSaveable { mutableStateOf(false) }
+    var showLoreSheet by rememberSaveable { mutableStateOf(false) }
+    var inspectedRuneId by rememberSaveable { mutableStateOf<String?>(null) }
+    var inspectedRuneReversed by rememberSaveable { mutableStateOf(false) }
+    var inspectedRuneZoomed by rememberSaveable { mutableStateOf(false) }
 
     val isDrawingPhase = uiState.phase is RuneDrawPhase.DrawingOneByOne
     val isShakeModeActive =
@@ -180,14 +184,14 @@ fun RuneDrawScreen(
         )
     }
 
-    inspectedRuneState?.let { (rune, isReversed, startZoomed) ->
-        val entry = remember(rune) { resolveCodexEntry(DivinationSystem.RUNES, rune.id) }
+    inspectedRuneId?.let { runeId ->
+        val entry = remember(runeId) { resolveCodexEntry(DivinationSystem.RUNES, runeId) }
         if (entry != null) {
             OracleSymbolDetailDialog(
                 entry = entry,
-                initialReversed = isReversed,
-                initialZoomOpen = startZoomed,
-                onDismiss = { inspectedRuneState = null }
+                initialReversed = inspectedRuneReversed,
+                initialZoomOpen = inspectedRuneZoomed,
+                onDismiss = { inspectedRuneId = null }
             )
         }
     }
@@ -240,6 +244,7 @@ fun RuneDrawScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .consumeWindowInsets(paddingValues)
         ) {
             val isWideScreen = maxWidth >= 600.dp
 
@@ -390,10 +395,14 @@ fun RuneDrawScreen(
                                     entropySnapshot = uiState.lastEntropySnapshot,
                                     onEntropyBadgeClick = { showEntropyDialog = true },
                                     onInspectRune = { rune, isReversed ->
-                                        inspectedRuneState = Triple(rune, isReversed, false)
+                                        inspectedRuneId = rune.id
+                                        inspectedRuneReversed = isReversed
+                                        inspectedRuneZoomed = false
                                     },
                                     onZoomRune = { rune, isReversed ->
-                                        inspectedRuneState = Triple(rune, isReversed, true)
+                                        inspectedRuneId = rune.id
+                                        inspectedRuneReversed = isReversed
+                                        inspectedRuneZoomed = true
                                     }
                                 )
                                 ReadingGrimoireCard(
@@ -433,10 +442,14 @@ fun RuneDrawScreen(
                                 entropySnapshot = uiState.lastEntropySnapshot,
                                 onEntropyBadgeClick = { showEntropyDialog = true },
                                 onInspectRune = { rune, isReversed ->
-                                    inspectedRuneState = Triple(rune, isReversed, false)
+                                    inspectedRuneId = rune.id
+                                    inspectedRuneReversed = isReversed
+                                    inspectedRuneZoomed = false
                                 },
                                 onZoomRune = { rune, isReversed ->
-                                    inspectedRuneState = Triple(rune, isReversed, true)
+                                    inspectedRuneId = rune.id
+                                    inspectedRuneReversed = isReversed
+                                    inspectedRuneZoomed = true
                                 }
                             )
                             ReadingGrimoireCard(

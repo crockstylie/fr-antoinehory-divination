@@ -2,7 +2,6 @@ package fr.antoinehory.divination.ui.common.charts
 
 import android.graphics.Paint as AndroidPaint
 import android.graphics.Typeface as AndroidTypeface
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -34,12 +34,17 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.GameType
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumChartPalette
@@ -49,6 +54,7 @@ import fr.antoinehory.divination.ui.theme.OrakniumGoldBright
 import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
 import fr.antoinehory.divination.viewmodels.GameGlobalShareEntry
 import fr.antoinehory.divination.viewmodels.StatItem
+import java.util.Locale
 
 /**
  * Generates high-contrast slice & legend colors for a list of [StatItem]s.
@@ -77,7 +83,8 @@ fun getStatItemColors(
 }
 
 /**
- * Donut-style Mystic Pie Chart displaying result distributions with high-contrast colors.
+ * Donut-style Mystic Pie Chart displaying result distributions with high-contrast colors,
+ * cached strokes, and TalkBack summary semantics.
  */
 @Composable
 fun GameResultPieChart(
@@ -93,55 +100,73 @@ fun GameResultPieChart(
     val totalCount = remember(sortedItems) { sortedItems.sumOf { it.count }.toFloat().coerceAtLeast(0.001f) }
     val density = LocalDensity.current
     val borderWidthPx = with(density) { borderWidthDp.toPx() }
+    val locales = LocalConfiguration.current.locales
+    val platformLocale = if (locales.isEmpty) Locale.ROOT else locales[0]
+    val a11yPrefix = stringResource(id = R.string.a11y_chart_pie_prefix)
+    val a11yEmpty = stringResource(id = R.string.a11y_chart_empty)
+    val a11yDescription = remember(sortedItems, a11yPrefix, a11yEmpty, platformLocale) {
+        ChartAccessibilityFormatter.formatPieChartDescription(
+            prefix = a11yPrefix,
+            emptyLabel = a11yEmpty,
+            statItems = sortedItems,
+            locale = platformLocale
+        )
+    }
 
     Box(
         modifier = modifier
             .aspectRatio(1f)
             .padding(8.dp)
-    ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            var currentStartAngle = -90f
-            sortedItems.forEach { item ->
-                val sweepAngle = (item.count.toFloat() / totalCount) * 360f
-                val sliceColor = itemColors[item.resultKey] ?: OrakniumGold
-                if (sweepAngle > 0f) {
-                    drawArc(
-                        color = sliceColor,
-                        startAngle = currentStartAngle,
-                        sweepAngle = sweepAngle,
-                        useCenter = true
+            .semantics { contentDescription = a11yDescription }
+            .drawWithCache {
+                val stroke = if (borderWidthPx > 0f) Stroke(width = borderWidthPx) else null
+                val innerStroke = Stroke(width = borderWidthPx)
+                val innerRadius = size.minDimension * 0.24f
+                val innerBorderColor = borderColor.copy(alpha = 0.45f)
+                onDrawBehind {
+                    var currentStartAngle = -90f
+                    for (i in 0 until sortedItems.size) {
+                        val item = sortedItems[i]
+                        val sweepAngle = (item.count.toFloat() / totalCount) * 360f
+                        val sliceColor = itemColors[item.resultKey] ?: OrakniumGold
+                        if (sweepAngle > 0f) {
+                            drawArc(
+                                color = sliceColor,
+                                startAngle = currentStartAngle,
+                                sweepAngle = sweepAngle,
+                                useCenter = true
+                            )
+                        }
+                        currentStartAngle += sweepAngle
+                    }
+
+                    drawCircle(
+                        color = OrakniumBackground,
+                        radius = innerRadius
                     )
+                    drawCircle(
+                        color = innerBorderColor,
+                        radius = innerRadius,
+                        style = innerStroke
+                    )
+
+                    if (stroke != null) {
+                        drawArc(
+                            color = borderColor,
+                            startAngle = -90f,
+                            sweepAngle = 360f,
+                            useCenter = false,
+                            style = stroke
+                        )
+                    }
                 }
-                currentStartAngle += sweepAngle
             }
-
-            // Inner mystic donut cutout for cleaner legibility
-            drawCircle(
-                color = OrakniumBackground,
-                radius = size.minDimension * 0.24f
-            )
-            drawCircle(
-                color = borderColor.copy(alpha = 0.45f),
-                radius = size.minDimension * 0.24f,
-                style = Stroke(width = borderWidthPx)
-            )
-
-            if (borderWidthPx > 0f) {
-                drawArc(
-                    color = borderColor,
-                    startAngle = -90f,
-                    sweepAngle = 360f,
-                    useCenter = false,
-                    style = Stroke(width = borderWidthPx)
-                )
-            }
-        }
-    }
+    )
 }
 
 /**
  * Horizontally scrollable golden gradient bar chart visualizing global distribution across modules,
- * with 2-line wrapped labels and count badges visible even on short bars.
+ * with 2-line wrapped labels, cached bar geometry, and TalkBack accessibility summaries.
  */
 @Composable
 fun GlobalDistributionChart(
@@ -181,22 +206,51 @@ fun GlobalDistributionChart(
         chartEntries.maxOfOrNull { it.sharePercentage }?.takeIf { it > 0f } ?: 1f
     }
 
+    val locales = LocalConfiguration.current.locales
+    val platformLocale = if (locales.isEmpty) Locale.ROOT else locales[0]
+    val a11yPrefix = stringResource(id = R.string.a11y_chart_global_dist_prefix)
+    val a11yEmpty = stringResource(id = R.string.a11y_chart_empty)
+    val chartSummaryDesc = remember(chartEntries, a11yPrefix, a11yEmpty, platformLocale) {
+        ChartAccessibilityFormatter.formatGlobalDistributionDescription(
+            prefix = a11yPrefix,
+            emptyLabel = a11yEmpty,
+            entries = chartEntries,
+            locale = platformLocale
+        )
+    }
+
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .semantics { contentDescription = chartSummaryDesc }
             .horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         chartEntries.forEach { entry ->
+            val itemDescription = remember(entry, platformLocale) {
+                String.format(
+                    platformLocale,
+                    "%s: %d (%.0f%%)",
+                    entry.gameDisplayName,
+                    entry.totalPlaysForGame,
+                    entry.sharePercentage
+                )
+            }
             val slotModifier = if (onBarClick != null) {
                 Modifier
                     .width(84.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .clickable { onBarClick(entry.gameType) }
+                    .clickable(onClickLabel = entry.gameDisplayName) { onBarClick(entry.gameType) }
+                    .semantics(mergeDescendants = true) {
+                        contentDescription = itemDescription
+                    }
                     .padding(horizontal = 4.dp, vertical = 4.dp)
             } else {
                 Modifier
                     .width(84.dp)
+                    .semantics(mergeDescendants = true) {
+                        contentDescription = itemDescription
+                    }
                     .padding(horizontal = 4.dp, vertical = 4.dp)
             }
 
@@ -204,61 +258,61 @@ fun GlobalDistributionChart(
                 modifier = slotModifier,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Canvas(
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(166.dp)
-                ) {
-                    val barAreaHeight = (size.height - topPaddingPx).coerceAtLeast(1f)
-                    val rawHeight = (entry.sharePercentage / maxPercentage) * barAreaHeight
-                    val barHeight = if (entry.totalPlaysForGame > 0) {
-                        rawHeight.coerceAtLeast(minVisibleBarHeightPx)
-                    } else {
-                        0f
-                    }
-                    val barTopY = size.height - barHeight
-                    val barWidth = (size.width * 0.68f).coerceAtLeast(18.dp.toPx())
-                    val barLeft = (size.width - barWidth) / 2f
+                        .drawWithCache {
+                            val barAreaHeight = (size.height - topPaddingPx).coerceAtLeast(1f)
+                            val rawHeight = (entry.sharePercentage / maxPercentage) * barAreaHeight
+                            val barHeight = if (entry.totalPlaysForGame > 0) {
+                                rawHeight.coerceAtLeast(minVisibleBarHeightPx)
+                            } else {
+                                0f
+                            }
+                            val barTopY = size.height - barHeight
+                            val barWidth = (size.width * 0.68f).coerceAtLeast(18.dp.toPx())
+                            val barLeft = (size.width - barWidth) / 2f
+                            val barTopLeft = Offset(x = barLeft, y = barTopY)
+                            val barSize = Size(barWidth, barHeight)
+                            val corner = CornerRadius(cornerRadiusPx, cornerRadiusPx)
+                            val barBrush = Brush.verticalGradient(
+                                colors = listOf(OrakniumGoldBright, OrakniumGold, OrakniumDarkGold),
+                                startY = barTopY,
+                                endY = size.height
+                            )
+                            val valueText = entry.totalPlaysForGame.toString()
+                            valueTextPaintInBar.getTextBounds(valueText, 0, valueText.length, textBounds)
+                            val valueTextHeight = textBounds.height()
+                            val textBoundsBottom = textBounds.bottom
+                            val centerX = size.width / 2f
+                            val drawInside = barHeight > valueTextHeight + (2 * valueTextMarginFromBarPx)
+                            val baselineY = if (drawInside) {
+                                size.height - valueTextMarginFromBarPx - textBoundsBottom
+                            } else {
+                                (barTopY - valueTextMarginFromBarPx)
+                                    .coerceAtLeast(valueTextHeight.toFloat() + 2f)
+                            }
+                            val paintToUse = if (drawInside) valueTextPaintInBar else valueTextPaintAboveBar
 
-                    val barBrush = Brush.verticalGradient(
-                        colors = listOf(OrakniumGoldBright, OrakniumGold, OrakniumDarkGold),
-                        startY = barTopY,
-                        endY = size.height
-                    )
-
-                    if (barHeight > 0f) {
-                        drawRoundRect(
-                            brush = barBrush,
-                            topLeft = Offset(x = barLeft, y = barTopY),
-                            size = Size(barWidth, barHeight),
-                            cornerRadius = CornerRadius(cornerRadiusPx, cornerRadiusPx)
-                        )
-                    }
-
-                    val valueText = entry.totalPlaysForGame.toString()
-                    valueTextPaintInBar.getTextBounds(valueText, 0, valueText.length, textBounds)
-                    val valueTextHeight = textBounds.height()
-                    val centerX = size.width / 2f
-
-                    if (barHeight > valueTextHeight + (2 * valueTextMarginFromBarPx)) {
-                        val baselineY = size.height - valueTextMarginFromBarPx - textBounds.bottom
-                        drawContext.canvas.nativeCanvas.drawText(
-                            valueText,
-                            centerX,
-                            baselineY,
-                            valueTextPaintInBar
-                        )
-                    } else {
-                        val baselineY = (barTopY - valueTextMarginFromBarPx)
-                            .coerceAtLeast(valueTextHeight.toFloat() + 2f)
-                        drawContext.canvas.nativeCanvas.drawText(
-                            valueText,
-                            centerX,
-                            baselineY,
-                            valueTextPaintAboveBar
-                        )
-                    }
-                }
+                            onDrawBehind {
+                                if (barHeight > 0f) {
+                                    drawRoundRect(
+                                        brush = barBrush,
+                                        topLeft = barTopLeft,
+                                        size = barSize,
+                                        cornerRadius = corner
+                                    )
+                                }
+                                drawContext.canvas.nativeCanvas.drawText(
+                                    valueText,
+                                    centerX,
+                                    baselineY,
+                                    paintToUse
+                                )
+                            }
+                        }
+                )
 
                 Spacer(modifier = Modifier.height(6.dp))
 

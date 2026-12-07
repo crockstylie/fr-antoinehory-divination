@@ -136,7 +136,7 @@ fr.antoinehory.divination/
 │   └── TapDetector.kt                       # Relai événements tactiles (coordonnées/durée)
 └── ui/
     ├── theme/ (Color, Shapes, Theme, Type)
-    ├── common/ (AppScaffold, BottomAppNavigationBar, DiceSetItemCard, EntropyComponents, FullGameHistoryList, GameHistoryDisplay, MysticComponents, StringProvider, charts/Charts, charts/MysticAdvancedCharts, feedback/OrakniumFeedback)
+    ├── common/ (AppScaffold, BottomAppNavigationBar, DiceSetItemCard, EntropyComponents, FullGameHistoryList, GameHistoryDisplay, MysticComponents, StringProvider, charts/Charts, charts/MysticAdvancedCharts, charts/ChartAccessibilityFormatter, feedback/OrakniumFeedback)
     ├── components/ (MysticEightBallCanvas, OrakniumDiceCanvas)
     ├── divination/                          # Briques UI réutilisables Oracle Engine + Codex + Grimoire + ressources des 10 arts
     │   ├── codex/                           # OracleCodexScreen, OracleSymbolDetailDialog, ZoomableOracleAssetDialog, OracleLoreSheet, OracleLoreCard, OracleCodexResources
@@ -170,7 +170,7 @@ fr.antoinehory.divination/
 | `AGENTS.md` | Index documentaire, stack, skills et garde-fous | Actif |
 | `docs/ARCHITECTURE.md` | Architecture Clean MVVM, Use Cases, Room & cartographie | Actif |
 | `docs/CODING_STANDARDS.md` | Conventions Kotlin/Compose, Edge-to-Edge, Room, Hilt, R8 & tests | Actif |
-| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-029) | Actif |
+| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-030) | Actif |
 | `ROADMAP.md` | Roadmap modulaire Divination, UX (`UX-1..UX-5`), Runes, Tarot, Yi Jing, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, Astrologie & Numérologie (`D1..D9` + `R1..R2`) | Actif |
 | `docs/runes/RUNES_FUTHARK_REFERENCE.md` | Source de vérité des 24 runes (Ancien Futhark) | Actif |
 | `docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md` | Source de vérité des tirages (1/3/5/7) et de la synthèse | Actif |
@@ -207,6 +207,6 @@ fr.antoinehory.divination/
 | `app/src/main/java/fr/antoinehory/divination/domain/audio/*` | Synthétiseur PCM pur Kotlin `ChillPcmSynthesizer` & contrat `ChillAudioPlayer` | Actif |
 | `app/src/main/java/fr/antoinehory/divination/data/audio/AndroidChillAudioEngine.kt` | Moteur audio `AudioTrack` lifecycle-aware & respectueux du mode silencieux | Actif |
 | `app/src/main/java/fr/antoinehory/divination/ui/common/feedback/OrakniumFeedback.kt` | Contrôleur unifié `LocalOrakniumFeedback` (`HapticFeedbackConstants` + sons chill) | Actif |
-| `app/src/test/java/fr/antoinehory/divination/*` | Suite unitaire JVM (`ConvertersTest`, `LaunchLogRepositoryImplTest`, `OrakniumBackupCodecTest`, `ChillPcmSynthesizerTest`, `EntropySeedGeneratorTest`, `RuneDomainTest`, `TarotDomainTest`, `YiJingDomainTest`, `LithomancyDomainTest`, `CharmCastingDomainTest`, `ConchyomancyDomainTest`, `AstragalomancyDomainTest`, `KauCimDomainTest`, `AstrologyDomainTest`, `NumerologyDomainTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `GameViewModelsTest`, `RuneDrawViewModelTest`, `TarotDrawViewModelTest`, `YiJingDrawViewModelTest`, `LithomancyDrawViewModelTest`, `CharmCastingDrawViewModelTest`, `ConchyomancyDrawViewModelTest`, `AstragalomancyDrawViewModelTest`, `KauCimDrawViewModelTest`, `AstrologyDrawViewModelTest`, `NumerologyDrawViewModelTest`, `OracleJournalViewModelTest`, `GrimoireEntryViewModelTest`, `ManagementAndStatsViewModelsTest`) | Actif |
+| `app/src/test/java/fr/antoinehory/divination/*` | Suite unitaire JVM (`ConvertersTest`, `LaunchLogRepositoryImplTest`, `OrakniumBackupCodecTest`, `ChillPcmSynthesizerTest`, `ChartAccessibilityFormatterTest`, `EntropySeedGeneratorTest`, `RuneDomainTest`, `TarotDomainTest`, `YiJingDomainTest`, `LithomancyDomainTest`, `CharmCastingDomainTest`, `ConchyomancyDomainTest`, `AstragalomancyDomainTest`, `KauCimDomainTest`, `AstrologyDomainTest`, `NumerologyDomainTest`, `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `GameViewModelsTest`, `RuneDrawViewModelTest`, `TarotDrawViewModelTest`, `YiJingDrawViewModelTest`, `LithomancyDrawViewModelTest`, `CharmCastingDrawViewModelTest`, `ConchyomancyDrawViewModelTest`, `AstragalomancyDrawViewModelTest`, `KauCimDrawViewModelTest`, `AstrologyDrawViewModelTest`, `NumerologyDrawViewModelTest`, `OracleJournalViewModelTest`, `GrimoireEntryViewModelTest`, `ManagementAndStatsViewModelsTest`) | Actif |
 | `app/src/test/java/fr/antoinehory/divination/tools/PlayStoreAssetsGeneratorTest.kt` | Générateur JVM des visuels Store (`512x512` et `1024x500`) | Actif |
 | `app/src/androidTest/java/fr/antoinehory/divination/AppDatabaseInstrumentedTest.kt` | Tests instrumentés DAO Room & migrations `1->2->3->4->5->6` (`user_profiles`, `divination_readings` Grimoire) | Actif |

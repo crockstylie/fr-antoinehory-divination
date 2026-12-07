@@ -5,6 +5,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -46,7 +49,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,6 +59,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -66,7 +70,6 @@ import fr.antoinehory.divination.data.model.InteractionMode
 import fr.antoinehory.divination.data.model.displayNameResourceId
 import fr.antoinehory.divination.domain.audio.ChillSoundCue
 import fr.antoinehory.divination.ui.common.AppScaffold
-import fr.antoinehory.divination.ui.common.BottomAppNavigationBar
 import fr.antoinehory.divination.ui.common.HubDestination
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
@@ -113,8 +116,8 @@ fun SettingsScreen(
     val backupStatus by settingsViewModel.backupStatus.collectAsStateWithLifecycle()
     val pendingBackupRestore by settingsViewModel.pendingBackupRestore.collectAsStateWithLifecycle()
 
-    var expandedGameSelection by remember { mutableStateOf(false) }
-    var showProfileSheet by remember { mutableStateOf(false) }
+    var expandedGameSelection by rememberSaveable { mutableStateOf(false) }
+    var showProfileSheet by rememberSaveable { mutableStateOf(false) }
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
@@ -274,23 +277,10 @@ fun SettingsScreen(
         title = stringResource(id = R.string.settings_screen_title),
         canNavigateBack = false,
         onNavigateBack = onNavigateBack,
-        bottomBar = {
-            BottomAppNavigationBar(
-                currentDestination = HubDestination.SETTINGS,
-                onNavigateToHub = onNavigateToHub
-            )
-        }
+        hubDestination = HubDestination.SETTINGS,
+        onNavigateToHub = onNavigateToHub
     ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .consumeWindowInsets(paddingValues)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            // 1. Gestures & Feedback
+        val gesturesCard: @Composable () -> Unit = {
             MysticCard(
                 modifier = Modifier.fillMaxWidth(),
                 cornerRadius = 20.dp,
@@ -379,8 +369,9 @@ fun SettingsScreen(
                     }
                 )
             }
+        }
 
-            // 2. Personal Profiles (Astrology & Numerology)
+        val profilesCard: @Composable () -> Unit = {
             MysticCard(
                 modifier = Modifier.fillMaxWidth(),
                 cornerRadius = 20.dp,
@@ -415,17 +406,21 @@ fun SettingsScreen(
                     onClick = { showProfileSheet = true },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(50),
-                    border = BorderStroke(1.dp, OrakniumGold.copy(alpha = 0.6f))
+                    border = BorderStroke(1.dp, OrakniumGold.copy(alpha = 0.6f)),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
                 ) {
                     Text(
                         text = stringResource(id = R.string.settings_profiles_manage_button),
                         color = OrakniumGold,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 2,
+                        textAlign = TextAlign.Center
                     )
                 }
             }
+        }
 
-            // 3. Offline JSON Backup & Restore (Lot R1.4)
+        val backupCard: @Composable () -> Unit = {
             val isBackupWorking = backupStatus == BackupUiStatus.Working
             MysticCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -459,12 +454,15 @@ fun SettingsScreen(
                         enabled = !isBackupWorking,
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(50),
-                        border = BorderStroke(1.dp, OrakniumGold.copy(alpha = 0.65f))
+                        border = BorderStroke(1.dp, OrakniumGold.copy(alpha = 0.65f)),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
                     ) {
                         Text(
                             text = stringResource(id = R.string.settings_backup_export_button),
                             color = OrakniumGold,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 2,
+                            textAlign = TextAlign.Center
                         )
                     }
                     OutlinedButton(
@@ -475,12 +473,15 @@ fun SettingsScreen(
                         enabled = !isBackupWorking,
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(50),
-                        border = BorderStroke(1.dp, OrakniumCyan.copy(alpha = 0.65f))
+                        border = BorderStroke(1.dp, OrakniumCyan.copy(alpha = 0.65f)),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
                     ) {
                         Text(
                             text = stringResource(id = R.string.settings_backup_import_button),
                             color = OrakniumCyan,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 2,
+                            textAlign = TextAlign.Center
                         )
                     }
                 }
@@ -565,8 +566,9 @@ fun SettingsScreen(
                     }
                 }
             }
+        }
 
-            // 4. Data & History
+        val dataHistoryCard: @Composable () -> Unit = {
             MysticCard(
                 modifier = Modifier.fillMaxWidth(),
                 cornerRadius = 20.dp,
@@ -636,12 +638,65 @@ fun SettingsScreen(
                     enabled = selectedClearTarget != ClearStatsTarget.None,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(50),
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
                 ) {
                     Text(
                         stringResource(id = R.string.settings_clear_stats_for_selected_game_button),
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 2,
+                        textAlign = TextAlign.Center
                     )
+                }
+            }
+        }
+
+        BoxWithConstraints(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .consumeWindowInsets(paddingValues),
+            contentAlignment = Alignment.TopCenter
+        ) {
+            val isWide = maxWidth >= 760.dp
+            Box(
+                modifier = Modifier
+                    .widthIn(max = 1040.dp)
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp, vertical = 14.dp)
+            ) {
+                if (isWide) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            gesturesCard()
+                            profilesCard()
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            backupCard()
+                            dataHistoryCard()
+                        }
+                    }
+                } else {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        gesturesCard()
+                        profilesCard()
+                        backupCard()
+                        dataHistoryCard()
+                    }
                 }
             }
         }

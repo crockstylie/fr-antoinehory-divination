@@ -1,6 +1,7 @@
 package fr.antoinehory.divination.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -8,9 +9,13 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -60,7 +65,7 @@ fun DiceSetManagementScreen(
     val diceSets by diceSetViewModel.allDiceSets.collectAsStateWithLifecycle()
     val activeDiceSetId by diceSetViewModel.activeDiceSetId.collectAsStateWithLifecycle()
     val diceSetToDeleteConfirm by diceSetViewModel.diceSetToDeleteConfirm.collectAsStateWithLifecycle()
-    val listState = rememberLazyListState()
+    val gridState = rememberLazyGridState()
 
     AppScaffold(
         title = stringResource(id = R.string.dice_set_management_screen_title),
@@ -95,35 +100,46 @@ fun DiceSetManagementScreen(
             }
         } else {
             val layoutDirection = LocalLayoutDirection.current
-            LazyColumn(
-                state = listState,
+            BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxSize()
                     .consumeWindowInsets(paddingValues),
-                contentPadding = PaddingValues(
-                    start = 14.dp + paddingValues.calculateStartPadding(layoutDirection),
-                    top = 12.dp + paddingValues.calculateTopPadding(),
-                    end = 14.dp + paddingValues.calculateEndPadding(layoutDirection),
-                    bottom = 88.dp + paddingValues.calculateBottomPadding()
-                )
+                contentAlignment = Alignment.TopCenter
             ) {
-                items(
-                    items = diceSets,
-                    key = { it.id },
-                    contentType = { "dice_set" }
-                ) { diceSet ->
-                    DiceSetItemCard(
-                        diceSet = diceSet,
-                        isActive = diceSet.id == activeDiceSetId,
-                        onLaunch = {
-                            diceSetViewModel.activateDiceSet(diceSet)
-                            onLaunchSet(diceSet)
-                        },
-                        onToggleFavorite = { diceSetViewModel.toggleFavoriteStatus(diceSet) },
-                        onEdit = { onNavigateToEditSet(diceSet.id.toString()) },
-                        onDelete = { diceSetViewModel.requestDeleteConfirmation(diceSet) },
-                        onCopy = { diceSetViewModel.confirmAndCopyDiceSet(diceSet) }
-                    )
+                val columns = if (maxWidth >= 680.dp) 2 else 1
+
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(columns),
+                    state = gridState,
+                    modifier = Modifier
+                        .widthIn(max = 1040.dp)
+                        .fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        start = 14.dp + paddingValues.calculateStartPadding(layoutDirection),
+                        top = 12.dp + paddingValues.calculateTopPadding(),
+                        end = 14.dp + paddingValues.calculateEndPadding(layoutDirection),
+                        bottom = 88.dp + paddingValues.calculateBottomPadding()
+                    ),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(
+                        items = diceSets,
+                        key = { it.id },
+                        contentType = { "dice_set" }
+                    ) { diceSet ->
+                        DiceSetItemCard(
+                            diceSet = diceSet,
+                            isActive = diceSet.id == activeDiceSetId,
+                            onLaunch = {
+                                diceSetViewModel.activateDiceSet(diceSet)
+                                onLaunchSet(diceSet)
+                            },
+                            onToggleFavorite = { diceSetViewModel.toggleFavoriteStatus(diceSet) },
+                            onEdit = { onNavigateToEditSet(diceSet.id.toString()) },
+                            onDelete = { diceSetViewModel.requestDeleteConfirmation(diceSet) },
+                            onCopy = { diceSetViewModel.confirmAndCopyDiceSet(diceSet) }
+                        )
+                    }
                 }
             }
         }

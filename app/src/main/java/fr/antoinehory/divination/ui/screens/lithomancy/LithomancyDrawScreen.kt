@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -40,6 +41,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -130,9 +132,9 @@ fun LithomancyDrawScreen(
         grimoireViewModel.bindReading(uiState.activeReadingId)
     }
 
-    var showEntropyDialog by remember { mutableStateOf(false) }
-    var showLoreSheet by remember { mutableStateOf(false) }
-    var inspectedStone by remember { mutableStateOf<LithomancyStone?>(null) }
+    var showEntropyDialog by rememberSaveable { mutableStateOf(false) }
+    var showLoreSheet by rememberSaveable { mutableStateOf(false) }
+    var inspectedStoneId by rememberSaveable { mutableStateOf<String?>(null) }
 
     val canDetectShake = uiState.phase is LithomancyDrawPhase.CastingOrDrawing && !uiState.isAnimatingReveal
     val isShakeModeActive =
@@ -191,12 +193,12 @@ fun LithomancyDrawScreen(
         )
     }
 
-    inspectedStone?.let { stone ->
-        val entry = remember(stone) { resolveCodexEntry(DivinationSystem.LITHOMANCY, stone.id) }
+    inspectedStoneId?.let { stoneId ->
+        val entry = remember(stoneId) { resolveCodexEntry(DivinationSystem.LITHOMANCY, stoneId) }
         if (entry != null) {
             OracleSymbolDetailDialog(
                 entry = entry,
-                onDismiss = { inspectedStone = null }
+                onDismiss = { inspectedStoneId = null }
             )
         }
     }
@@ -249,6 +251,7 @@ fun LithomancyDrawScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .consumeWindowInsets(paddingValues)
         ) {
             val isWideScreen = maxWidth >= 600.dp
 
@@ -405,7 +408,7 @@ fun LithomancyDrawScreen(
                                     evaluation = evaluation,
                                     selectedStoneId = phase.selectedStoneId,
                                     onSelectStone = lithomancyViewModel::selectStone,
-                                    onInspectStone = { inspectedStone = it }
+                                    onInspectStone = { inspectedStoneId = it.id }
                                 )
                                 Button(
                                     onClick = lithomancyViewModel::resetToSpreadSelection,
@@ -434,7 +437,7 @@ fun LithomancyDrawScreen(
                                     evaluation = evaluation,
                                     selectedStoneId = phase.selectedStoneId,
                                     onSelectStone = lithomancyViewModel::selectStone,
-                                    onInspectStone = { inspectedStone = it },
+                                    onInspectStone = { inspectedStoneId = it.id },
                                     entropySnapshot = uiState.lastEntropySnapshot,
                                     onEntropyBadgeClick = { showEntropyDialog = true }
                                 )
@@ -466,13 +469,13 @@ fun LithomancyDrawScreen(
                                 evaluation = evaluation,
                                 selectedStoneId = phase.selectedStoneId,
                                 onSelectStone = lithomancyViewModel::selectStone,
-                                onInspectStone = { inspectedStone = it }
+                                onInspectStone = { inspectedStoneId = it.id }
                             )
                             LithomancySynthesisAndDetailSection(
                                 evaluation = evaluation,
                                 selectedStoneId = phase.selectedStoneId,
                                 onSelectStone = lithomancyViewModel::selectStone,
-                                onInspectStone = { inspectedStone = it },
+                                onInspectStone = { inspectedStoneId = it.id },
                                 entropySnapshot = uiState.lastEntropySnapshot,
                                 onEntropyBadgeClick = { showEntropyDialog = true }
                             )
@@ -613,7 +616,7 @@ private fun StoneSetSelectorCard(
                             text = stringResource(id = stoneSet.labelRes),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                     },

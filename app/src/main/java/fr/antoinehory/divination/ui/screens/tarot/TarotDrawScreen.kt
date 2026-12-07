@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -123,9 +125,11 @@ fun TarotDrawScreen(
     LaunchedEffect(uiState.activeReadingId) {
         grimoireViewModel.bindReading(uiState.activeReadingId)
     }
-    var showEntropyDialog by remember { mutableStateOf(false) }
-    var showLoreSheet by remember { mutableStateOf(false) }
-    var inspectedCardState by remember { mutableStateOf<Triple<TarotCard, Boolean, Boolean>?>(null) }
+    var showEntropyDialog by rememberSaveable { mutableStateOf(false) }
+    var showLoreSheet by rememberSaveable { mutableStateOf(false) }
+    var inspectedCardId by rememberSaveable { mutableStateOf<String?>(null) }
+    var inspectedCardReversed by rememberSaveable { mutableStateOf(false) }
+    var inspectedCardZoomed by rememberSaveable { mutableStateOf(false) }
 
     val isDrawingPhase = uiState.phase is TarotDrawPhase.DrawingOneByOne
     val isShakeModeActive =
@@ -186,14 +190,14 @@ fun TarotDrawScreen(
         )
     }
 
-    inspectedCardState?.let { (card, isReversed, startZoomed) ->
-        val entry = remember(card) { resolveCodexEntry(DivinationSystem.TAROT, card.id) }
+    inspectedCardId?.let { cardId ->
+        val entry = remember(cardId) { resolveCodexEntry(DivinationSystem.TAROT, cardId) }
         if (entry != null) {
             OracleSymbolDetailDialog(
                 entry = entry,
-                initialReversed = isReversed,
-                initialZoomOpen = startZoomed,
-                onDismiss = { inspectedCardState = null }
+                initialReversed = inspectedCardReversed,
+                initialZoomOpen = inspectedCardZoomed,
+                onDismiss = { inspectedCardId = null }
             )
         }
     }
@@ -246,6 +250,7 @@ fun TarotDrawScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .consumeWindowInsets(paddingValues)
         ) {
             val isWideScreen = maxWidth >= 600.dp
 
@@ -390,7 +395,9 @@ fun TarotDrawScreen(
                                         evaluation.reading.drawnSymbols
                                             .firstOrNull { it.slot.index == slotIdx }
                                             ?.let { drawn ->
-                                                inspectedCardState = Triple(drawn.symbol, drawn.isReversed, true)
+                                                inspectedCardId = drawn.symbol.id
+                                                inspectedCardReversed = drawn.isReversed
+                                                inspectedCardZoomed = true
                                             }
                                     }
                                 )
@@ -424,10 +431,14 @@ fun TarotDrawScreen(
                                     entropySnapshot = uiState.lastEntropySnapshot,
                                     onEntropyBadgeClick = { showEntropyDialog = true },
                                     onInspectCard = { card, isReversed ->
-                                        inspectedCardState = Triple(card, isReversed, false)
+                                        inspectedCardId = card.id
+                                        inspectedCardReversed = isReversed
+                                        inspectedCardZoomed = false
                                     },
                                     onZoomCard = { card, isReversed ->
-                                        inspectedCardState = Triple(card, isReversed, true)
+                                        inspectedCardId = card.id
+                                        inspectedCardReversed = isReversed
+                                        inspectedCardZoomed = true
                                     }
                                 )
                                 ReadingGrimoireCard(
@@ -464,7 +475,9 @@ fun TarotDrawScreen(
                                     evaluation.reading.drawnSymbols
                                         .firstOrNull { it.slot.index == slotIdx }
                                         ?.let { drawn ->
-                                            inspectedCardState = Triple(drawn.symbol, drawn.isReversed, true)
+                                            inspectedCardId = drawn.symbol.id
+                                            inspectedCardReversed = drawn.isReversed
+                                            inspectedCardZoomed = true
                                         }
                                 }
                             )
@@ -475,10 +488,14 @@ fun TarotDrawScreen(
                                 entropySnapshot = uiState.lastEntropySnapshot,
                                 onEntropyBadgeClick = { showEntropyDialog = true },
                                 onInspectCard = { card, isReversed ->
-                                    inspectedCardState = Triple(card, isReversed, false)
+                                    inspectedCardId = card.id
+                                    inspectedCardReversed = isReversed
+                                    inspectedCardZoomed = false
                                 },
                                 onZoomCard = { card, isReversed ->
-                                    inspectedCardState = Triple(card, isReversed, true)
+                                    inspectedCardId = card.id
+                                    inspectedCardReversed = isReversed
+                                    inspectedCardZoomed = true
                                 }
                             )
                             ReadingGrimoireCard(
@@ -558,13 +575,13 @@ private fun TarotDeckScopeCard(
                                 text = stringResource(id = labelRes),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
                                 text = stringResource(id = descRes),
                                 style = MaterialTheme.typography.labelSmall,
-                                maxLines = 2,
+                                maxLines = 3,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }

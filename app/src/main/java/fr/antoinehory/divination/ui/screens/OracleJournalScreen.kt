@@ -4,10 +4,12 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,10 +17,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -186,11 +191,11 @@ fun OracleJournalScreen(
     val dateFormatter = remember(locale) {
         SimpleDateFormat("dd/MM/yyyy HH:mm", locale)
     }
-    val listState = rememberLazyListState()
+    val gridState = rememberLazyGridState()
     val shouldLoadMore by remember(uiState.hasMore, uiState.isLoadingMore, uiState.readings.size) {
         derivedStateOf {
             if (!uiState.hasMore || uiState.isLoadingMore) return@derivedStateOf false
-            val lastVisible = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: return@derivedStateOf false
+            val lastVisible = gridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: return@derivedStateOf false
             lastVisible >= uiState.readings.lastIndex - 3
         }
     }
@@ -205,15 +210,17 @@ fun OracleJournalScreen(
         canNavigateBack = true,
         onNavigateBack = onNavigateBack
     ) { paddingValues ->
-        Box(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues),
+                .padding(paddingValues)
+                .consumeWindowInsets(paddingValues),
             contentAlignment = Alignment.TopCenter
         ) {
+            val columns = if (maxWidth >= 680.dp) 2 else 1
             Column(
                 modifier = Modifier
-                    .widthIn(max = 760.dp)
+                    .widthIn(max = 1040.dp)
                     .fillMaxSize()
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -305,7 +312,8 @@ fun OracleJournalScreen(
                     }
                     items(
                         items = DivinationSystem.entries,
-                        key = { it.name }
+                        key = { it.name },
+                        contentType = { "filter_chip" }
                     ) { system ->
                         val selected = uiState.selectedSystem == system
                         FilterChip(
@@ -393,11 +401,13 @@ fun OracleJournalScreen(
                     }
 
                     else -> {
-                        LazyColumn(
-                            state = listState,
+                        LazyVerticalGrid(
+                            columns = GridCells.Fixed(columns),
+                            state = gridState,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(1f),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                             contentPadding = PaddingValues(bottom = 16.dp)
                         ) {
@@ -427,7 +437,11 @@ fun OracleJournalScreen(
                             }
 
                             if (uiState.hasMore || uiState.isLoadingMore) {
-                                item(key = "journal_load_more", contentType = "footer") {
+                                item(
+                                    key = "journal_load_more",
+                                    contentType = "footer",
+                                    span = { GridItemSpan(maxLineSpan) }
+                                ) {
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -517,8 +531,7 @@ private fun JournalReadingCard(
             )
 
             IconButton(
-                onClick = onToggleFavorite,
-                modifier = Modifier.size(34.dp)
+                onClick = onToggleFavorite
             ) {
                 Icon(
                     imageVector = if (entity.isFavorite) Icons.Outlined.Star else Icons.Outlined.StarOutline,
@@ -528,8 +541,7 @@ private fun JournalReadingCard(
                 )
             }
             IconButton(
-                onClick = onRequestDelete,
-                modifier = Modifier.size(34.dp)
+                onClick = onRequestDelete
             ) {
                 Icon(
                     imageVector = Icons.Outlined.DeleteOutline,

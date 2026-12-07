@@ -42,6 +42,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -77,6 +79,9 @@ fun AstragalTableCanvas(
     onSelectBoneSlot: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val matTitle = stringResource(id = R.string.astragal_screen_title)
+    val matDesc = stringResource(id = R.string.a11y_mat_casting_surface_fmt, matTitle, tokens.size)
+
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -88,6 +93,7 @@ fun AstragalTableCanvas(
                 .fillMaxWidth()
                 .aspectRatio(1.12f)
                 .clip(RoundedCornerShape(24.dp))
+                .semantics { contentDescription = matDesc }
                 .drawWithCache {
                     val center = Offset(size.width / 2f, size.height / 2f)
                     val unitRadius = (minOf(size.width, size.height) * 0.48f) / MARBLE_TABLE_BOUND
@@ -256,6 +262,8 @@ private fun AstragalTableTokenSprite(
     }
 
     val isRare = token.face == AstragalFace.CHIOS_1 || token.face == AstragalFace.KOOS_6
+    val faceName = stringResource(id = token.face.nameRes)
+    val tokenDesc = "$faceName (${token.face.value})"
 
     Box(
         modifier = Modifier
@@ -286,13 +294,16 @@ private fun AstragalTableTokenSprite(
                 ),
                 shape = RoundedCornerShape(16.dp)
             )
+            .semantics(mergeDescendants = true) {
+                contentDescription = tokenDesc
+            }
             .clickable(onClick = onClick)
             .padding(4.dp),
         contentAlignment = Alignment.Center
     ) {
         Image(
             painter = painterResource(id = token.face.drawableRes),
-            contentDescription = stringResource(id = token.face.nameRes),
+            contentDescription = null,
             modifier = Modifier.fillMaxSize()
         )
 

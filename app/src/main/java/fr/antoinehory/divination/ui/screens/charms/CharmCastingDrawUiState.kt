@@ -15,7 +15,8 @@ sealed interface CharmCastingDrawPhase {
     data object CastingOrDrawing : CharmCastingDrawPhase
     data class ReadingComplete(
         val evaluation: CharmCastEvaluation,
-        val selectedCharmId: String? = null
+        val selectedCharmId: String? = null,
+        val animateCast: Boolean = true
     ) : CharmCastingDrawPhase
 }
 

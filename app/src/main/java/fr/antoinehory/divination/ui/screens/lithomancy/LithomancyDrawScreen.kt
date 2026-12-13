@@ -408,7 +408,8 @@ fun LithomancyDrawScreen(
                                     evaluation = evaluation,
                                     selectedStoneId = phase.selectedStoneId,
                                     onSelectStone = lithomancyViewModel::selectStone,
-                                    onInspectStone = { inspectedStoneId = it.id }
+                                    onInspectStone = { inspectedStoneId = it.id },
+                                    animateCast = phase.animateCast && initialReadingId <= 0L
                                 )
                                 Button(
                                     onClick = lithomancyViewModel::resetToSpreadSelection,
@@ -469,7 +470,8 @@ fun LithomancyDrawScreen(
                                 evaluation = evaluation,
                                 selectedStoneId = phase.selectedStoneId,
                                 onSelectStone = lithomancyViewModel::selectStone,
-                                onInspectStone = { inspectedStoneId = it.id }
+                                onInspectStone = { inspectedStoneId = it.id },
+                                animateCast = phase.animateCast && initialReadingId <= 0L
                             )
                             LithomancySynthesisAndDetailSection(
                                 evaluation = evaluation,

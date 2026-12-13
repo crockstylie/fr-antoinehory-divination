@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -44,6 +45,11 @@ import fr.antoinehory.divination.R
 import fr.antoinehory.divination.domain.divination.lithomancy.LithomancyStone
 import fr.antoinehory.divination.domain.divination.spatial.CastMatOutcome
 import fr.antoinehory.divination.domain.divination.spatial.MatZone
+import fr.antoinehory.divination.ui.common.ThrowMotionMath
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
+import fr.antoinehory.divination.ui.common.rememberCastTimeline
+import fr.antoinehory.divination.ui.common.rememberReducedMotionEnabled
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumEmerald
@@ -65,11 +71,21 @@ fun LithomancyMatCanvas(
     outcome: CastMatOutcome<LithomancyStone>,
     selectedStoneId: String?,
     onSelectStone: (LithomancyStone) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    animateCast: Boolean = false
 ) {
     val orderedForRender = remember(outcome.items) {
         outcome.items.sortedBy { it.layerIndex }
     }
+    val reducedMotion = rememberReducedMotionEnabled()
+    val feedback = LocalOrakniumFeedback.current
+    val castProgress = rememberCastTimeline(
+        triggerKey = outcome,
+        animate = animateCast,
+        reducedMotion = reducedMotion,
+        durationMs = 820,
+        onImpact = { feedback.perform(haptic = OrakniumHapticCue.SELECT) }
+    )
 
     val matTitle = stringResource(id = R.string.lithomancy_screen_title)
     val matDesc = stringResource(id = R.string.a11y_mat_casting_surface_fmt, matTitle, outcome.items.size)
@@ -175,15 +191,18 @@ fun LithomancyMatCanvas(
                             style = Stroke(width = 2.0f)
                         )
 
-                        // Cluster synergy links
-                        clusterLines.forEach { (start, end) ->
-                            drawLine(
-                                color = OrakniumCyan.copy(alpha = 0.65f),
-                                start = start,
-                                end = end,
-                                strokeWidth = 2.6f,
-                                cap = StrokeCap.Round
-                            )
+                        // Cluster synergy links fade in smoothly once stones settle
+                        val connectorAlpha = ThrowMotionMath.connectorFadeAlpha(castProgress.value)
+                        if (connectorAlpha > 0f) {
+                            clusterLines.forEach { (start, end) ->
+                                drawLine(
+                                    color = OrakniumCyan.copy(alpha = 0.65f * connectorAlpha),
+                                    start = start,
+                                    end = end,
+                                    strokeWidth = 2.6f,
+                                    cap = StrokeCap.Round
+                                )
+                            }
                         }
                     }
                 }
@@ -222,8 +241,12 @@ fun LithomancyMatCanvas(
                     .padding(end = 6.dp)
             )
 
+            val arcPeakPx = with(density) { 42.dp.toPx() }
+            val bouncePx = with(density) { 12.dp.toPx() }
+            val totalItems = orderedForRender.size
+
             // Interactive Stones on Mat (48.dp minimum touch target wrapping visual pebble)
-            orderedForRender.forEach { item ->
+            orderedForRender.forEachIndexed { renderIndex, item ->
                 val centerX = widthPx * 0.5f + item.x * unitPx
                 val centerY = heightPx * 0.5f + item.y * unitPx
                 val isSelected = item.symbol.id == selectedStoneId
@@ -238,6 +261,10 @@ fun LithomancyMatCanvas(
                     id = R.string.a11y_stone_visual_fmt,
                     stringResource(id = item.symbol.nameRes)
                 )
+                val relX = item.x * unitPx
+                val relY = item.y * unitPx
+                val spinDir = if (renderIndex % 2 == 0) 1f else -1f
+                val spinTotal = 220f + (renderIndex % 3) * 85f
 
                 Box(
                     modifier = Modifier
@@ -248,6 +275,19 @@ fun LithomancyMatCanvas(
                             )
                         }
                         .size(hitDp)
+                        .graphicsLayer {
+                            val p = ThrowMotionMath.staggerProgress(castProgress.value, renderIndex, totalItems, 0.36f)
+                            val eased = ThrowMotionMath.easeOutCubic(p)
+                            translationX = -relX * (1f - eased)
+                            translationY = -relY * (1f - eased) +
+                                ThrowMotionMath.parabolicArcOffset(p, arcPeakPx) +
+                                ThrowMotionMath.impactBounceOffset(p, bouncePx)
+                            val s = ThrowMotionMath.ballisticScale(p, startScale = 0.36f, apexBoost = 0.26f)
+                            scaleX = s
+                            scaleY = s
+                            rotationZ = ThrowMotionMath.decayingSpin(p, spinTotal, spinDir)
+                            alpha = (p * 3.5f).coerceIn(0f, 1f)
+                        }
                         .clip(CircleShape)
                         .semantics(mergeDescendants = true) {
                             contentDescription = stoneDesc

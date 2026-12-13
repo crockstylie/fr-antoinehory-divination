@@ -636,7 +636,8 @@ class ConchyomancyDrawViewModel internal constructor(
                     evaluation = evaluation,
                     selectedCowrieSlotIndex = 0,
                     selectedShellId = evaluation.reading.drawnSymbols.firstOrNull()?.symbol?.id,
-                    viewingSecondaryMat = false
+                    viewingSecondaryMat = false,
+                    animateCast = false
                 ),
                 firstOduOutcome = null,
                 firstOduPreview = null,

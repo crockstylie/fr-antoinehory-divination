@@ -53,6 +53,11 @@ import fr.antoinehory.divination.domain.divination.charms.CharmMatType
 import fr.antoinehory.divination.domain.divination.charms.CharmSymbol
 import fr.antoinehory.divination.domain.divination.spatial.CastMatOutcome
 import fr.antoinehory.divination.domain.divination.spatial.CastObjectItem
+import fr.antoinehory.divination.ui.common.ThrowMotionMath
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
+import fr.antoinehory.divination.ui.common.rememberCastTimeline
+import fr.antoinehory.divination.ui.common.rememberReducedMotionEnabled
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumEmerald
@@ -86,7 +91,8 @@ fun CharmCastingMatCanvas(
     directionalInsights: List<CharmInsight.DirectionalPointer>,
     selectedCharmId: String?,
     onSelectCharm: (CharmSymbol) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    animateCast: Boolean = false
 ) {
     val orderedForRender = remember(outcome.items) {
         outcome.items.sortedBy { it.layerIndex }
@@ -94,6 +100,15 @@ fun CharmCastingMatCanvas(
     val itemByCharm = remember(outcome.items) {
         outcome.items.associateBy { it.symbol }
     }
+    val reducedMotion = rememberReducedMotionEnabled()
+    val feedback = LocalOrakniumFeedback.current
+    val castProgress = rememberCastTimeline(
+        triggerKey = outcome,
+        animate = animateCast,
+        reducedMotion = reducedMotion,
+        durationMs = 860,
+        onImpact = { feedback.perform(haptic = OrakniumHapticCue.SELECT) }
+    )
 
     val matTitle = stringResource(id = R.string.charm_casting_screen_title)
     val matDesc = stringResource(id = R.string.a11y_mat_casting_surface_fmt, matTitle, outcome.items.size)
@@ -291,27 +306,29 @@ fun CharmCastingMatCanvas(
                             }
                         }
 
-                        // Cluster synergy links
-                        clusterLines.forEach { (start, end) ->
-                            drawLine(
-                                color = OrakniumCyan.copy(alpha = 0.55f),
-                                start = start,
-                                end = end,
-                                strokeWidth = 2.4f,
-                                cap = StrokeCap.Round
-                            )
-                        }
+                        // Cluster synergy links & directional rays fade in after charms settle
+                        val connectorAlpha = ThrowMotionMath.connectorFadeAlpha(castProgress.value)
+                        if (connectorAlpha > 0f) {
+                            clusterLines.forEach { (start, end) ->
+                                drawLine(
+                                    color = OrakniumCyan.copy(alpha = 0.55f * connectorAlpha),
+                                    start = start,
+                                    end = end,
+                                    strokeWidth = 2.4f,
+                                    cap = StrokeCap.Round
+                                )
+                            }
 
-                        // Directional rays
-                        pointerRays.forEach { (start, end) ->
-                            drawLine(
-                                color = OrakniumGold.copy(alpha = 0.72f),
-                                start = start,
-                                end = end,
-                                strokeWidth = 2.0f,
-                                cap = StrokeCap.Round,
-                                pathEffect = rayDashEffect
-                            )
+                            pointerRays.forEach { (start, end) ->
+                                drawLine(
+                                    color = OrakniumGold.copy(alpha = 0.72f * connectorAlpha),
+                                    start = start,
+                                    end = end,
+                                    strokeWidth = 2.0f,
+                                    cap = StrokeCap.Round,
+                                    pathEffect = rayDashEffect
+                                )
+                            }
                         }
                     }
                 }
@@ -394,8 +411,12 @@ fun CharmCastingMatCanvas(
                 }
             }
 
+            val arcPeakPx = with(density) { 46.dp.toPx() }
+            val bouncePx = with(density) { 12.dp.toPx() }
+            val totalItems = orderedForRender.size
+
             // Charm Tokens rendered strictly by layerIndex so overlaps visually stack accurately.
-            orderedForRender.forEach { item ->
+            orderedForRender.forEachIndexed { renderIndex, item ->
                 val centerX = widthPx * 0.5f + item.x * unitPx
                 val centerY = heightPx * 0.5f + item.y * unitPx
                 val isSelected = item.symbol.id == selectedCharmId
@@ -411,6 +432,10 @@ fun CharmCastingMatCanvas(
                         append(faceDownText)
                     }
                 }
+                val relX = item.x * unitPx
+                val relY = item.y * unitPx
+                val spinDir = if (renderIndex % 2 == 0) 1f else -1f
+                val spinTotal = 240f + (renderIndex % 4) * 70f
 
                 Box(
                     modifier = Modifier
@@ -421,6 +446,19 @@ fun CharmCastingMatCanvas(
                             )
                         }
                         .size(hitDp)
+                        .graphicsLayer {
+                            val p = ThrowMotionMath.staggerProgress(castProgress.value, renderIndex, totalItems, 0.42f)
+                            val eased = ThrowMotionMath.easeOutCubic(p)
+                            translationX = -relX * (1f - eased)
+                            translationY = -relY * (1f - eased) +
+                                ThrowMotionMath.parabolicArcOffset(p, arcPeakPx) +
+                                ThrowMotionMath.impactBounceOffset(p, bouncePx)
+                            val s = ThrowMotionMath.ballisticScale(p, startScale = 0.34f, apexBoost = 0.28f)
+                            scaleX = s
+                            scaleY = s
+                            rotationZ = ThrowMotionMath.decayingSpin(p, spinTotal, spinDir)
+                            alpha = (p * 3.5f).coerceIn(0f, 1f)
+                        }
                         .clip(CircleShape)
                         .semantics(mergeDescendants = true) {
                             contentDescription = charmDesc

@@ -15,7 +15,7 @@ android {
         applicationId = "fr.antoinehory.divination"
         minSdk = 29
         targetSdk = 37
-        versionCode = 11
+        versionCode = 12
         versionName = "3.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

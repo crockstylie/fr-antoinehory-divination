@@ -36,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -59,6 +60,11 @@ import fr.antoinehory.divination.domain.model.EntropySnapshot
 import fr.antoinehory.divination.domain.model.EntropyTrigger
 import fr.antoinehory.divination.ui.common.EntropyBadgeChip
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.common.ThrowMotionMath
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
+import fr.antoinehory.divination.ui.common.rememberCastTimeline
+import fr.antoinehory.divination.ui.common.rememberReducedMotionEnabled
 import fr.antoinehory.divination.ui.divination.runes.fluidityLabelRes
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
@@ -89,7 +95,8 @@ fun ConchyomancyBoardSection(
     onToggleViewingSecondaryMat: (Boolean) -> Unit,
     onTriggerObiConfirmation: (EntropyTrigger) -> Unit,
     onInspectCodexEntry: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    animateCast: Boolean = false
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -101,13 +108,17 @@ fun ConchyomancyBoardSection(
                     evaluation = evaluation,
                     isAnimatingReveal = isAnimatingReveal,
                     isShakeModeActive = isShakeModeActive,
+                    animateCast = animateCast,
                     onTriggerObiConfirmation = onTriggerObiConfirmation,
                     onInspectCodexEntry = onInspectCodexEntry
                 )
             }
 
             ConchyomancySpreadType.CONCHY_CROSS_EIGHT -> {
-                CrossEightBoard(evaluation = evaluation)
+                CrossEightBoard(
+                    evaluation = evaluation,
+                    animateCast = animateCast
+                )
             }
 
             ConchyomancySpreadType.CONCHY_ODU_SIXTEEN -> {
@@ -115,6 +126,7 @@ fun ConchyomancyBoardSection(
                     evaluation = evaluation,
                     selectedCowrieSlotIndex = selectedCowrieSlotIndex,
                     viewingSecondaryMat = viewingSecondaryMat,
+                    animateCast = animateCast,
                     onSelectCowrieSlot = onSelectCowrieSlot,
                     onToggleViewingSecondaryMat = onToggleViewingSecondaryMat,
                     onInspectCodexEntry = onInspectCodexEntry
@@ -139,6 +151,7 @@ private fun ObiBoard(
     evaluation: ConchyomancyEvaluation,
     isAnimatingReveal: Boolean,
     isShakeModeActive: Boolean,
+    animateCast: Boolean,
     onTriggerObiConfirmation: (EntropyTrigger) -> Unit,
     onInspectCodexEntry: (String) -> Unit
 ) {
@@ -152,6 +165,7 @@ private fun ObiBoard(
         figure = primary,
         cowriesClosed = evaluation.reading.drawnSymbols.take(4).map { it.isReversed },
         accent = primaryColor,
+        animateCast = animateCast && confirmation == null,
         onInspect = {
             onInspectCodexEntry("${ConchyomancyCodexProvider.ENTRY_PREFIX_OBI}${primary.name}")
         }
@@ -164,6 +178,7 @@ private fun ObiBoard(
             figure = confirmation,
             cowriesClosed = evaluation.reading.drawnSymbols.drop(4).take(4).map { it.isReversed },
             accent = confirmColor,
+            animateCast = animateCast,
             onInspect = {
                 onInspectCodexEntry("${ConchyomancyCodexProvider.ENTRY_PREFIX_OBI}${confirmation.name}")
             }
@@ -224,9 +239,19 @@ private fun ObiThrowCard(
     figure: ObiFigure,
     cowriesClosed: List<Boolean>,
     accent: Color,
+    animateCast: Boolean,
     onInspect: () -> Unit
 ) {
     val figureName = stringResource(id = figure.obiNameRes)
+    val reducedMotion = rememberReducedMotionEnabled()
+    val feedback = LocalOrakniumFeedback.current
+    val castProgress = rememberCastTimeline(
+        triggerKey = figure to cowriesClosed,
+        animate = animateCast,
+        reducedMotion = reducedMotion,
+        durationMs = 680,
+        onImpact = { feedback.perform(haptic = OrakniumHapticCue.SELECT) }
+    )
     MysticCard(
         modifier = Modifier.fillMaxWidth(),
         cornerRadius = 18.dp,
@@ -273,10 +298,22 @@ private fun ObiThrowCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            cowriesClosed.forEach { isClosed ->
+            cowriesClosed.forEachIndexed { idx, isClosed ->
+                val spinDir = if (idx % 2 == 0) 1f else -1f
                 Box(
                     modifier = Modifier
                         .size(54.dp)
+                        .graphicsLayer {
+                            val p = ThrowMotionMath.staggerProgress(castProgress.value, idx, cowriesClosed.size, 0.35f)
+                            translationY = ThrowMotionMath.parabolicArcOffset(p, 52f) +
+                                ThrowMotionMath.impactBounceOffset(p, 12f) -
+                                (1f - ThrowMotionMath.easeOutCubic(p)) * 28f
+                            val s = ThrowMotionMath.ballisticScale(p, startScale = 0.55f, apexBoost = 0.22f)
+                            scaleX = s
+                            scaleY = s
+                            rotationZ = ThrowMotionMath.decayingSpin(p, 190f, spinDir)
+                            alpha = (p * 3f).coerceIn(0f, 1f)
+                        }
                         .clip(CircleShape)
                         .background(OrakniumBackground.copy(alpha = 0.88f))
                         .border(
@@ -316,10 +353,20 @@ private fun ObiThrowCard(
 
 @Composable
 private fun CrossEightBoard(
-    evaluation: ConchyomancyEvaluation
+    evaluation: ConchyomancyEvaluation,
+    animateCast: Boolean
 ) {
     val axesByRole = evaluation.crossAxes.associateBy { it.role }
     val drawn = evaluation.reading.drawnSymbols
+    val reducedMotion = rememberReducedMotionEnabled()
+    val feedback = LocalOrakniumFeedback.current
+    val castProgress = rememberCastTimeline(
+        triggerKey = evaluation.crossAxes,
+        animate = animateCast,
+        reducedMotion = reducedMotion,
+        durationMs = 740,
+        onImpact = { feedback.perform(haptic = OrakniumHapticCue.SELECT) }
+    )
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -330,6 +377,8 @@ private fun CrossEightBoard(
             CrossAxisTile(
                 breakdown = top,
                 cowriesClosed = top.role.slotRange.mapNotNull { drawn.getOrNull(it)?.isReversed },
+                axisIndex = 0,
+                castProgressProvider = { castProgress.value },
                 modifier = Modifier.fillMaxWidth(0.76f)
             )
         }
@@ -341,6 +390,8 @@ private fun CrossEightBoard(
                 CrossAxisTile(
                     breakdown = left,
                     cowriesClosed = left.role.slotRange.mapNotNull { drawn.getOrNull(it)?.isReversed },
+                    axisIndex = 1,
+                    castProgressProvider = { castProgress.value },
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -348,6 +399,8 @@ private fun CrossEightBoard(
                 CrossAxisTile(
                     breakdown = right,
                     cowriesClosed = right.role.slotRange.mapNotNull { drawn.getOrNull(it)?.isReversed },
+                    axisIndex = 2,
+                    castProgressProvider = { castProgress.value },
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -356,6 +409,8 @@ private fun CrossEightBoard(
             CrossAxisTile(
                 breakdown = bottom,
                 cowriesClosed = bottom.role.slotRange.mapNotNull { drawn.getOrNull(it)?.isReversed },
+                axisIndex = 3,
+                castProgressProvider = { castProgress.value },
                 modifier = Modifier.fillMaxWidth(0.76f)
             )
         }
@@ -366,11 +421,20 @@ private fun CrossEightBoard(
 private fun CrossAxisTile(
     breakdown: CrossAxisBreakdown,
     cowriesClosed: List<Boolean>,
+    axisIndex: Int,
+    castProgressProvider: () -> Float,
     modifier: Modifier = Modifier
 ) {
     val accent = polarityColor(breakdown.polarity)
     MysticCard(
-        modifier = modifier,
+        modifier = modifier.graphicsLayer {
+            val p = ThrowMotionMath.staggerProgress(castProgressProvider(), axisIndex, 4, 0.36f)
+            val s = ThrowMotionMath.ballisticScale(p, startScale = 0.78f, apexBoost = 0.08f)
+            scaleX = s
+            scaleY = s
+            translationY = (1f - ThrowMotionMath.easeOutCubic(p)) * 22f
+            alpha = (p * 3f).coerceIn(0f, 1f)
+        },
         cornerRadius = 16.dp,
         borderColor = accent.copy(alpha = 0.50f),
         contentPadding = PaddingValues(12.dp)
@@ -391,7 +455,7 @@ private fun CrossAxisTile(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                cowriesClosed.forEach { isClosed ->
+                cowriesClosed.forEachIndexed { cIdx, isClosed ->
                     Image(
                         painter = painterResource(
                             id = if (isClosed) R.drawable.ic_cowrie_closed else R.drawable.ic_cowrie_open
@@ -399,7 +463,13 @@ private fun CrossAxisTile(
                         contentDescription = stringResource(
                             id = if (isClosed) R.string.conchy_cowrie_closed_label else R.string.conchy_cowrie_open_label
                         ),
-                        modifier = Modifier.size(32.dp)
+                        modifier = Modifier
+                            .size(32.dp)
+                            .graphicsLayer {
+                                val p = ThrowMotionMath.staggerProgress(castProgressProvider(), axisIndex * 2 + cIdx, 8, 0.44f)
+                                rotationZ = ThrowMotionMath.decayingSpin(p, 160f, if (cIdx % 2 == 0) 1f else -1f)
+                                translationY = ThrowMotionMath.parabolicArcOffset(p, 26f)
+                            }
                     )
                 }
             }
@@ -423,6 +493,7 @@ private fun OduMatBoard(
     evaluation: ConchyomancyEvaluation,
     selectedCowrieSlotIndex: Int?,
     viewingSecondaryMat: Boolean,
+    animateCast: Boolean,
     onSelectCowrieSlot: (Int) -> Unit,
     onToggleViewingSecondaryMat: (Boolean) -> Unit,
     onInspectCodexEntry: (String) -> Unit
@@ -530,7 +601,8 @@ private fun OduMatBoard(
         ireClusters = if (viewingSecondaryMat) emptyList() else evaluation.ireClusters,
         osogboClusters = if (viewingSecondaryMat) emptyList() else evaluation.osogboClusters,
         selectedSlotIndex = selectedCowrieSlotIndex,
-        onSelectCowrieIndex = onSelectCowrieSlot
+        onSelectCowrieIndex = onSelectCowrieSlot,
+        animateCast = animateCast
     )
 
     // Selected cowrie inspector card

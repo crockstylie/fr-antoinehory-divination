@@ -5,9 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.0.0] - 2026-12-13
 
 ### Added
+- **Lot R3.3 — Physical Throw Choreographies (60 fps `graphicsLayer`, ADR-032):**
+  - Added pure-Kotlin `ThrowMotionMath` and reusable Compose helpers (`rememberReducedMotionEnabled`, `rememberActiveShakeWave`, `rememberCastTimeline`, `rememberDrawEmergence`) in `ui/common/OrakniumThrowMotion.kt` (covered by `ThrowMotionMathTest`).
+  - Added 2-phase throw choreographies (*agitation / vessel shake* → *ballistic radial flight, spin, staggered landing & bounce*) across spatial mats (`LithomancyMatCanvas`, `CharmCastingMatCanvas`, `CowrieMatCanvas` 16 cowries), cleromancy & rituals (`AstragalTableCanvas`, `ObiThrowCard`, `CrossEightBoard`, `QiantongCanvas` with emerging bamboo stick & `JiaobeiBlocksVisual` arc toss, `YiJingDrawTray` spinning coins & yarrow stalk split, `AstroDiceOutcomeCard`), velvet pouches, and `OrakniumDiceCanvas` (intermediate face cycling, parabolic jump, roll & staggered bounce for unlocked dice while keeping locked dice anchored).
+  - Guarded replay animations (`animateCast` / `animateReveal` disabled on `?readingId=` history replay), synchronized haptic `SELECT` cues on impact, and honored system reduced-motion (`ANIMATOR_DURATION_SCALE`).
+- **Lots R3.1 & R3.2 — Profile Ergonomics & High-Density Offline City Gazetteer (~47k Cities):**
+  - Added `MysticBirthDatePickerDialog` & `MysticBirthTimePickerDialog` notched wheel pickers (with decade quick-jump strip and `CLOCK_TICK` haptics) in `AstroProfileSheet` and `NumerologyDrawTray`.
+  - Replaced the initial city sample with a compressed GeoNames GZIP database (`assets/cities_offline.bin`, 47 086 cities, `CC-BY 4.0`, zero `INTERNET` permission), accent/hyphen-normalized relevance search, full-height `MysticCitySearchDialog`, explicit `MysticValidatedLocationCard`, and searchable `MysticTimeZonePickerDialog`.
+- **Lots R1 & R2 — Scalability, Grimoire, Offline Backup, Chill Audio/Haptics & Quality Pass:**
+  - Moved `ComputeGameStatsUseCase` / `ComputeAdvancedStatsUseCase` off the main thread, added Room SQLite pagination for full history (`LaunchLogDao`, `DivinationReadingDao`), personal Grimoire (question, notes, favorites via Room `v6` / `MIGRATION_5_6`), and R8-safe JSON export/import (`OrakniumBackupCodec`, SAF).
+  - Added pure-Kotlin PCM `ChillPcmSynthesizer`, lifecycle-aware `AndroidChillAudioEngine`, unified `LocalOrakniumFeedback` (native `HapticFeedbackConstants` + gentle sounds persisted in DataStore), TalkBack semantics on interactive canvases, adaptive layout polish, and 5-locale string audits (`EN, FR, ES, DE, PT`).
+- **Lots D1–D4 & D7–D9 — Modular Oracle Engine Expansion & Codex (`UX-1..UX-5`):**
+  - Added **Tarot de Marseille** (78 cards, 5 spreads, theosophical reduction), **Yi Jing** (64 hexagrams, 3 coins & 49 yarrow stalks), **Lithomancy** (18 stones, 2D spatial mat & bag draw), **Charm Casting** (26 charms + significator, 4 mats), **Conchyomancy** (Obi 4, Cross 8, 16 Odu Merindinlogun, 3 shells), **Astragalomancy** (4/5 knucklebones, weighted faces `1/3/4/6`, Boura & Asia Minor oracles), and **Kau Cim** (100 Qianshi sticks, Qiantong & Jiaobei 2-step ritual).
+  - Added illustrated **Oracle Codex** (`OracleCodexScreen`), **Oracle Journal**, **Oracle Intention Guidance Card**, and advanced charts (`Charts.kt`, `MysticAdvancedCharts.kt`).
 - **Lot D6 — Pythagorean Numerology (Full Profile, Personal Weather, Compatibility & Word Vibration):**
   - Added pure-Kotlin numerology engine (`PythagoreanTable` with Unicode NFD normalization, ligature expansion, Y-as-vowel toggle, Master Numbers `11/2`, `22/4`, `33/6`, and Karmic Debts `13, 14, 16, 19`, `CalculateNumerologyProfileUseCase`, `InterpretNumerologyProfileUseCase`, `NumerologyReadingCodec`) computing Life Path, Expression, Soul Urge, Personality, Active, Hereditary, Maturity, Personal Year/Month/Day + 12-month forecast, 4 Pinnacles & Challenges, 1–9 Inclusion Grid, Pythagorean Arrows, 2-profile compatibility, and Word Vibration with optional SHA-256 Guide Number.
   - Added `NumerologyMandalaCanvas`, `InclusionGridCard`, `NumerologyNumberBadgeCanvas` (Codex), `NumerologyDrawViewModel`, `NumerologyDrawScreen` reusing Room `v5` `user_profiles` (`AstroProfileSheet`) and `divination_readings` (`systemType = "NUMEROLOGY"`, zero migration), `ic_numerology_menu.xml`, localized `strings_numerology.xml` (5 locales), 16-entry `NumerologyCodexProvider`, `GameType.NUMEROLOGY`, and Numerology analytics in `ComputeAdvancedStatsUseCase` / `GameStatsScreen`.
@@ -17,6 +30,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added Room `v5` (`UserProfileEntity` / `user_profiles` table, `UserProfileDao`, `MIGRATION_4_5`) and compact offline city gazetteer (`assets/cities_offline.bin`, `CityGazetteerParser`, `OfflineCityRepository`).
   - Added `NatalChartWheelCanvas` (360° interactive single/bi-wheel), `AstroProfileSheet` (shared between `AstrologyDrawScreen` and `SettingsScreen`), 28 astrology `VectorDrawable` assets, localized `strings_astrology.xml` (5 locales), 49-entry `AstrologyCodexProvider`, `GameType.ASTROLOGY`, and Astrology analytics in `ComputeAdvancedStatsUseCase` / `GameStatsScreen`.
   - Added `AstrologyDomainTest`, `AstrologyDrawViewModelTest`, updated `OracleCodexTest`, `ComputeAdvancedStatsUseCaseTest`, `DomainUseCasesTest`, `ManagementAndStatsViewModelsTest`, and `AppDatabaseInstrumentedTest` (`user_profiles` & `MIGRATION_4_5`).
+
+### Changed
+- Bumped `versionCode = 12` / `versionName = "3.0.0"` for production release.
 
 ## [2.7.0] - 2026-12-06
 

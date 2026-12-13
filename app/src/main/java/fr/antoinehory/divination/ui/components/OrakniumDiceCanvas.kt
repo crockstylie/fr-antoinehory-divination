@@ -17,7 +17,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,6 +43,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.model.DiceType
+import fr.antoinehory.divination.ui.common.ThrowMotionMath
+import fr.antoinehory.divination.ui.common.rememberActiveShakeWave
+import fr.antoinehory.divination.ui.common.rememberReducedMotionEnabled
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumDarkGold
 import fr.antoinehory.divination.ui.theme.OrakniumEmerald
@@ -50,6 +56,9 @@ import fr.antoinehory.divination.ui.theme.OrakniumSurfaceElevated
 import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
 import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
 import fr.antoinehory.divination.viewmodels.IndividualDiceRollResult
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -66,26 +75,48 @@ fun OrakniumDiceCanvas(
     modifier: Modifier = Modifier,
     tileSize: Dp = 78.dp
 ) {
-    val rotationZAnim = remember { Animatable(0f) }
-    val scaleAnim = remember { Animatable(1f) }
+    val isRollingValue = result.value == 0 && !result.isLocked
+    val reducedMotion = rememberReducedMotionEnabled()
 
-    LaunchedEffect(rollTrigger) {
-        if (rollTrigger > 0 && !result.isLocked) {
-            val direction = if (index % 2 == 0) 1f else -1f
-            rotationZAnim.snapTo(-18f * direction)
-            scaleAnim.snapTo(0.84f)
-            rotationZAnim.animateTo(0f, tween(340, easing = FastOutSlowInEasing))
-            scaleAnim.animateTo(1f, tween(260, easing = FastOutSlowInEasing))
+    // Fast intermediate face shuffle while rolling (unlocked dice only; locked stay anchored).
+    var rollingDisplayValue by remember(result.diceType, index) {
+        mutableIntStateOf((index % result.diceType.sides) + 1)
+    }
+    LaunchedEffect(isRollingValue, reducedMotion, result.diceType.sides, index) {
+        if (!isRollingValue || reducedMotion) return@LaunchedEffect
+        var step = index + 1
+        while (currentCoroutineContext().isActive) {
+            rollingDisplayValue = ((step * 7 + index * 3) % result.diceType.sides) + 1
+            step++
+            delay(55L)
         }
     }
 
-    val isRollingValue = result.value == 0 && !result.isLocked
+    val shakeWave = rememberActiveShakeWave(
+        isActive = isRollingValue,
+        reducedMotion = reducedMotion,
+        cycleDurationMs = 340
+    )
+
+    val landAnim = remember { Animatable(1f) }
+    LaunchedEffect(rollTrigger, result.value) {
+        if (rollTrigger > 0 && !result.isLocked && !isRollingValue && !reducedMotion) {
+            val staggerMs = (index.coerceAtMost(8) * 38L)
+            landAnim.snapTo(0f)
+            if (staggerMs > 0L) delay(staggerMs)
+            landAnim.animateTo(1f, tween(durationMillis = 520, easing = FastOutSlowInEasing))
+        } else {
+            landAnim.snapTo(1f)
+        }
+    }
+
+    val displayedValue = if (isRollingValue && !reducedMotion) rollingDisplayValue else result.value
     val accentBorder = when {
         result.isLocked -> OrakniumEmerald
-        result.value == result.diceType.sides && result.diceType.sides >= 6 -> OrakniumGoldBright
+        !isRollingValue && result.value == result.diceType.sides && result.diceType.sides >= 6 -> OrakniumGoldBright
         else -> OrakniumGold
     }
-    val showD6Pips = result.diceType == DiceType.D6 && result.value in 1..6
+    val showD6Pips = result.diceType == DiceType.D6 && displayedValue in 1..6
     val tileA11yDesc = when {
         isRollingValue -> stringResource(
             R.string.dice_tile_rolling_a11y_fmt,
@@ -103,6 +134,9 @@ fun OrakniumDiceCanvas(
         )
     }
 
+    val direction = if (index % 2 == 0) 1f else -1f
+    val spinTotalDeg = 360f + (index % 3) * 120f
+
     Box(
         modifier = modifier
             .size(tileSize)
@@ -110,9 +144,30 @@ fun OrakniumDiceCanvas(
                 contentDescription = tileA11yDesc
             }
             .graphicsLayer {
-                rotationZ = rotationZAnim.value
-                scaleX = scaleAnim.value
-                scaleY = scaleAnim.value
+                if (result.isLocked || reducedMotion) {
+                    translationX = 0f
+                    translationY = 0f
+                    rotationZ = 0f
+                    scaleX = 1f
+                    scaleY = 1f
+                } else if (isRollingValue) {
+                    val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 5.5f)
+                    translationX = w * 6f
+                    translationY = -kotlin.math.abs(ThrowMotionMath.agitationPhaseCos(shakeWave.value * 2f)) * 18f
+                    rotationZ = direction * shakeWave.value * 360f
+                    val s = 0.94f + kotlin.math.abs(w) * 0.14f
+                    scaleX = s
+                    scaleY = s
+                } else {
+                    val p = landAnim.value
+                    translationX = 0f
+                    translationY = ThrowMotionMath.parabolicArcOffset(p, 40f) +
+                        ThrowMotionMath.impactBounceOffset(p, 12f)
+                    rotationZ = ThrowMotionMath.decayingSpin(p, spinTotalDeg, direction)
+                    val s = ThrowMotionMath.ballisticScale(p, startScale = 0.72f, apexBoost = 0.20f)
+                    scaleX = s
+                    scaleY = s
+                }
                 alpha = if (result.isLocked) 0.92f else 1f
             }
             .clickable(
@@ -171,7 +226,7 @@ fun OrakniumDiceCanvas(
 
                     val pipRadius = (size.minDimension * 0.085f).coerceAtLeast(2.5f)
                     val pipOffsets: List<Offset> = if (showD6Pips) {
-                        computeD6PipOffsets(result.value, cx, cy, r * 0.54f)
+                        computeD6PipOffsets(displayedValue, cx, cy, r * 0.54f)
                     } else {
                         emptyList()
                     }
@@ -234,9 +289,9 @@ fun OrakniumDiceCanvas(
             if (!showD6Pips) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = if (isRollingValue) "…" else result.value.toString(),
+                        text = if (isRollingValue && reducedMotion) "…" else displayedValue.toString(),
                         style = MaterialTheme.typography.titleLarge.copy(
-                            fontSize = if (result.value >= 10) 19.sp else 21.sp,
+                            fontSize = if (displayedValue >= 10) 19.sp else 21.sp,
                             fontWeight = FontWeight.Bold
                         ),
                         color = if (result.isLocked) OrakniumEmerald else OrakniumTextPrimary

@@ -443,7 +443,8 @@ fun ConchyomancyDrawScreen(
                                     onSelectShell = conchyViewModel::selectShell,
                                     onToggleViewingSecondaryMat = conchyViewModel::toggleViewingSecondaryMat,
                                     onTriggerObiConfirmation = conchyViewModel::castObiConfirmation,
-                                    onInspectCodexEntry = { inspectedEntryId = it }
+                                    onInspectCodexEntry = { inspectedEntryId = it },
+                                    animateCast = phase.animateCast && initialReadingId <= 0L
                                 )
                                 Button(
                                     onClick = conchyViewModel::resetToSpreadSelection,
@@ -509,7 +510,8 @@ fun ConchyomancyDrawScreen(
                                 onSelectShell = conchyViewModel::selectShell,
                                 onToggleViewingSecondaryMat = conchyViewModel::toggleViewingSecondaryMat,
                                 onTriggerObiConfirmation = conchyViewModel::castObiConfirmation,
-                                onInspectCodexEntry = { inspectedEntryId = it }
+                                onInspectCodexEntry = { inspectedEntryId = it },
+                                animateCast = phase.animateCast && initialReadingId <= 0L
                             )
                             ConchyomancySynthesisAndDetailSection(
                                 evaluation = evaluation,

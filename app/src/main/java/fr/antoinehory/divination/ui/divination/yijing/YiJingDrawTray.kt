@@ -2,8 +2,6 @@ package fr.antoinehory.divination.ui.divination.yijing
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -33,7 +31,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,6 +55,12 @@ import fr.antoinehory.divination.domain.divination.yijing.YiJingTrigram
 import fr.antoinehory.divination.domain.model.EntropyTrigger
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.MysticStatusPill
+import fr.antoinehory.divination.ui.common.ThrowMotionMath
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
+import fr.antoinehory.divination.ui.common.rememberActiveShakeWave
+import fr.antoinehory.divination.ui.common.rememberCastTimeline
+import fr.antoinehory.divination.ui.common.rememberReducedMotionEnabled
 import fr.antoinehory.divination.ui.divination.OracleIntentionGuidanceCard
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
@@ -274,10 +277,14 @@ fun YiJingDrawTray(
                     LatestLineCastBanner(
                         method = method,
                         outcome = lastOutcome,
-                        castCount = castOutcomes.size
+                        castCount = castOutcomes.size,
+                        isCasting = isAutoCasting || isTransitioning
                     )
                 } else {
-                    IdleMethodPrompt(method = method)
+                    IdleMethodPrompt(
+                        method = method,
+                        isCasting = isAutoCasting || isTransitioning
+                    )
                 }
             }
         }
@@ -285,8 +292,23 @@ fun YiJingDrawTray(
 }
 
 @Composable
-private fun IdleMethodPrompt(method: YiJingMethod) {
+private fun IdleMethodPrompt(
+    method: YiJingMethod,
+    isCasting: Boolean
+) {
+    val reducedMotion = rememberReducedMotionEnabled()
+    val shakeWave = rememberActiveShakeWave(
+        isActive = isCasting,
+        reducedMotion = reducedMotion,
+        cycleDurationMs = 360
+    )
+
     Row(
+        modifier = Modifier.graphicsLayer {
+            val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 5f)
+            translationX = w * 10f
+            translationY = -kotlin.math.abs(w) * 14f
+        },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
@@ -297,7 +319,14 @@ private fun IdleMethodPrompt(method: YiJingMethod) {
                         id = if (index % 2 == 0) R.drawable.ic_yijing_coin_yang else R.drawable.ic_yijing_coin_yin
                     ),
                     contentDescription = null,
-                    modifier = Modifier.size(34.dp)
+                    modifier = Modifier
+                        .size(34.dp)
+                        .graphicsLayer {
+                            if (isCasting && !reducedMotion) {
+                                rotationX = shakeWave.value * 360f
+                                rotationZ = ThrowMotionMath.dampedShakeWave(shakeWave.value, 6f) * 20f
+                            }
+                        }
                 )
             }
         } else {
@@ -305,7 +334,13 @@ private fun IdleMethodPrompt(method: YiJingMethod) {
                 painter = painterResource(id = R.drawable.ic_yijing_stalks),
                 contentDescription = null,
                 tint = OrakniumGold,
-                modifier = Modifier.size(38.dp)
+                modifier = Modifier
+                    .size(38.dp)
+                    .graphicsLayer {
+                        if (isCasting && !reducedMotion) {
+                            rotationZ = ThrowMotionMath.dampedShakeWave(shakeWave.value, 6f) * 16f
+                        }
+                    }
             )
         }
     }
@@ -315,26 +350,22 @@ private fun IdleMethodPrompt(method: YiJingMethod) {
 private fun LatestLineCastBanner(
     method: YiJingMethod,
     outcome: YiJingCastLineOutcome,
-    castCount: Int
+    castCount: Int,
+    isCasting: Boolean
 ) {
-    val revealScale = remember { Animatable(0.85f) }
-    LaunchedEffect(castCount) {
-        revealScale.snapTo(0.82f)
-        revealScale.animateTo(
-            targetValue = 1f,
-            animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing)
-        )
-    }
-
+    val reducedMotion = rememberReducedMotionEnabled()
+    val feedback = LocalOrakniumFeedback.current
+    val castProgress = rememberCastTimeline(
+        triggerKey = castCount,
+        animate = !isCasting,
+        reducedMotion = reducedMotion,
+        durationMs = 580,
+        onImpact = { feedback.perform(haptic = OrakniumHapticCue.SELECT) }
+    )
     val accent = if (outcome.lineValue.isMutant) OrakniumCyan else OrakniumGold
 
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .graphicsLayer {
-                scaleX = revealScale.value
-                scaleY = revealScale.value
-            },
+        modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -343,13 +374,25 @@ private fun LatestLineCastBanner(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                outcome.coinValues.forEach { coinVal ->
+                outcome.coinValues.forEachIndexed { idx, coinVal ->
+                    val spinDir = if (idx % 2 == 0) 1f else -1f
                     Image(
                         painter = painterResource(
                             id = if (coinVal == 3) R.drawable.ic_yijing_coin_yang else R.drawable.ic_yijing_coin_yin
                         ),
                         contentDescription = null,
-                        modifier = Modifier.size(36.dp)
+                        modifier = Modifier
+                            .size(36.dp)
+                            .graphicsLayer {
+                                val p = ThrowMotionMath.staggerProgress(castProgress.value, idx, 3, 0.32f)
+                                translationY = ThrowMotionMath.parabolicArcOffset(p, 52f) +
+                                    ThrowMotionMath.impactBounceOffset(p, 10f)
+                                rotationX = (1f - ThrowMotionMath.easeOutCubic(p)) * 540f * spinDir
+                                rotationZ = ThrowMotionMath.decayingSpin(p, 180f, spinDir)
+                                val s = ThrowMotionMath.ballisticScale(p, startScale = 0.65f, apexBoost = 0.25f)
+                                scaleX = s
+                                scaleY = s
+                            }
                     )
                 }
             }
@@ -362,18 +405,42 @@ private fun LatestLineCastBanner(
                     outcome.lineValue.numericValue
                 ),
                 style = MaterialTheme.typography.labelMedium,
-                color = OrakniumTextSecondary
+                color = OrakniumTextSecondary,
+                modifier = Modifier.graphicsLayer {
+                    alpha = ThrowMotionMath.connectorFadeAlpha(castProgress.value, startFraction = 0.45f)
+                }
             )
         } else if (outcome.stalkRemainders.size == 3) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                // Animated split of the yarrow stalk bundle into left & right halves before settling
                 Icon(
                     painter = painterResource(id = R.drawable.ic_yijing_stalks),
                     contentDescription = null,
                     tint = accent,
-                    modifier = Modifier.size(32.dp)
+                    modifier = Modifier
+                        .size(28.dp)
+                        .graphicsLayer {
+                            val p = castProgress.value
+                            val spread = kotlin.math.sin(p * Math.PI.toFloat()) * 16f
+                            translationX = -spread
+                            rotationZ = -spread * 0.8f
+                        }
+                )
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_yijing_stalks),
+                    contentDescription = null,
+                    tint = accent.copy(alpha = 0.85f),
+                    modifier = Modifier
+                        .size(28.dp)
+                        .graphicsLayer {
+                            val p = castProgress.value
+                            val spread = kotlin.math.sin(p * Math.PI.toFloat()) * 16f
+                            translationX = spread
+                            rotationZ = spread * 0.8f
+                        }
                 )
                 Text(
                     text = stringResource(
@@ -384,12 +451,22 @@ private fun LatestLineCastBanner(
                         outcome.lineValue.numericValue
                     ),
                     style = MaterialTheme.typography.labelMedium,
-                    color = OrakniumTextSecondary
+                    color = OrakniumTextSecondary,
+                    modifier = Modifier.graphicsLayer {
+                        alpha = ThrowMotionMath.connectorFadeAlpha(castProgress.value, startFraction = 0.45f)
+                    }
                 )
             }
         }
 
         Surface(
+            modifier = Modifier.graphicsLayer {
+                val a = ThrowMotionMath.connectorFadeAlpha(castProgress.value, startFraction = 0.35f)
+                alpha = a
+                val s = 0.88f + a * 0.12f
+                scaleX = s
+                scaleY = s
+            },
             shape = RoundedCornerShape(50),
             color = OrakniumBackground.copy(alpha = 0.72f),
             border = BorderStroke(1.dp, accent.copy(alpha = 0.65f))

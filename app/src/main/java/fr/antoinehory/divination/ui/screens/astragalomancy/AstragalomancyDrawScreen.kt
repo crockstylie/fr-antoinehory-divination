@@ -400,7 +400,7 @@ fun AstragalomancyDrawScreen(
                                 AstragalomancyBoardSection(
                                     evaluation = evaluation,
                                     selectedBoneSlotIndex = phase.selectedBoneSlotIndex,
-                                    animateCast = phase.animateCast,
+                                    animateCast = phase.animateCast && initialReadingId <= 0L,
                                     onSelectBoneSlot = astragalViewModel::selectBoneSlot,
                                     onInspectCodexEntry = { inspectedEntryId = it }
                                 )
@@ -460,7 +460,7 @@ fun AstragalomancyDrawScreen(
                             AstragalomancyBoardSection(
                                 evaluation = evaluation,
                                 selectedBoneSlotIndex = phase.selectedBoneSlotIndex,
-                                animateCast = phase.animateCast,
+                                animateCast = phase.animateCast && initialReadingId <= 0L,
                                 onSelectBoneSlot = astragalViewModel::selectBoneSlot,
                                 onInspectCodexEntry = { inspectedEntryId = it }
                             )

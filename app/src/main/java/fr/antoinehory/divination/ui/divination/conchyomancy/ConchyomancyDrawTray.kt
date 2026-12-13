@@ -1,8 +1,5 @@
 package fr.antoinehory.divination.ui.divination.conchyomancy
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -29,7 +26,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +51,10 @@ import fr.antoinehory.divination.domain.divination.model.DrawnSymbol
 import fr.antoinehory.divination.domain.model.EntropyTrigger
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.MysticStatusPill
+import fr.antoinehory.divination.ui.common.ThrowMotionMath
+import fr.antoinehory.divination.ui.common.rememberActiveShakeWave
+import fr.antoinehory.divination.ui.common.rememberDrawEmergence
+import fr.antoinehory.divination.ui.common.rememberReducedMotionEnabled
 import fr.antoinehory.divination.ui.divination.OracleIntentionGuidanceCard
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
@@ -161,6 +161,7 @@ fun ConchyomancyDrawTray(
             CowrieBasketCastArena(
                 spread = spread,
                 enabled = !isAnimatingReveal,
+                isShaking = isAnimatingReveal,
                 tapContentDesc = statusText,
                 onTriggerCast = onCastCowries
             )
@@ -180,10 +181,17 @@ fun ConchyomancyDrawTray(
 private fun CowrieBasketCastArena(
     spread: ConchyomancySpreadType,
     enabled: Boolean,
+    isShaking: Boolean,
     tapContentDesc: String,
     onTriggerCast: (EntropyTrigger) -> Unit
 ) {
     val arenaShape = RoundedCornerShape(24.dp)
+    val reducedMotion = rememberReducedMotionEnabled()
+    val shakeWave = rememberActiveShakeWave(
+        isActive = isShaking,
+        reducedMotion = reducedMotion,
+        cycleDurationMs = 420
+    )
 
     Box(
         modifier = Modifier
@@ -242,6 +250,15 @@ private fun CowrieBasketCastArena(
             Box(
                 modifier = Modifier
                     .size(134.dp)
+                    .graphicsLayer {
+                        val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 5f)
+                        translationX = w * 16f
+                        translationY = ThrowMotionMath.agitationPhaseCos(shakeWave.value * 2f) * if (isShaking && !reducedMotion) 6f else 0f
+                        rotationZ = w * 11f
+                        val scaleBump = if (isShaking && !reducedMotion) 1.04f else 1f
+                        scaleX = scaleBump
+                        scaleY = scaleBump
+                    }
                     .clip(CircleShape)
                     .background(
                         Brush.radialGradient(
@@ -262,24 +279,48 @@ private fun CowrieBasketCastArena(
                         Image(
                             painter = painterResource(id = R.drawable.ic_cowrie_open),
                             contentDescription = null,
-                            modifier = Modifier.size(34.dp)
+                            modifier = Modifier
+                                .size(34.dp)
+                                .graphicsLayer {
+                                    val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 7f)
+                                    translationX = w * 5f
+                                    rotationZ = w * 24f
+                                }
                         )
                         Image(
                             painter = painterResource(id = R.drawable.ic_cowrie_closed),
                             contentDescription = null,
-                            modifier = Modifier.size(34.dp)
+                            modifier = Modifier
+                                .size(34.dp)
+                                .graphicsLayer {
+                                    val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 6f)
+                                    translationX = -w * 5f
+                                    rotationZ = -w * 22f
+                                }
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Image(
                             painter = painterResource(id = R.drawable.ic_cowrie_closed),
                             contentDescription = null,
-                            modifier = Modifier.size(34.dp)
+                            modifier = Modifier
+                                .size(34.dp)
+                                .graphicsLayer {
+                                    val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 6.5f)
+                                    translationY = w * 5f
+                                    rotationZ = -w * 20f
+                                }
                         )
                         Image(
                             painter = painterResource(id = R.drawable.ic_cowrie_open),
                             contentDescription = null,
-                            modifier = Modifier.size(34.dp)
+                            modifier = Modifier
+                                .size(34.dp)
+                                .graphicsLayer {
+                                    val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 7.5f)
+                                    translationY = -w * 5f
+                                    rotationZ = w * 26f
+                                }
                         )
                     }
                 }
@@ -370,21 +411,23 @@ private fun IntuitiveShellPickArena(
     }
 
     if (lastDrawn != null) {
-        val revealScale = remember { Animatable(0.84f) }
-        LaunchedEffect(drawnShells.size) {
-            revealScale.snapTo(0.82f)
-            revealScale.animateTo(
-                targetValue = 1f,
-                animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing)
-            )
-        }
+        val reducedMotion = rememberReducedMotionEnabled()
+        val emergence = rememberDrawEmergence(
+            triggerKey = drawnShells.size,
+            reducedMotion = reducedMotion,
+            durationMs = 340
+        )
 
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
                 .graphicsLayer {
-                    scaleX = revealScale.value
-                    scaleY = revealScale.value
+                    val p = emergence.value
+                    val s = ThrowMotionMath.ballisticScale(p, startScale = 0.72f, apexBoost = 0.08f)
+                    scaleX = s
+                    scaleY = s
+                    translationY = (1f - ThrowMotionMath.easeOutCubic(p)) * 40f
+                    alpha = (p * 2.5f).coerceIn(0f, 1f)
                 },
             shape = RoundedCornerShape(16.dp),
             color = OrakniumSurfaceElevated.copy(alpha = 0.88f),

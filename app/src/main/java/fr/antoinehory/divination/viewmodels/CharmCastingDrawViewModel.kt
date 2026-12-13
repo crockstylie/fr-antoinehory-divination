@@ -390,7 +390,8 @@ class CharmCastingDrawViewModel internal constructor(
                 allowFaceDown = entity.allowReversals,
                 phase = CharmCastingDrawPhase.ReadingComplete(
                     evaluation = evaluation,
-                    selectedCharmId = evaluation.dominantCharms.firstOrNull()?.id
+                    selectedCharmId = evaluation.dominantCharms.firstOrNull()?.id,
+                    animateCast = false
                 ),
                 drawnCharms = emptyList(),
                 isAnimatingReveal = false,

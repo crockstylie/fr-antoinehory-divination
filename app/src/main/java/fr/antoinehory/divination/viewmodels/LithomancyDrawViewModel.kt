@@ -405,7 +405,8 @@ class LithomancyDrawViewModel internal constructor(
                 selectedStoneSet = inferredSet,
                 phase = LithomancyDrawPhase.ReadingComplete(
                     evaluation = evaluation,
-                    selectedStoneId = evaluation.pivotStones.firstOrNull()?.id
+                    selectedStoneId = evaluation.pivotStones.firstOrNull()?.id,
+                    animateCast = false
                 ),
                 drawnStones = emptyList(),
                 isAnimatingReveal = false,

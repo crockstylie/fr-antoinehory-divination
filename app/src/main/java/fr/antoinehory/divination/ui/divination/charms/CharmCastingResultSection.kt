@@ -71,7 +71,8 @@ fun CharmCastingBoardSection(
     selectedCharmId: String?,
     onSelectCharm: (CharmSymbol) -> Unit,
     onInspectCharm: (CharmSymbol, Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    animateCast: Boolean = false
 ) {
     val matType = evaluation.spread.matType
     val matOutcome = evaluation.matOutcome
@@ -86,7 +87,8 @@ fun CharmCastingBoardSection(
                 outcome = matOutcome,
                 directionalInsights = evaluation.directionalInsights,
                 selectedCharmId = selectedCharmId,
-                onSelectCharm = onSelectCharm
+                onSelectCharm = onSelectCharm,
+                animateCast = animateCast
             )
 
             val selectedPlaced = evaluation.placedItems.firstOrNull { it.item.symbol.id == selectedCharmId }

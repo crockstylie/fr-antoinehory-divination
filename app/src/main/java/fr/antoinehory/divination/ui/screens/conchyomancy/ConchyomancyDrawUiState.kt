@@ -20,7 +20,8 @@ sealed interface ConchyomancyDrawPhase {
         val evaluation: ConchyomancyEvaluation,
         val selectedCowrieSlotIndex: Int? = 0,
         val selectedShellId: String? = null,
-        val viewingSecondaryMat: Boolean = false
+        val viewingSecondaryMat: Boolean = false,
+        val animateCast: Boolean = true
     ) : ConchyomancyDrawPhase
 }
 

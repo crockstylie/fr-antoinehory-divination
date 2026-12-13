@@ -411,7 +411,8 @@ fun CharmCastingDrawScreen(
                                     onInspectCharm = { charm, faceDown ->
                                         inspectedCharmId = charm.id
                                         inspectedCharmFaceDown = faceDown
-                                    }
+                                    },
+                                    animateCast = phase.animateCast && initialReadingId <= 0L
                                 )
                                 Button(
                                     onClick = charmViewModel::resetToSpreadSelection,
@@ -478,7 +479,8 @@ fun CharmCastingDrawScreen(
                                 onInspectCharm = { charm, faceDown ->
                                     inspectedCharmId = charm.id
                                     inspectedCharmFaceDown = faceDown
-                                }
+                                },
+                                animateCast = phase.animateCast && initialReadingId <= 0L
                             )
                             CharmCastingSynthesisAndDetailSection(
                                 evaluation = evaluation,

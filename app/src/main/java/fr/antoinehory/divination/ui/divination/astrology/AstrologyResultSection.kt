@@ -56,8 +56,14 @@ import fr.antoinehory.divination.domain.divination.astrology.AstrologyMode
 import fr.antoinehory.divination.domain.divination.astrology.CelestialBody
 import fr.antoinehory.divination.domain.divination.astrology.PlanetPosition
 import fr.antoinehory.divination.domain.model.EntropySnapshot
+import androidx.compose.ui.graphics.graphicsLayer
 import fr.antoinehory.divination.ui.common.EntropyBadgeChip
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.common.ThrowMotionMath
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
+import fr.antoinehory.divination.ui.common.rememberCastTimeline
+import fr.antoinehory.divination.ui.common.rememberReducedMotionEnabled
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumEmerald
 import fr.antoinehory.divination.ui.theme.OrakniumGold
@@ -85,7 +91,8 @@ fun AstrologyResultSection(
     includeWheelTab: Boolean = true,
     includeHeaderCards: Boolean = true,
     externalSelectedBodyFilter: CelestialBody? = null,
-    onExternalSelectBody: ((CelestialBody?) -> Unit)? = null
+    onExternalSelectBody: ((CelestialBody?) -> Unit)? = null,
+    animateReveal: Boolean = false
 ) {
     var selectedTab by rememberSaveable(result.mode.id, includeWheelTab) { mutableIntStateOf(0) }
     var internalSelectedBodyName by rememberSaveable(result.mode.id) { mutableStateOf<String?>(null) }
@@ -107,7 +114,8 @@ fun AstrologyResultSection(
                 result = result,
                 entropySnapshot = entropySnapshot,
                 onEntropyBadgeClick = onEntropyBadgeClick,
-                onInspectCodexEntry = onInspectCodexEntry
+                onInspectCodexEntry = onInspectCodexEntry,
+                animateReveal = animateReveal
             )
         }
 
@@ -193,7 +201,8 @@ fun AstrologyHeaderCards(
     entropySnapshot: EntropySnapshot?,
     onEntropyBadgeClick: () -> Unit,
     onInspectCodexEntry: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    animateReveal: Boolean = false
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -204,7 +213,8 @@ fun AstrologyHeaderCards(
                 dice = dice,
                 entropySnapshot = entropySnapshot,
                 onEntropyBadgeClick = onEntropyBadgeClick,
-                onInspectCodexEntry = onInspectCodexEntry
+                onInspectCodexEntry = onInspectCodexEntry,
+                animateReveal = animateReveal
             )
         }
 
@@ -300,8 +310,19 @@ private fun AstroDiceOutcomeCard(
     dice: AstroDiceOutcome,
     entropySnapshot: EntropySnapshot?,
     onEntropyBadgeClick: () -> Unit,
-    onInspectCodexEntry: (String) -> Unit
+    onInspectCodexEntry: (String) -> Unit,
+    animateReveal: Boolean = false
 ) {
+    val reducedMotion = rememberReducedMotionEnabled()
+    val feedback = LocalOrakniumFeedback.current
+    val rollProgress = rememberCastTimeline(
+        triggerKey = dice,
+        animate = animateReveal,
+        reducedMotion = reducedMotion,
+        durationMs = 740,
+        onImpact = { feedback.perform(haptic = OrakniumHapticCue.SELECT) }
+    )
+
     MysticCard(
         modifier = Modifier.fillMaxWidth(),
         cornerRadius = 20.dp,
@@ -326,7 +347,18 @@ private fun AstroDiceOutcomeCard(
                 title = stringResource(id = dice.planet.titleRes),
                 drawableRes = dice.planet.drawableRes,
                 onClick = { onInspectCodexEntry("BODY_${dice.planet.id}") },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .graphicsLayer {
+                        val p = ThrowMotionMath.staggerProgress(rollProgress.value, 0, 3, 0.34f)
+                        translationY = ThrowMotionMath.parabolicArcOffset(p, 48f) +
+                            ThrowMotionMath.impactBounceOffset(p, 12f)
+                        rotationZ = ThrowMotionMath.decayingSpin(p, 240f, -1f)
+                        val s = ThrowMotionMath.ballisticScale(p, startScale = 0.50f, apexBoost = 0.22f)
+                        scaleX = s
+                        scaleY = s
+                        alpha = (p * 3f).coerceIn(0f, 1f)
+                    }
             )
             DiceFaceTile(
                 label = stringResource(id = R.string.astro_dice_sign_label),
@@ -334,7 +366,18 @@ private fun AstroDiceOutcomeCard(
                 title = stringResource(id = dice.sign.titleRes),
                 drawableRes = dice.sign.drawableRes,
                 onClick = { onInspectCodexEntry("SIGN_${dice.sign.id}") },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .graphicsLayer {
+                        val p = ThrowMotionMath.staggerProgress(rollProgress.value, 1, 3, 0.34f)
+                        translationY = ThrowMotionMath.parabolicArcOffset(p, 56f) +
+                            ThrowMotionMath.impactBounceOffset(p, 14f)
+                        rotationZ = ThrowMotionMath.decayingSpin(p, 280f, 1f)
+                        val s = ThrowMotionMath.ballisticScale(p, startScale = 0.50f, apexBoost = 0.24f)
+                        scaleX = s
+                        scaleY = s
+                        alpha = (p * 3f).coerceIn(0f, 1f)
+                    }
             )
             DiceFaceTile(
                 label = stringResource(id = R.string.astro_dice_house_label),
@@ -342,7 +385,18 @@ private fun AstroDiceOutcomeCard(
                 title = stringResource(id = R.string.astro_house_short_fmt, dice.houseNumber),
                 drawableRes = R.drawable.ic_astro_house,
                 onClick = { onInspectCodexEntry("HOUSE_${dice.houseNumber}") },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .graphicsLayer {
+                        val p = ThrowMotionMath.staggerProgress(rollProgress.value, 2, 3, 0.34f)
+                        translationY = ThrowMotionMath.parabolicArcOffset(p, 50f) +
+                            ThrowMotionMath.impactBounceOffset(p, 12f)
+                        rotationZ = ThrowMotionMath.decayingSpin(p, 260f, -1f)
+                        val s = ThrowMotionMath.ballisticScale(p, startScale = 0.50f, apexBoost = 0.22f)
+                        scaleX = s
+                        scaleY = s
+                        alpha = (p * 3f).coerceIn(0f, 1f)
+                    }
             )
         }
 

@@ -1,10 +1,5 @@
 package fr.antoinehory.divination.ui.divination.astragalomancy
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -27,8 +22,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,6 +44,11 @@ import androidx.compose.ui.unit.dp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalFace
 import fr.antoinehory.divination.domain.divination.astragalomancy.CastAstragalToken
+import fr.antoinehory.divination.ui.common.ThrowMotionMath
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
+import fr.antoinehory.divination.ui.common.rememberCastTimeline
+import fr.antoinehory.divination.ui.common.rememberReducedMotionEnabled
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumGold
@@ -58,8 +56,6 @@ import fr.antoinehory.divination.ui.theme.OrakniumSurface
 import fr.antoinehory.divination.ui.theme.OrakniumSurfaceElevated
 import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
 import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
@@ -81,6 +77,15 @@ fun AstragalTableCanvas(
 ) {
     val matTitle = stringResource(id = R.string.astragal_screen_title)
     val matDesc = stringResource(id = R.string.a11y_mat_casting_surface_fmt, matTitle, tokens.size)
+    val reducedMotion = rememberReducedMotionEnabled()
+    val feedback = LocalOrakniumFeedback.current
+    val castProgress = rememberCastTimeline(
+        triggerKey = tokens,
+        animate = animateCast,
+        reducedMotion = reducedMotion,
+        durationMs = 760,
+        onImpact = { feedback.perform(haptic = OrakniumHapticCue.SELECT) }
+    )
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -195,6 +200,9 @@ fun AstragalTableCanvas(
 
             val tokenSizeDp = if (tokens.size >= 5) 60.dp else 66.dp
             val tokenHalfPx = with(density) { (tokenSizeDp / 2).toPx() }
+            val arcPeakPx = with(density) { 48.dp.toPx() }
+            val bouncePx = with(density) { 14.dp.toPx() }
+            val totalTokens = tokens.size
 
             Box(modifier = Modifier.fillMaxSize()) {
                 tokens.forEach { token ->
@@ -203,10 +211,15 @@ fun AstragalTableCanvas(
 
                     AstragalTableTokenSprite(
                         token = token,
+                        totalTokens = totalTokens,
+                        castProgressProvider = { castProgress.value },
                         isSelected = token.slotIndex == selectedSlotIndex,
-                        animateCast = animateCast,
                         targetOffsetXPx = targetX,
                         targetOffsetYPx = targetY,
+                        relXPx = token.x * unitRadius,
+                        relYPx = token.y * unitRadius,
+                        arcPeakPx = arcPeakPx,
+                        bouncePx = bouncePx,
                         tokenSize = tokenSizeDp,
                         onClick = { onSelectBoneSlot(token.slotIndex) }
                     )
@@ -226,58 +239,42 @@ fun AstragalTableCanvas(
 @Composable
 private fun AstragalTableTokenSprite(
     token: CastAstragalToken,
+    totalTokens: Int,
+    castProgressProvider: () -> Float,
     isSelected: Boolean,
-    animateCast: Boolean,
     targetOffsetXPx: Float,
     targetOffsetYPx: Float,
+    relXPx: Float,
+    relYPx: Float,
+    arcPeakPx: Float,
+    bouncePx: Float,
     tokenSize: androidx.compose.ui.unit.Dp,
     onClick: () -> Unit
 ) {
-    val dropProgress = remember(token, animateCast) {
-        Animatable(if (animateCast) 0f else 1f)
-    }
-    val bounceScale = remember(token, animateCast) {
-        Animatable(if (animateCast) 1.35f else 1f)
-    }
-
-    LaunchedEffect(token, animateCast) {
-        if (animateCast) {
-            delay(token.slotIndex * 55L)
-            launch {
-                dropProgress.animateTo(
-                    targetValue = 1f,
-                    animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing)
-                )
-            }
-            launch {
-                bounceScale.animateTo(
-                    targetValue = 1f,
-                    animationSpec = spring(
-                        dampingRatio = Spring.DampingRatioMediumBouncy,
-                        stiffness = Spring.StiffnessMediumLow
-                    )
-                )
-            }
-        }
-    }
-
     val isRare = token.face == AstragalFace.CHIOS_1 || token.face == AstragalFace.KOOS_6
     val faceName = stringResource(id = token.face.nameRes)
     val tokenDesc = "$faceName (${token.face.value})"
+    val spinDir = if (token.slotIndex % 2 == 0) 1f else -1f
 
     Box(
         modifier = Modifier
             .offset {
-                val liftY = (1f - dropProgress.value) * -68f
-                IntOffset(targetOffsetXPx.roundToInt(), (targetOffsetYPx + liftY).roundToInt())
+                IntOffset(targetOffsetXPx.roundToInt(), targetOffsetYPx.roundToInt())
             }
             .size(tokenSize)
             .graphicsLayer {
-                val s = bounceScale.value * (if (isSelected) 1.12f else 1f)
+                val p = ThrowMotionMath.staggerProgress(castProgressProvider(), token.slotIndex, totalTokens, 0.36f)
+                val eased = ThrowMotionMath.easeOutCubic(p)
+                translationX = -relXPx * (1f - eased)
+                translationY = -relYPx * (1f - eased) +
+                    ThrowMotionMath.parabolicArcOffset(p, arcPeakPx) +
+                    ThrowMotionMath.impactBounceOffset(p, bouncePx)
+                val s = ThrowMotionMath.ballisticScale(p, startScale = 0.42f, apexBoost = 0.28f) *
+                    (if (isSelected) 1.12f else 1f)
                 scaleX = s
                 scaleY = s
-                rotationZ = token.angleDeg + ((1f - dropProgress.value) * 140f)
-                alpha = dropProgress.value.coerceIn(0f, 1f)
+                rotationZ = token.angleDeg + ThrowMotionMath.decayingSpin(p, 260f, spinDir)
+                alpha = (p * 3.5f).coerceIn(0f, 1f)
             }
             .clip(RoundedCornerShape(16.dp))
             .background(

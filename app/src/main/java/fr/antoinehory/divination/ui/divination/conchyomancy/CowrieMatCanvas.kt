@@ -50,6 +50,11 @@ import fr.antoinehory.divination.domain.divination.conchyomancy.CowrieToken
 import fr.antoinehory.divination.domain.divination.spatial.CastMatOutcome
 import fr.antoinehory.divination.domain.divination.spatial.CastObjectItem
 import fr.antoinehory.divination.domain.divination.spatial.MatCluster
+import fr.antoinehory.divination.ui.common.ThrowMotionMath
+import fr.antoinehory.divination.ui.common.feedback.LocalOrakniumFeedback
+import fr.antoinehory.divination.ui.common.feedback.OrakniumHapticCue
+import fr.antoinehory.divination.ui.common.rememberCastTimeline
+import fr.antoinehory.divination.ui.common.rememberReducedMotionEnabled
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumEmerald
@@ -74,11 +79,21 @@ fun CowrieMatCanvas(
     osogboClusters: List<MatCluster<CowrieToken>>,
     selectedSlotIndex: Int?,
     onSelectCowrieIndex: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    animateCast: Boolean = false
 ) {
     val orderedForRender = remember(outcome.items) {
         outcome.items.sortedBy { it.layerIndex }
     }
+    val reducedMotion = rememberReducedMotionEnabled()
+    val feedback = LocalOrakniumFeedback.current
+    val castProgress = rememberCastTimeline(
+        triggerKey = outcome,
+        animate = animateCast,
+        reducedMotion = reducedMotion,
+        durationMs = 840,
+        onImpact = { feedback.perform(haptic = OrakniumHapticCue.SELECT) }
+    )
 
     val matTitle = stringResource(id = R.string.conchy_screen_title)
     val matDesc = stringResource(id = R.string.a11y_mat_casting_surface_fmt, matTitle, outcome.items.size)
@@ -184,27 +199,29 @@ fun CowrieMatCanvas(
                             strokeWidth = 1.2f
                         )
 
-                        // Iré cluster links (emerald)
-                        ireSegments.forEach { (start, end) ->
-                            drawLine(
-                                color = OrakniumEmerald.copy(alpha = 0.65f),
-                                start = start,
-                                end = end,
-                                strokeWidth = 2.6f,
-                                cap = StrokeCap.Round
-                            )
-                        }
+                        // Iré & Osogbo cluster links fade in once cowries settle
+                        val connectorAlpha = ThrowMotionMath.connectorFadeAlpha(castProgress.value)
+                        if (connectorAlpha > 0f) {
+                            ireSegments.forEach { (start, end) ->
+                                drawLine(
+                                    color = OrakniumEmerald.copy(alpha = 0.65f * connectorAlpha),
+                                    start = start,
+                                    end = end,
+                                    strokeWidth = 2.6f,
+                                    cap = StrokeCap.Round
+                                )
+                            }
 
-                        // Osogbo cluster links (cyan dashed)
-                        osogboSegments.forEach { (start, end) ->
-                            drawLine(
-                                color = OrakniumCyan.copy(alpha = 0.65f),
-                                start = start,
-                                end = end,
-                                strokeWidth = 2.4f,
-                                cap = StrokeCap.Round,
-                                pathEffect = clusterDash
-                            )
+                            osogboSegments.forEach { (start, end) ->
+                                drawLine(
+                                    color = OrakniumCyan.copy(alpha = 0.65f * connectorAlpha),
+                                    start = start,
+                                    end = end,
+                                    strokeWidth = 2.4f,
+                                    cap = StrokeCap.Round,
+                                    pathEffect = clusterDash
+                                )
+                            }
                         }
                     }
                 }
@@ -232,12 +249,20 @@ fun CowrieMatCanvas(
                     .padding(10.dp)
             )
 
-            orderedForRender.forEach { item ->
+            val arcPeakPx = with(density) { 40.dp.toPx() }
+            val bouncePx = with(density) { 10.dp.toPx() }
+            val totalItems = orderedForRender.size
+
+            orderedForRender.forEachIndexed { renderIndex, item ->
                 val slotIndex = item.symbol.order - 1
                 val centerX = widthPx * 0.5f + item.x * unitPx
                 val centerY = heightPx * 0.5f + item.y * unitPx
                 val isSelected = selectedSlotIndex == slotIndex
                 val cowrieDesc = "#${item.symbol.order} — ${if (item.isFaceDown) closedLabel else openLabel}"
+                val relX = item.x * unitPx
+                val relY = item.y * unitPx
+                val spinDir = if (renderIndex % 2 == 0) 1f else -1f
+                val spinTotal = 200f + (renderIndex % 4) * 75f
 
                 Box(
                     modifier = Modifier
@@ -248,6 +273,19 @@ fun CowrieMatCanvas(
                             )
                         }
                         .size(hitDp)
+                        .graphicsLayer {
+                            val p = ThrowMotionMath.staggerProgress(castProgress.value, renderIndex, totalItems, 0.42f)
+                            val eased = ThrowMotionMath.easeOutCubic(p)
+                            translationX = -relX * (1f - eased)
+                            translationY = -relY * (1f - eased) +
+                                ThrowMotionMath.parabolicArcOffset(p, arcPeakPx) +
+                                ThrowMotionMath.impactBounceOffset(p, bouncePx)
+                            val s = ThrowMotionMath.ballisticScale(p, startScale = 0.36f, apexBoost = 0.24f)
+                            scaleX = s
+                            scaleY = s
+                            rotationZ = ThrowMotionMath.decayingSpin(p, spinTotal, spinDir)
+                            alpha = (p * 3.5f).coerceIn(0f, 1f)
+                        }
                         .clip(CircleShape)
                         .semantics(mergeDescendants = true) {
                             contentDescription = cowrieDesc

@@ -71,7 +71,7 @@
 - **Nom de l'application** : `Oraknium`
 - **Package racine / Namespace** : `fr.antoinehory.divination`
 - **SDK** : `minSdk = 29`, `targetSdk = 37`, `compileSdk = 37`
-- **Version actuelle** : `2.7.0` (`versionCode = 11`)
+- **Version actuelle** : `3.0.0` (`versionCode = 12`)
 - **Langage & Build** : Kotlin `2.2.10` (`jvmTarget = 11`, Kotlin intégré AGP 9), AGP `9.5.3`, Gradle `9.6.0`, KSP `2.3.13` (`ksp.useKSP2=true`), Version Catalog (`gradle/libs.versions.toml`)
 - **UI & Thème** :
   - Jetpack Compose (BOM `2026.02.01`), Material 3, `core-ktx 1.19.1`, `lifecycle 2.11.1`, `activity-compose 1.13.0`, `navigation-compose 2.10.2`, Splash Screen Android 12+ (`core-splashscreen:1.2.0`).

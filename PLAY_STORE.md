@@ -58,11 +58,12 @@ Need a quick answer, a fair coin toss, or custom RPG dice sets on the go? Orakni
 • Zero ads, zero tracking, zero internet permission required: every roll and dice set stays strictly on your device.
 ```
 
-### Release Notes (`v2.7.0 / Build 11`) *(330 / 500 characters)*
+### Release Notes (`v3.0.0 / Build 12`) *(398 / 500 characters)*
 ```text
-Oraknium 2.7.0 — Viking Runes (Elder Futhark) & Android 17 (API 37):
-• New Viking Runes oracle: 24 Elder Futhark glyphs, 1/3/5/7-rune spreads, optional reversed runes, per-position meanings & global synthesis.
-• Sequential Tap or Shake draw with SHA-256 hardware entropy verification & saved reading replay.
+Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+• 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
+• Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
+• Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 ```
 
 ---
@@ -101,11 +102,12 @@ Besoin d'une réponse rapide, d'un tirage au sort équitable ou de lancer vos se
 • Zéro pub, zéro traceur, aucune connexion requise : toutes vos données restent exclusivement sur votre appareil.
 ```
 
-### Notes de version (`v2.7.0 / Build 11`) *(342 / 500 caractères)*
+### Notes de version (`v3.0.0 / Build 12`) *(384 / 500 caractères)*
 ```text
-Oraknium 2.7.0 — Runes Vikings (Ancien Futhark) & Android 17 (API 37) :
-• Nouveau module Runes Vikings : 24 glyphes gravés, 4 tirages (1, 3, 5 en croix, 7 d'Odin), option runes renversées et synthèse complète.
-• Pioche séquentielle Tap ou Secousse avec entropie SHA-256 et historique des tirages consultable.
+Oraknium 3.0.0 — 10 Oracles, Grimoire, Sons Chill & Lancers Physiques :
+• 9 nouveaux arts : Tarot, Yi Jing, Lithomancie, Charm Casting, Cauris, Astragalomancie, Kau Cim, Astrologie & Numérologie.
+• Codex illustré, Grimoire personnel, sauvegarde hors-ligne, stats avancées, sons doux & haptique.
+• Rouleaux date/heure, ~47 000 villes hors-ligne & animations physiques de lancer 60 fps.
 ```
 
 ---
@@ -122,11 +124,12 @@ Oraknium
 Oráculo de bolsillo offline: Bola Mágica, Moneda, PPT y Sets de dados propios.
 ```
 
-### Notas de la versión (`v2.7.0 / Build 11`) *(339 / 500 caracteres)*
+### Notas de la versión (`v3.0.0 / Build 12`) *(390 / 500 caracteres)*
 ```text
-Oraknium 2.7.0 — Runas Vikingas (Futhark Antiguo) y Android 17 (API 37):
-• Nuevo oráculo de Runas: 24 glifos, tiradas de 1, 3, 5 (Cruz) y 7 (Odín), runas invertidas opcionales y síntesis global.
-• Extracción secuencial por toque o agitación con entropía SHA-256 e historial de lecturas.
+Oraknium 3.0.0 — 10 Oráculos, Grimorio, Sonidos Chill y Lanzamientos Físicos:
+• 9 nuevas artes: Tarot, Yi Jing, Litomancia, Charm Casting, Cauris, Astragalomancia, Kau Cim, Astrología y Numerología.
+• Códice ilustrado, Grimorio personal, respaldo offline, estadísticas avanzadas, sonidos suaves y háptica.
+• Selectores de fecha/hora, ~47 000 ciudades offline y animaciones físicas a 60 fps.
 ```
 
 ---
@@ -143,9 +146,10 @@ Oraknium
 Oráculo de bolso offline: Runas Vikings, Bola Mágica, Moeda, Jokenpô e Dados.
 ```
 
-### Notas de versão (`v2.7.0 / Build 11`) *(334 / 500 caracteres)*
+### Notas de versão (`v3.0.0 / Build 12`) *(374 / 500 caracteres)*
 ```text
-Oraknium 2.7.0 — Runas Vikings (Futhark Antigo) e Android 17 (API 37):
-• Novo oráculo de Runas: 24 glifos, tiragens de 1, 3, 5 (Cruz) e 7 (Odin), runas invertidas opcionais e síntese global.
-• Sorteio sequencial por toque ou agitação com entropia SHA-256 e histórico de leituras.
+Oraknium 3.0.0 — 10 Oráculos, Grimório, Sons Chill e Lançamentos Físicos:
+• 9 novas artes: Tarô, Yi Jing, Litomancia, Charm Casting, Búzios, Astragalomancia, Kau Cim, Astrologia e Numerologia.
+• Códice ilustrado, Grimório pessoal, backup offline, estatísticas avançadas, sons suaves e vibração.
+• Seletores de data/hora, ~47 000 cidades offline e animações físicas a 60 fps.
 ```

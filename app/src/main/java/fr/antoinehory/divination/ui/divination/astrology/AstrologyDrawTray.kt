@@ -49,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -69,6 +70,9 @@ import fr.antoinehory.divination.domain.divination.astrology.ZodiacSign
 import fr.antoinehory.divination.domain.model.EntropyTrigger
 import fr.antoinehory.divination.ui.common.MysticCard
 import fr.antoinehory.divination.ui.common.MysticStatusPill
+import fr.antoinehory.divination.ui.common.ThrowMotionMath
+import fr.antoinehory.divination.ui.common.rememberActiveShakeWave
+import fr.antoinehory.divination.ui.common.rememberReducedMotionEnabled
 import fr.antoinehory.divination.ui.divination.OracleIntentionGuidanceCard
 import fr.antoinehory.divination.ui.divination.SpreadMiniDiagram
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
@@ -437,6 +441,12 @@ fun AstroDiceTapArena(
         else R.string.astro_dice_tap_instruction
     )
     val arenaShape = RoundedCornerShape(24.dp)
+    val reducedMotion = rememberReducedMotionEnabled()
+    val shakeWave = rememberActiveShakeWave(
+        isActive = isAnimatingReveal,
+        reducedMotion = reducedMotion,
+        cycleDurationMs = 360
+    )
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -511,6 +521,12 @@ fun AstroDiceTapArena(
                 Box(
                     modifier = Modifier
                         .size(136.dp)
+                        .graphicsLayer {
+                            val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 5.5f)
+                            translationX = w * 14f
+                            translationY = -kotlin.math.abs(w) * 12f
+                            rotationZ = if (isAnimatingReveal && !reducedMotion) shakeWave.value * 360f else 0f
+                        }
                         .clip(CircleShape)
                         .background(
                             Brush.radialGradient(

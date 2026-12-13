@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -41,6 +42,9 @@ import fr.antoinehory.divination.R
 import fr.antoinehory.divination.domain.divination.astragalomancy.AstragalSpreadType
 import fr.antoinehory.divination.domain.model.EntropyTrigger
 import fr.antoinehory.divination.ui.common.MysticStatusPill
+import fr.antoinehory.divination.ui.common.ThrowMotionMath
+import fr.antoinehory.divination.ui.common.rememberActiveShakeWave
+import fr.antoinehory.divination.ui.common.rememberReducedMotionEnabled
 import fr.antoinehory.divination.ui.divination.OracleIntentionGuidanceCard
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
@@ -91,6 +95,7 @@ fun AstragalomancyDrawTray(
             spread = spread,
             realisticPhysics = realisticPhysics,
             enabled = !isAnimatingReveal,
+            isShaking = isAnimatingReveal,
             tapContentDesc = statusText,
             onTriggerCast = onCastAstragals
         )
@@ -102,10 +107,17 @@ private fun AstragalCupCastArena(
     spread: AstragalSpreadType,
     realisticPhysics: Boolean,
     enabled: Boolean,
+    isShaking: Boolean,
     tapContentDesc: String,
     onTriggerCast: (EntropyTrigger) -> Unit
 ) {
     val arenaShape = RoundedCornerShape(24.dp)
+    val reducedMotion = rememberReducedMotionEnabled()
+    val shakeWave = rememberActiveShakeWave(
+        isActive = isShaking,
+        reducedMotion = reducedMotion,
+        cycleDurationMs = 360
+    )
 
     Box(
         modifier = Modifier
@@ -164,6 +176,15 @@ private fun AstragalCupCastArena(
             Box(
                 modifier = Modifier
                     .size(138.dp)
+                    .graphicsLayer {
+                        val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 5.5f)
+                        translationX = w * 18f
+                        translationY = ThrowMotionMath.agitationPhaseCos(shakeWave.value * 2f) * if (isShaking && !reducedMotion) 7f else 0f
+                        rotationZ = w * 14f
+                        val scaleBump = if (isShaking && !reducedMotion) 1.05f else 1f
+                        scaleX = scaleBump
+                        scaleY = scaleBump
+                    }
                     .clip(CircleShape)
                     .background(
                         Brush.radialGradient(
@@ -184,24 +205,52 @@ private fun AstragalCupCastArena(
                         Image(
                             painter = painterResource(id = R.drawable.ic_astragal_face_1),
                             contentDescription = null,
-                            modifier = Modifier.size(34.dp)
+                            modifier = Modifier
+                                .size(34.dp)
+                                .graphicsLayer {
+                                    val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 7f)
+                                    translationX = w * 5f
+                                    translationY = -w * 4f
+                                    rotationZ = w * 26f
+                                }
                         )
                         Image(
                             painter = painterResource(id = R.drawable.ic_astragal_face_3),
                             contentDescription = null,
-                            modifier = Modifier.size(34.dp)
+                            modifier = Modifier
+                                .size(34.dp)
+                                .graphicsLayer {
+                                    val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 6f)
+                                    translationX = -w * 5f
+                                    translationY = w * 4f
+                                    rotationZ = -w * 24f
+                                }
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Image(
                             painter = painterResource(id = R.drawable.ic_astragal_face_4),
                             contentDescription = null,
-                            modifier = Modifier.size(34.dp)
+                            modifier = Modifier
+                                .size(34.dp)
+                                .graphicsLayer {
+                                    val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 6.5f)
+                                    translationX = -w * 4f
+                                    translationY = w * 5f
+                                    rotationZ = -w * 22f
+                                }
                         )
                         Image(
                             painter = painterResource(id = R.drawable.ic_astragal_face_6),
                             contentDescription = null,
-                            modifier = Modifier.size(34.dp)
+                            modifier = Modifier
+                                .size(34.dp)
+                                .graphicsLayer {
+                                    val w = ThrowMotionMath.dampedShakeWave(shakeWave.value, 7.5f)
+                                    translationX = w * 4f
+                                    translationY = -w * 5f
+                                    rotationZ = w * 28f
+                                }
                         )
                     }
                 }

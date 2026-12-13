@@ -165,8 +165,8 @@ fun DiceRollScreen(
     }
 
     val resultsAlpha by animateFloatAsState(
-        targetValue = if (isRolling && diceResults.any { !it.isLocked && it.value == 0 }) 0.45f else 1f,
-        animationSpec = tween(durationMillis = 240),
+        targetValue = if (isRolling && diceResults.any { !it.isLocked && it.value == 0 }) 0.92f else 1f,
+        animationSpec = tween(durationMillis = 180),
         label = "diceResultsAlpha"
     )
 

@@ -489,7 +489,8 @@ fun AstrologyDrawScreen(
                                     result = phase.result,
                                     entropySnapshot = uiState.lastEntropySnapshot,
                                     onEntropyBadgeClick = { showEntropyDialog = true },
-                                    onInspectCodexEntry = { entryId -> inspectedEntryId = entryId }
+                                    onInspectCodexEntry = { entryId -> inspectedEntryId = entryId },
+                                    animateReveal = phase.animateReveal && initialReadingId <= 0L
                                 )
                                 AstrologyWheelCard(
                                     result = phase.result,
@@ -512,7 +513,8 @@ fun AstrologyDrawScreen(
                                     includeWheelTab = false,
                                     includeHeaderCards = false,
                                     externalSelectedBodyFilter = selectedBodyFilter,
-                                    onExternalSelectBody = onSelectBody
+                                    onExternalSelectBody = onSelectBody,
+                                    animateReveal = phase.animateReveal && initialReadingId <= 0L
                                 )
 
                                 ReadingGrimoireCard(
@@ -562,7 +564,8 @@ fun AstrologyDrawScreen(
                                     onEntropyBadgeClick = { showEntropyDialog = true },
                                     onInspectCodexEntry = { entryId -> inspectedEntryId = entryId },
                                     externalSelectedBodyFilter = selectedBodyFilter,
-                                    onExternalSelectBody = onSelectBody
+                                    onExternalSelectBody = onSelectBody,
+                                    animateReveal = phase.animateReveal && initialReadingId <= 0L
                                 )
 
                                 ReadingGrimoireCard(

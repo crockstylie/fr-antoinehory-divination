@@ -16,7 +16,8 @@ sealed interface LithomancyDrawPhase {
     data object CastingOrDrawing : LithomancyDrawPhase
     data class ReadingComplete(
         val evaluation: LithomancyEvaluation,
-        val selectedStoneId: String? = null
+        val selectedStoneId: String? = null,
+        val animateCast: Boolean = true
     ) : LithomancyDrawPhase
 }
 

@@ -1,84 +1,84 @@
 <en-US>
-Oraknium 3.0.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
-• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
-• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
-• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
+Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+• 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
+• Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
+• Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-US>
 <en-AU>
-Oraknium 3.0.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
-• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
-• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
-• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
+Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+• 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
+• Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
+• Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-AU>
 <en-CA>
-Oraknium 3.0.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
-• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
-• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
-• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
+Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+• 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
+• Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
+• Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-CA>
 <en-GB>
-Oraknium 3.0.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
-• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
-• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
-• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
+Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+• 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
+• Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
+• Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-GB>
 <en-IN>
-Oraknium 3.0.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
-• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
-• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
-• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
+Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+• 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
+• Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
+• Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-IN>
 <en-SG>
-Oraknium 3.0.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
-• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
-• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
-• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
+Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+• 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
+• Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
+• Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-SG>
 <en-ZA>
-Oraknium 3.0.0 — Android 16 (API 36), Mystic Arcana & SHA-256 RNG:
-• Complete Mystic Arcana visual redesign: custom Canvas Magic 8-Ball, polyhedral dice (D2–D20), 3D coin flip, charts & launcher icon.
-• Hybrid hardware + SHA-256 entropy RNG with inspectable seed badge on all 4 games.
-• Target SDK 36, full Edge-to-Edge, Splash Screen, safer Room migrations & 34 locales.
+Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+• 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
+• Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
+• Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-ZA>
 <es-419>
-Oraknium 3.0.0 — Android 16 (API 36), Diseño Mystic Arcana y RNG SHA-256:
-• Rediseño completo Mystic Arcana: Bola 8 en Canvas, dados poliédricos (D2–D20), moneda 3D, gráficos e icono.
-• Aleatoriedad híbrida con sensores y SHA-256 e insignia de semilla verificable en los 4 juegos.
-• Target SDK 36, Edge-to-Edge, Splash Screen, migraciones Room seguras y 34 idiomas.
+Oraknium 3.0.0 — 10 Oráculos, Grimorio, Sonidos Chill y Lanzamientos Físicos:
+• 9 nuevas artes: Tarot, Yi Jing, Litomancia, Charm Casting, Cauris, Astragalomancia, Kau Cim, Astrología y Numerología.
+• Códice ilustrado, Grimorio personal, respaldo offline, estadísticas avanzadas, sonidos suaves y háptica.
+• Selectores de fecha/hora, ~47 000 ciudades offline y animaciones físicas a 60 fps.
 </es-419>
 <es-ES>
-Oraknium 3.0.0 — Android 16 (API 36), Diseño Mystic Arcana y RNG SHA-256:
-• Rediseño completo Mystic Arcana: Bola 8 en Canvas, dados poliédricos (D2–D20), moneda 3D, gráficos e icono.
-• Aleatoriedad híbrida con sensores y SHA-256 e insignia de semilla verificable en los 4 juegos.
-• Target SDK 36, Edge-to-Edge, Splash Screen, migraciones Room seguras y 34 idiomas.
+Oraknium 3.0.0 — 10 Oráculos, Grimorio, Sonidos Chill y Lanzamientos Físicos:
+• 9 nuevas artes: Tarot, Yi Jing, Litomancia, Charm Casting, Cauris, Astragalomancia, Kau Cim, Astrología y Numerología.
+• Códice ilustrado, Grimorio personal, respaldo offline, estadísticas avanzadas, sonidos suaves y háptica.
+• Selectores de fecha/hora, ~47 000 ciudades offline y animaciones físicas a 60 fps.
 </es-ES>
 <es-US>
-Oraknium 3.0.0 — Android 16 (API 36), Diseño Mystic Arcana y RNG SHA-256:
-• Rediseño completo Mystic Arcana: Bola 8 en Canvas, dados poliédricos (D2–D20), moneda 3D, gráficos e icono.
-• Aleatoriedad híbrida con sensores y SHA-256 e insignia de semilla verificable en los 4 juegos.
-• Target SDK 36, Edge-to-Edge, Splash Screen, migraciones Room seguras y 34 idiomas.
+Oraknium 3.0.0 — 10 Oráculos, Grimorio, Sonidos Chill y Lanzamientos Físicos:
+• 9 nuevas artes: Tarot, Yi Jing, Litomancia, Charm Casting, Cauris, Astragalomancia, Kau Cim, Astrología y Numerología.
+• Códice ilustrado, Grimorio personal, respaldo offline, estadísticas avanzadas, sonidos suaves y háptica.
+• Selectores de fecha/hora, ~47 000 ciudades offline y animaciones físicas a 60 fps.
 </es-US>
 <fr-CA>
-Oraknium 3.0.0 — Android 16 (API 36), Refonte Graphique & Entropie SHA-256 :
-• Nouveau thème Mystic Arcana : Boule Magique Canvas, dés polyédriques (D2-D20), pièce 3D, graphiques et icône repensés.
-• Aléa hybride capteurs + SHA-256 avec pastille d'inspection sur les 4 mini-jeux.
-• Target SDK 36, Edge-to-Edge intégral, Splash Screen, migrations Room sûres et 34 langues.
+Oraknium 3.0.0 — 10 Oracles, Grimoire, Sons Chill & Lancers Physiques :
+• 9 nouveaux arts : Tarot, Yi Jing, Lithomancie, Charm Casting, Cauris, Astragalomancie, Kau Cim, Astrologie & Numérologie.
+• Codex illustré, Grimoire personnel, sauvegarde hors-ligne, stats avancées, sons doux & haptique.
+• Rouleaux date/heure, ~47 000 villes hors-ligne & animations physiques de lancer 60 fps.
 </fr-CA>
 <fr-FR>
-Oraknium 3.0.0 — Android 16 (API 36), Refonte Graphique & Entropie SHA-256 :
-• Nouveau thème Mystic Arcana : Boule Magique Canvas, dés polyédriques (D2-D20), pièce 3D, graphiques et icône repensés.
-• Aléa hybride capteurs + SHA-256 avec pastille d'inspection sur les 4 mini-jeux.
-• Target SDK 36, Edge-to-Edge intégral, Splash Screen, migrations Room sûres et 34 langues.
+Oraknium 3.0.0 — 10 Oracles, Grimoire, Sons Chill & Lancers Physiques :
+• 9 nouveaux arts : Tarot, Yi Jing, Lithomancie, Charm Casting, Cauris, Astragalomancie, Kau Cim, Astrologie & Numérologie.
+• Codex illustré, Grimoire personnel, sauvegarde hors-ligne, stats avancées, sons doux & haptique.
+• Rouleaux date/heure, ~47 000 villes hors-ligne & animations physiques de lancer 60 fps.
 </fr-FR>
 <pt-BR>
-Oraknium 3.0.0 — Android 16 (API 36), Visual Mystic Arcana e RNG SHA-256:
-• Novo visual Mystic Arcana: Bola Mágica em Canvas, dados poliédricos (D2–D20), moeda 3D, gráficos e ícone.
-• Aleatoriedade híbrida com sensores e SHA-256 com selo de semente verificável nos 4 jogos.
-• Target SDK 36, Edge-to-Edge, Splash Screen, migrações Room seguras e 34 idiomas.
+Oraknium 3.0.0 — 10 Oráculos, Grimório, Sons Chill e Lançamentos Físicos:
+• 9 novas artes: Tarô, Yi Jing, Litomancia, Charm Casting, Búzios, Astragalomancia, Kau Cim, Astrologia e Numerologia.
+• Códice ilustrado, Grimório pessoal, backup offline, estatísticas avançadas, sons suaves e vibração.
+• Seletores de data/hora, ~47 000 cidades offline e animações físicas a 60 fps.
 </pt-BR>
 <pt-PT>
-Oraknium 3.0.0 — Android 16 (API 36), Visual Mystic Arcana e RNG SHA-256:
-• Novo visual Mystic Arcana: Bola Mágica em Canvas, dados poliédricos (D2–D20), moeda 3D, gráficos e ícone.
-• Aleatoriedade híbrida com sensores e SHA-256 com selo de semente verificável nos 4 jogos.
-• Target SDK 36, Edge-to-Edge, Splash Screen, migrações Room seguras e 34 idiomas.
+Oraknium 3.0.0 — 10 Oráculos, Grimório, Sons Chill e Lançamentos Físicos:
+• 9 novas artes: Tarô, Yi Jing, Litomancia, Charm Casting, Búzios, Astragalomancia, Kau Cim, Astrologia e Numerologia.
+• Códice ilustrado, Grimório pessoal, backup offline, estatísticas avançadas, sons suaves e vibração.
+• Seletores de data/hora, ~47 000 cidades offline e animações físicas a 60 fps.
 </pt-PT>

@@ -343,7 +343,7 @@ flowchart TB
 4. **Phase D — Socle Spatial 2D (`Lot D3 Lithomancie` [Livré] → `Lot D7 Charm Casting` [Livré] → `Lot D9 Conchyomancie` [Livré])** : création du moteur partagé `CastObjectsOnMatUseCase` en D3, amorti immédiatement sur D7 et D9.
 5. **Phase E — Rituels & Cléromancie (`Lot D4 Astragalomancie` [Livré] → `Lot D8 Kau Cim` [Livré])** : mécaniques de lancer pondéré / rituel en 2 temps.
 6. **Phase F — Moteurs Analytiques & Profils (`Lot D5 Astrologie` [Livré] → `Lot D6 Numérologie` [Livré])** : introduction unique de `MIGRATION_4_5` (`user_profiles`), amortie entre les deux modules.
-7. **Phase G — Recettage Final (`Lots R1, R2` [Livrés] & `Lot R3` [Planifié] — Post-D6)** : scalabilité stats/pagination, grimoire/sauvegarde locale, moteur audio natif chill & haptique, passe qualité/accessibilité, puis ergonomie des profils (rouleaux date/heure & gazetteer hors-ligne haute densité) et chorégraphies physiques des lancers.
+7. **Phase G — Recettage Final (`Lots R1, R2, R3` [Livrés] — Post-D6)** : scalabilité stats/pagination, grimoire/sauvegarde locale, moteur audio natif chill & haptique, passe qualité/accessibilité, ergonomie des profils (rouleaux date/heure & gazetteer hors-ligne haute densité) et chorégraphies physiques des lancers.
 
 ---
 
@@ -380,7 +380,7 @@ flowchart TB
   - Passe accessibilité TalkBack : `contentDescription` et sémantique claire sur les `Canvas` interactifs (`NatalChartWheelCanvas`, tapis 2D, `YiJingHexagramCanvas`, graphiques `Charts.kt`) et vérification des contrastes.
   - Audit `jetpack-compose-performance` (stabilité des états, `drawWithCache`, zéro allocation en phase draw pendant les animations de lancer) et revue anti-troncature UI dans les **5 locales (`EN, FR, ES, DE, PT`)**.
 
-### Lot R3 — Ergonomie des Profils (Rouleaux Date/Heure & Villes Hors-Ligne Haute Densité) & Chorégraphies Physiques des Lancers — **[À faire]**
+### Lot R3 — Ergonomie des Profils (Rouleaux Date/Heure & Villes Hors-Ligne Haute Densité) & Chorégraphies Physiques des Lancers — **[Livré]**
 
 > **Règle d'exécution :** Marquer une **pause obligatoire après chaque sous-lot (`R3.1`, `R3.2`, `R3.3`)** une fois les tests JVM, `lintDebug`, `assembleRelease` R8 et les mises à jour documentaires validés, afin de permettre le test sur téléphone avant de passer au sous-lot suivant.
 
@@ -398,7 +398,7 @@ flowchart TB
     - Afficher une **carte « Lieu validé » explicite** distincte de la requête texte (corrigeant le bug où taper un nom sans cliquer conservait silencieusement les coordonnées par défaut de Paris).
     - Ajouter un état vide explicite *« Aucune ville trouvée »* avec bouton de bascule directe vers la saisie GPS manuelle, et remplacer la saisie texte libre de fuseau horaire par un **sélecteur `ZoneId` recherchable**.
 
-- [ ] **R3.3 — Chorégraphies d'Animation Physique des Lancers (60 fps `graphicsLayer`)** :
+- [x] **R3.3 — Chorégraphies d'Animation Physique des Lancers (60 fps `graphicsLayer`)** :
   - Remplacer les attentes figées (`380–450 ms`) par de véritables **chorégraphies physiques de lancer en 2 temps** (*1. Élan / secousse du récipient* → *2. Projection balistique, rotation, atterrissage échelonné `stagger` et rebond*), pilotées à 100 % via `Modifier.graphicsLayer` (zéro allocation en phase draw, `ADR-032`), synchronisées avec `LocalOrakniumFeedback` (haptique + `ChillSoundCue` à l'impact), **désactivées lors de la relecture d'un tirage sauvegardé (`?readingId=`)**, respectueuses du facteur système d'animations réduites et de `revealTransitionDelayMs = 0L` dans les tests unitaires JVM :
     1. **Jets spatiaux sur tapis 2D (`LithomancyDrawTray` / `LithomancyMatCanvas`, `CharmCastingDrawTray` / `CharmCastingMatCanvas`, `ConchyomancyDrawTray` / `CowrieMatCanvas` 16 cauris)** : oscillation énergétique de la coupe/bol/panier avec brassage interne au déclenchement, puis dispersion balistique radiale des pierres/breloques/cauris depuis le point de jet vers leurs coordonnées finales `(x, y)` avec rotation en vol, léger rebond échelonné à l'impact et fondu des lignes de clusters une fois les objets stabilisés.
     2. **Cléromancie, Bâtonnets, Pièces & Pioches au sac (`AstragalomancyDrawTray` / `AstragalTableCanvas`, `ConchyomancyDrawTray` Obi 4 & Croix 8, `KauCimDrawTray` Qiantong + Jiaobei, `YiJingDrawTray` 3 sapèques & tiges d'achillée, `AstrologyDrawTray` Astro-Dés, et bourses velours Lithomancie / Charmes / Coquillages)** : agitation du gobelet d'osselets et roulement des 3 dés astrologiques (*Astre / Signe / Maison*) ; secousse verticale/angulaire du tube `Qiantong` avec **émergence visuelle du bâtonnet élu** hors du cylindre et jet en cloche + rebond des deux blocs `Jiaobei` ; tournoiement aérien des **3 sapèques** (ou division animée du faisceau d'achillée) avant tracé du trait d'hexagramme ; frémissement de la bourse et sortie glissée de l'objet pour les pioches séquentielles.

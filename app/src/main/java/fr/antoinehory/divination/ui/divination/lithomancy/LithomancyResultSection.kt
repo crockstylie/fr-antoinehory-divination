@@ -58,7 +58,8 @@ fun LithomancyBoardSection(
     selectedStoneId: String?,
     onSelectStone: (LithomancyStone) -> Unit,
     onInspectStone: (LithomancyStone) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    animateCast: Boolean = false
 ) {
     val matOutcome = evaluation.matOutcome
     Column(
@@ -108,7 +109,8 @@ fun LithomancyBoardSection(
             LithomancyMatCanvas(
                 outcome = matOutcome,
                 selectedStoneId = selectedStoneId,
-                onSelectStone = onSelectStone
+                onSelectStone = onSelectStone,
+                animateCast = animateCast
             )
 
             val selectedItem = matOutcome.items.firstOrNull { it.symbol.id == selectedStoneId }

@@ -36,7 +36,7 @@
     <string name="num_field_first_names">Given Names</string>
     <string name="num_field_usual_name">Usual First Name (optional)</string>
     <string name="num_field_birth_last_name">Birth Surname</string>
-    <string name="num_field_birth_date">Birth Date (YYYY-MM-DD)</string>
+    <string name="num_field_birth_date">Birth Date</string>
     <string name="num_field_first_names_hint">e.g., Marie Claire</string>
     <string name="num_field_birth_last_name_hint">e.g., Dupont</string>
     <string name="num_sync_from_profile_button">Load Profile</string>

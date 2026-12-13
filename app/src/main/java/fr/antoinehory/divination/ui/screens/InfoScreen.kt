@@ -340,6 +340,7 @@ private fun InfoSocialCard(modifier: Modifier = Modifier) {
 
 @Composable
 private fun InfoPrivacyCard(modifier: Modifier = Modifier) {
+    val uriHandler = LocalUriHandler.current
     MysticCard(
         modifier = modifier,
         cornerRadius = 18.dp,
@@ -356,6 +357,25 @@ private fun InfoPrivacyCard(modifier: Modifier = Modifier) {
             text = stringResource(R.string.info_privacy_body),
             style = MaterialTheme.typography.bodySmall,
             color = OrakniumTextSecondary
+        )
+        HorizontalDivider(
+            color = OrakniumGold.copy(alpha = 0.14f),
+            modifier = Modifier.padding(vertical = 10.dp)
+        )
+        Text(
+            text = stringResource(R.string.info_geonames_title),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = OrakniumGold,
+            modifier = Modifier.padding(bottom = 4.dp)
+        )
+        Text(
+            text = stringResource(R.string.info_geonames_body),
+            style = MaterialTheme.typography.bodySmall,
+            color = OrakniumTextSecondary,
+            modifier = Modifier.clickable {
+                uriHandler.openUri("https://www.geonames.org/")
+            }
         )
     }
 }

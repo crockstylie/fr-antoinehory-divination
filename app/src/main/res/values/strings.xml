@@ -191,6 +191,8 @@
     <string name="info_rate_btn">Rate this app</string>
     <string name="info_privacy_title">Privacy</string>
     <string name="info_privacy_body" formatted="false">Oraknium runs 100% offline. Your dice sets, statistics, and preferences remain stored locally on your device. No personal data is collected, tracked, or shared with third parties.</string>
+    <string name="info_geonames_title">Offline City Data</string>
+    <string name="info_geonames_body">Offline birth city gazetteer powered by GeoNames (geonames.org), licensed under Creative Commons Attribution 4.0 (CC-BY 4.0).</string>
     <string name="entropy_badge_prefix" translatable="false">SHA-256</string>
     <string name="entropy_dialog_title">Hardware Entropy Trace</string>
     <string name="entropy_dialog_subtitle">This draw was forged via SHA-256 from physical and temporal signals captured at the exact moment of action:</string>
@@ -289,4 +291,18 @@
     <string name="a11y_qiantong_tube">Taoist Qiantong bamboo cylinder with fortune sticks</string>
     <string name="a11y_jiaobei_blocks_fmt">Jiaobei moon blocks showing %1$s</string>
     <string name="a11y_stone_visual_fmt">%1$s crystal stone</string>
+
+    <!-- Mystic Birth Date & Time Wheel Pickers (Lot R3.1) -->
+    <string name="picker_birth_date_title">Birth Date</string>
+    <string name="picker_birth_date_label">Birth Date</string>
+    <string name="picker_birth_time_title">Birth Time</string>
+    <string name="picker_birth_time_label">Birth Time</string>
+    <string name="picker_day_label">Day</string>
+    <string name="picker_month_label">Month</string>
+    <string name="picker_year_label">Year</string>
+    <string name="picker_hour_label">Hour</string>
+    <string name="picker_minute_label">Minute</string>
+    <string name="picker_decade_jump_label">Jump to decade</string>
+    <string name="picker_confirm_button">Confirm</string>
+    <string name="picker_tap_to_change_hint">Tap to change</string>
 </resources>

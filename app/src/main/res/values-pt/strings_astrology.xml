@@ -138,6 +138,22 @@
     <string name="astro_profile_delete_button">Excluir</string>
     <string name="astro_profile_validation_error">Informe um nome, data válida, coordenadas e fuso horário IANA.</string>
     <string name="astro_profile_pick_partner_warning">Crie ou escolha um segundo perfil para a Sinastria.</string>
+    <string name="astro_city_validated_label">Local natal validado</string>
+    <string name="astro_city_change_button">Alterar</string>
+    <string name="astro_city_dialog_title">Escolher cidade natal</string>
+    <string name="astro_city_dialog_subtitle" formatted="false">100% offline • ~47.000 cidades</string>
+    <string name="astro_city_close">Fechar</string>
+    <string name="astro_city_search_placeholder">ex. São Paulo BR, Paris US, st malo</string>
+    <string name="astro_city_clear_search">Limpar busca</string>
+    <string name="astro_city_search_hint">Digite uma cidade, opcionalmente seguida do código de país de 2 letras (ex. Paris FR, Paris US).</string>
+    <string name="astro_city_empty_title">Nenhuma cidade encontrada</string>
+    <string name="astro_city_empty_desc">Verifique a grafia ou adicione o código de país de 2 letras. Você também pode inserir as coordenadas GPS.</string>
+    <string name="astro_city_switch_manual_btn">Inserir GPS manual</string>
+    <string name="astro_city_geonames_micro_credit">Dados: GeoNames (CC-BY 4.0) • Local</string>
+    <string name="astro_city_manual_name_label">Nome do local (opcional)</string>
+    <string name="astro_tz_dialog_title">Selecionar fuso (IANA)</string>
+    <string name="astro_tz_search_label">Buscar fuso (ex. America/Sao_Paulo)</string>
+    <string name="astro_tz_empty">Nenhum fuso correspondente.</string>
 
     <!-- Ajustes: Perfis -->
     <string name="settings_profiles_manage_button">Gerenciar Perfis Astrais</string>

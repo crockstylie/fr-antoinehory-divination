@@ -138,6 +138,22 @@
     <string name="astro_profile_delete_button">Supprimer</string>
     <string name="astro_profile_validation_error">Veuillez renseigner un nom, une date valide, des coordonnées et un fuseau IANA.</string>
     <string name="astro_profile_pick_partner_warning">Créez ou choisissez un second profil pour la Synastrie.</string>
+    <string name="astro_city_validated_label">Lieu de naissance validé</string>
+    <string name="astro_city_change_button">Changer</string>
+    <string name="astro_city_dialog_title">Choisir la ville</string>
+    <string name="astro_city_dialog_subtitle" formatted="false">100 % hors-ligne • ~47 000 villes</string>
+    <string name="astro_city_close">Fermer</string>
+    <string name="astro_city_search_placeholder">ex. Paris FR, st malo, Lyon</string>
+    <string name="astro_city_clear_search">Effacer la recherche</string>
+    <string name="astro_city_search_hint">Saisissez une ville, suivie éventuellement du code pays à 2 lettres (ex. Paris FR, Paris US, st malo).</string>
+    <string name="astro_city_empty_title">Aucune ville trouvée</string>
+    <string name="astro_city_empty_desc">Vérifiez l\'orthographe ou ajoutez un code pays à 2 lettres. Vous pouvez aussi saisir les coordonnées GPS.</string>
+    <string name="astro_city_switch_manual_btn">Saisie GPS manuelle</string>
+    <string name="astro_city_geonames_micro_credit">Données : GeoNames (CC-BY 4.0) • Stockage local</string>
+    <string name="astro_city_manual_name_label">Nom du lieu (optionnel)</string>
+    <string name="astro_tz_dialog_title">Choisir un fuseau (IANA)</string>
+    <string name="astro_tz_search_label">Rechercher un fuseau (ex. Europe/Paris)</string>
+    <string name="astro_tz_empty">Aucun fuseau correspondant.</string>
 
     <!-- Paramètres : Profils -->
     <string name="settings_profiles_manage_button">Gérer les Profils Astraux</string>

@@ -200,6 +200,8 @@
     <string name="info_rate_btn">Avaliar este app</string>
     <string name="info_privacy_title">Privacidade</string>
     <string name="info_privacy_body">O Oraknium funciona 100% offline. Seus conjuntos de dados, estatísticas e preferências permanecem armazenados localmente no dispositivo. Nenhum dado pessoal é coletado, rastreado ou compartilhado com terceiros.</string>
+    <string name="info_geonames_title">Dados de cidades offline</string>
+    <string name="info_geonames_body">Base mundial offline de cidades natais baseada em GeoNames (geonames.org), sob licença Creative Commons Attribution 4.0 (CC-BY 4.0).</string>
     <string name="entropy_dialog_title">Rastro de Entropia de Hardware</string>
     <string name="entropy_dialog_subtitle">Este sorteio foi forjado via SHA-256 a partir de sinais físicos e temporais capturados no momento exato:</string>
     <string name="entropy_draw_counter_fmt">Sorteio #%1$d</string>
@@ -297,4 +299,18 @@
     <string name="a11y_qiantong_tube">Cilindro taoísta Qiantong com varetas da sorte</string>
     <string name="a11y_jiaobei_blocks_fmt">Blocos lunares Jiaobei: %1$s</string>
     <string name="a11y_stone_visual_fmt">Pedra %1$s</string>
+
+    <!-- Seletores de roda Data e Hora de nascimento (Lote R3.1) -->
+    <string name="picker_birth_date_title">Data de nascimento</string>
+    <string name="picker_birth_date_label">Data de nascimento</string>
+    <string name="picker_birth_time_title">Hora de nascimento</string>
+    <string name="picker_birth_time_label">Hora de nascimento</string>
+    <string name="picker_day_label">Dia</string>
+    <string name="picker_month_label">Mês</string>
+    <string name="picker_year_label">Ano</string>
+    <string name="picker_hour_label">Hora</string>
+    <string name="picker_minute_label">Minuto</string>
+    <string name="picker_decade_jump_label">Ir para a década</string>
+    <string name="picker_confirm_button">Confirmar</string>
+    <string name="picker_tap_to_change_hint">Toque para alterar</string>
 </resources>

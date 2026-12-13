@@ -36,7 +36,7 @@
     <string name="num_field_first_names">Nomes próprios</string>
     <string name="num_field_usual_name">Nome habitual (opcional)</string>
     <string name="num_field_birth_last_name">Apelido de nascimento</string>
-    <string name="num_field_birth_date">Data de nascimento (AAAA-MM-DD)</string>
+    <string name="num_field_birth_date">Data de nascimento</string>
     <string name="num_field_first_names_hint">ex., Maria Clara</string>
     <string name="num_field_birth_last_name_hint">ex., Silva</string>
     <string name="num_sync_from_profile_button">Carregar perfil</string>

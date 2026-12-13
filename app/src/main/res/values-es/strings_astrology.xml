@@ -138,6 +138,22 @@
     <string name="astro_profile_delete_button">Eliminar</string>
     <string name="astro_profile_validation_error">Introduce un nombre, fecha válida, coordenadas y zona horaria IANA.</string>
     <string name="astro_profile_pick_partner_warning">Crea o elige un segundo perfil para la Sinastría.</string>
+    <string name="astro_city_validated_label">Lugar natal validado</string>
+    <string name="astro_city_change_button">Cambiar</string>
+    <string name="astro_city_dialog_title">Elegir ciudad natal</string>
+    <string name="astro_city_dialog_subtitle" formatted="false">100 % sin conexión • ~47 000 ciudades</string>
+    <string name="astro_city_close">Cerrar</string>
+    <string name="astro_city_search_placeholder">ej. Madrid ES, Paris US, st malo</string>
+    <string name="astro_city_clear_search">Borrar búsqueda</string>
+    <string name="astro_city_search_hint">Escribe una ciudad, opcionalmente seguida del código de país de 2 letras (ej. Paris FR, Paris US).</string>
+    <string name="astro_city_empty_title">Ninguna ciudad encontrada</string>
+    <string name="astro_city_empty_desc">Revisa la ortografía o añade el código de país de 2 letras. También puedes introducir las coordenadas GPS.</string>
+    <string name="astro_city_switch_manual_btn">Introducir GPS manual</string>
+    <string name="astro_city_geonames_micro_credit">Datos: GeoNames (CC-BY 4.0) • Local</string>
+    <string name="astro_city_manual_name_label">Nombre del lugar (opcional)</string>
+    <string name="astro_tz_dialog_title">Elegir zona horaria (IANA)</string>
+    <string name="astro_tz_search_label">Buscar zona (ej. Europe/Madrid)</string>
+    <string name="astro_tz_empty">Ninguna zona coincidente.</string>
 
     <!-- Ajustes: Perfiles -->
     <string name="settings_profiles_manage_button">Gestionar Perfiles Astrales</string>

@@ -22,13 +22,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -43,8 +41,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,13 +57,22 @@ import androidx.compose.ui.unit.dp
 import fr.antoinehory.divination.R
 import fr.antoinehory.divination.data.database.entity.UserProfileEntity
 import fr.antoinehory.divination.domain.divination.astrology.OfflineCity
+import fr.antoinehory.divination.ui.common.MysticBirthDateField
+import fr.antoinehory.divination.ui.common.MysticBirthDatePickerDialog
+import fr.antoinehory.divination.ui.common.MysticBirthTimeField
+import fr.antoinehory.divination.ui.common.MysticBirthTimePickerDialog
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.common.MysticCitySearchDialog
+import fr.antoinehory.divination.ui.common.MysticDateTimeDefaults
+import fr.antoinehory.divination.ui.common.MysticTimeZoneField
+import fr.antoinehory.divination.ui.common.MysticTimeZonePickerDialog
+import fr.antoinehory.divination.ui.common.MysticValidatedLocationCard
+import fr.antoinehory.divination.ui.common.rememberCurrentLocale
 import fr.antoinehory.divination.ui.theme.OrakniumBackground
 import fr.antoinehory.divination.ui.theme.OrakniumCyan
 import fr.antoinehory.divination.ui.theme.OrakniumError
 import fr.antoinehory.divination.ui.theme.OrakniumGold
 import fr.antoinehory.divination.ui.theme.OrakniumSurface
-import fr.antoinehory.divination.ui.theme.OrakniumSurfaceElevated
 import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
 import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
 import java.time.LocalDate
@@ -254,12 +263,25 @@ private fun ProfileListRowCard(
                         }
                     }
                 }
-                val timePart = profile.birthTimeIso ?: "~12:00 UT"
+                val locale = rememberCurrentLocale()
+                val datePart = remember(profile.birthDateIso, locale) {
+                    MysticDateTimeDefaults.formatBirthDateDisplay(profile.birthDateIso, locale)
+                }
+                val parsedTime = remember(profile.birthTimeIso) {
+                    MysticDateTimeDefaults.parseBirthTimeIso(profile.birthTimeIso)
+                }
+                val timePart = if (parsedTime != null) {
+                    remember(parsedTime, locale) {
+                        MysticDateTimeDefaults.formatBirthTimeLocalized(parsedTime.first, parsedTime.second, locale)
+                    }
+                } else {
+                    "~12:00 UT"
+                }
                 val cityPart = profile.cityName.ifBlank {
                     String.format(Locale.US, "%.2f°, %.2f°", profile.latitude, profile.longitude)
                 }
                 Text(
-                    text = "${profile.birthDateIso} • $timePart • $cityPart",
+                    text = "$datePart • $timePart • $cityPart",
                     style = MaterialTheme.typography.bodySmall,
                     color = OrakniumTextSecondary,
                     maxLines = 1,
@@ -293,25 +315,37 @@ private fun ProfileEditorForm(
     onSave: (UserProfileEntity) -> Unit,
     onCancel: () -> Unit
 ) {
-    val dateParts = existing?.birthDateIso?.split("-")
-    val timeParts = existing?.birthTimeIso?.split(":")
+    val initialDate = remember(existing) {
+        existing?.birthDateIso?.let(MysticDateTimeDefaults::parseBirthDateIso)
+            ?: LocalDate.of(
+                MysticDateTimeDefaults.DEFAULT_FALLBACK_YEAR,
+                MysticDateTimeDefaults.DEFAULT_FALLBACK_MONTH,
+                MysticDateTimeDefaults.DEFAULT_FALLBACK_DAY
+            )
+    }
+    val initialTime = remember(existing) {
+        MysticDateTimeDefaults.parseBirthTimeIso(existing?.birthTimeIso)
+            ?: (MysticDateTimeDefaults.DEFAULT_FALLBACK_HOUR to MysticDateTimeDefaults.DEFAULT_FALLBACK_MINUTE)
+    }
 
     var displayName by remember(existing) { mutableStateOf(existing?.displayName.orEmpty()) }
     var fullBirthName by remember(existing) { mutableStateOf(existing?.fullBirthName.orEmpty()) }
-    var yearText by remember(existing) { mutableStateOf(dateParts?.getOrNull(0) ?: "1990") }
-    var monthText by remember(existing) { mutableStateOf(dateParts?.getOrNull(1) ?: "6") }
-    var dayText by remember(existing) { mutableStateOf(dateParts?.getOrNull(2) ?: "21") }
+    var selectedDate by remember(existing) { mutableStateOf(initialDate) }
     var unknownTime by remember(existing) {
         mutableStateOf(existing != null && existing.birthTimeIso == null)
     }
-    var hourText by remember(existing) { mutableStateOf(timeParts?.getOrNull(0) ?: "12") }
-    var minuteText by remember(existing) { mutableStateOf(timeParts?.getOrNull(1) ?: "00") }
+    var selectedHour by remember(existing) { mutableIntStateOf(initialTime.first) }
+    var selectedMinute by remember(existing) { mutableIntStateOf(initialTime.second) }
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
+    var showTimePicker by rememberSaveable { mutableStateOf(false) }
 
-    var cityQuery by remember(existing) { mutableStateOf(existing?.cityName.orEmpty()) }
-    var selectedCityName by remember(existing) { mutableStateOf(existing?.cityName ?: "Paris, FR") }
+    var validatedCityLabel by remember(existing) { mutableStateOf(existing?.cityName ?: "Paris, FR") }
+    var validatedRegionLabel by remember(existing) { mutableStateOf("") }
     var latText by remember(existing) { mutableStateOf((existing?.latitude ?: 48.8566).toString()) }
     var lonText by remember(existing) { mutableStateOf((existing?.longitude ?: 2.3522).toString()) }
     var tzText by remember(existing) { mutableStateOf(existing?.timeZoneId ?: "Europe/Paris") }
+    var showCitySearchDialog by rememberSaveable { mutableStateOf(false) }
+    var showTimeZoneDialog by rememberSaveable { mutableStateOf(false) }
     var showManualCoords by remember(existing) { mutableStateOf(false) }
     var hasValidationError by remember(existing) { mutableStateOf(false) }
 
@@ -352,38 +386,14 @@ private fun ProfileEditorForm(
         modifier = Modifier.fillMaxWidth()
     )
 
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        OutlinedTextField(
-            value = dayText,
-            onValueChange = { if (it.length <= 2) dayText = it.filter(Char::isDigit); hasValidationError = false },
-            label = { Text(stringResource(id = R.string.astro_profile_day_label)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            colors = fieldColors,
-            modifier = Modifier.weight(1f)
-        )
-        OutlinedTextField(
-            value = monthText,
-            onValueChange = { if (it.length <= 2) monthText = it.filter(Char::isDigit); hasValidationError = false },
-            label = { Text(stringResource(id = R.string.astro_profile_month_label)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            colors = fieldColors,
-            modifier = Modifier.weight(1f)
-        )
-        OutlinedTextField(
-            value = yearText,
-            onValueChange = { if (it.length <= 4) yearText = it.filter(Char::isDigit); hasValidationError = false },
-            label = { Text(stringResource(id = R.string.astro_profile_year_label)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            colors = fieldColors,
-            modifier = Modifier.weight(1.4f)
-        )
-    }
+    MysticBirthDateField(
+        label = stringResource(id = R.string.picker_birth_date_label),
+        birthDateIso = MysticDateTimeDefaults.formatBirthDateIso(selectedDate),
+        onClick = {
+            showDatePicker = true
+            hasValidationError = false
+        }
+    )
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -407,101 +417,90 @@ private fun ProfileEditorForm(
     }
 
     AnimatedVisibility(visible = !unknownTime) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            OutlinedTextField(
-                value = hourText,
-                onValueChange = { if (it.length <= 2) hourText = it.filter(Char::isDigit); hasValidationError = false },
-                label = { Text(stringResource(id = R.string.astro_profile_hour_label)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                singleLine = true,
-                colors = fieldColors,
-                modifier = Modifier.weight(1f)
-            )
-            OutlinedTextField(
-                value = minuteText,
-                onValueChange = { if (it.length <= 2) minuteText = it.filter(Char::isDigit); hasValidationError = false },
-                label = { Text(stringResource(id = R.string.astro_profile_minute_label)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                singleLine = true,
-                colors = fieldColors,
-                modifier = Modifier.weight(1f)
-            )
-        }
-    }
-
-    OutlinedTextField(
-        value = cityQuery,
-        onValueChange = {
-            cityQuery = it
-            onSearchCities(it)
-        },
-        label = { Text(stringResource(id = R.string.astro_profile_city_search_label)) },
-        leadingIcon = {
-            Icon(
-                imageVector = Icons.Outlined.LocationOn,
-                contentDescription = null,
-                tint = OrakniumCyan
-            )
-        },
-        singleLine = true,
-        colors = fieldColors,
-        modifier = Modifier.fillMaxWidth()
-    )
-
-    if (citySearchResults.isNotEmpty() && cityQuery.isNotBlank()) {
-        Surface(
-            shape = RoundedCornerShape(12.dp),
-            color = OrakniumSurfaceElevated,
-            border = BorderStroke(1.dp, OrakniumCyan.copy(alpha = 0.45f)),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column {
-                citySearchResults.take(6).forEachIndexed { index, city ->
-                    if (index > 0) {
-                        HorizontalDivider(color = OrakniumGold.copy(alpha = 0.14f))
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                val label = "${city.name}, ${city.countryCode}"
-                                cityQuery = label
-                                selectedCityName = label
-                                latText = city.latitude.toString()
-                                lonText = city.longitude.toString()
-                                tzText = city.timeZoneId
-                                onSearchCities("")
-                                hasValidationError = false
-                            }
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "${city.name}, ${city.countryCode}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = OrakniumTextPrimary
-                        )
-                        Text(
-                            text = city.timeZoneId,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = OrakniumCyan
-                        )
-                    }
-                }
+        MysticBirthTimeField(
+            label = stringResource(id = R.string.picker_birth_time_label),
+            hour = selectedHour,
+            minute = selectedMinute,
+            onClick = {
+                showTimePicker = true
+                hasValidationError = false
             }
-        }
+        )
     }
 
-    Text(
-        text = "$selectedCityName (${latText.take(6)}, ${lonText.take(6)} • $tzText)",
-        style = MaterialTheme.typography.labelMedium,
-        color = OrakniumCyan
+    if (showDatePicker) {
+        MysticBirthDatePickerDialog(
+            initialDate = selectedDate,
+            onConfirm = { picked ->
+                selectedDate = picked
+                showDatePicker = false
+                hasValidationError = false
+            },
+            onDismiss = { showDatePicker = false }
+        )
+    }
+
+    if (showTimePicker) {
+        MysticBirthTimePickerDialog(
+            initialHour = selectedHour,
+            initialMinute = selectedMinute,
+            onConfirm = { hour, minute ->
+                selectedHour = hour
+                selectedMinute = minute
+                showTimePicker = false
+                hasValidationError = false
+            },
+            onDismiss = { showTimePicker = false }
+        )
+    }
+
+    MysticValidatedLocationCard(
+        cityLabel = validatedCityLabel,
+        regionLabel = validatedRegionLabel,
+        latitudeText = latText,
+        longitudeText = lonText,
+        timeZoneId = tzText,
+        onChangeClick = {
+            onSearchCities("")
+            showCitySearchDialog = true
+            hasValidationError = false
+        }
     )
+
+    if (showCitySearchDialog) {
+        MysticCitySearchDialog(
+            initialQuery = "",
+            results = citySearchResults,
+            onSearchQueryChange = onSearchCities,
+            onCitySelected = { city ->
+                validatedCityLabel = city.formatSavedLabel()
+                validatedRegionLabel = city.region
+                latText = city.latitude.toString()
+                lonText = city.longitude.toString()
+                tzText = city.timeZoneId
+                showCitySearchDialog = false
+                showManualCoords = false
+                hasValidationError = false
+            },
+            onSwitchToManualCoords = {
+                showCitySearchDialog = false
+                showManualCoords = true
+            },
+            onDismiss = { showCitySearchDialog = false }
+        )
+    }
+
+    if (showTimeZoneDialog) {
+        MysticTimeZonePickerDialog(
+            selectedZoneId = tzText,
+            onZoneSelected = { zone ->
+                tzText = zone
+                showTimeZoneDialog = false
+                hasValidationError = false
+            },
+            onDismiss = { showTimeZoneDialog = false }
+        )
+    }
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -526,6 +525,18 @@ private fun ProfileEditorForm(
 
     AnimatedVisibility(visible = showManualCoords) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                value = validatedCityLabel,
+                onValueChange = {
+                    validatedCityLabel = it
+                    validatedRegionLabel = ""
+                    hasValidationError = false
+                },
+                label = { Text(stringResource(id = R.string.astro_city_manual_name_label)) },
+                singleLine = true,
+                colors = fieldColors,
+                modifier = Modifier.fillMaxWidth()
+            )
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -549,13 +560,13 @@ private fun ProfileEditorForm(
                     modifier = Modifier.weight(1f)
                 )
             }
-            OutlinedTextField(
-                value = tzText,
-                onValueChange = { tzText = it; hasValidationError = false },
-                label = { Text(stringResource(id = R.string.astro_profile_tz_label)) },
-                singleLine = true,
-                colors = fieldColors,
-                modifier = Modifier.fillMaxWidth()
+            MysticTimeZoneField(
+                label = stringResource(id = R.string.astro_profile_tz_label),
+                timeZoneId = tzText,
+                onClick = {
+                    showTimeZoneDialog = true
+                    hasValidationError = false
+                }
             )
         }
     }
@@ -583,27 +594,22 @@ private fun ProfileEditorForm(
         Button(
             onClick = {
                 val trimmedName = displayName.trim()
-                val y = yearText.toIntOrNull()
-                val m = monthText.toIntOrNull()
-                val d = dayText.toIntOrNull()
-                val validDate = if (y != null && m != null && d != null && y in 1800..2200) {
-                    runCatching { LocalDate.of(y, m, d) }.getOrNull()
-                } else null
-
-                val hr = if (unknownTime) null else hourText.toIntOrNull()?.takeIf { it in 0..23 }
-                val min = if (unknownTime) null else minuteText.toIntOrNull()?.takeIf { it in 0..59 }
-                val timeValid = unknownTime || (hr != null && min != null)
-
                 val lat = latText.replace(',', '.').toDoubleOrNull()?.takeIf { it in -90.0..90.0 }
                 val lon = lonText.replace(',', '.').toDoubleOrNull()?.takeIf { it in -180.0..180.0 }
                 val tzValid = runCatching { ZoneId.of(tzText.trim()) }.isSuccess
 
-                if (trimmedName.isEmpty() || validDate == null || !timeValid || lat == null || lon == null || !tzValid) {
+                if (trimmedName.isEmpty() || lat == null || lon == null || !tzValid) {
                     hasValidationError = true
                 } else {
-                    val dateIso = String.format(Locale.US, "%04d-%02d-%02d", validDate.year, validDate.monthValue, validDate.dayOfMonth)
-                    val timeIso = if (unknownTime) null else String.format(Locale.US, "%02d:%02d", hr, min)
-                    val finalCity = cityQuery.trim().ifBlank { selectedCityName }
+                    val dateIso = MysticDateTimeDefaults.formatBirthDateIso(selectedDate)
+                    val timeIso = if (unknownTime) {
+                        null
+                    } else {
+                        MysticDateTimeDefaults.formatBirthTimeIso(selectedHour, selectedMinute)
+                    }
+                    val finalCity = validatedCityLabel.trim().ifBlank {
+                        String.format(Locale.US, "%.2f°, %.2f°", lat, lon)
+                    }
                     onSave(
                         UserProfileEntity(
                             id = existing?.id ?: 0L,

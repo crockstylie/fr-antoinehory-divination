@@ -138,6 +138,22 @@
     <string name="astro_profile_delete_button">Löschen</string>
     <string name="astro_profile_validation_error">Bitte gib einen gültigen Namen, ein Datum, Koordinaten und eine IANA-Zeitzone an.</string>
     <string name="astro_profile_pick_partner_warning">Erstelle oder wähle ein zweites Profil für die Synastrie.</string>
+    <string name="astro_city_validated_label">Bestätigter Geburtsort</string>
+    <string name="astro_city_change_button">Ändern</string>
+    <string name="astro_city_dialog_title">Geburtsort wählen</string>
+    <string name="astro_city_dialog_subtitle" formatted="false">100 % offline • ~47.000 Städte</string>
+    <string name="astro_city_close">Schließen</string>
+    <string name="astro_city_search_placeholder">z. B. Berlin DE, Paris US, st malo</string>
+    <string name="astro_city_clear_search">Suche löschen</string>
+    <string name="astro_city_search_hint">Gib einen Stadtnamen ein, optional gefolgt vom 2-stelligen Ländercode (z. B. Paris FR, Paris US).</string>
+    <string name="astro_city_empty_title">Keine Stadt gefunden</string>
+    <string name="astro_city_empty_desc">Prüfe die Schreibweise oder füge einen Ländercode hinzu. Alternativ kannst du GPS-Koordinaten eingeben.</string>
+    <string name="astro_city_switch_manual_btn">GPS manuell eingeben</string>
+    <string name="astro_city_geonames_micro_credit">Daten: GeoNames (CC-BY 4.0) • Lokal gespeichert</string>
+    <string name="astro_city_manual_name_label">Ortsname (optional)</string>
+    <string name="astro_tz_dialog_title">Zeitzone wählen (IANA)</string>
+    <string name="astro_tz_search_label">Zeitzone suchen (z. B. Europe/Berlin)</string>
+    <string name="astro_tz_empty">Keine passende Zeitzone.</string>
 
     <!-- Einstellungen: Profile -->
     <string name="settings_profiles_manage_button">Geburtsprofile verwalten</string>

@@ -138,6 +138,22 @@
     <string name="astro_profile_delete_button">Delete</string>
     <string name="astro_profile_validation_error">Please provide a valid name, calendar date, coordinates, and IANA timezone.</string>
     <string name="astro_profile_pick_partner_warning">Create or select a second profile for Synastry, or compare against a copy.</string>
+    <string name="astro_city_validated_label">Validated birth location</string>
+    <string name="astro_city_change_button">Change</string>
+    <string name="astro_city_dialog_title">Choose Birth City</string>
+    <string name="astro_city_dialog_subtitle" formatted="false">100% offline • ~47,000 cities worldwide</string>
+    <string name="astro_city_close">Close</string>
+    <string name="astro_city_search_placeholder">e.g. Paris FR, st malo, Tokyo</string>
+    <string name="astro_city_clear_search">Clear search</string>
+    <string name="astro_city_search_hint">Type a city name, optionally followed by a 2-letter country code (e.g. Paris FR, Paris US, st malo).</string>
+    <string name="astro_city_empty_title">No city found</string>
+    <string name="astro_city_empty_desc">Check the spelling or add a 2-letter country code. You can also enter GPS coordinates directly.</string>
+    <string name="astro_city_switch_manual_btn">Enter GPS manually</string>
+    <string name="astro_city_geonames_micro_credit">Gazetteer: GeoNames (CC-BY 4.0) • Stored locally</string>
+    <string name="astro_city_manual_name_label">Location label (optional)</string>
+    <string name="astro_tz_dialog_title">Select Timezone (IANA)</string>
+    <string name="astro_tz_search_label">Search timezone (e.g. Europe/Paris)</string>
+    <string name="astro_tz_empty">No matching timezone.</string>
 
     <!-- Settings Profiles Section -->
     <string name="settings_profiles_manage_button">Manage Birth Profiles</string>

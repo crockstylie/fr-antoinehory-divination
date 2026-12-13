@@ -36,7 +36,7 @@
     <string name="num_field_first_names">Prénoms de naissance</string>
     <string name="num_field_usual_name">Prénom usuel (optionnel)</string>
     <string name="num_field_birth_last_name">Nom de famille de naissance</string>
-    <string name="num_field_birth_date">Date de naissance (AAAA-MM-JJ)</string>
+    <string name="num_field_birth_date">Date de naissance</string>
     <string name="num_field_first_names_hint">ex. Marie Claire</string>
     <string name="num_field_birth_last_name_hint">ex. Dupont</string>
     <string name="num_sync_from_profile_button">Charger un profil</string>

@@ -342,6 +342,97 @@ class AstrologyDomainTest {
         assertTrue(CityGazetteerParser.search(gzipCities, "   ").isEmpty())
     }
 
+    @Test
+    fun cityGazetteerParser_supports7Columns_abbreviations_countryFilter_andPopulationRanking() {
+        val rawText = """
+            # Extended GeoNames 7-column format mixed with legacy 5-column
+            Paris|US|Texas|33.6609|-95.5555|America/Chicago|24782
+            Paris|FR|Paris|48.8534|2.3488|Europe/Paris|2138551
+            Parisiaville|US|Ohio|40.1000|-83.1000|America/New_York|500000
+            New Paris|US|Indiana|41.5000|-85.8300|America/Indiana/Indianapolis|1500
+            Saint-Malo|FR|Ille-et-Vilaine|48.6474|-2.0088|Europe/Paris|50676
+            Saint-Malo-du-Bois|FR|Vendée|46.9292|-0.9000|Europe/Paris|1600
+            Saint-Étienne|FR|Loire|45.4339|4.3900|Europe/Paris|176280
+            Saint-Lô|FR|Manche|49.1150|-1.0908|Europe/Paris|19400
+            LegacyTown|BE|50.8503|4.3517|Europe/Brussels
+            Sainte-Maxime|FR|Var|43.3088|6.6383|Europe/Paris|14000
+            Strasbourg|FR|Bas-Rhin|48.5734|7.7521|Europe/Paris|280966
+        """.trimIndent()
+
+        val cities = CityGazetteerParser.parse(ByteArrayInputStream(rawText.toByteArray(Charsets.UTF_8)))
+        assertEquals(11, cities.size)
+
+        val legacy = cities.first { it.name == "LegacyTown" }
+        assertEquals("", legacy.region)
+        assertEquals(0, legacy.population)
+
+        // Exact > prefix (weighted by population) > substring inclusion
+        val parisResults = CityGazetteerParser.search(cities, "paris")
+        assertEquals(listOf("Paris", "Paris", "Parisiaville", "New Paris"), parisResults.map { it.name })
+        assertEquals("FR", parisResults[0].countryCode)
+        assertEquals("US", parisResults[1].countryCode)
+
+        // Combined City + Country filtering
+        val parisFr = CityGazetteerParser.search(cities, "Paris FR")
+        assertEquals(1, parisFr.size)
+        assertEquals("FR", parisFr.first().countryCode)
+
+        val parisUs = CityGazetteerParser.search(cities, "Paris US")
+        assertTrue(parisUs.isNotEmpty())
+        assertTrue(parisUs.all { it.countryCode == "US" })
+        assertEquals("Texas", parisUs.first().region)
+
+        // st / ste abbreviations, hyphens, accents, spaces
+        val stMalo = CityGazetteerParser.search(cities, "st malo")
+        assertEquals("Saint-Malo", stMalo.first().name)
+        assertEquals("Ille-et-Vilaine • FR", stMalo.first().formatLocationSubtitle())
+
+        val stEtienne = CityGazetteerParser.search(cities, "st etienne")
+        assertEquals("Saint-Étienne", stEtienne.first().name)
+
+        val steMaxime = CityGazetteerParser.search(cities, "ste maxime")
+        assertEquals("Sainte-Maxime", steMaxime.first().name)
+
+        // Trailing 2-letter token that is part of the city name must NOT break matching
+        val saintLo = CityGazetteerParser.search(cities, "saint lo")
+        assertEquals("Saint-Lô", saintLo.first().name)
+
+        // Word starting with "st" must remain intact (not rewritten to "saint...")
+        val stras = CityGazetteerParser.search(cities, "strasbourg")
+        assertEquals("Strasbourg", stras.first().name)
+    }
+
+    @Test
+    fun bundledOfflineGazetteer_isValidGzipUnderOneMbAndCoversKeyLocales() {
+        val candidates = listOf(
+            java.io.File("src/main/assets/cities_offline.bin"),
+            java.io.File("app/src/main/assets/cities_offline.bin")
+        )
+        val assetFile = candidates.firstOrNull { it.exists() }
+        assertNotNull("assets/cities_offline.bin must exist", assetFile)
+        val sizeBytes = assetFile!!.length()
+        assertTrue("Expected < 1 MB GZIP asset, was $sizeBytes bytes", sizeBytes in 100_000L..1_048_576L)
+
+        val cities = assetFile.inputStream().use { CityGazetteerParser.parse(it) }
+        assertTrue("Expected >= 35000 cities, was ${cities.size}", cities.size >= 35_000)
+
+        val stMalo = CityGazetteerParser.search(cities, "st malo", limit = 5)
+        assertEquals("Saint-Malo", stMalo.first().name)
+        assertEquals("FR", stMalo.first().countryCode)
+        assertEquals("Ille-et-Vilaine", stMalo.first().region)
+
+        val stEtienne = CityGazetteerParser.search(cities, "st etienne", limit = 5)
+        assertEquals("Saint-Étienne", stEtienne.first().name)
+        assertEquals("FR", stEtienne.first().countryCode)
+
+        val paris = CityGazetteerParser.search(cities, "paris", limit = 5)
+        assertEquals("FR", paris.first().countryCode)
+
+        val parisUs = CityGazetteerParser.search(cities, "paris us", limit = 5)
+        assertTrue(parisUs.isNotEmpty())
+        assertTrue(parisUs.all { it.countryCode == "US" })
+    }
+
     @Suppress("TestFunctionName")
     private fun PositionFactory(
         body: CelestialBody,

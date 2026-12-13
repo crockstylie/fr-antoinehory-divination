@@ -213,6 +213,8 @@
     <string name="info_rate_btn">Valorar esta app</string>
     <string name="info_privacy_title">Privacidad</string>
     <string name="info_privacy_body" formatted="false">Oraknium funciona 100 % sin conexión. Tus conjuntos de dados, estadísticas y preferencias permanecen almacenados localmente en tu dispositivo. No se recopilan, rastrean ni comparten datos personales con terceros.</string>
+    <string name="info_geonames_title">Datos de ciudades sin conexión</string>
+    <string name="info_geonames_body">Base mundial de ciudades natales sin conexión basada en GeoNames (geonames.org), bajo licencia Creative Commons Attribution 4.0 (CC-BY 4.0).</string>
     <string name="entropy_dialog_title">Traza de Entropía Hardware</string>
     <string name="entropy_dialog_subtitle">Esta tirada se generó mediante SHA-256 a partir de señales físicas y temporales capturadas en el instante exacto:</string>
     <string name="entropy_draw_counter_fmt">Tirada #%1$d</string>
@@ -310,4 +312,18 @@
     <string name="a11y_qiantong_tube">Cilindro taoísta Qiantong con varillas de fortuna</string>
     <string name="a11y_jiaobei_blocks_fmt">Bloques lunares Jiaobei: %1$s</string>
     <string name="a11y_stone_visual_fmt">Piedra %1$s</string>
+
+    <!-- Selectores de rueda Fecha y Hora de nacimiento (Lote R3.1) -->
+    <string name="picker_birth_date_title">Fecha de nacimiento</string>
+    <string name="picker_birth_date_label">Fecha de nacimiento</string>
+    <string name="picker_birth_time_title">Hora de nacimiento</string>
+    <string name="picker_birth_time_label">Hora de nacimiento</string>
+    <string name="picker_day_label">Día</string>
+    <string name="picker_month_label">Mes</string>
+    <string name="picker_year_label">Año</string>
+    <string name="picker_hour_label">Hora</string>
+    <string name="picker_minute_label">Minuto</string>
+    <string name="picker_decade_jump_label">Saltar a la década</string>
+    <string name="picker_confirm_button">Confirmar</string>
+    <string name="picker_tap_to_change_hint">Tocar para cambiar</string>
 </resources>

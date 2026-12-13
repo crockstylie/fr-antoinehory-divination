@@ -193,6 +193,8 @@
     <string name="info_rate_btn">Noter l\'application</string>
     <string name="info_privacy_title">Confidentialité</string>
     <string name="info_privacy_body" formatted="false">Oraknium fonctionne 100 % hors ligne. Vos sets de dés, statistiques et préférences restent stockés localement sur votre appareil. Aucune donnée personnelle n\'est collectée, tracée ni partagée avec des tiers.</string>
+    <string name="info_geonames_title">Base de villes hors-ligne</string>
+    <string name="info_geonames_body">Gazetteer mondial des villes de naissance hors-ligne issu de GeoNames (geonames.org), sous licence Creative Commons Attribution 4.0 (CC-BY 4.0).</string>
     <string name="entropy_dialog_title">Trace d\'Entropie Matérielle</string>
     <string name="entropy_dialog_subtitle">Ce tirage a été forgé par hachage SHA-256 à partir des signaux physiques et temporels capturés à l\'instant exact :</string>
     <string name="entropy_draw_counter_fmt">Tirage #%1$d</string>
@@ -290,4 +292,18 @@
     <string name="a11y_qiantong_tube">Cylindre taoïste Qiantong avec bâtonnets de fortune</string>
     <string name="a11y_jiaobei_blocks_fmt">Blocs lunaires Jiaobei : %1$s</string>
     <string name="a11y_stone_visual_fmt">Pierre %1$s</string>
+
+    <!-- Sélecteurs à rouleaux Date & Heure de naissance (Lot R3.1) -->
+    <string name="picker_birth_date_title">Date de naissance</string>
+    <string name="picker_birth_date_label">Date de naissance</string>
+    <string name="picker_birth_time_title">Heure de naissance</string>
+    <string name="picker_birth_time_label">Heure de naissance</string>
+    <string name="picker_day_label">Jour</string>
+    <string name="picker_month_label">Mois</string>
+    <string name="picker_year_label">Année</string>
+    <string name="picker_hour_label">Heure</string>
+    <string name="picker_minute_label">Minute</string>
+    <string name="picker_decade_jump_label">Aller à la décennie</string>
+    <string name="picker_confirm_button">Valider</string>
+    <string name="picker_tap_to_change_hint">Appuyer pour modifier</string>
 </resources>

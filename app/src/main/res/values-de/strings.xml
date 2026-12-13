@@ -213,6 +213,8 @@
     <string name="info_rate_btn">App bewerten</string>
     <string name="info_privacy_title">Datenschutz</string>
     <string name="info_privacy_body">Oraknium funktioniert zu 100 % offline. Ihre Würfelsets, Statistiken und Einstellungen bleiben lokal auf Ihrem Gerät gespeichert. Es werden keine personenbezogenen Daten erhoben, verfolgt oder an Dritte weitergegeben.</string>
+    <string name="info_geonames_title">Offline-Städtedaten</string>
+    <string name="info_geonames_body">Weltweites Offline-Verzeichnis der Geburtsorte basierend auf GeoNames (geonames.org), lizenziert unter Creative Commons Attribution 4.0 (CC-BY 4.0).</string>
     <string name="entropy_dialog_title">Hardware-Entropie-Protokoll</string>
     <string name="entropy_dialog_subtitle">Dieser Zug wurde per SHA-256 aus physischen und zeitlichen Signalen genau im Moment der Auslösung erzeugt:</string>
     <string name="entropy_draw_counter_fmt">Zug #%1$d</string>
@@ -310,5 +312,19 @@
     <string name="a11y_qiantong_tube">Taoistischer Qiantong-Zylinder mit Glücksstäbchen</string>
     <string name="a11y_jiaobei_blocks_fmt">Jiaobei-Mondblöcke: %1$s</string>
     <string name="a11y_stone_visual_fmt">Edelstein %1$s</string>
+
+    <!-- Scrollrad-Auswahl Geburtsdatum & -zeit (Lot R3.1) -->
+    <string name="picker_birth_date_title">Geburtsdatum</string>
+    <string name="picker_birth_date_label">Geburtsdatum</string>
+    <string name="picker_birth_time_title">Geburtszeit</string>
+    <string name="picker_birth_time_label">Geburtszeit</string>
+    <string name="picker_day_label">Tag</string>
+    <string name="picker_month_label">Monat</string>
+    <string name="picker_year_label">Jahr</string>
+    <string name="picker_hour_label">Stunde</string>
+    <string name="picker_minute_label">Minute</string>
+    <string name="picker_decade_jump_label">Zu Jahrzehnt springen</string>
+    <string name="picker_confirm_button">Bestätigen</string>
+    <string name="picker_tap_to_change_hint">Tippen zum Ändern</string>
 </resources>
 

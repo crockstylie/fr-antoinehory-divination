@@ -36,7 +36,7 @@
     <string name="num_field_first_names">Nombres de pila</string>
     <string name="num_field_usual_name">Nombre habitual (opcional)</string>
     <string name="num_field_birth_last_name">Apellido de nacimiento</string>
-    <string name="num_field_birth_date">Fecha de nacimiento (AAAA-MM-DD)</string>
+    <string name="num_field_birth_date">Fecha de nacimiento</string>
     <string name="num_field_first_names_hint">ej., María Clara</string>
     <string name="num_field_birth_last_name_hint">ej., García</string>
     <string name="num_sync_from_profile_button">Cargar perfil</string>

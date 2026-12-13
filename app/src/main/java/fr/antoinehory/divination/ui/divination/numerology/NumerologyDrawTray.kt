@@ -43,6 +43,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -69,7 +70,11 @@ import fr.antoinehory.divination.domain.divination.numerology.NumerologyMode
 import fr.antoinehory.divination.domain.divination.numerology.NumerologyNumber
 import fr.antoinehory.divination.domain.divination.numerology.NumerologyReadingCodec
 import fr.antoinehory.divination.domain.model.EntropyTrigger
+import fr.antoinehory.divination.ui.common.MysticBirthDateField
+import fr.antoinehory.divination.ui.common.MysticBirthDatePickerDialog
 import fr.antoinehory.divination.ui.common.MysticCard
+import fr.antoinehory.divination.ui.common.MysticDateTimeDefaults
+import fr.antoinehory.divination.ui.common.rememberCurrentLocale
 import fr.antoinehory.divination.ui.common.MysticStatusPill
 import fr.antoinehory.divination.ui.divination.OracleIntentionGuidanceCard
 import fr.antoinehory.divination.ui.divination.SpreadMiniDiagram
@@ -80,6 +85,7 @@ import fr.antoinehory.divination.ui.theme.OrakniumSurface
 import fr.antoinehory.divination.ui.theme.OrakniumSurfaceElevated
 import fr.antoinehory.divination.ui.theme.OrakniumTextPrimary
 import fr.antoinehory.divination.ui.theme.OrakniumTextSecondary
+import java.time.LocalDate
 import kotlin.math.hypot
 
 @Composable
@@ -282,6 +288,8 @@ private fun IdentityBlockFields(
     onBirthDateIsoChange: (String) -> Unit,
     onLoadProfile: (UserProfileEntity) -> Unit
 ) {
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
+
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (profiles.isNotEmpty()) {
             ProfileLoadDropdown(
@@ -308,12 +316,29 @@ private fun IdentityBlockFields(
             label = stringResource(id = R.string.num_field_birth_last_name),
             placeholder = stringResource(id = R.string.num_field_birth_last_name_hint)
         )
-        NumerologyOutlinedField(
-            value = birthDateIso,
-            onValueChange = onBirthDateIsoChange,
+        MysticBirthDateField(
             label = stringResource(id = R.string.num_field_birth_date),
-            placeholder = "1992-07-14",
-            keyboardType = KeyboardType.Number
+            birthDateIso = birthDateIso,
+            onClick = { showDatePicker = true }
+        )
+    }
+
+    if (showDatePicker) {
+        val initialDate = remember(birthDateIso) {
+            MysticDateTimeDefaults.parseBirthDateIso(birthDateIso)
+                ?: LocalDate.of(
+                    MysticDateTimeDefaults.DEFAULT_FALLBACK_YEAR,
+                    MysticDateTimeDefaults.DEFAULT_FALLBACK_MONTH,
+                    MysticDateTimeDefaults.DEFAULT_FALLBACK_DAY
+                )
+        }
+        MysticBirthDatePickerDialog(
+            initialDate = initialDate,
+            onConfirm = { picked ->
+                onBirthDateIsoChange(MysticDateTimeDefaults.formatBirthDateIso(picked))
+                showDatePicker = false
+            },
+            onDismiss = { showDatePicker = false }
         )
     }
 }
@@ -352,7 +377,11 @@ private fun ProfileLoadDropdown(
             onDismissRequest = { expanded = false },
             containerColor = OrakniumSurfaceElevated
         ) {
+            val locale = rememberCurrentLocale()
             profiles.forEach { profile ->
+                val formattedDate = remember(profile.birthDateIso, locale) {
+                    MysticDateTimeDefaults.formatBirthDateDisplay(profile.birthDateIso, locale)
+                }
                 DropdownMenuItem(
                     text = {
                         Column {
@@ -362,7 +391,7 @@ private fun ProfileLoadDropdown(
                                 color = OrakniumTextPrimary
                             )
                             Text(
-                                text = profile.birthDateIso,
+                                text = formattedDate,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = OrakniumTextSecondary
                             )

@@ -36,7 +36,7 @@
     <string name="num_field_first_names">Vornamen</string>
     <string name="num_field_usual_name">Rufname (optional)</string>
     <string name="num_field_birth_last_name">Geburtsnachname</string>
-    <string name="num_field_birth_date">Geburtsdatum (JJJJ-MM-TT)</string>
+    <string name="num_field_birth_date">Geburtsdatum</string>
     <string name="num_field_first_names_hint">z. B. Maria Klara</string>
     <string name="num_field_birth_last_name_hint">z. B. Weber</string>
     <string name="num_sync_from_profile_button">Profil laden</string>

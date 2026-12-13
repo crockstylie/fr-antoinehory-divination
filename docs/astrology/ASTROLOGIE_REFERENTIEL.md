@@ -14,9 +14,9 @@
 ## 1. Données d'Entrée & Profils Sauvegardés
 
 Pour dresser un thème astral précis **sans aucune requête réseau** :
-- **Date de naissance** (jour, mois, année — support `1900..2100+`).
-- **Heure de naissance exacte** (option *"Heure inconnue"* prise en charge : calcule les planètes à midi UT et masque Ascendant/Maisons).
-- **Lieu de naissance** : base SQLite/Asset embarquée hors-ligne (~20 000+ villes mondiales > 15 000 hab. ou base GeoNames compacte compressée `cities_offline.bin`, ~1,5 Mo) fournissant `latitude`, `longitude` et identifiant de fuseau horaire IANA (`ZoneId` Android natif pour conversion automatique heure locale $\rightarrow$ Temps Universel UT avec gestion historique de l'heure d'été !), plus saisie manuelle possible en `lat/lon`.
+- **Date de naissance** (jour, mois, année — support `1900..2100+`, saisie via sélecteur à rouleaux crantés avec saut par décennies — `Lot R3.1`).
+- **Heure de naissance exacte** (option *"Heure inconnue"* prise en charge : calcule les planètes à midi UT et masque Ascendant/Maisons ; saisie via rouleaux crantés `Heure | Minute` — `Lot R3.1`).
+- **Lieu de naissance** : gazetteer compressé GZIP embarqué 100 % hors-ligne (`assets/cities_offline.bin`, cible `Lot R3.2` : ~35 000–45 000 villes mondiales issues de GeoNames `CC-BY 4.0`, `< 1 Mo`) fournissant `région/département`, `population`, `latitude`, `longitude` et identifiant de fuseau horaire IANA (`ZoneId` Android natif pour conversion automatique heure locale $\rightarrow$ Temps Universel UT avec gestion historique de l'heure d'été !), plus dialogue de recherche dédié plein-hauteur, confirmation explicite du lieu validé, saisie manuelle `lat/lon` et sélecteur `ZoneId` recherchable (zéro permission `INTERNET`, `ADR-031`).
 - **Table Room dédiée ou JSON** : sauvegarde de plusieurs **Profils Astraux** (Soi, Proches) pour consulter son thème natal, ses transits quotidiens et des synastries en 1 tap.
 
 ---

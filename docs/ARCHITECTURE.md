@@ -170,8 +170,8 @@ fr.antoinehory.divination/
 | `AGENTS.md` | Index documentaire, stack, skills et garde-fous | Actif |
 | `docs/ARCHITECTURE.md` | Architecture Clean MVVM, Use Cases, Room & cartographie | Actif |
 | `docs/CODING_STANDARDS.md` | Conventions Kotlin/Compose, Edge-to-Edge, Room, Hilt, R8 & tests | Actif |
-| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-030) | Actif |
-| `ROADMAP.md` | Roadmap modulaire Divination, UX (`UX-1..UX-5`), Runes, Tarot, Yi Jing, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, Astrologie & Numérologie (`D1..D9` + `R1..R2`) | Actif |
+| `docs/DECISIONS.md` | Journal des décisions d'architecture (ADR-001 à ADR-032) | Actif |
+| `ROADMAP.md` | Roadmap modulaire Divination, UX (`UX-1..UX-5`), Runes, Tarot, Yi Jing, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, Astrologie, Numérologie & Recettage (`D1..D9` + `R1..R3`) | Actif |
 | `docs/runes/RUNES_FUTHARK_REFERENCE.md` | Source de vérité des 24 runes (Ancien Futhark) | Actif |
 | `docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md` | Source de vérité des tirages (1/3/5/7) et de la synthèse | Actif |
 | `docs/tarot/TAROT_MARSEILLE_REFERENCE.md` | Source de vérité des 78 lames du Tarot de Marseille | Actif |
@@ -202,7 +202,7 @@ fr.antoinehory.divination/
 | `app/src/main/java/fr/antoinehory/divination/ui/components/*` | Visuels Canvas sur mesure (`MysticEightBallCanvas`, `OrakniumDiceCanvas`) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/ui/divination/*` | Composants Compose réutilisables (`OracleBackNavigation`, `OracleIntentionGuidanceCard`, `GrimoireComponents`, `GrimoireEntryViewModel`, Runes, Tarot, Yi Jing, Lithomancie, Charm Casting, Conchyomancie, Astragalomancie, Kau Cim, Astrologie, Numérologie, Codex) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/data/database/AppDatabase.kt` | Base Room v6 + migrations `1->2->3->4->5->6` + schémas `2.json`..`6.json` | Actif |
-| `app/src/main/assets/cities_offline.bin` | Gazetteer hors-ligne compact (~3 300+ villes avec coordonnées & fuseaux `ZoneId`) | Actif |
+| `app/src/main/assets/cities_offline.bin` | Gazetteer hors-ligne des villes avec coordonnées & fuseaux `ZoneId` (cible `Lot R3.2` : ~40 000 villes GZIP GeoNames) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/ui/screens/InfoScreen.kt` | Fiche développeur standardisée (GitHub, Play Store, version dynamique, garantie vie privée) | Actif |
 | `app/src/main/java/fr/antoinehory/divination/domain/audio/*` | Synthétiseur PCM pur Kotlin `ChillPcmSynthesizer` & contrat `ChillAudioPlayer` | Actif |
 | `app/src/main/java/fr/antoinehory/divination/data/audio/AndroidChillAudioEngine.kt` | Moteur audio `AudioTrack` lifecycle-aware & respectueux du mode silencieux | Actif |

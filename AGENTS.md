@@ -12,8 +12,8 @@
 | [`AGENTS.md`](./AGENTS.md) | Règles globales, stack technique, skills, garde-fous | Au début de chaque tâche |
 | [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) | Structure Clean MVVM, Use Cases `domain/`, Room/DataStore, capteurs Tap/Shake, cartographie des fichiers | Avant de créer/modifier une classe ou l'architecture |
 | [`docs/CODING_STANDARDS.md`](./docs/CODING_STANDARDS.md) | Standards Kotlin/Compose, Edge-to-Edge, Room migrations non-destructives, Hilt DI, R8 & tests | Avant d'écrire ou refactoriser du code |
-| [`docs/DECISIONS.md`](./docs/DECISIONS.md) | Décisions techniques (ADR-001 à ADR-018) : Room, Use Cases, capteurs RESUMED, R8, AGP 9 / API 37, Oracle Engine, Tarot | Lors d'un choix technique ou d'un arbitrage |
-| [`ROADMAP.md`](./ROADMAP.md) | Roadmap modulaire Oracle Engine (Runes livrées, UX/UI Hub & Dés, Tarot, Yi Jing, Lithomancie, Astragalomancie, Astrologie, Numérologie, Charm Casting, Kau Cim, Conchyomancie) | Avant d'implémenter un lot ou une refonte UX |
+| [`docs/DECISIONS.md`](./docs/DECISIONS.md) | Décisions techniques (ADR-001 à ADR-032) : Room, Use Cases, capteurs RESUMED, R8, AGP 9 / API 37, Oracle Engine, Audio PCM, Profils & Lancers | Lors d'un choix technique ou d'un arbitrage |
+| [`ROADMAP.md`](./ROADMAP.md) | Roadmap modulaire Oracle Engine (`UX-1..UX-5`, `D1..D9` livrés, recettage `R1..R2` livrés & `Lot R3` planifié) | Avant d'implémenter un lot ou une refonte UX |
 | [`docs/runes/RUNES_FUTHARK_REFERENCE.md`](./docs/runes/RUNES_FUTHARK_REFERENCE.md) | Référentiel des 24 runes de l'Ancien Futhark (endroit, renversée, mots-clés, géométrie XML) | Avant de coder les runes, textes ou SVG XML |
 | [`docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md`](./docs/runes/RUNES_TIRAGES_ET_SYNTHESE.md) | Types de tirages (1, 3, 5, 7 runes), emplacements et algorithme de synthèse | Avant de coder les tirages ou la synthèse runique |
 | [`docs/tarot/TAROT_MARSEILLE_REFERENCE.md`](./docs/tarot/TAROT_MARSEILLE_REFERENCE.md) | Référentiel du Tarot de Marseille (22 Arcanes Majeurs + 56 Mineurs, règles Justice VIII / Force XI) | Avant de coder le Tarot de Marseille |

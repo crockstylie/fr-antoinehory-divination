@@ -1,83 +1,89 @@
 <en-US>
-Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+Oraknium 3.0.1 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
 • 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
 • Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
 • Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-US>
 <en-AU>
-Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+Oraknium 3.0.1 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
 • 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
 • Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
 • Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-AU>
 <en-CA>
-Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+Oraknium 3.0.1 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
 • 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
 • Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
 • Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-CA>
 <en-GB>
-Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+Oraknium 3.0.1 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
 • 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
 • Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
 • Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-GB>
 <en-IN>
-Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+Oraknium 3.0.1 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
 • 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
 • Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
 • Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-IN>
 <en-SG>
-Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+Oraknium 3.0.1 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
 • 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
 • Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
 • Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-SG>
 <en-ZA>
-Oraknium 3.0.0 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
+Oraknium 3.0.1 — 10 Oracles, Grimoire, Chill Audio & Physical Throws:
 • 9 new divination arts alongside Viking Runes: Tarot, Yi Jing, Lithomancy, Charm Casting, Cowries, Astragalomancy, Kau Cim, Astrology & Numerology.
 • Illustrated Codex, personal Grimoire, offline backup, advanced stats, gentle sounds & haptics.
 • Birth date/time rollers, ~47k offline cities & 60 fps physical throw animations.
 </en-ZA>
 <es-419>
-Oraknium 3.0.0 — 10 Oráculos, Grimorio, Sonidos Chill y Lanzamientos Físicos:
+Oraknium 3.0.1 — 10 Oráculos, Grimorio, Sonidos Chill y Lanzamientos Físicos:
 • 9 nuevas artes: Tarot, Yi Jing, Litomancia, Charm Casting, Cauris, Astragalomancia, Kau Cim, Astrología y Numerología.
 • Códice ilustrado, Grimorio personal, respaldo offline, estadísticas avanzadas, sonidos suaves y háptica.
 • Selectores de fecha/hora, ~47 000 ciudades offline y animaciones físicas a 60 fps.
 </es-419>
 <es-ES>
-Oraknium 3.0.0 — 10 Oráculos, Grimorio, Sonidos Chill y Lanzamientos Físicos:
+Oraknium 3.0.1 — 10 Oráculos, Grimorio, Sonidos Chill y Lanzamientos Físicos:
 • 9 nuevas artes: Tarot, Yi Jing, Litomancia, Charm Casting, Cauris, Astragalomancia, Kau Cim, Astrología y Numerología.
 • Códice ilustrado, Grimorio personal, respaldo offline, estadísticas avanzadas, sonidos suaves y háptica.
 • Selectores de fecha/hora, ~47 000 ciudades offline y animaciones físicas a 60 fps.
 </es-ES>
 <es-US>
-Oraknium 3.0.0 — 10 Oráculos, Grimorio, Sonidos Chill y Lanzamientos Físicos:
+Oraknium 3.0.1 — 10 Oráculos, Grimorio, Sonidos Chill y Lanzamientos Físicos:
 • 9 nuevas artes: Tarot, Yi Jing, Litomancia, Charm Casting, Cauris, Astragalomancia, Kau Cim, Astrología y Numerología.
 • Códice ilustrado, Grimorio personal, respaldo offline, estadísticas avanzadas, sonidos suaves y háptica.
 • Selectores de fecha/hora, ~47 000 ciudades offline y animaciones físicas a 60 fps.
 </es-US>
+<de-DE>
+Oraknium 3.0.1 — 10 Orakel, Grimoire, Chill-Audio & Wurfanimationen:
+• 9 neue Künste: Tarot, I Ging, Lithomantie, Charm Casting, Kauris, Astragalomantie, Kau Cim, Astrologie & Numerologie.
+• Illustrierter Kodex, persönliches Grimoire, Offline-Backup, Statistiken, sanfte Klänge & Haptik.
+• Geburtsdaten-Räder, ~47.000 Offline-Städte & 60-fps-Wurfanimationen.
+</de-DE>
 <fr-CA>
-Oraknium 3.0.0 — 10 Oracles, Grimoire, Sons Chill & Lancers Physiques :
+Oraknium 3.0.1 — 10 Oracles, Grimoire, Sons Chill & Lancers Physiques :
 • 9 nouveaux arts : Tarot, Yi Jing, Lithomancie, Charm Casting, Cauris, Astragalomancie, Kau Cim, Astrologie & Numérologie.
 • Codex illustré, Grimoire personnel, sauvegarde hors-ligne, stats avancées, sons doux & haptique.
 • Rouleaux date/heure, ~47 000 villes hors-ligne & animations physiques de lancer 60 fps.
 </fr-CA>
 <fr-FR>
-Oraknium 3.0.0 — 10 Oracles, Grimoire, Sons Chill & Lancers Physiques :
+Oraknium 3.0.1 — 10 Oracles, Grimoire, Sons Chill & Lancers Physiques :
 • 9 nouveaux arts : Tarot, Yi Jing, Lithomancie, Charm Casting, Cauris, Astragalomancie, Kau Cim, Astrologie & Numérologie.
 • Codex illustré, Grimoire personnel, sauvegarde hors-ligne, stats avancées, sons doux & haptique.
 • Rouleaux date/heure, ~47 000 villes hors-ligne & animations physiques de lancer 60 fps.
 </fr-FR>
 <pt-BR>
-Oraknium 3.0.0 — 10 Oráculos, Grimório, Sons Chill e Lançamentos Físicos:
+Oraknium 3.0.1 — 10 Oráculos, Grimório, Sons Chill e Lançamentos Físicos:
 • 9 novas artes: Tarô, Yi Jing, Litomancia, Charm Casting, Búzios, Astragalomancia, Kau Cim, Astrologia e Numerologia.
 • Códice ilustrado, Grimório pessoal, backup offline, estatísticas avançadas, sons suaves e vibração.
 • Seletores de data/hora, ~47 000 cidades offline e animações físicas a 60 fps.
 </pt-BR>
 <pt-PT>
-Oraknium 3.0.0 — 10 Oráculos, Grimório, Sons Chill e Lançamentos Físicos:
+Oraknium 3.0.1 — 10 Oráculos, Grimório, Sons Chill e Lançamentos Físicos:
 • 9 novas artes: Tarô, Yi Jing, Litomancia, Charm Casting, Búzios, Astragalomancia, Kau Cim, Astrologia e Numerologia.
 • Códice ilustrado, Grimório pessoal, backup offline, estatísticas avançadas, sons suaves e vibração.
 • Seletores de data/hora, ~47 000 cidades offline e animações físicas a 60 fps.
